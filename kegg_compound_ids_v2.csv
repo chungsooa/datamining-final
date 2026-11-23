@@ -1,0 +1,6 @@
+﻿compound_id,kegg_names,cas_kegg,pubchem_sid,chebi,cas_expected,cas_match
+C18510,Prallethrin,23031-36-9,124489184,39391,23031-36-9,yes
+C14388,Permethrin,52645-53-1,17395388,34911,52645-53-1,yes
+C18880,Piperonyl butoxide,51-03-6,124489552,32687,51-03-6,yes
+C10985,Deltamethrin; Decamethrin,52918-63-5,13168,4388,52918-63-5,yes
+C10980,Bifenthrin,82657-04-3,13163,3093,82657-04-3,yes

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>cBioPortal TCGA-LIHC: 데이터와 시각화 연결하기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#203247;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.8}main{max-width:1080px;margin:32px auto;padding:44px;background:white;border-radius:16px}header{border-bottom:4px solid #147d92;padding-bottom:24px}h1{font-size:2.1rem;line-height:1.4}h2{margin-top:42px;color:#126176;font-size:1.45rem}h3{font-size:1.12rem}a{color:#075e9b;overflow-wrap:anywhere}code{background:#edf2f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.9em}.tag{font-size:.85rem;font-weight:700;color:#126176}.box{padding:18px 22px;background:#eaf6f8;border-left:4px solid #147d92;margin:22px 0}.warning{background:#fff6e5;border-color:#b27a17}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe4eb}th{background:#edf3f7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:22px;border-radius:8px;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;line-height:1.8}li{margin:7px 0}footer{margin-top:40px;border-top:1px solid #dbe4eb;padding-top:18px;color:#526579;font-size:.85rem}.small{font-size:.9rem;color:#526579}nav{padding:15px 0}nav a{display:inline-block;margin-right:18px}@media(max-width:650px){main{margin:0;padding:24px 18px;border-radius:0}h1{font-size:1.6rem}th,td{padding:9px}}@media print{body{background:white}main{max-width:none;margin:0;padding:0}h2,h3{break-after:avoid}tr,.box{break-inside:avoid}nav{display:none}}
+</style></head><body><main>
+<header><div class="tag">학생용 안내 · TCGA-LIHC / PanCancer Atlas</div><h1>cBioPortal의 그래프는<br>어떤 데이터에서 만들어질까요?</h1><p>다운로드한 파일의 구조를 이해하고, 연구 요약 화면의 그래프를 원본 데이터와 연결하는 안내입니다.</p><p><strong>연구:</strong> Liver Hepatocellular Carcinoma (TCGA, PanCancer Atlas)<br><strong>연구 ID:</strong> <code>lihc_tcga_pan_can_atlas_2018</code><br><a href="https://www.cbioportal.org/study/summary?id=lihc_tcga_pan_can_atlas_2018">cBioPortal 연구 요약 페이지 열기</a></p></header>
+<nav aria-label="목차"><a href="#screen">화면과 파일</a><a href="#files">폴더 구조</a><a href="#join">데이터 연결</a><a href="#terms">용어 사전</a><a href="#counts">분모와 필터</a><a href="#practice">실습</a></nav>
+<div class="box"><strong>핵심:</strong> 이 폴더는 그래프 이미지 모음이 아니라 <strong>임상·유전체 데이터와 설명 파일의 묶음</strong>입니다. 화면은 이 값을 집계하거나 계산해서 만들어집니다.<br><strong>읽는 순서:</strong> 화면의 질문 → 원본 파일 → 컬럼 → 단위·정의 → 분석 대상 → 계산 방법.</div>
+<section id="screen"><h2>1. 화면의 그래프와 원본 파일 연결하기</h2><p>제공된 연구 요약 화면과 로컬 다운로드 자료를 비교했습니다. 아래의 “일치 확인”은 해당 화면과 다운로드 파일 사이에서 확인한 결과이며, 앞으로 갱신되는 웹페이지까지 보장하는 것은 아닙니다.</p><div class="scroll"><table><thead><tr><th>화면 항목</th><th>원본 파일·컬럼</th><th>해석 및 확인 결과</th></tr></thead><tbody>
+<tr><td>372 patients / 372 samples</td><td><code>data_clinical_patient.txt</code><br><code>data_clinical_sample.txt</code></td><td>환자 ID 372개, 시료 ID 372개. 일치 확인.</td></tr>
+<tr><td>Overall Survival Status</td><td>환자 파일의 <code>OS_STATUS</code></td><td>생존 241명, 사망 131명. 일치 확인.</td></tr>
+<tr><td>Sex</td><td>환자 파일의 <code>SEX</code></td><td>남성 251명, 여성 121명. 일치 확인.</td></tr>
+<tr><td>Cancer Type Detailed</td><td>시료 파일의 <code>CANCER_TYPE_DETAILED</code></td><td>간세포암 369개, 섬유층판암 3개. 일치 확인.</td></tr>
+<tr><td>Diagnosis Age</td><td>환자 파일의 <code>AGE</code></td><td>진단 당시 나이를 구간별로 집계한 히스토그램.</td></tr>
+<tr><td>KM Plot: Overall</td><td>환자 파일의 <code>OS_MONTHS</code> + <code>OS_STATUS</code></td><td>기간과 사건 발생 여부로 계산한 전체 생존곡선.</td></tr>
+<tr><td>나머지 생존곡선</td><td>환자 파일의 <code>DSS_*</code>, <code>DFS_*</code>, <code>PFS_*</code></td><td>각각 MONTHS와 STATUS를 함께 사용. 사건의 정의는 서로 다름.</td></tr>
+<tr><td>Mutated Genes</td><td><code>data_mutations.txt</code></td><td>유전자별 변이 기록 수 및 변이 보유 시료 수. 필터 확인 필요.</td></tr>
+<tr><td>CNA Genes</td><td><code>data_cna.txt</code></td><td>유전자별 증폭·결실을 집계.</td></tr>
+<tr><td>Structural Variant Genes</td><td><code>data_sv.txt</code></td><td>구조변이에 관련된 유전자를 집계.</td></tr>
+<tr><td>Data Types</td><td><code>meta_*.txt</code>, <code>case_lists/</code> 등</td><td>제공되는 측정 종류와 해당 분석 대상 시료 수를 보여줌.</td></tr>
+</tbody></table></div><p class="small">Mutation Count와 Fraction Genome Altered 같은 파생 지표는 화면의 계산·필터 기준까지 확인해야 정확히 재현할 수 있습니다. 이 안내에서는 두 지표의 재계산을 검증하지 않았습니다.</p></section>
+<section id="files"><h2>2. 복잡한 폴더는 네 종류로 나눠 읽기</h2><div class="scroll"><table><thead><tr><th>종류</th><th>이름 예</th><th>역할</th></tr></thead><tbody><tr><td>실제 데이터</td><td><code>data_clinical_patient.txt</code>, <code>data_cna.txt</code></td><td>분석할 값이 담긴 표.</td></tr><tr><td>데이터 설명</td><td><code>meta_cna.txt</code>, <code>meta_mrna_seq_v2_rsem.txt</code></td><td>데이터 종류, 처리 방법, 연결된 데이터 파일명.</td></tr><tr><td>분석 대상 목록</td><td><code>case_lists/cases_sequenced.txt</code></td><td>해당 검사를 받은 시료 목록. 이름이 cases여도 이 목록의 ID는 시료 단위.</td></tr><tr><td>보조 자료</td><td><code>normals/</code>, resource·timeline 관련 파일</td><td>정상 시료 발현, 외부 자료 연결, 시간순 사건 등.</td></tr></tbody></table></div>
+<div class="box"><strong>컬럼 설명이 파일 안에도 있습니다.</strong><br>이 다운로드 자료의 두 임상 파일은 첫 4줄에 메타정보가 있고, 5번째 줄이 실제 컬럼명입니다.<ol><li>1번째 줄: 화면 표시 이름</li><li>2번째 줄: 컬럼 설명</li><li>3번째 줄: 자료형</li><li>4번째 줄: 표시 우선순위</li><li>5번째 줄: 실제 컬럼명</li><li>6번째 줄부터: 데이터</li></ol>일반 TSV처럼 첫 줄을 컬럼명으로 읽으면 잘못 해석하게 됩니다. 다른 파일에도 무조건 4줄을 건너뛰지는 마세요.</div></section>
+<section id="join"><h2>3. 연결의 중심은 환자 ID와 시료 ID</h2><pre>환자 정보: data_clinical_patient.txt
+  PATIENT_ID
+      │ 환자 ID로 연결
+      ▼
+시료 정보: data_clinical_sample.txt
+  PATIENT_ID + SAMPLE_ID
+      │ 시료 ID로 연결
+      ├─ DNA 변이 → data_mutations.txt
+      ├─ 유전자 복제수 → data_cna.txt
+      ├─ RNA 발현 → data_mrna_seq_v2_rsem.txt
+      ├─ DNA 메틸화 → data_methylation_*.txt
+      ├─ 단백질 → data_rppa.txt
+      └─ 구조변이 → data_sv.txt</pre><p>이 자료에서는 환자 372명과 시료 372개가 확인되지만, 다른 연구에서도 환자와 시료가 항상 1:1인 것은 아닙니다.</p><div class="scroll"><table><thead><tr><th>데이터</th><th>한 행의 의미</th><th>연결 시 주의점</th></tr></thead><tbody><tr><td>환자 임상</td><td>환자 한 명</td><td><code>PATIENT_ID</code>로 연결.</td></tr><tr><td>시료 임상</td><td>시료 한 개</td><td>환자 ID와 시료 ID 사이의 연결표 역할.</td></tr><tr><td>변이</td><td>변이 기록</td><td>동일 시료가 여러 행에 등장. <code>Tumor_Sample_Barcode</code>를 시료 ID와 대조.</td></tr><tr><td>CNA·RNA 발현 행렬</td><td>대체로 유전자 한 개</td><td>시료 ID가 열 이름에 있음. 모든 열이 측정값인 것은 아니며 유전자 식별자 열이 함께 있음.</td></tr><tr><td>구조변이</td><td>두 유전체 위치 사이의 재배열 기록</td><td><code>Sample_Id</code>와 두 위치의 정보를 함께 읽음.</td></tr></tbody></table></div><p><strong>하나의 큰 표로 무조건 합치지 마세요.</strong> 먼저 분석 단위를 환자·시료·유전자 중 무엇으로 할지 정하고, 연결 전후 행 수와 ID 중복을 확인합니다.</p></section>
+<section id="terms"><h2>4. 화면을 읽기 위한 핵심 용어</h2><div class="scroll"><table><thead><tr><th>용어</th><th>쉬운 설명</th><th>주의점</th></tr></thead><tbody><tr><td>Mutation</td><td>DNA 염기서열 변이.</td><td>변이 수와 변이 보유 시료 수는 다름.</td></tr><tr><td>CNA</td><td>DNA 구간의 복제수가 늘거나 줄어든 변화.</td><td>RNA 발현량과 다른 측정.</td></tr><tr><td>AMP</td><td>높은 수준의 증폭.</td><td>이 자료의 GISTIC 분류에서 값 2.</td></tr><tr><td>Structural Variant (SV)</td><td>큰 DNA 구간의 재배열.</td><td>단일 염기 변이와 구분.</td></tr><tr><td>mRNA expression</td><td>유전자가 RNA로 발현되는 정도.</td><td>이 자료의 기본 RSEM 발현 파일은 배치 정규화된 값. raw count로 간주하면 안 됨.</td></tr><tr><td>Z-score</td><td>기준 집단에 비해 얼마나 높거나 낮은지 나타낸 값.</td><td>전체·정상·이배체 시료 중 무엇을 기준으로 했는지 확인.</td></tr><tr><td>Methylation</td><td>DNA의 화학적 표지 수준.</td><td>염기서열 변이 자체가 아님. HM27·HM450은 서로 다른 측정 플랫폼.</td></tr><tr><td>RPPA</td><td>항체 기반 단백질 측정 방법.</td><td>RNA가 아닌 단백질 수준의 정보.</td></tr><tr><td>Fraction Genome Altered</td><td>분석 대상 유전체 중 복제수 변화가 있는 부분의 비율.</td><td>변이가 있는 유전자의 비율이 아님.</td></tr><tr><td>KM plot</td><td>Kaplan–Meier 생존곡선.</td><td>시간에 따른 생존 또는 사건 미발생 확률을 추정.</td></tr></tbody></table></div><h3>CNA 값 해석: meta_cna.txt에 명시된 정의</h3><pre>-2 : 동형접합 결실
+-1 : 한쪽 사본 결실
+ 0 : 중립 / 변화 없음
+ 1 : 복제수 증가
+ 2 : 높은 수준의 증폭</pre><p>이는 GISTIC의 이산적인 분류값입니다. <strong>실제 DNA 사본 수를 그대로 뜻하지 않습니다.</strong> 예를 들어 값 2를 “사본이 2개”라고 읽으면 안 됩니다. <code>data_log2_cna.txt</code>의 연속값과도 구분하세요.</p>
+<h3>네 가지 생존 지표</h3><ul><li><strong>OS (Overall Survival):</strong> 전체 생존. 사망을 사건으로 봅니다.</li><li><strong>DSS (Disease-Specific Survival):</strong> 질병 특이 생존. 해당 질병으로 인한 사망에 초점을 둡니다.</li><li><strong>DFS (Disease-Free Survival):</strong> 무병 생존. 치료 후 재발 등의 사건에 초점을 둡니다.</li><li><strong>PFS (Progression-Free Survival):</strong> 무진행 생존. 질병 진행 등의 사건에 초점을 둡니다.</li></ul><div class="box warning"><strong>기간만으로 생존곡선을 만들 수 없습니다.</strong> MONTHS와 STATUS를 함께 사용해야 합니다. 사건 없이 관찰이 끝난 경우는 중도절단(censoring)으로 다루며, 이를 사망이나 재발로 처리하지 않습니다. 각 지표의 정확한 사건 정의와 분석 대상은 해당 연구 기준을 확인하세요.</div></section>
+<section id="counts"><h2>5. 그래프마다 대상 수가 다른 이유</h2><p>모든 시료에 모든 검사가 있는 것은 아닙니다. 다운로드된 <code>case_lists/</code>에서 확인한 수는 다음과 같습니다.</p><div class="scroll"><table><thead><tr><th>분석 대상</th><th>목록 파일</th><th>시료 수</th></tr></thead><tbody><tr><td>전체</td><td><code>cases_all.txt</code></td><td>372</td></tr><tr><td>변이 분석</td><td><code>cases_sequenced.txt</code></td><td>366</td></tr><tr><td>CNA 분석</td><td><code>cases_cna.txt</code></td><td>367</td></tr><tr><td>mRNA 발현 분석</td><td><code>cases_RNA_Seq_v2_mRNA.txt</code></td><td>366</td></tr></tbody></table></div><p>화면의 <strong>“366 profiled samples”</strong>는 해당 분석 대상으로 프로파일링된 시료 수를 뜻합니다. 분석에서 사용하는 필터와 유전자별 측정 범위를 확인하고 분모를 정해야 합니다. 전체 372명을 무조건 분모로 사용하지 마세요.</p>
+<h3>실제 사례: TP53은 단순 집계만으로 화면과 일치하지 않음</h3><div class="scroll"><table><thead><tr><th>출처</th><th>변이 기록 수</th><th>변이 보유 시료 수</th></tr></thead><tbody><tr><td>제공된 화면의 TP53 행</td><td>113</td><td>110</td></tr><tr><td>다운로드 파일의 TP53 전체 행을 필터 없이 집계</td><td>115</td><td>112</td></tr></tbody></table></div><p>화면의 빈도는 <strong>110 ÷ 366 × 100 ≈ 30.1%</strong>입니다. 113이라는 변이 수를 분자로 사용하는 것이 아닙니다.</p><div class="box warning"><strong>차이의 원인은 아직 확정하지 않았습니다.</strong> 화면의 변이 포함·제외 기준, 선택된 시료, 데이터 버전 등을 추가 확인해야 합니다. 다운로드 파일의 모든 행을 세면 화면이 그대로 재현된다고 가정하지 마세요. 반대로 차이가 있다는 이유만으로 어느 한쪽이 오류라고 단정할 수도 없습니다.</div></section>
+<section id="practice"><h2>6. 학생 실습: 일치가 확인된 항목부터 재현하기</h2><ol><li>두 임상 파일의 첫 4줄을 읽고 컬럼 설명을 확인합니다.</li><li>환자 파일에서 <code>SEX</code>의 빈도를 계산해 남성 251명, 여성 121명인지 확인합니다.</li><li><code>OS_STATUS</code>를 집계해 <code>0:LIVING</code> 241명, <code>1:DECEASED</code> 131명인지 확인합니다.</li><li>시료 파일의 <code>CANCER_TYPE_DETAILED</code>를 집계해 369개와 3개가 나오는지 확인합니다.</li><li>빈도표를 막대그래프 또는 원형그래프로 표현하고 화면과 비교합니다.</li><li>그 뒤에 나이 히스토그램, 생존곡선, 유전자 변이 분석으로 확장합니다.</li></ol><h3>Python 예시: 임상 파일 읽기와 검산</h3><p>아래 예시는 <code>pandas</code>가 설치된 환경에서 사용합니다. 실제 데이터 파일이 들어 있는 안쪽 폴더를 지정하세요.</p><pre>from pathlib import Path
+import pandas as pd
+
+root = Path(
+    "C:/Users/DS/Downloads/lihc_tcga_pan_can_atlas_2018/"
+    "lihc_tcga_pan_can_atlas_2018"
+)
+
+patient = pd.read_csv(
+    root / "data_clinical_patient.txt", sep="\t", skiprows=4
+)
+sample = pd.read_csv(
+    root / "data_clinical_sample.txt", sep="\t", skiprows=4
+)
+
+print("환자 수:", patient["PATIENT_ID"].nunique())
+print("시료 수:", sample["SAMPLE_ID"].nunique())
+print(patient["SEX"].value_counts(dropna=False))
+print(patient["OS_STATUS"].value_counts(dropna=False))
+print(sample["CANCER_TYPE_DETAILED"].value_counts(dropna=False))</pre><p>결측을 숨기지 않기 위해 <code>dropna=False</code>로 집계합니다. 이 skiprows 설정은 위 두 임상 파일을 대상으로 한 것이며 모든 분자 데이터 파일에 적용하는 규칙은 아닙니다.</p></section>
+<section><h2>7. GDC 자료와는 어떻게 다른가요?</h2><p>앞서 받은 GDC TCGA-LIHC 자료와 이 cBioPortal PanCancer Atlas 자료는 같은 TCGA-LIHC 계열이지만, <strong>동일 파일을 형식만 바꾼 것으로 보면 안 됩니다.</strong> 대상 선정, 가공 방법, 임상정보 정리 시점이 다를 수 있습니다.</p><ul><li>GDC의 UUID와 TCGA 제출자 ID는 다른 식별자입니다.</li><li>환자 ID와 시료 ID를 구분하고 실제 ID 대응 관계를 확인합니다.</li><li>변수명이 비슷해도 나이의 기준 시점, 생존 사건 정의, 시간 단위를 대조합니다.</li><li>결측과 0을 구분하고 데이터 출처·버전·조회일을 기록합니다.</li></ul></section>
+<footer><strong>근거와 확인 범위</strong><br>제공된 2026-11-16 11:03:42 스크린샷과 로컬 <code>lihc_tcga_pan_can_atlas_2018</code> 자료를 기준으로 작성했습니다. 환자·시료 수, 성별, 전체 생존 상태, 상세 암종, 주요 case list 수, 필터 없는 TP53 집계 및 CNA·발현 메타정보를 확인했습니다. 모든 그래프의 계산을 재현하거나 TP53 차이의 원인을 규명한 문서는 아닙니다.<br><strong>참고:</strong> <a href="https://www.cbioportal.org/study/summary?id=lihc_tcga_pan_can_atlas_2018">연구 요약 페이지</a> · <a href="https://docs.cbioportal.org/file-formats/">cBioPortal 공식 파일 형식 문서</a><br>이 안내는 전체 컬럼 번역 사전이 아닙니다. 세부 정의는 임상 파일의 설명 줄, meta 파일, 공식 문서를 확인하세요. 외부 글꼴·스크립트·이미지 없이 구성한 단일 HTML로 오프라인 열람이 가능하며, 공식 링크를 열 때만 인터넷이 필요합니다.</footer>
+</main></body></html>

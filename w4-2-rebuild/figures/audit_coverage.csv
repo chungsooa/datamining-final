@@ -1,0 +1,38 @@
+﻿order,cas,ingredient,cid,has_cid,pubchem_record_count,role,n_records,n_numeric,coverage
+1,82657-04-3,Bifenthrin,6442842,True,28,Active,14,7,measured
+2,61791-12-6,Ethoxylated castor oil,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+3,52623-95-7,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+4,9002-92-0,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+5,39515-40-7,Cyphenothrin,38283,True,14,Active + Additive,9,4,measured
+6,72963-72-5,Imiprothrin,123622,True,0,Active + Additive,0,0,no assay record
+7,26002-80-2,d-Phenothrin,4767,True,35,Active + Additive,19,11,measured
+8,23031-36-9,Prallethrin,9839306,True,14,Active + Additive,9,5,measured
+9,99734-09-5,Polyethylene glycolmono (tristyrylphenyl) ether,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+10,142-16-5,Bis(2-ethylhexyl) maleate,5365125,True,28,Additive,14,9,measured
+11,26264-06-2,Calcium dodecylbenzenesulfonate,156614057,True,0,Additive,0,0,no assay record
+12,52918-63-5,Deltamethrin,40585,True,28,Active,12,6,measured
+13,9036-19-5,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+14,151-21-3,Sodium dodecyl sulfate,3423265,True,51,Additive,18,3,measured
+15,51-03-6,Piperonyl butoxide (PBO),No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+16,9002-93-1,Polyoxyethylene octylphenylether,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+17,80844-07-1,Etofenprox,71245,True,14,Active,9,5,measured
+18,52315-07-8,Zeta-Cypermethrin,12617362,True,0,Active + Additive,0,0,no assay record
+19,91465-08-6,Lambda-cyhalothrin,6440557,True,0,Active,0,0,no assay record
+20,18693,PBO,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+21,240494-70-6,Methofluthrin,No numerical IC50 reported or available; do not use for potency comparison,False,0,Active,0,0,ID? identity unresolved
+22,68953-91-3,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+23,69013-18-9,Ethoxylated propoxylated alcohols (C=8-18),No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+24,52645-53-1,Permethrin,40326,True,28,Active + Additive,14,10,measured
+25,원본 식별번호 오류: 확인 필요,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+26,9005-65-6,Polyoxyethylene sorbitan monooleate,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+27,9005-70-3,Polyoxyethylene Sorbitan Trioleate,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+28,9004-99-3,Polyethylene glycol monostearate,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+29,1338-43-8,Sorbitan monooleate,9920342,True,14,Additive,9,1,measured
+30,8003-34-7,Pyrethrins,60202781,True,0,Active,0,0,no assay record
+31,25322-68-3,"α-Hydro-ω-hydroxyp oly(oxy-1,2-ethanediyl)",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+32,8006-90-4,페퍼민트오일,No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+33,118712-89-3,Transfluthrin,656612,True,0,Active,0,0,no assay record
+34,112-80-1,(Z)-9-octadecenoic acid,445639,True,30,Additive,14,3,measured
+35,9004-98-2,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+36,68439-50-9,"Alcohols, C12-14, ethoxylated",No numerical IC50 reported or available; do not use for potency comparison,False,0,Additive,0,0,ID? identity unresolved
+37,67375-30-8,α-Cypermethrin,No numerical IC50 reported or available; do not use for potency comparison,False,0,Active,0,0,ID? identity unresolved

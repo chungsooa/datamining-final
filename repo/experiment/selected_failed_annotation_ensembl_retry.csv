@@ -1,0 +1,48 @@
+gene_symbol,gene_name,gene_function_summary,annotation_source,annotation_date,annotation_match,gene_id
+TMEM132A,transmembrane protein 132A [Source:HGNC Symbol;Acc:HGNC:31092],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000006118
+KDM5D,lysine demethylase 5D [Source:HGNC Symbol;Acc:HGNC:11115],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000012817
+UTS2,urotensin 2 [Source:HGNC Symbol;Acc:HGNC:12636],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000049247
+DDX3Y,DEAD-box helicase 3 Y-linked [Source:HGNC Symbol;Acc:HGNC:2699],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000067048
+ZFY,zinc finger protein Y-linked [Source:HGNC Symbol;Acc:HGNC:12870],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000067646
+USP9Y,ubiquitin specific peptidase 9 Y-linked [Source:HGNC Symbol;Acc:HGNC:12633],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000114374
+G0S2,G0/G1 switch 2 [Source:HGNC Symbol;Acc:HGNC:30229],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000123689
+SLC12A5,solute carrier family 12 member 5 [Source:HGNC Symbol;Acc:HGNC:13818],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000124140
+FOSB,"FosB proto-oncogene, AP-1 transcription factor subunit [Source:HGNC Symbol;Acc:HGNC:3797]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000125740
+ID1,inhibitor of DNA binding 1 [Source:HGNC Symbol;Acc:HGNC:5360],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000125968
+RPS4Y1,ribosomal protein S4 Y-linked 1 [Source:HGNC Symbol;Acc:HGNC:10425],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000129824
+RPL3L,ribosomal protein L3 like [Source:HGNC Symbol;Acc:HGNC:10351],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000140986
+KCNJ1,potassium inwardly rectifying channel subfamily J member 1 [Source:HGNC Symbol;Acc:HGNC:6255],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000151704
+NR4A2,nuclear receptor subfamily 4 group A member 2 [Source:HGNC Symbol;Acc:HGNC:7981],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000153234
+SCGB3A1,secretoglobin family 3A member 1 [Source:HGNC Symbol;Acc:HGNC:18384],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000161055
+SCN3B,sodium voltage-gated channel beta subunit 3 [Source:HGNC Symbol;Acc:HGNC:20665],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000166257
+SEMA6B,semaphorin 6B [Source:HGNC Symbol;Acc:HGNC:10739],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000167680
+ENTPD3,ectonucleoside triphosphate diphosphohydrolase 3 [Source:HGNC Symbol;Acc:HGNC:3365],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000168032
+FOSL1,"FOS like 1, AP-1 transcription factor subunit [Source:HGNC Symbol;Acc:HGNC:13718]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000175592
+EGR3,early growth response 3 [Source:HGNC Symbol;Acc:HGNC:3240],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000179388
+DDN,dendrin [Source:HGNC Symbol;Acc:HGNC:24458],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000181418
+UTY,"ubiquitously transcribed tetratricopeptide repeat containing, Y-linked [Source:HGNC Symbol;Acc:HGNC:12638]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000183878
+EIF1AY,eukaryotic translation initiation factor 1A Y-linked [Source:HGNC Symbol;Acc:HGNC:3252],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000198692
+SNORD117,"small nucleolar RNA, C/D box 117 [Source:HGNC Symbol;Acc:HGNC:32742]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000201785
+LINC02901,long intergenic non-protein coding RNA 2901 [Source:HGNC Symbol;Acc:HGNC:21179],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000203711
+RNVU1-7,"RNA, variant U1 small nuclear 7 [Source:HGNC Symbol;Acc:HGNC:37500]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000206585
+RNU1-28P,"RNA, U1 small nuclear 28, pseudogene [Source:HGNC Symbol;Acc:HGNC:37498]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000206588
+RNU1-27P,"RNA, U1 small nuclear 27, pseudogene [Source:HGNC Symbol;Acc:HGNC:37497]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000206596
+RNU1-67P,"RNA, U1 small nuclear 67, pseudogene [Source:HGNC Symbol;Acc:HGNC:48409]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000207175
+RNU1-89P,"RNA, U1 small nuclear 89, pseudogene [Source:HGNC Symbol;Acc:HGNC:48431]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000207322
+MIR221,microRNA 221 [Source:HGNC Symbol;Acc:HGNC:31601],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000207870
+IGLV5-37,immunoglobulin lambda variable 5-37 [Source:HGNC Symbol;Acc:HGNC:5922],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000211654
+SCYL2P1,SCYL2 pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:54685],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000213090
+EEF1DP5,eukaryotic translation elongation factor 1 delta pseudogene 5 [Source:HGNC Symbol;Acc:HGNC:33524],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000213130
+RNU6ATAC18P,"RNA, U6atac small nuclear 18, pseudogene [Source:HGNC Symbol;Acc:HGNC:46917]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000221340
+DEFA8P,"defensin alpha 8, pseudogene [Source:HGNC Symbol;Acc:HGNC:31799]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000223629
+DIP2A-IT1,DIP2A intronic transcript 1 [Source:HGNC Symbol;Acc:HGNC:41430],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000223692
+MTND1P23,MT-ND1 pseudogene 23 [Source:HGNC Symbol;Acc:HGNC:42092],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000225972
+UBE2R2-AS1,UBE2R2 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:49911],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000235481
+MTND4P12,MT-ND4 pseudogene 12 [Source:HGNC Symbol;Acc:HGNC:42199],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000247627
+RNU6-415P,"RNA, U6 small nuclear 415, pseudogene [Source:HGNC Symbol;Acc:HGNC:47378]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000252061
+MIR124-1HG,MIR124-1 host gene [Source:HGNC Symbol;Acc:HGNC:27231],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000253230
+KLRF2,killer cell lectin like receptor F2 [Source:HGNC Symbol;Acc:HGNC:37646],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000256797
+TPRKBP2,TP53RK binding protein pseudogene 2 [Source:HGNC Symbol;Acc:HGNC:44944],확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000260452
+RN7SL15P,"RNA, 7SL, cytoplasmic 15, pseudogene [Source:HGNC Symbol;Acc:HGNC:46031]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000264573
+RNVU1-31,"RNA, variant U1 small nuclear 31 [Source:HGNC Symbol;Acc:HGNC:54448]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000270722
+RNVU1-28,"RNA, variant U1 small nuclear 28 [Source:HGNC Symbol;Acc:HGNC:54432]",확인 못 함,Ensembl REST API,2026-10-28,yes,ENSG00000277918

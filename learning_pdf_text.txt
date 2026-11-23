@@ -1,0 +1,462 @@
+pages 32
+
+--- PAGE 1 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+How can I learn an unfamiliar database?
+ANSWER
+Learn by asking, opening files, and checking answers.
+GEO
+A real exploration with Codex or 
+OpenCode
+One prompt + one checked answer on each slide
+Then: explore psychiatric studies using the same method
+1
+
+--- PAGE 2 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+How do I follow this lesson in Codex or OpenCode?
+ANSWER
+Use the same working folder, files, and evidence requests.
+1
+Open a local
+practice folder
+2
+Ask the agent to
+run Python code
+3
+Read the saved
+files and log
+An agent’s answer becomes evidence when you can inspect its source and output.
+2
+
+--- PAGE 3 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Tell me about the GEO database.
+ANSWER
+GEO stores public gene-expression studies.
+ID starts 
+with
+What it identifies Example
+GSE A study / series GSE153017
+GSM One sample record GSM4633154
+GPL The assay platform GPL22396
+Start at the study page. Then inspect sample records and attached files.
+3
+
+--- PAGE 4 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Can GEO help me find neurotoxicity or psychiatric 
+genes?
+ANSWER
+It provides experiments from which we can identify 
+candidates.
+Neurotoxicity example Psychiatric example
+GSE153017
+Rat striatum after manganese 
+exposure
+GSE208338 (hands-on practice)
+Human brain tissue across 
+diagnoses
+Save species, tissue, exposure or diagnosis, controls, and assay type.
+4
+
+--- PAGE 5 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+What is included in GSE153017?
+ANSWER
+Six RNA-seq samples from rat striatum.
+Control: 3 samples Manganese: 3 samples
+1C, 2C, 4C
+Untreated control group
+13T, 14T, 17T
+25 mg/kg exposure for 15 days
+Download the small count table before considering raw sequence reads.
+5
+
+--- PAGE 6 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+What information is in the raw-count table?
+ANSWER
+Rows identify genes. Columns identify samples.
+ID 1C 2C 4C 13T 14T 17T
+ENSRNOG00000046319 0 0 0 0 0 1
+ENSRNOG00000047964 0 0 0 0 0 0
+ENSRNOG00000050370 0 0 0 0 0 0
+These are actual file rows. A count of zero means no assigned reads here.
+6
+
+--- PAGE 7 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How are the genes recorded in this file?
+ANSWER
+The first column is named ID.
+ENSRNOG00000046319
+ENSRNOG identifies a rat Ensembl gene.
+Use the full identifier when joining annotation tables.
+7
+
+--- PAGE 8 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+We need the exact ID format. Let’s open the file.
+ANSWER, CORRECTED AFTER EXECUTION
+Check the downloaded bytes before trusting a filename.
+First attempt: failed Official file path: worked
+The .gz file contained an HTML 
+challenge page.
+It could not be decompressed.
+A later download returned a valid 
+gzip file.
+The header began with 
+ID,1C,2C,4C.
+Ask for file size, format validation, column names, and the first few rows.
+8
+
+--- PAGE 9 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Is there a library for accessing GEO?
+ANSWER
+Yes. GEOquery connects R / Bioconductor to GEO.
+library(GEOquery)
+getGEOSuppFiles("GSE153017", fetch_files = FALSE)
+Metadata records and attached files are separate resources.
+Our reproducible classroom example uses Python.
+9
+
+--- PAGE 10 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Does GEO have an API?
+ANSWER
+NCBI E-utilities can search GEO records programmatically.
+1
+Search GEO
+with db=gds
+2
+Retrieve record
+metadata
+3
+Download the
+required file
+The API finds records. The count CSV is a separate supplementary file.
+10
+
+--- PAGE 11 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+There must be a Python library for this.
+ANSWER, LIBRARY CALL CORRECTED
+GEOparse retrieves and parses GEO records.
+import GEOparse
+gse = GEOparse.get_GEO("GSE153017", destdir="data")
+print(len(gse.gsms))
+Correction: get_GEO_file() downloads a SOFT record, not every attachment.
+11
+
+--- PAGE 12 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Let’s test whether the Python library works.
+ANSWER
+The test returned six samples and a readable count file.
+Check Observed output
+Package GEOparse 2.0.4
+GSE record GSE153017
+Sample records 6 GSM records
+Supplementary file 338,968 bytes, valid gzip CSV
+Record what the code actually returned, including failures.
+12
+
+--- PAGE 13 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How do I find a gene’s name and function from its ID?
+ANSWER
+Join the Ensembl ID to a gene-annotation source.
+1
+Keep the original
+Ensembl ID
+2
+Add the symbol
+and full name
+3
+Add GO terms
+and evidence
+Use the rat species setting. Keep unmapped IDs visible.
+13
+
+--- PAGE 14 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How many genes are in the table?
+ANSWER
+Count the actual rows, excluding the header.
+32,552 gene-ID rows
+This includes low-count and all-zero rows. It is not a count of significant genes.
+14
+
+--- PAGE 15 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Can we annotate every gene ID in one batch?
+ANSWER
+Yes. Batch queries can add annotation to all rows.
+Keep Add Report
+Ensembl ID Symbol and full name Matched / unmatched
+Six sample counts GO terms and evidence Missing functional 
+annotation
+Analysis statistics Source and retrieval date Multiple matches
+Keep the count table intact. Save annotation as a separate joinable table.
+15
+
+--- PAGE 16 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How do we decide whether expression is high or low?
+ANSWER
+First ask: high compared with what?
+Expression level Expression change
+How much signal does this gene 
+have in a sample?
+Low counts may be unreliable.
+Does this gene differ between the 
+two groups?
+Use a normalized group 
+comparison.
+For this study, compare manganese exposure with untreated controls.
+16
+
+--- PAGE 17 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Do we use a cutoff to define increased expression?
+ANSWER
+Use an effect-size rule together with an adjusted p-value.
+Effect size Multiple-testing adjustment
+log2FC > 1
+Estimated expression is more than 
+twice the control level.
+padj < 0.05
+BH-adjusted p-value threshold 
+used for this analysis.
+Positive log2FC means higher expression in Mn than in control.
+17
+
+--- PAGE 18 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How many genes have log2FC  1 and FDR < 0.05?≥
+ANSWER
+In this recorded PyDESeq2 analysis:
+42
+selected gene-ID rows
+Mn versus control, using all six samples
+PyDESeq2 0.5.4, adjusted-p threshold 0.05
+18
+
+--- PAGE 19 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Why are there three controls?
+ANSWER
+The study provides three separate control sample records.
+Control sample GEO sample ID
+1C GSM4633154
+2C GSM4633155
+4C GSM4633156
+Replicates let us estimate variation within the control group.
+19
+
+--- PAGE 20 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+What do 13, 14, and 17 mean?
+ANSWER
+They are identifiers within the submitted sample names.
+Sample name Treatment label GEO sample ID
+13T Manganese GSM4633157
+14T Manganese GSM4633158
+17T Manganese GSM4633159
+The numbers alone do not encode dose, time, or a matched control.
+20
+
+--- PAGE 21 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Who should 1C be compared with?
+ANSWER
+Fit one group comparison using all six samples.
+Control group Mn group
+1C       2C       4C
+Estimate the control group level.
+13T       14T       17T
+Estimate the exposed group level.
+No matched pairing is specified. Use an unpaired condition model.
+21
+
+--- PAGE 22 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED  •  OPTIONAL DETAIL
+Which mathematical model is used for the 
+comparison?
+ANSWER
+A negative-binomial model estimates counts and variation.
+K(i,j) ~ Negative Binomial(mean = mu(i,j), dispersion = a(i))
+mu(i,j) = s(j) × q(i,j)
+log2 q(i,j) = b0(i) + b1(i) × treatment(j)
+treatment = 0 for control, 1 for Mn.  b1 is the Mn-versus-control log2FC.
+22
+
+--- PAGE 23 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED  •  OPTIONAL DETAIL
+Can you show the equation in a readable format?
+ANSWER
+Write one line per model component and define each symbol.
+Expected count = sample factor × expected normalized level
+log2(normalized level) = baseline + group effect × treatment
+Wald statistic = estimated group effect / its standard error
+23
+
+--- PAGE 24 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED  •  OPTIONAL DETAIL
+Which baseline and sample-factor values were used?
+ANSWER
+One factor per sample. A separate baseline for each gene.
+Sample 1C 2C 4C 13T 14T 17T
+Size factor 0.834409 1.244223 0.938408 0.866562 1.040859 1.171605
+Example: 100 counts in 1C / 0.834409  119.8≈
+The model estimates each gene’s baseline from the data.
+24
+
+--- PAGE 25 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED  •  OPTIONAL DETAIL
+How are the size factors determined?
+ANSWER, NORMALIZATION DETAIL CORRECTED
+Use the median of count ratios across eligible genes.
+1
+For each gene,
+find the geometric
+mean over samples
+2
+Divide each count
+by that gene’s
+geometric mean
+3
+For each sample,
+take the median
+of those ratios
+Assumption: a suitable set of genes remains stable enough for normalization.
+25
+
+--- PAGE 26 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+How many genes have log2FC > 1 and FDR < 0.05?
+ANSWER
+The strict cutoff also selects 42 genes in this run.
+32,552
+input gene-ID rows
+42
+higher in Mn, with both criteria
+15,922 rows have non-missing padj. Missing padj does not mean no biological effect.
+26
+
+--- PAGE 27 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+MY PROMPT, TRANSLATED
+Can we organize the selected genes by name and 
+function?
+ANSWER, ANNOTATION LIMITS CHECKED
+41 of the 42 IDs mapped to a gene symbol and full name.
+Symbol Name Example GO annotation
+Cpne6 copine 6 Calcium response
+Slc6a5 solute carrier family 6 member 5 Glycine transport
+Dcx doublecortin Neuron migration
+Mcm10 DNA replication initiation factor DNA replication
+GO terms describe prior annotation. They do not prove a mechanism in this experiment.
+27
+
+--- PAGE 28 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+How can I repeat this process with either coding 
+agent?
+ANSWER
+Give the agent a task, a source, and checks it must show.
+Inspect GSE153017 using the supplied Python lab.
+Show species, tissue, assay, sample groups, and file names.
+Run the scripts and save the actual output.
+Report any failed step instead of guessing its result.
+Use the same files and pinned analysis settings to compare results.
+28
+
+--- PAGE 29 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+What should I save so another person can check my 
+work?
+ANSWER
+Keep the question together with its evidence.
+Save Why it matters
+GSE, GSM, file URL, retrieval date Identifies the source
+Raw file and its SHA-256 hash Identifies the exact input
+Code, environment, group labels, settings Explains how results were produced
+Full results, selected list, annotation source Supports checking and reuse
+Course project: response clues can guide follow-up. Mixture synergy needs separate 
+evidence.
+29
+
+--- PAGE 30 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+Can I explore psychiatric studies in the same way?
+ANSWER
+Yes. Reuse the search and inspection steps first.
+Find human GEO studies of schizophrenia, bipolar disorder ,
+or major depressive disorder . For each study, verify the
+tissue, assay, groups, sample count, and available files.
+Cite the original GEO records.
+Transfer exercise: test whether your exploration method works on a new topic.
+30
+
+--- PAGE 31 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+What changes when two studies use different assays?
+ANSWER
+The study record determines the valid analysis method.
+GSE208338: human brain GSE251778: human blood
+Microarray, 169 samples
+SCZ 68, BD 15, MDD 24, control 62
+Processed RMA signals / raw CEL
+RNA-seq, 169 samples
+MDD 80, control 89
+Raw-count CSV, sex / platform 
+context
+Method check: microarray signals and RNA-seq counts need different analysis 
+workflows.
+31
+
+--- PAGE 32 ---
+DATA MINING  /  WEEK 8  /  DATABASE EXPLORATION
+TEACHING / PRACTICE PROMPT
+Your turn: which psychiatric study would you explore 
+next?
+ANSWER
+Find one evidence table and one justified next step.
+1. Save your search query and compare two GEO studies.
+2. Choose one study and verify its sample groups and assay.
+3. Inspect one small file and report its columns and ID format.
+4. Save the prompt, code or command, output, and source URL.
+32

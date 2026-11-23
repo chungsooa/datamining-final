@@ -1,0 +1,7 @@
+﻿order,ingredient,cid,target,target_source,target_how,outcome,value_uM,aid,pAC50
+7,d-Phenothrin,4767,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+7,d-Phenothrin,4767,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,

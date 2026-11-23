@@ -1,0 +1,67 @@
+﻿order,ingredient,target,n_records,n_active,n_inconclusive,n_inactive,best_uM,worst_active_uM,best_pAC50,status,role,data_status
+1,Bifenthrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active,Records found
+1,Bifenthrin,CYP1A2,2.0,0.0,1.0,1.0,,,,Inconclusive,Active,Records found
+1,Bifenthrin,CYP2C19,2.0,2.0,0.0,0.0,7.789,8.914,5.10851829616048,Active,Active,Records found
+1,Bifenthrin,CYP2C9,2.0,2.0,0.0,0.0,11.222,19.565,4.949929735632562,Active,Active,Records found
+1,Bifenthrin,CYP2D6,2.0,0.0,1.0,1.0,,,,Inconclusive,Active,Records found
+1,Bifenthrin,CYP3A4,2.0,0.0,1.0,1.0,,,,Inconclusive,Active,Records found
+5,Cyphenothrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active + Additive,Records found
+5,Cyphenothrin,CYP1A2,1.0,0.0,1.0,0.0,,,,Inconclusive,Active + Additive,Records found
+5,Cyphenothrin,CYP2C19,1.0,1.0,0.0,0.0,31.7055,31.7055,4.498865393540615,Active,Active + Additive,Records found
+5,Cyphenothrin,CYP2C9,1.0,1.0,0.0,0.0,10.0262,10.0262,4.998863636444484,Active,Active + Additive,Records found
+5,Cyphenothrin,CYP2D6,1.0,0.0,1.0,0.0,,,,Inconclusive,Active + Additive,Records found
+5,Cyphenothrin,CYP3A4,1.0,0.0,0.0,1.0,,,,Inactive,Active + Additive,Records found
+7,d-Phenothrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active + Additive,Records found
+7,d-Phenothrin,CYP1A2,2.0,0.0,2.0,0.0,,,,Inconclusive,Active + Additive,Records found
+7,d-Phenothrin,CYP2C19,2.0,1.0,1.0,0.0,7.9641,7.9641,5.098863295458348,Active,Active + Additive,Records found
+7,d-Phenothrin,CYP2C9,3.0,3.0,0.0,0.0,3.0901,3.8902,5.510027465964983,Active,Active + Additive,Records found
+7,d-Phenothrin,CYP2D6,3.0,1.0,1.0,1.0,39.9149,39.9149,4.3988649544426,Active,Active + Additive,Records found
+7,d-Phenothrin,CYP3A4,2.0,1.0,0.0,1.0,3.8902,3.8902,5.410028070483141,Active,Active + Additive,Records found
+8,Prallethrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active + Additive,Records found
+8,Prallethrin,CYP1A2,1.0,1.0,0.0,0.0,25.0203,25.0203,4.601707487305929,Active,Active + Additive,Records found
+8,Prallethrin,CYP2C19,1.0,1.0,0.0,0.0,4.9922,4.9922,5.3017080240555075,Active,Active + Additive,Records found
+8,Prallethrin,CYP2C9,1.0,1.0,0.0,0.0,12.5399,12.5399,4.901705926792491,Active,Active + Additive,Records found
+8,Prallethrin,CYP2D6,1.0,1.0,0.0,0.0,39.6546,39.6546,4.401706426537025,Active,Active + Additive,Records found
+8,Prallethrin,CYP3A4,1.0,1.0,0.0,0.0,8.8776,8.8776,5.051704426973,Active,Active + Additive,Records found
+10,Bis(2-ethylhexyl) maleate,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Additive,Records found
+10,Bis(2-ethylhexyl) maleate,CYP1A2,2.0,1.0,1.0,0.0,35.5742,35.5742,4.448864857638396,Active,Additive,Records found
+10,Bis(2-ethylhexyl) maleate,CYP2C19,2.0,2.0,0.0,0.0,39.8824,70.9799,4.3992187150696465,Active,Additive,Records found
+10,Bis(2-ethylhexyl) maleate,CYP2C9,2.0,1.0,1.0,0.0,39.9149,39.9149,4.3988649544426,Active,Additive,Records found
+10,Bis(2-ethylhexyl) maleate,CYP2D6,2.0,0.0,1.0,1.0,,,,Inconclusive,Additive,Records found
+10,Bis(2-ethylhexyl) maleate,CYP3A4,2.0,1.0,1.0,0.0,5.6381,5.6381,5.2488672255444015,Active,Additive,Records found
+12,Deltamethrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active,Records found
+12,Deltamethrin,CYP1A2,1.0,0.0,0.0,1.0,,,,Inactive,Active,Records found
+12,Deltamethrin,CYP2C19,2.0,2.0,0.0,0.0,5.8689,7.098,5.231443290353216,Active,Active,Records found
+12,Deltamethrin,CYP2C9,2.0,2.0,0.0,0.0,1.8559,3.9915,5.731445428234725,Active,Active,Records found
+12,Deltamethrin,CYP2D6,1.0,0.0,0.0,1.0,,,,Inactive,Active,Records found
+12,Deltamethrin,CYP3A4,2.0,0.0,0.0,2.0,,,,Inactive,Active,Records found
+14,Sodium dodecyl sulfate,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Additive,Records found
+14,Sodium dodecyl sulfate,CYP1A2,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+14,Sodium dodecyl sulfate,CYP2C19,2.0,1.0,0.0,1.0,78.5375,78.5375,4.104922927276005,Active,Additive,Records found
+14,Sodium dodecyl sulfate,CYP2C9,4.0,2.0,0.0,2.0,70.9799,78.5375,4.148864616843579,Active,Additive,Records found
+14,Sodium dodecyl sulfate,CYP2D6,2.0,0.0,0.0,2.0,,,,Inactive,Additive,Records found
+14,Sodium dodecyl sulfate,CYP3A4,2.0,0.0,0.0,2.0,,,,Inactive,Additive,Records found
+17,Etofenprox,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active,Records found
+17,Etofenprox,CYP1A2,1.0,0.0,1.0,0.0,,,,Inconclusive,Active,Records found
+17,Etofenprox,CYP2C19,1.0,1.0,0.0,0.0,17.8293,17.8293,4.748865707419434,Active,Active,Records found
+17,Etofenprox,CYP2C9,1.0,1.0,0.0,0.0,6.3261,6.3261,5.19886394724405,Active,Active,Records found
+17,Etofenprox,CYP2D6,1.0,1.0,0.0,0.0,35.5742,35.5742,4.448864857638396,Active,Active,Records found
+17,Etofenprox,CYP3A4,1.0,0.0,0.0,1.0,,,,Inactive,Active,Records found
+24,Permethrin,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Active + Additive,Records found
+24,Permethrin,CYP1A2,2.0,0.0,2.0,0.0,,,,Inconclusive,Active + Additive,Records found
+24,Permethrin,CYP2C19,2.0,2.0,0.0,0.0,3.1706,7.9121,5.498858544712217,Active,Active + Additive,Records found
+24,Permethrin,CYP2C9,2.0,2.0,0.0,0.0,8.9358,15.7868,5.048866560110487,Active,Active + Additive,Records found
+24,Permethrin,CYP2D6,2.0,0.0,2.0,0.0,,,,Inconclusive,Active + Additive,Records found
+24,Permethrin,CYP3A4,2.0,0.0,0.0,2.0,,,,Inactive,Active + Additive,Records found
+29,Sorbitan monooleate,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Additive,Records found
+29,Sorbitan monooleate,CYP1A2,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+29,Sorbitan monooleate,CYP2C19,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+29,Sorbitan monooleate,CYP2C9,1.0,1.0,0.0,0.0,31.7055,31.7055,4.498865393540615,Active,Additive,Records found
+29,Sorbitan monooleate,CYP2D6,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+29,Sorbitan monooleate,CYP3A4,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+34,(Z)-9-octadecenoic acid,AChE,4.0,0.0,0.0,4.0,,,,Inactive,Additive,Records found
+34,(Z)-9-octadecenoic acid,CYP1A2,2.0,0.0,1.0,1.0,,,,Inconclusive,Additive,Records found
+34,(Z)-9-octadecenoic acid,CYP2C19,2.0,1.0,0.0,1.0,71.3854,71.3854,4.146390602618825,Active,Additive,Records found
+34,(Z)-9-octadecenoic acid,CYP2C9,2.0,0.0,1.0,1.0,,,,Inconclusive,Additive,Records found
+34,(Z)-9-octadecenoic acid,CYP2D6,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found
+34,(Z)-9-octadecenoic acid,CYP3A4,1.0,0.0,0.0,1.0,,,,Inactive,Additive,Records found

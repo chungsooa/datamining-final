@@ -1,0 +1,40 @@
+﻿=== raw target strings found by the parser ===
+target
+AChE                                                               44
+CYP2C9                                                             21
+CYP2C19                                                            18
+CYP2D6                                                             17
+CYP3A4                                                             17
+CYP1A2                                                             16
+qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4     3
+qHTS Assay for Activators of Cytochrome P450 3A4                    3
+CYP3A7                                                              2
+
+=== rows the CORE filter silently dropped ===
+ order              ingredient     cid                                                          target      outcome  value_uM     aid    pAC50              role
+     7            d-Phenothrin    4767 qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4     Inactive       NaN     884      NaN Active + Additive
+     7            d-Phenothrin    4767                qHTS Assay for Activators of Cytochrome P450 3A4     Inactive       NaN     885      NaN Active + Additive
+     7            d-Phenothrin    4767                                                          CYP3A7 Inconclusive     8.709 1963596 5.060032 Active + Additive
+    14  Sodium dodecyl sulfate 3423265 qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4     Inactive       NaN     884      NaN          Additive
+    14  Sodium dodecyl sulfate 3423265                qHTS Assay for Activators of Cytochrome P450 3A4     Inactive       NaN     885      NaN          Additive
+    14  Sodium dodecyl sulfate 3423265                                                          CYP3A7     Inactive       NaN 1963596      NaN          Additive
+    34 (Z)-9-octadecenoic acid  445639 qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4     Inactive       NaN     884      NaN          Additive
+    34 (Z)-9-octadecenoic acid  445639                qHTS Assay for Activators of Cytochrome P450 3A4     Inactive       NaN     885      NaN          Additive
+
+=== AID 1671201 usage (the one producing Inactive+values) ===
+               ingredient target      outcome  value_uM
+               Bifenthrin CYP3A4 Inconclusive   61.8701
+               Bifenthrin CYP3A4     Inactive       NaN
+             Cyphenothrin CYP3A4     Inactive       NaN
+             d-Phenothrin CYP3A4     Inactive       NaN
+              Prallethrin CYP3A4       Active    8.8776
+Bis(2-ethylhexyl) maleate CYP3A4 Inconclusive    5.6335
+Bis(2-ethylhexyl) maleate CYP3A4       Active    5.6381
+             Deltamethrin CYP3A4     Inactive    5.2306
+             Deltamethrin CYP3A4     Inactive    7.9641
+   Sodium dodecyl sulfate CYP3A4     Inactive       NaN
+               Etofenprox CYP3A4     Inactive   35.5742
+               Permethrin CYP3A4     Inactive   11.1762
+               Permethrin CYP3A4     Inactive   17.8293
+      Sorbitan monooleate CYP3A4     Inactive       NaN
+  (Z)-9-octadecenoic acid CYP3A4     Inactive       NaN

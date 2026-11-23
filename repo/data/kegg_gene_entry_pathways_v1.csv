@@ -1,0 +1,10 @@
+﻿symbol,entrez,pathway_id,pathway_name
+SCN3B,55800,hsa04519,Cadherin signaling
+NR4A2,4929,hsa04925,Aldosterone synthesis and secretion
+NR4A2,4929,hsa04928,"Parathyroid hormone synthesis, secretion and action"
+FOSB,2354,hsa04380,Osteoclast differentiation
+FOSB,2354,hsa04657,IL-17 signaling pathway
+FOSB,2354,hsa05030,Cocaine addiction
+FOSB,2354,hsa05031,Amphetamine addiction
+FOSB,2354,hsa05034,Alcoholism
+SLC12A5,57468,hsa04727,GABAergic synapse

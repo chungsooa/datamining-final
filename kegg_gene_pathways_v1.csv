@@ -1,0 +1,45 @@
+﻿symbol,entrez,pathway_id,pathway_name
+TMEM132A,54972,,
+UTS2,10911,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human)
+G0S2,50486,hsa04923,Regulation of lipolysis in adipocytes - Homo sapiens (human)
+SLC12A5,57468,hsa04727,GABAergic synapse - Homo sapiens (human)
+FOSB,2354,hsa04380,Osteoclast differentiation - Homo sapiens (human)
+FOSB,2354,hsa04657,IL-17 signaling pathway - Homo sapiens (human)
+FOSB,2354,hsa05030,Cocaine addiction - Homo sapiens (human)
+FOSB,2354,hsa05031,Amphetamine addiction - Homo sapiens (human)
+FOSB,2354,hsa05034,Alcoholism - Homo sapiens (human)
+ID1,3397,hsa04015,Rap1 signaling pathway - Homo sapiens (human)
+ID1,3397,hsa04350,TGF-beta signaling pathway - Homo sapiens (human)
+ID1,3397,hsa04390,Hippo signaling pathway - Homo sapiens (human)
+ID1,3397,hsa04550,Signaling pathways regulating pluripotency of stem cells - Homo sapiens (human)
+KCNJ1,3758,hsa04960,Aldosterone-regulated sodium reabsorption - Homo sapiens (human)
+KCNJ1,3758,hsa04971,Gastric acid secretion - Homo sapiens (human)
+NR4A2,4929,hsa04925,Aldosterone synthesis and secretion - Homo sapiens (human)
+NR4A2,4929,hsa04928,"Parathyroid hormone synthesis, secretion and action - Homo sapiens (human)"
+SCGB3A1,92304,,
+SCN3B,55800,hsa04519,Cadherin signaling - Homo sapiens (human)
+SEMA6B,10501,hsa04360,Axon guidance - Homo sapiens (human)
+ENTPD3,956,hsa00230,Purine metabolism - Homo sapiens (human)
+ENTPD3,956,hsa00240,Pyrimidine metabolism - Homo sapiens (human)
+ENTPD3,956,hsa01100,Metabolic pathways - Homo sapiens (human)
+ENTPD3,956,hsa01232,Nucleotide metabolism - Homo sapiens (human)
+ENTPD3,956,hsa05169,Epstein-Barr virus infection - Homo sapiens (human)
+FOSL1,8061,hsa04310,Wnt signaling pathway - Homo sapiens (human)
+FOSL1,8061,hsa04380,Osteoclast differentiation - Homo sapiens (human)
+FOSL1,8061,hsa04657,IL-17 signaling pathway - Homo sapiens (human)
+FOSL1,8061,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human)
+EGR3,1960,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human)
+EGR3,1960,hsa05161,Hepatitis B - Homo sapiens (human)
+EGR3,1960,hsa05203,Viral carcinogenesis - Homo sapiens (human)
+DDN,23109,,
+KLRF2,100431172,,
+KDM5D,8284,,
+DDX3Y,8653,,
+ZFY,7544,,
+USP9Y,8287,,
+RPS4Y1,6192,hsa03010,Ribosome - Homo sapiens (human)
+RPS4Y1,6192,hsa05171,Coronavirus disease - Homo sapiens (human)
+RPL3L,6123,hsa03010,Ribosome - Homo sapiens (human)
+RPL3L,6123,hsa05171,Coronavirus disease - Homo sapiens (human)
+UTY,7404,,
+EIF1AY,9086,,

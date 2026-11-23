@@ -1,0 +1,3 @@
+cross-tab: {('control', 'GPL24676'): 55, ('MDD', 'GPL24676'): 50, ('control', 'GPL20301'): 34, ('MDD', 'GPL20301'): 30}
+structured group differences: 0
+numeric naming-rule explicit GEO evidence: 근거 확인 못 함

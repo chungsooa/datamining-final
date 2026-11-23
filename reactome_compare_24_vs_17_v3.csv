@@ -1,0 +1,62 @@
+﻿stId,pathway_name,fdr_24,fdr_17,status
+R-HSA-1169410,Antimicrobial mechanism of IFN-stimulated genes,0.026093531172336704,NA,only_24
+R-HSA-1296065,Inwardly rectifying K+ channels,0.0665817664583529,0.18841511460673432,neither
+R-HSA-1296067,Potassium transport channels,0.013717871267429294,0.06865676181333513,only_24
+R-HSA-156827,L13a-mediated translational silencing of Ceruloplasmin expression,0.0008929508918743556,NA,only_24
+R-HSA-156842,Eukaryotic Translation Elongation,0.004006024676004305,NA,only_24
+R-HSA-156902,Peptide chain elongation,0.004006024676004305,NA,only_24
+R-HSA-166520,Signaling by NTRKs,0.00025868258479588846,3.765374201880611e-05,both_sig
+R-HSA-168255,Influenza Infection,0.012887437997282092,NA,only_24
+R-HSA-168273,Influenza Viral RNA Transcription and Replication,0.009676169970358361,NA,only_24
+R-HSA-187037,Signaling by NTRK1 (TRKA),0.00016957817857865543,2.4001022530084626e-05,both_sig
+R-HSA-192823,Viral mRNA Translation,0.004937656352087538,NA,only_24
+R-HSA-198725,Nuclear Events (kinase and transcription factor activation),1.51431024038029e-05,2.0919016796572265e-06,both_sig
+R-HSA-1989781,PPARA activates gene expression,0.0665817664583529,0.18841511460673432,neither
+R-HSA-2408522,Selenoamino acid metabolism,0.011150666270913212,NA,only_24
+R-HSA-2408557,Selenocysteine synthesis,0.004693077325110817,NA,only_24
+R-HSA-2559585,Oncogene Induced Senescence,0.06979609245764029,0.18841511460673432,neither
+R-HSA-3214842,HDMs demethylate histones,0.0053077937781647044,NA,only_24
+R-HSA-376176,Signaling by ROBO receptors,0.012887437997282092,NA,only_24
+R-HSA-400206,Regulation of lipid metabolism by PPARalpha,0.0665817664583529,0.18841511460673432,neither
+R-HSA-4090294,SUMOylation of intracellular receptors,0.0665817664583529,0.18841511460673432,neither
+R-HSA-422475,Axon guidance,0.030552731242408093,NA,only_24
+R-HSA-426117,Cation-coupled Chloride cotransporters,0.03412469924020245,0.14660782154761476,only_24
+R-HSA-445095,Interaction between L1 and Ankyrins,0.0665817664583529,0.18841511460673432,neither
+R-HSA-5576892,Phase 0 - rapid depolarisation,0.0665817664583529,0.18841511460673432,neither
+R-HSA-6791226,Major pathway of rRNA processing in the nucleolus and cytosol,0.012387672630778224,NA,only_24
+R-HSA-72312,rRNA processing,0.01821428034385897,NA,only_24
+R-HSA-72613,Eukaryotic Translation Initiation,0.0009294937257935398,NA,only_24
+R-HSA-72649,Translation initiation complex formation,0.0016655999115123832,NA,only_24
+R-HSA-72662,"Activation of the mRNA upon binding of the cap-binding complex and eIFs, and subsequent binding to 43S",0.0018224841714175044,NA,only_24
+R-HSA-72689,Formation of a pool of free 40S subunits,0.0007477881127543329,NA,only_24
+R-HSA-72695,"Formation of the ternary complex, and subsequently, the 43S complex",0.0012369642787287694,NA,only_24
+R-HSA-72702,Ribosomal scanning and start codon recognition,0.0016655999115123832,NA,only_24
+R-HSA-72706,GTP hydrolysis and joining of the 60S ribosomal subunit,0.0008929508918743556,NA,only_24
+R-HSA-72737,Cap-dependent Translation Initiation,0.0009294937257935398,NA,only_24
+R-HSA-72764,Eukaryotic Translation Termination,0.004006024676004305,NA,only_24
+R-HSA-72766,Translation,0.012887437997282092,NA,only_24
+R-HSA-8850843,Phosphate bond hydrolysis by NTPDase proteins,0.0665817664583529,0.18841511460673432,neither
+R-HSA-8868773,rRNA processing in the nucleus and cytosol,0.012887437997282092,NA,only_24
+R-HSA-9006934,Signaling by Receptor Tyrosine Kinases,0.01240434610329788,0.016894721159463888,both_sig
+R-HSA-9010553,Regulation of expression of SLITs and ROBOs,0.009213085222019246,NA,only_24
+R-HSA-9031628,NGF-stimulated transcription,5.2806883508171865e-06,7.234440018155652e-07,both_sig
+R-HSA-927802,Nonsense-Mediated Decay (NMD),0.005025457728239591,NA,only_24
+R-HSA-9609507,Protein localization,0.038017208870940955,NA,only_24
+R-HSA-9633012,Response of EIF2AK4 (GCN2) to amino acid deficiency,0.005025457728239591,NA,only_24
+R-HSA-9675108,Nervous system development,0.03769933689326299,NA,only_24
+R-HSA-9684482,IFIT antiviral response,0.004006024676004305,NA,only_24
+R-HSA-9692914,SARS-CoV-1-host interactions,0.03507128213812383,NA,only_24
+R-HSA-9711097,Cellular response to starvation,0.010153369442813642,NA,only_24
+R-HSA-9730414,MITF-M-regulated melanocyte development,0.0665817664583529,0.18841511460673432,neither
+R-HSA-9735869,SARS-CoV-1 modulates host translation machinery,0.00918644889318232,NA,only_24
+R-HSA-9754678,SARS-CoV-2 modulates host translation machinery,0.012887437997282092,NA,only_24
+R-HSA-975956,Nonsense Mediated Decay (NMD) independent of the Exon Junction Complex (EJC),0.004006024676004305,NA,only_24
+R-HSA-975957,Nonsense Mediated Decay (NMD) enhanced by the Exon Junction Complex (EJC),0.005025457728239591,NA,only_24
+R-HSA-9856649,Transcriptional and post-translational regulation of MITF-M expression and activity,0.016380279747898907,0.06758268521500987,only_24
+R-HSA-9909649,Regulation of PD-L1(CD274) transcription,0.11979649473092968,0.18841511460673432,neither
+R-HSA-9948299,Ribosome-associated quality control,0.009213085222019246,NA,only_24
+R-HSA-9954714,PELO:HBS1L and ABCE1 dissociate a ribosome on a non-stop mRNA,0.004006024676004305,NA,only_24
+R-HSA-9954716,ZNF598 and the Ribosome-associated Quality Trigger (RQT) complex dissociate a ribosome stalled on a no-go mRNA,0.004006024676004305,NA,only_24
+R-HSA-9958790,SLC-mediated transport of inorganic anions,0.07459757674299017,0.18841511460673432,neither
+R-HSA-9968734,Differentiation of Circulating Monocytes,0.0825469886252922,0.18841511460673432,neither
+R-HSA-9986646,Cotranslational targeting of proteins to the endoplasmic reticulum,0.009213085222019246,NA,only_24

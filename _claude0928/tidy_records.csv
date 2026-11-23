@@ -1,0 +1,142 @@
+﻿order,ingredient,cid,target,outcome,value_uM,aid,pAC50,role
+1,Bifenthrin,6442842,AChE,Inactive,,1347395,,Active
+1,Bifenthrin,6442842,AChE,Inactive,,1347397,,Active
+1,Bifenthrin,6442842,AChE,Inactive,,1347398,,Active
+1,Bifenthrin,6442842,AChE,Inactive,,1347399,,Active
+1,Bifenthrin,6442842,CYP2D6,Inactive,,1671196,,Active
+1,Bifenthrin,6442842,CYP2D6,Inconclusive,39.8173,1671196,4.399928192697783,Active
+1,Bifenthrin,6442842,CYP2C19,Active,7.789,1671197,5.10851829616048,Active
+1,Bifenthrin,6442842,CYP2C19,Active,8.914,1671197,5.049927370249843,Active
+1,Bifenthrin,6442842,CYP2C9,Active,19.565,1671198,4.708520147763301,Active
+1,Bifenthrin,6442842,CYP2C9,Active,11.222,1671198,4.949929735632562,Active
+1,Bifenthrin,6442842,CYP1A2,Inconclusive,69.4194,1671199,4.158519144306428,Active
+1,Bifenthrin,6442842,CYP1A2,Inactive,,1671199,,Active
+1,Bifenthrin,6442842,CYP3A4,Inconclusive,61.8701,1671201,4.208519182033772,Active
+1,Bifenthrin,6442842,CYP3A4,Inactive,,1671201,,Active
+5,Cyphenothrin,38283,AChE,Inactive,,1347395,,Active + Additive
+5,Cyphenothrin,38283,AChE,Inactive,,1347397,,Active + Additive
+5,Cyphenothrin,38283,AChE,Inactive,,1347398,,Active + Additive
+5,Cyphenothrin,38283,AChE,Inactive,,1347399,,Active + Additive
+5,Cyphenothrin,38283,CYP2D6,Inconclusive,63.2609,1671196,4.198864633756791,Active + Additive
+5,Cyphenothrin,38283,CYP2C19,Active,31.7055,1671197,4.498865393540615,Active + Additive
+5,Cyphenothrin,38283,CYP2C9,Active,10.0262,1671198,4.998863636444484,Active + Additive
+5,Cyphenothrin,38283,CYP1A2,Inconclusive,39.9149,1671199,4.3988649544426,Active + Additive
+5,Cyphenothrin,38283,CYP3A4,Inactive,,1671201,,Active + Additive
+7,d-Phenothrin,4767,AChE,Inactive,,1347395,,Active + Additive
+7,d-Phenothrin,4767,AChE,Inactive,,1347397,,Active + Additive
+7,d-Phenothrin,4767,AChE,Inactive,,1347398,,Active + Additive
+7,d-Phenothrin,4767,AChE,Inactive,,1347399,,Active + Additive
+7,d-Phenothrin,4767,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,Inactive,,884,,Active + Additive
+7,d-Phenothrin,4767,qHTS Assay for Activators of Cytochrome P450 3A4,Inactive,,885,,Active + Additive
+7,d-Phenothrin,4767,CYP2D6,Inconclusive,27.5404,1645840,4.560029756289291,Active + Additive
+7,d-Phenothrin,4767,CYP3A4,Active,3.8902,1645841,5.410028070483141,Active + Additive
+7,d-Phenothrin,4767,CYP2C9,Active,3.8902,1645842,5.410028070483141,Active + Additive
+7,d-Phenothrin,4767,CYP2D6,Active,39.9149,1671196,4.3988649544426,Active + Additive
+7,d-Phenothrin,4767,CYP2D6,Inactive,,1671196,,Active + Additive
+7,d-Phenothrin,4767,CYP2C19,Active,7.9641,1671197,5.098863295458348,Active + Additive
+7,d-Phenothrin,4767,CYP2C19,Inconclusive,17.3768,1671197,4.760030197409634,Active + Additive
+7,d-Phenothrin,4767,CYP2C9,Active,3.1706,1671198,5.498858544712217,Active + Additive
+7,d-Phenothrin,4767,CYP2C9,Active,3.0901,1671198,5.510027465964983,Active + Additive
+7,d-Phenothrin,4767,CYP1A2,Inconclusive,31.7055,1671199,4.498865393540615,Active + Additive
+7,d-Phenothrin,4767,CYP1A2,Inconclusive,34.6713,1671199,4.460029874171644,Active + Additive
+7,d-Phenothrin,4767,CYP3A4,Inactive,,1671201,,Active + Additive
+7,d-Phenothrin,4767,CYP3A7,Inconclusive,8.709,1963596,5.060031709448664,Active + Additive
+8,Prallethrin,9839306,AChE,Inactive,,1347395,,Active + Additive
+8,Prallethrin,9839306,AChE,Inactive,,1347397,,Active + Additive
+8,Prallethrin,9839306,AChE,Inactive,,1347398,,Active + Additive
+8,Prallethrin,9839306,AChE,Inactive,,1347399,,Active + Additive
+8,Prallethrin,9839306,CYP2D6,Active,39.6546,1671196,4.401706426537025,Active + Additive
+8,Prallethrin,9839306,CYP2C19,Active,4.9922,1671197,5.3017080240555075,Active + Additive
+8,Prallethrin,9839306,CYP2C9,Active,12.5399,1671198,4.901705926792491,Active + Additive
+8,Prallethrin,9839306,CYP1A2,Active,25.0203,1671199,4.601707487305929,Active + Additive
+8,Prallethrin,9839306,CYP3A4,Active,8.8776,1671201,5.051704426973,Active + Additive
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Inactive,,1347395,,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Inactive,,1347397,,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Inactive,,1347398,,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Inactive,,1347399,,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2D6,Inactive,,1671196,,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2D6,Inconclusive,35.5742,1671196,4.448864857638396,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C19,Active,39.8824,1671197,4.3992187150696465,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C19,Active,70.9799,1671197,4.148864616843579,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C9,Inconclusive,22.4275,1671198,4.649219134652261,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C9,Active,39.9149,1671198,4.3988649544426,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP1A2,Inconclusive,39.8824,1671199,4.3992187150696465,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP1A2,Active,35.5742,1671199,4.448864857638396,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP3A4,Inconclusive,5.6335,1671201,5.249221701346889,Additive
+10,Bis(2-ethylhexyl) maleate,5365125,CYP3A4,Active,5.6381,1671201,5.2488672255444015,Additive
+12,Deltamethrin,40585,AChE,Inactive,,1347395,,Active
+12,Deltamethrin,40585,AChE,Inactive,,1347397,,Active
+12,Deltamethrin,40585,AChE,Inactive,,1347398,,Active
+12,Deltamethrin,40585,AChE,Inactive,,1347399,,Active
+12,Deltamethrin,40585,CYP2D6,Inactive,,1671196,,Active
+12,Deltamethrin,40585,CYP2C19,Active,5.8689,1671197,5.231443290353216,Active
+12,Deltamethrin,40585,CYP2C19,Active,7.098,1671197,5.148864004988426,Active
+12,Deltamethrin,40585,CYP2C9,Active,1.8559,1671198,5.731445428234725,Active
+12,Deltamethrin,40585,CYP2C9,Active,3.9915,1671198,5.39886386639293,Active
+12,Deltamethrin,40585,CYP1A2,Inactive,,1671199,,Active
+12,Deltamethrin,40585,CYP3A4,Inactive,5.2306,1671201,5.281448490531722,Active
+12,Deltamethrin,40585,CYP3A4,Inactive,7.9641,1671201,5.098863295458348,Active
+14,Sodium dodecyl sulfate,3423265,AChE,Inactive,,1347395,,Additive
+14,Sodium dodecyl sulfate,3423265,AChE,Inactive,,1347397,,Additive
+14,Sodium dodecyl sulfate,3423265,AChE,Inactive,,1347398,,Additive
+14,Sodium dodecyl sulfate,3423265,AChE,Inactive,,1347399,,Additive
+14,Sodium dodecyl sulfate,3423265,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,Inactive,,884,,Additive
+14,Sodium dodecyl sulfate,3423265,qHTS Assay for Activators of Cytochrome P450 3A4,Inactive,,885,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2D6,Inactive,,1645840,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP3A4,Inactive,,1645841,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C9,Inactive,,1645842,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2D6,Inactive,,1671196,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C19,Active,78.5375,1671197,4.104922927276005,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C19,Inactive,,1671197,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C9,Active,78.5375,1671198,4.104922927276005,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C9,Active,70.9799,1671198,4.148864616843579,Additive
+14,Sodium dodecyl sulfate,3423265,CYP2C9,Inactive,,1671198,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP1A2,Inactive,,1671199,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP3A4,Inactive,,1671201,,Additive
+14,Sodium dodecyl sulfate,3423265,CYP3A7,Inactive,,1963596,,Additive
+17,Etofenprox,71245,AChE,Inactive,,1347395,,Active
+17,Etofenprox,71245,AChE,Inactive,,1347397,,Active
+17,Etofenprox,71245,AChE,Inactive,,1347398,,Active
+17,Etofenprox,71245,AChE,Inactive,,1347399,,Active
+17,Etofenprox,71245,CYP2D6,Active,35.5742,1671196,4.448864857638396,Active
+17,Etofenprox,71245,CYP2C19,Active,17.8293,1671197,4.748865707419434,Active
+17,Etofenprox,71245,CYP2C9,Active,6.3261,1671198,5.19886394724405,Active
+17,Etofenprox,71245,CYP1A2,Inconclusive,25.1846,1671199,4.598864942530007,Active
+17,Etofenprox,71245,CYP3A4,Inactive,35.5742,1671201,4.448864857638396,Active
+24,Permethrin,40326,AChE,Inactive,,1347395,,Active + Additive
+24,Permethrin,40326,AChE,Inactive,,1347397,,Active + Additive
+24,Permethrin,40326,AChE,Inactive,,1347398,,Active + Additive
+24,Permethrin,40326,AChE,Inactive,,1347399,,Active + Additive
+24,Permethrin,40326,CYP2D6,Inconclusive,35.3422,1671196,4.451706419794678,Active + Additive
+24,Permethrin,40326,CYP2D6,Inconclusive,15.8904,1671196,4.798865170407076,Active + Additive
+24,Permethrin,40326,CYP2C19,Active,7.9121,1671197,5.1017082323848735,Active + Additive
+24,Permethrin,40326,CYP2C19,Active,3.1706,1671197,5.498858544712217,Active + Additive
+24,Permethrin,40326,CYP2C9,Active,15.7868,1671198,4.801705892992571,Active + Additive
+24,Permethrin,40326,CYP2C9,Active,8.9358,1671198,5.048866560110487,Active + Additive
+24,Permethrin,40326,CYP1A2,Inconclusive,62.8483,1671199,4.201706465163455,Active + Additive
+24,Permethrin,40326,CYP1A2,Inconclusive,39.9149,1671199,4.3988649544426,Active + Additive
+24,Permethrin,40326,CYP3A4,Inactive,11.1762,1671201,4.951705835050711,Active + Additive
+24,Permethrin,40326,CYP3A4,Inactive,17.8293,1671201,4.748865707419434,Active + Additive
+29,Sorbitan monooleate,9920342,AChE,Inactive,,1347395,,Additive
+29,Sorbitan monooleate,9920342,AChE,Inactive,,1347397,,Additive
+29,Sorbitan monooleate,9920342,AChE,Inactive,,1347398,,Additive
+29,Sorbitan monooleate,9920342,AChE,Inactive,,1347399,,Additive
+29,Sorbitan monooleate,9920342,CYP2D6,Inactive,,1671196,,Additive
+29,Sorbitan monooleate,9920342,CYP2C19,Inactive,,1671197,,Additive
+29,Sorbitan monooleate,9920342,CYP2C9,Active,31.7055,1671198,4.498865393540615,Additive
+29,Sorbitan monooleate,9920342,CYP1A2,Inactive,,1671199,,Additive
+29,Sorbitan monooleate,9920342,CYP3A4,Inactive,,1671201,,Additive
+34,(Z)-9-octadecenoic acid,445639,AChE,Inactive,,1347395,,Additive
+34,(Z)-9-octadecenoic acid,445639,AChE,Inactive,,1347397,,Additive
+34,(Z)-9-octadecenoic acid,445639,AChE,Inactive,,1347398,,Additive
+34,(Z)-9-octadecenoic acid,445639,AChE,Inactive,,1347399,,Additive
+34,(Z)-9-octadecenoic acid,445639,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,Inactive,,884,,Additive
+34,(Z)-9-octadecenoic acid,445639,qHTS Assay for Activators of Cytochrome P450 3A4,Inactive,,885,,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP2D6,Inactive,,1671196,,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP2C19,Active,71.3854,1671197,4.146390602618825,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP2C19,Inactive,,1671197,,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP2C9,Inconclusive,89.8689,1671198,4.046390574063825,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP2C9,Inactive,,1671198,,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP1A2,Inconclusive,89.8689,1671199,4.046390574063825,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP1A2,Inactive,,1671199,,Additive
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,Inactive,,1671201,,Additive

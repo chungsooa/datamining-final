@@ -1,0 +1,3111 @@
+﻿slide size: 12192000 6858000 13.333333333333334 x 7.5
+
+===== SLIDE 1 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: A REAL REVISION STORY
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.54)
+       lvl0: Visualization with coding agents
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 1
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.70,2.10) size=(11.80x0.47)
+       lvl0: Watch out the result of coding agent
+  [7] Rectangle 6 | AUTO_SHAPE (1) | pos=(0.85,3.05) size=(4.70x1.75)
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(1.10,3.27) size=(4.00x0.30)
+       lvl0: FIRST LABEL
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(1.10,3.77) size=(4.00x0.82)
+       lvl0: ID?
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(6.10,3.63) size=(1.00x0.70)
+       lvl0: ??
+  [11] Rectangle 10 | AUTO_SHAPE (1) | pos=(7.65,3.05) size=(4.70x1.75)
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(7.90,3.27) size=(4.20x0.30)
+       lvl0: AFTER YOUR QUESTION
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(7.90,3.77) size=(4.20x0.70)
+       lvl0: 137 records
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(0.85,5.32) size=(11.50x0.60)
+       lvl0: Alpha-cypermethrin  |  No new experiment was added.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Teaching time: about 20 minutes for the main story. Appendix tables are for zooming or discussion.
+
+===== SLIDE 2 (layout=Blank) =====
+  [2] Text_2_1 | TEXT_BOX (17) | pos=(0.50,0.26) size=(12.33x0.29)
+       lvl0: THE COURSE IS ONE INVESTIGATION
+  [3] Text_2_2 | TEXT_BOX (17) | pos=(0.50,0.69) size=(12.33x0.71)
+       lvl0: An experiment tests a prediction
+  [4] 吏곸꽑 ?붿궡???곌껐??3 | LINE (9) | pos=(0.50,7.08) size=(12.33x0.00)
+  [5] Text_2_4 | TEXT_BOX (17) | pos=(0.50,7.19) size=(8.33x0.19)
+       lvl0: DATA MINING 쨌 W4-2
+  [6] Text_2_5 | TEXT_BOX (17) | pos=(11.79,7.17) size=(1.04x0.23)
+       lvl0: 02 / 23
+  [7] 吏곸꽑 ?붿궡???곌껐??6 | LINE (9) | pos=(2.73,2.45) size=(0.20x0.00)
+  [8] 吏곸꽑 ?붿궡???곌껐??7 | LINE (9) | pos=(5.25,2.45) size=(0.20x0.00)
+  [9] 吏곸꽑 ?붿궡???곌껐??8 | LINE (9) | pos=(7.77,2.45) size=(0.20x0.00)
+  [10] 吏곸꽑 ?붿궡???곌껐??9 | LINE (9) | pos=(10.29,2.45) size=(0.20x0.00)
+  [11] Node_2_10 | AUTO_SHAPE (1) | pos=(0.50,1.98) size=(2.23x0.94)
+       lvl0: Question
+  [12] Node_2_11 | AUTO_SHAPE (1) | pos=(3.02,1.98) size=(2.23x0.94)
+       lvl0: Hypothesis
+  [13] Node_2_12 | AUTO_SHAPE (1) | pos=(5.54,1.98) size=(2.23x0.94)
+       lvl0: Experiment
+  [14] Node_2_13 | AUTO_SHAPE (1) | pos=(8.06,1.98) size=(2.23x0.94)
+       lvl0: Validate
+  [15] Node_2_14 | AUTO_SHAPE (1) | pos=(10.58,1.98) size=(2.23x0.94)
+       lvl0: Revise
+  [16] 吏곸꽑 ?붿궡???곌껐??15 | LINE (9) | pos=(11.67,3.08) size=(0.00x0.38)
+  [17] 吏곸꽑 ?붿궡???곌껐??16 | LINE (9) | pos=(4.17,3.46) size=(7.50x0.00)
+  [18] 吏곸꽑 ?붿궡???곌껐??17 | LINE (9) | pos=(4.17,3.08) size=(0.00x0.38)
+  [19] Text_2_18 | TEXT_BOX (17) | pos=(1.69,3.94) size=(4.90x0.42)
+       lvl0: Wet lab
+  [21] Text_2_20 | TEXT_BOX (17) | pos=(6.18,3.93) size=(5.31x0.42)
+       lvl0: Dry lab
+  [23] Text_2_22 | TEXT_BOX (17) | pos=(0.50,5.78) size=(12.33x0.54)
+       lvl0: Evidence can support, weaken or revise an idea.
+  [24] Text_2_23 | TEXT_BOX (17) | pos=(0.50,6.41) size=(12.33x0.40)
+       lvl0: Searching records prepares the test.
+  NOTES: The whole course is one investigation that builds and tests a research hypothesis. A wet-lab experiment measures a controlled comparison. A computational experiment can also test a predefined prediction against independent observations and a baseline; database retrieval alone is exploration and evidence gathering, not a controlled experiment. Support, weaken, or revise the hypothesis; never claim universal proof. For mixture synergy, matched single-agent and combined measurements plus a predeclared no-interaction model remain essential. Incorporates the W5-1 focus on study design and contrast: w5-1-Target_to_Omics_Evidence.pptx slides 1??.
+
+[Sources]
+W5-1 target-to-omics course deck ??w5-1-Target_to_Omics_Evidence.pptx
+
+[Design] Rebuilt with editable native PowerPoint text, tables, shapes and connectors from the reviewed W4-2 imagegen design.
+
+===== SLIDE 3 (layout=Blank) =====
+  [2] Text_2_1 | TEXT_BOX (17) | pos=(0.50,0.26) size=(12.33x0.29)
+       lvl0: THE COURSE IS ONE INVESTIGATION
+  [3] Text_2_2 | TEXT_BOX (17) | pos=(0.50,0.69) size=(12.33x0.71)
+       lvl0: Vibe coding can?셳 automatically make final product
+  [4] 吏곸꽑 ?붿궡???곌껐??3 | LINE (9) | pos=(0.50,7.08) size=(12.33x0.00)
+  [5] Text_2_4 | TEXT_BOX (17) | pos=(0.50,7.19) size=(8.33x0.19)
+       lvl0: DATA MINING 쨌 W4-2
+  [6] Text_2_5 | TEXT_BOX (17) | pos=(11.79,7.17) size=(1.04x0.23)
+       lvl0: 02 / 23
+  [7] 吏곸꽑 ?붿궡???곌껐??6 | LINE (9) | pos=(2.54,2.45) size=(0.20x0.00)
+  [9] 吏곸꽑 ?붿궡???곌껐??8 | LINE (9) | pos=(8.08,2.45) size=(0.20x0.00)
+  [10] 吏곸꽑 ?붿궡???곌껐??9 | LINE (9) | pos=(10.60,2.45) size=(0.20x0.00)
+  [11] Node_2_10 | AUTO_SHAPE (1) | pos=(0.31,1.98) size=(2.23x0.94)
+       lvl0: Small problem
+  [12] Node_2_11 | AUTO_SHAPE (1) | pos=(2.83,1.98) size=(2.23x0.94)
+       lvl0: Easy to solve
+  [13] Node_2_12 | AUTO_SHAPE (1) | pos=(5.85,1.98) size=(2.23x0.94)
+       lvl0: Big problem
+  [14] Node_2_13 | AUTO_SHAPE (1) | pos=(8.37,1.98) size=(2.23x0.94)
+       lvl0: Smaller questions
+  [15] Node_2_14 | AUTO_SHAPE (1) | pos=(10.89,1.98) size=(2.23x0.94)
+       lvl0: Testing ideas
+  [19] Text_2_18 | TEXT_BOX (17) | pos=(0.29,4.15) size=(4.90x0.42)
+       lvl0: Can we get data from CTD?
+  [21] Text_2_20 | TEXT_BOX (17) | pos=(6.70,4.15) size=(5.31x0.42)
+       lvl0: How to predict synergetic effect?
+  [23] Text_2_22 | TEXT_BOX (17) | pos=(0.50,5.78) size=(12.33x0.54)
+       lvl0: Idea (hypothesis) ??testing idea (answer the small questions)
+  [24] Text_2_23 | TEXT_BOX (17) | pos=(0.50,6.41) size=(12.33x0.40)
+       lvl0: Searching records prepares the test.
+  [26] ?곌껐?? 爰얠엫 25 | LINE (9) | pos=(10.75,1.66) size=(0.01x2.52)
+  NOTES: The whole course is one investigation that builds and tests a research hypothesis. A wet-lab experiment measures a controlled comparison. A computational experiment can also test a predefined prediction against independent observations and a baseline; database retrieval alone is exploration and evidence gathering, not a controlled experiment. Support, weaken, or revise the hypothesis; never claim universal proof. For mixture synergy, matched single-agent and combined measurements plus a predeclared no-interaction model remain essential. Incorporates the W5-1 focus on study design and contrast: w5-1-Target_to_Omics_Evidence.pptx slides 1??.
+
+[Sources]
+W5-1 target-to-omics course deck ??w5-1-Target_to_Omics_Evidence.pptx
+
+[Design] Rebuilt with editable native PowerPoint text, tables, shapes and connectors from the reviewed W4-2 imagegen design.
+
+===== SLIDE 4 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: FIRST REQUEST
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Start with real data, then test the plot idea
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 2
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.32)
+       lvl0: ?쏱repare visualization by integrating multiple databases.??
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,2.90) size=(6.23x0.94)
+       lvl0: Chembl
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(5.05,2.81) size=(3.00x0.94)
+       lvl0: AOPwiki
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(9.47,2.81) size=(2.83x0.94)
+       lvl0: CTD
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.77,4.13) size=(11.80x1.15)
+       lvl0: The AChE?뱎yrethroid idea lacked retrieved assay values.
+       lvl0: The next task was to check what the real records could support.
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.29)
+       lvl0: Meaning of specific expressions used in the visualization
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots.
+
+===== SLIDE 5 (layout=Blank) =====
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(0.00,0.00) size=(13.33x7.50)
+  [15] Picture 6 | PICTURE (13) | pos=(0.00,0.00) size=(13.33x7.50)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.65,1.21) size=(6.67x0.40)
+       lvl0: Figure 1
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Reconstructed excerpt; not a preserved screenshot of the initial figure. Counts are from the actual downloaded activity records. Full historical plot reconstructed from recovered generator history; see history/README.md. Exact source row lists are known. This is not an original archived screenshot.
+
+===== SLIDE 6 (layout=Blank) =====
+  [15] Picture 5 | PICTURE (13) | pos=(0.00,0.00) size=(13.33x7.50)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.65,1.21) size=(6.67x0.40)
+       lvl0: Figure 3
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Preserved CTD matrix: three chemicals, human curated statements, activity versus mRNA layers, nine selected source statements. Statement counts are not independent replication.
+
+===== SLIDE 7 (layout=Blank) =====
+  [13] Picture 5 | PICTURE (13) | pos=(0.00,0.00) size=(13.33x7.50)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.65,1.21) size=(6.67x0.40)
+       lvl0: Figure 4
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Preserved figure: matched 48-hour LC50 values for three chemicals in two insect species from one study. No uncertainty fields were available. DOI 10.1016/j.cropro.2011.08.013.
+
+===== SLIDE 8 (layout=Blank) =====
+  [15] Picture 6 | PICTURE (13) | pos=(0.00,0.00) size=(13.33x7.50)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.65,1.21) size=(6.67x0.40)
+       lvl0: Figure 5
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Reconstructed excerpt of the earlier identity state. R: crayfish sodium-current assay description, no numeric value. P: cortical neurite proxy, not the hippocampal event itself. AOP 442 event IDs 1353,1977,1983,2005,757,758,402. Source https://aopwiki.org/aops/442 Full historical plot reconstructed from recovered generator history; see history/README.md. Exact source row lists are known. This is not an original archived screenshot.
+
+===== SLIDE 9 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR FIRST CHALLENGE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: A sparse plot needs a diagnosis
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 8
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏞urrently generated image is telling me that not much data is available.??
+  [9] Rectangle 8 | AUTO_SHAPE (1) | pos=(0.80,2.97) size=(3.50x1.20)
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(1.00,3.13) size=(3.10x0.75)
+       lvl0: 0
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.80,4.45) size=(3.50x1.20)
+       lvl0: No record in this retrieval
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(4.90,2.97) size=(3.50x1.20)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(5.10,3.13) size=(3.10x0.75)
+       lvl0: ID?
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(4.90,4.45) size=(3.50x1.20)
+       lvl0: Identity or search unresolved
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(9.00,2.97) size=(3.50x1.20)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(9.20,3.13) size=(3.10x0.75)
+       lvl0: 1*
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(9.00,4.45) size=(3.50x1.20)
+       lvl0: Assay exists; no numeric field
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Which gaps come from biology, database coverage, or our search rule?
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots.
+
+===== SLIDE 10 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR SELECTION
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Keep the plots that answer the question
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 9
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏤igure 1 and 5 are only meaningful ... use all compounds for figure 1 and 5.??
+  [9] Rectangle 8 | AUTO_SHAPE (1) | pos=(0.85,2.97) size=(5.40x2.20)
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(1.10,3.13) size=(1.00x0.80)
+       lvl0: 1
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(2.25,3.24) size=(3.70x1.30)
+       lvl0: Where do we have assay records?
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(7.05,2.97) size=(5.40x2.20)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(7.30,3.13) size=(1.00x0.80)
+       lvl0: 5
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(8.45,3.24) size=(3.70x1.30)
+       lvl0: Which AOP events have evidence?
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.85,5.48) size=(11.50x0.55)
+       lvl0: Figures 2?? become optional context.
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Use the full workbook list. Keep unresolved entries visible.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. The user said Figures 1 and 5 were meaningful and the others unclear. This is feedback on communication and task relevance; it does not prove Figures 2?? were scientifically false.
+
+===== SLIDE 11 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR CORRECTION
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: The workbook columns define chemical roles
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 12
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏧ngredient 1 is active ingredient, and other ingredients are additives.??
+  [9] Rectangle 8 | AUTO_SHAPE (1) | pos=(0.80,2.85) size=(5.50x1.75)
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(1.03,3.07) size=(5.00x0.35)
+       lvl0: INGREDIENT 1
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(1.03,3.62) size=(5.00x0.60)
+       lvl0: 14 active-role entries
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(7.02,2.85) size=(5.50x1.75)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(7.25,3.07) size=(5.00x0.35)
+       lvl0: OTHER INGREDIENT COLUMNS
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(7.25,3.62) size=(5.00x0.60)
+       lvl0: 29 additive-role entries
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.85,5.08) size=(11.70x1.00)
+       lvl0: 6 entries occur in both roles across cases.
+       lvl0: 14 + 29 = 43 displayed rows, covering 37 unique entries.
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Group by workbook role. Explain why some compounds appear twice.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Ingredient 1 defines the active role. Ingredient 2 and Surfactant/Emulsifier define additive roles for this workbook. These are row/case roles, not universal chemical classifications.
+
+===== SLIDE 12 (layout=Blank) =====
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(4.48,0.27) size=(1.07x0.54)
+       lvl0: All
+       lvl0: records
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(5.58,0.27) size=(1.07x0.54)
+       lvl0: AChE
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(6.69,0.27) size=(1.07x0.54)
+       lvl0: Na+
+       lvl0: current
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(7.80,0.27) size=(1.07x0.54)
+       lvl0: CYP3A4
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(8.91,0.27) size=(1.07x0.54)
+       lvl0: Neurite
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(2.60,0.90) size=(2.74x0.47)
+       lvl0: Deltamethrin
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(4.48,0.87) size=(1.08x0.46)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(4.48,0.89) size=(1.08x0.46)
+       lvl0: 160
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(5.58,0.87) size=(1.08x0.46)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(5.58,0.89) size=(1.08x0.46)
+       lvl0: 0
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(6.69,0.87) size=(1.08x0.46)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(6.69,0.89) size=(1.08x0.46)
+       lvl0: 0
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(7.80,0.87) size=(1.08x0.46)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(7.80,0.89) size=(1.08x0.46)
+       lvl0: 0
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(8.91,0.87) size=(1.08x0.46)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(8.91,0.89) size=(1.08x0.46)
+       lvl0: 2*
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(2.60,1.38) size=(2.74x0.47)
+       lvl0: Etofenprox
+  [26] Rectangle 25 | AUTO_SHAPE (1) | pos=(4.48,1.35) size=(1.08x0.46)
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(4.48,1.37) size=(1.08x0.46)
+       lvl0: 51
+  [28] Rectangle 27 | AUTO_SHAPE (1) | pos=(5.58,1.35) size=(1.08x0.46)
+  [29] TextBox 28 | TEXT_BOX (17) | pos=(5.58,1.37) size=(1.08x0.46)
+       lvl0: 0
+  [30] Rectangle 29 | AUTO_SHAPE (1) | pos=(6.69,1.35) size=(1.08x0.46)
+  [31] TextBox 30 | TEXT_BOX (17) | pos=(6.69,1.37) size=(1.08x0.46)
+       lvl0: 1*
+  [32] Rectangle 31 | AUTO_SHAPE (1) | pos=(7.80,1.35) size=(1.08x0.46)
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(7.80,1.37) size=(1.08x0.46)
+       lvl0: 0
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(8.91,1.35) size=(1.08x0.46)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(8.91,1.37) size=(1.08x0.46)
+       lvl0: 0
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(2.60,1.86) size=(2.74x0.47)
+       lvl0: Alpha-cypermethrin
+  [37] Rectangle 36 | AUTO_SHAPE (1) | pos=(4.48,1.83) size=(1.08x0.46)
+  [38] TextBox 37 | TEXT_BOX (17) | pos=(4.48,1.86) size=(1.08x0.46)
+       lvl0: ID?
+  [39] Rectangle 38 | AUTO_SHAPE (1) | pos=(5.58,1.83) size=(1.08x0.46)
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(5.58,1.86) size=(1.08x0.46)
+       lvl0: ID?
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(6.69,1.83) size=(1.08x0.46)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(6.69,1.86) size=(1.08x0.46)
+       lvl0: ID?
+  [43] Rectangle 42 | AUTO_SHAPE (1) | pos=(7.80,1.83) size=(1.08x0.46)
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(7.80,1.86) size=(1.08x0.46)
+       lvl0: ID?
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(8.91,1.83) size=(1.08x0.46)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(8.91,1.86) size=(1.08x0.46)
+       lvl0: ID?
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(2.60,2.34) size=(2.74x0.47)
+       lvl0: Piperonyl butoxide
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(4.48,2.31) size=(1.08x0.46)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(4.48,2.34) size=(1.08x0.46)
+       lvl0: 54
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(5.58,2.31) size=(1.08x0.46)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(5.58,2.34) size=(1.08x0.46)
+       lvl0: 0
+  [52] Rectangle 51 | AUTO_SHAPE (1) | pos=(6.69,2.31) size=(1.08x0.46)
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(6.69,2.34) size=(1.08x0.46)
+       lvl0: 0
+  [54] Rectangle 53 | AUTO_SHAPE (1) | pos=(7.80,2.31) size=(1.08x0.46)
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(7.80,2.34) size=(1.08x0.46)
+       lvl0: 4
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(8.91,2.31) size=(1.08x0.46)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(8.91,2.34) size=(1.08x0.46)
+       lvl0: 0
+  [69] TextBox 68 | TEXT_BOX (17) | pos=(4.67,3.16) size=(5.05x0.27)
+       lvl0: ID?: Identity unresolved (?)
+  [207] TextBox 206 | TEXT_BOX (17) | pos=(4.45,4.09) size=(0.75x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [209] TextBox 208 | TEXT_BOX (17) | pos=(5.24,4.09) size=(0.75x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [211] TextBox 210 | TEXT_BOX (17) | pos=(6.03,4.09) size=(0.75x0.54)
+       lvl0: Action
+       lvl0: potential
+  [213] TextBox 212 | TEXT_BOX (17) | pos=(6.83,4.09) size=(0.75x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [215] TextBox 214 | TEXT_BOX (17) | pos=(7.62,4.09) size=(0.75x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [217] TextBox 216 | TEXT_BOX (17) | pos=(8.41,4.09) size=(0.75x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [219] TextBox 218 | TEXT_BOX (17) | pos=(9.20,4.09) size=(0.75x0.54)
+       lvl0: Cognition
+  [221] TextBox 220 | TEXT_BOX (17) | pos=(2.59,4.72) size=(2.74x0.47)
+       lvl0: Deltamethrin
+  [223] Rectangle 16 | AUTO_SHAPE (1) | pos=(4.45,4.69) size=(0.77x0.46)
+  [225] TextBox 224 | TEXT_BOX (17) | pos=(4.45,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [227] Rectangle 18 | AUTO_SHAPE (1) | pos=(5.24,4.69) size=(0.77x0.46)
+  [229] TextBox 228 | TEXT_BOX (17) | pos=(5.24,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [231] Rectangle 20 | AUTO_SHAPE (1) | pos=(6.03,4.69) size=(0.77x0.46)
+  [233] TextBox 232 | TEXT_BOX (17) | pos=(6.03,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [235] Rectangle 22 | AUTO_SHAPE (1) | pos=(6.83,4.69) size=(0.77x0.46)
+  [237] TextBox 236 | TEXT_BOX (17) | pos=(6.83,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [239] Rectangle 24 | AUTO_SHAPE (1) | pos=(7.62,4.69) size=(0.77x0.46)
+  [241] TextBox 240 | TEXT_BOX (17) | pos=(7.62,4.72) size=(0.77x0.46)
+       lvl0: P
+  [243] Rectangle 26 | AUTO_SHAPE (1) | pos=(8.41,4.69) size=(0.77x0.46)
+  [245] TextBox 244 | TEXT_BOX (17) | pos=(8.41,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [247] Rectangle 28 | AUTO_SHAPE (1) | pos=(9.20,4.69) size=(0.77x0.46)
+  [249] TextBox 248 | TEXT_BOX (17) | pos=(9.20,4.72) size=(0.77x0.46)
+       lvl0: 0
+  [251] TextBox 250 | TEXT_BOX (17) | pos=(2.59,5.20) size=(2.74x0.47)
+       lvl0: Etofenprox
+  [253] Rectangle 31 | AUTO_SHAPE (1) | pos=(4.45,5.17) size=(0.77x0.46)
+  [255] TextBox 254 | TEXT_BOX (17) | pos=(4.45,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [257] Rectangle 33 | AUTO_SHAPE (1) | pos=(5.24,5.17) size=(0.77x0.46)
+  [259] TextBox 258 | TEXT_BOX (17) | pos=(5.24,5.20) size=(0.77x0.46)
+       lvl0: R
+  [261] Rectangle 35 | AUTO_SHAPE (1) | pos=(6.03,5.17) size=(0.77x0.46)
+  [263] TextBox 262 | TEXT_BOX (17) | pos=(6.03,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [265] Rectangle 37 | AUTO_SHAPE (1) | pos=(6.83,5.17) size=(0.77x0.46)
+  [267] TextBox 266 | TEXT_BOX (17) | pos=(6.83,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [269] Rectangle 39 | AUTO_SHAPE (1) | pos=(7.62,5.17) size=(0.77x0.46)
+  [271] TextBox 270 | TEXT_BOX (17) | pos=(7.62,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [273] Rectangle 41 | AUTO_SHAPE (1) | pos=(8.41,5.17) size=(0.77x0.46)
+  [275] TextBox 274 | TEXT_BOX (17) | pos=(8.41,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [277] Rectangle 43 | AUTO_SHAPE (1) | pos=(9.20,5.17) size=(0.77x0.46)
+  [279] TextBox 278 | TEXT_BOX (17) | pos=(9.20,5.20) size=(0.77x0.46)
+       lvl0: 0
+  [281] TextBox 280 | TEXT_BOX (17) | pos=(2.59,5.69) size=(2.74x0.47)
+       lvl0: Alpha-cypermethrin
+  [283] Rectangle 46 | AUTO_SHAPE (1) | pos=(4.45,5.66) size=(0.77x0.46)
+  [285] TextBox 284 | TEXT_BOX (17) | pos=(4.45,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [287] Rectangle 48 | AUTO_SHAPE (1) | pos=(5.24,5.66) size=(0.77x0.46)
+  [289] TextBox 288 | TEXT_BOX (17) | pos=(5.24,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [291] Rectangle 50 | AUTO_SHAPE (1) | pos=(6.03,5.66) size=(0.77x0.46)
+  [293] TextBox 292 | TEXT_BOX (17) | pos=(6.03,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [295] Rectangle 52 | AUTO_SHAPE (1) | pos=(6.83,5.66) size=(0.77x0.46)
+  [297] TextBox 296 | TEXT_BOX (17) | pos=(6.83,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [299] Rectangle 54 | AUTO_SHAPE (1) | pos=(7.62,5.66) size=(0.77x0.46)
+  [301] TextBox 300 | TEXT_BOX (17) | pos=(7.62,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [303] Rectangle 56 | AUTO_SHAPE (1) | pos=(8.41,5.66) size=(0.77x0.46)
+  [305] TextBox 304 | TEXT_BOX (17) | pos=(8.41,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [307] Rectangle 58 | AUTO_SHAPE (1) | pos=(9.20,5.66) size=(0.77x0.46)
+  [309] TextBox 308 | TEXT_BOX (17) | pos=(9.20,5.68) size=(0.77x0.46)
+       lvl0: ID?
+  [311] TextBox 310 | TEXT_BOX (17) | pos=(2.59,6.17) size=(2.74x0.47)
+       lvl0: Piperonyl butoxide
+  [313] Rectangle 61 | AUTO_SHAPE (1) | pos=(4.45,6.14) size=(0.77x0.46)
+  [315] TextBox 314 | TEXT_BOX (17) | pos=(4.45,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [317] Rectangle 63 | AUTO_SHAPE (1) | pos=(5.24,6.14) size=(0.77x0.46)
+  [319] TextBox 318 | TEXT_BOX (17) | pos=(5.24,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [321] Rectangle 65 | AUTO_SHAPE (1) | pos=(6.03,6.14) size=(0.77x0.46)
+  [323] TextBox 322 | TEXT_BOX (17) | pos=(6.03,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [325] Rectangle 67 | AUTO_SHAPE (1) | pos=(6.83,6.14) size=(0.77x0.46)
+  [327] TextBox 326 | TEXT_BOX (17) | pos=(6.83,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [329] Rectangle 69 | AUTO_SHAPE (1) | pos=(7.62,6.14) size=(0.77x0.46)
+  [331] TextBox 330 | TEXT_BOX (17) | pos=(7.62,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [333] Rectangle 71 | AUTO_SHAPE (1) | pos=(8.41,6.14) size=(0.77x0.46)
+  [335] TextBox 334 | TEXT_BOX (17) | pos=(8.41,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [337] Rectangle 73 | AUTO_SHAPE (1) | pos=(9.20,6.14) size=(0.77x0.46)
+  [339] TextBox 338 | TEXT_BOX (17) | pos=(9.20,6.16) size=(0.77x0.46)
+       lvl0: 0
+  [341] TextBox 340 | TEXT_BOX (17) | pos=(4.66,6.98) size=(5.05x0.27)
+       lvl0: ID?: Identity unresolved (?)
+  [343] TextBox 342 | TEXT_BOX (17) | pos=(1.41,0.13) size=(6.67x0.40)
+       lvl0: Figure 1
+  [345] TextBox 344 | TEXT_BOX (17) | pos=(1.59,3.90) size=(6.67x0.40)
+       lvl0: Figure 5
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. This slide reconstructs the all-compounds, pre-role and pre-SMILES stage. The displayed excerpt highlights entries easily hidden by a matched-only plot. The full current dataset contains all 37 unique entries. Full historical plot reconstructed from recovered generator history; see history/README.md. Exact source row lists are known. This is not an original archived screenshot.
+
+===== SLIDE 13 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR IDENTITY QUESTION
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: ?쏯o exact ChEMBL ID??is not ?쏿bsent??
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 15
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏯o exact ChEMBL ID means, the compounds are absent in ChEMBL???
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(4.73,2.87) size=(1.54x0.54)
+       lvl0: All
+       lvl0: records
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(6.31,2.87) size=(1.54x0.54)
+       lvl0: AChE
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(7.90,2.87) size=(1.54x0.54)
+       lvl0: Na+
+       lvl0: current
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(9.48,2.87) size=(1.54x0.54)
+       lvl0: CYP3A4
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(11.07,2.87) size=(1.54x0.54)
+       lvl0: Neurite
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(0.65,3.50) size=(3.96x0.48)
+       lvl0: Alpha-cypermethrin
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(4.73,3.47) size=(1.56x0.47)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(4.73,3.50) size=(1.56x0.48)
+       lvl0: ID?
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(6.31,3.47) size=(1.56x0.47)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(6.31,3.50) size=(1.56x0.48)
+       lvl0: ID?
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(7.90,3.47) size=(1.56x0.47)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(7.90,3.50) size=(1.56x0.48)
+       lvl0: ID?
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(9.48,3.47) size=(1.56x0.47)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(9.48,3.50) size=(1.56x0.48)
+       lvl0: ID?
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(11.07,3.47) size=(1.56x0.47)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(11.07,3.50) size=(1.56x0.48)
+       lvl0: ID?
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(0.80,4.45) size=(11.80x0.50)
+       lvl0: The label combined two different questions:
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(0.80,5.20) size=(11.80x0.60)
+       lvl0: Does a record exist?     ??    Did our matching rule find it?
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [29] TextBox 28 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Show candidate records and the exact reason each match failed.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. The earlier rule required the full PubChem InChIKey to match ChEMBL. Failure only establishes no link under that rule, not absence from ChEMBL.
+
+===== SLIDE 14 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR FOLLOW-UP
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.54)
+       lvl0: The mismatch was in stereochemistry (3D structure)
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 16
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏻hy the structure didn?셳 match???
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,2.97) size=(5.90x0.40)
+       lvl0: PubChem CID 93357
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(0.80,3.58) size=(11.80x0.45)
+       lvl0: KAATUXNTWXVJKI?밡SHGMRRFSA?밡
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.80,4.45) size=(7.00x0.40)
+       lvl0: ChEMBL CHEMBL373204
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(0.80,5.06) size=(11.80x0.45)
+       lvl0: KAATUXNTWXVJKI?밬HFFFAOYSA?밡
+  [13] Rectangle 12 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Compare connectivity and stereochemistry separately.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. User: why the structure did not match. Source PubChem CID 93357 InChIKey KAATUXNTWXVJKI-NSHGMRRFSA-N versus ChEMBL CHEMBL373204 KAATUXNTWXVJKI-UHFFFAOYSA-N. The saved PubChem InChI specifies stereocenters; the ChEMBL structure does not. This is one verified example, not the diagnosis for every missing ingredient. PubChem https://pubchem.ncbi.nlm.nih.gov/compound/93357 ; ChEMBL https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL373204
+
+===== SLIDE 15 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.20)
+       lvl0: YOUR DECISION
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Choose the matching rule for this task
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 17
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?쏧t is too tight, standardized SMILES code match is sufficient.??
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,3.00) size=(4.70x0.65)
+       lvl0: PubChem structure
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(7.65,3.00) size=(4.70x0.65)
+       lvl0: ChEMBL structure
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.80,4.12) size=(11.80x0.95)
+       lvl0: Standardize both ??remove stereochemistry ??compare SMILES
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(0.80,5.30) size=(11.70x0.65)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(1.00,5.42) size=(11.30x0.40)
+       lvl0: Same standardized connectivity ??accept the match
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Save the original IDs, standardized SMILES, and match method.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. User accepted standardized SMILES matching. Implemented RDKit 2026.03.1 Cleanup, removal of stereochemistry, canonical non-isomeric SMILES equality for unresolved entries; exact matches retained. Charges and disconnected components are retained. Alpha-cypermethrin is accepted by structural comparison, not by name alone. This is suitable for broad evidence inventory; isomer-specific potency comparisons still require source material review.
+
+===== SLIDE 16 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 11 / THE REVISED RESULT
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 1: ID? becomes 137 records
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 18
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.70,1.83) size=(11.00x0.30)
+       lvl0: BEFORE
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(4.73,2.20) size=(1.54x0.54)
+       lvl0: All
+       lvl0: records
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(6.31,2.20) size=(1.54x0.54)
+       lvl0: AChE
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(7.90,2.20) size=(1.54x0.54)
+       lvl0: Na+
+       lvl0: current
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(9.48,2.20) size=(1.54x0.54)
+       lvl0: CYP3A4
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(11.07,2.20) size=(1.54x0.54)
+       lvl0: Neurite
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(0.65,2.83) size=(3.96x0.48)
+       lvl0: Alpha-cypermethrin
+  [13] Rectangle 12 | AUTO_SHAPE (1) | pos=(4.73,2.80) size=(1.56x0.47)
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(4.73,2.83) size=(1.56x0.48)
+       lvl0: ID?
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(6.31,2.80) size=(1.56x0.47)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(6.31,2.83) size=(1.56x0.48)
+       lvl0: ID?
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(7.90,2.80) size=(1.56x0.47)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(7.90,2.83) size=(1.56x0.48)
+       lvl0: ID?
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(9.48,2.80) size=(1.56x0.47)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(9.48,2.83) size=(1.56x0.48)
+       lvl0: ID?
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(11.07,2.80) size=(1.56x0.47)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(11.07,2.83) size=(1.56x0.48)
+       lvl0: ID?
+  [23] TextBox 22 | TEXT_BOX (17) | pos=(0.70,3.77) size=(11.00x0.30)
+       lvl0: AFTER STANDARDIZED SMILES
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(4.73,4.14) size=(1.54x0.54)
+       lvl0: All
+       lvl0: records
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(6.31,4.14) size=(1.54x0.54)
+       lvl0: AChE
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(7.90,4.14) size=(1.54x0.54)
+       lvl0: Na+
+       lvl0: current
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(9.48,4.14) size=(1.54x0.54)
+       lvl0: CYP3A4
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(11.07,4.14) size=(1.54x0.54)
+       lvl0: Neurite
+  [29] TextBox 28 | TEXT_BOX (17) | pos=(0.65,4.77) size=(3.96x0.47)
+       lvl0: Alpha-cypermethrin
+  [30] Rectangle 29 | AUTO_SHAPE (1) | pos=(4.73,4.74) size=(1.56x0.47)
+  [31] TextBox 30 | TEXT_BOX (17) | pos=(4.73,4.76) size=(1.56x0.47)
+       lvl0: 137
+  [32] Rectangle 31 | AUTO_SHAPE (1) | pos=(6.31,4.74) size=(1.56x0.47)
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(6.31,4.76) size=(1.56x0.47)
+       lvl0: 0
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(7.90,4.74) size=(1.56x0.47)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(7.90,4.76) size=(1.56x0.47)
+       lvl0: 0
+  [36] Rectangle 35 | AUTO_SHAPE (1) | pos=(9.48,4.74) size=(1.56x0.47)
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(9.48,4.76) size=(1.56x0.47)
+       lvl0: 0
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(11.07,4.74) size=(1.56x0.47)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(11.07,4.76) size=(1.56x0.47)
+       lvl0: 0
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(0.65,5.26) size=(3.96x0.47)
+       lvl0: Zeta-cypermethrin
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(4.73,5.23) size=(1.56x0.47)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(4.73,5.25) size=(1.56x0.47)
+       lvl0: 137
+  [43] Rectangle 42 | AUTO_SHAPE (1) | pos=(6.31,5.23) size=(1.56x0.47)
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(6.31,5.25) size=(1.56x0.47)
+       lvl0: 0
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(7.90,5.23) size=(1.56x0.47)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(7.90,5.25) size=(1.56x0.47)
+       lvl0: 0
+  [47] Rectangle 46 | AUTO_SHAPE (1) | pos=(9.48,5.23) size=(1.56x0.47)
+  [48] TextBox 47 | TEXT_BOX (17) | pos=(9.48,5.25) size=(1.56x0.47)
+       lvl0: 0
+  [49] Rectangle 48 | AUTO_SHAPE (1) | pos=(11.07,5.23) size=(1.56x0.47)
+  [50] TextBox 49 | TEXT_BOX (17) | pos=(11.07,5.25) size=(1.56x0.47)
+       lvl0: 0
+  [51] Rectangle 50 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Check duplicate ChEMBL IDs before summing records across rows.
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Standardized SMILES matching is sufficient.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Actual current values from tables/03_assay_coverage.csv. Alpha and zeta link to the same CHEMBL373204. These are shared records, not 274 unique experiments. All records is not an endpoint-specific count.
+
+===== SLIDE 17 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 11 / THE REVISED RESULT
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 5: identity improves; event gaps remain
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 19
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.70,1.83) size=(11.00x0.30)
+       lvl0: BEFORE
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(4.73,2.20) size=(1.09x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(5.86,2.20) size=(1.09x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(6.99,2.20) size=(1.09x0.54)
+       lvl0: Action
+       lvl0: potential
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(8.12,2.20) size=(1.09x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(9.26,2.20) size=(1.09x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(10.39,2.20) size=(1.09x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(11.52,2.20) size=(1.09x0.54)
+       lvl0: Cognition
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(0.65,2.83) size=(3.96x0.48)
+       lvl0: Alpha-cypermethrin
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(4.73,2.80) size=(1.11x0.47)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(4.73,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(5.86,2.80) size=(1.11x0.47)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(5.86,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(6.99,2.80) size=(1.11x0.47)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(6.99,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(8.12,2.80) size=(1.11x0.47)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(8.12,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(9.26,2.80) size=(1.11x0.47)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(9.26,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [25] Rectangle 24 | AUTO_SHAPE (1) | pos=(10.39,2.80) size=(1.11x0.47)
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(10.39,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(11.52,2.80) size=(1.11x0.47)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(11.52,2.83) size=(1.11x0.48)
+       lvl0: ID?
+  [29] TextBox 28 | TEXT_BOX (17) | pos=(0.70,3.78) size=(11.00x0.30)
+       lvl0: AFTER STANDARDIZED SMILES
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(4.73,4.16) size=(1.09x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [31] TextBox 30 | TEXT_BOX (17) | pos=(5.86,4.16) size=(1.09x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(6.99,4.16) size=(1.09x0.54)
+       lvl0: Action
+       lvl0: potential
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(8.12,4.16) size=(1.09x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [34] TextBox 33 | TEXT_BOX (17) | pos=(9.26,4.16) size=(1.09x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(10.39,4.16) size=(1.09x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(11.52,4.16) size=(1.09x0.54)
+       lvl0: Cognition
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(0.65,4.79) size=(3.96x0.48)
+       lvl0: Alpha-cypermethrin
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(4.73,4.76) size=(1.11x0.47)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(4.73,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [40] Rectangle 39 | AUTO_SHAPE (1) | pos=(5.86,4.76) size=(1.11x0.47)
+  [41] TextBox 40 | TEXT_BOX (17) | pos=(5.86,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [42] Rectangle 41 | AUTO_SHAPE (1) | pos=(6.99,4.76) size=(1.11x0.47)
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(6.99,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [44] Rectangle 43 | AUTO_SHAPE (1) | pos=(8.12,4.76) size=(1.11x0.47)
+  [45] TextBox 44 | TEXT_BOX (17) | pos=(8.12,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [46] Rectangle 45 | AUTO_SHAPE (1) | pos=(9.26,4.76) size=(1.11x0.47)
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(9.26,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(10.39,4.76) size=(1.11x0.47)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(10.39,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(11.52,4.76) size=(1.11x0.47)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(11.52,4.79) size=(1.11x0.48)
+       lvl0: 0
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(0.70,5.72) size=(11.80x0.50)
+       lvl0: 0 = no eligible record in this downloaded evidence set.
+  [53] Rectangle 52 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Did we improve identity resolution, endpoint coverage, or both?
+  [56] TextBox 55 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Standardized SMILES matching is sufficient.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Alpha-cypermethrin changes from unresolved to seven 0 cells under the existing bounded AOP endpoint audit. No new unique activity records were added. This is not proof of no biological effects.
+
+===== SLIDE 18 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 12 / YOUR NEXT PROMPT
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: One corrected row is not a complete audit
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 20
+  [6] Rectangle 5 | AUTO_SHAPE (1) | pos=(0.55,1.72) size=(12.20x0.72)
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.76,1.80) size=(1.75x0.23)
+       lvl0: YOUR FEEDBACK
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(2.45,1.84) size=(10.02x0.53)
+       lvl0: ?Not only alpha-cypermethrin ... check other missing ChEMBL IDs.?
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,2.94) size=(3.60x1.00)
+       lvl0: 21
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(4.40,3.10) size=(8.00x0.60)
+       lvl0: remaining unresolved entries
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.80,4.58) size=(11.70x1.00)
+       lvl0: Re-check active ingredients and additives.
+       lvl0: Use the relaxed structure rule across the list.
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Apply the same rule to every unresolved entry, then report the changes.
+  NOTES: Expanded audit performed after first 30-slide deck was prepared and rendered. The first deck and data were frozen in before-expanded-audit/. All 21 remaining unresolved entries were reviewed. UniChem connectivity candidates and PubChem candidate structures were compared using RDKit Cleanup, RemoveStereochemistry, and canonical non-isomeric SMILES. Three additional links passed: imiprothrin CHEMBL1437391, prallethrin CHEMBL1876311, methofluthrin CHEMBL3561952. Initial ChEMBL activity downloads returned HTTP 500. Pathless activity?format=json then returned 10 imiprothrin and 4 prallethrin activity records, with counts reconciled and assay descriptions reviewed. None maps to the selected AOP events. Methofluthrin downloads still failed and are marked WAIT. No extra values are invented. See expanded_identity_audit/ and expanded_activity_audit/ for URL, status, timestamps and structure strings.
+
+===== SLIDE 19 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 13 / EXPANDED IDENTITY RESULTS
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Three more structures link to ChEMBL
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 21
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Check all missing IDs with the relaxed matching rule.
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.80,2.30) size=(3.90x0.60)
+       lvl0: Imiprothrin
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(4.85,2.30) size=(3.70x0.60)
+       lvl0: CHEMBL1437391
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(9.00,2.30) size=(3.50x0.60)
+       lvl0: Active + additive
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(0.80,3.45) size=(3.90x0.60)
+       lvl0: Prallethrin
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(4.85,3.45) size=(3.70x0.60)
+       lvl0: CHEMBL1876311
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(9.00,3.45) size=(3.50x0.60)
+       lvl0: Active + additive
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(0.80,4.60) size=(3.90x0.60)
+       lvl0: Methofluthrin
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(4.85,4.60) size=(3.70x0.60)
+       lvl0: CHEMBL3561952
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(9.00,4.60) size=(3.50x0.60)
+       lvl0: Active
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(0.80,5.70) size=(11.80x0.50)
+       lvl0: Imiprothrin: 10 records. Prallethrin: 4 records. Methofluthrin: download pending.
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Do not convert a found chemical ID into an assumed assay count.
+  NOTES: Expanded audit performed after first 30-slide deck was prepared and rendered. The first deck and data were frozen in before-expanded-audit/. All 21 remaining unresolved entries were reviewed. UniChem connectivity candidates and PubChem candidate structures were compared using RDKit Cleanup, RemoveStereochemistry, and canonical non-isomeric SMILES. Three additional links passed: imiprothrin CHEMBL1437391, prallethrin CHEMBL1876311, methofluthrin CHEMBL3561952. Initial ChEMBL activity downloads returned HTTP 500. Pathless activity?format=json then returned 10 imiprothrin and 4 prallethrin activity records, with counts reconciled and assay descriptions reviewed. None maps to the selected AOP events. Methofluthrin downloads still failed and are marked WAIT. No extra values are invented. See expanded_identity_audit/ and expanded_activity_audit/ for URL, status, timestamps and structure strings.
+
+===== SLIDE 20 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 14 / DISTINGUISH IDENTITY FROM DATA AVAILABILITY
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: A failed request is another reason to ask again
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 22
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Re-generate the plots after the broader check.
+  [7] Rectangle 6 | AUTO_SHAPE (1) | pos=(0.80,2.80) size=(3.45x1.35)
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(0.90,3.06) size=(3.25x0.70)
+       lvl0: 16 to 19
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,4.44) size=(3.45x1.10)
+       lvl0: Entries linked to ChEMBL
+  [10] Rectangle 9 | AUTO_SHAPE (1) | pos=(4.95,2.80) size=(3.45x1.35)
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(5.05,3.06) size=(3.25x0.70)
+       lvl0: 14
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(4.95,4.44) size=(3.45x1.10)
+       lvl0: Additional records downloaded
+  [13] Rectangle 12 | AUTO_SHAPE (1) | pos=(9.10,2.80) size=(3.45x1.35)
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(9.20,3.06) size=(3.25x0.70)
+       lvl0: 1,251
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(9.10,4.44) size=(3.45x1.10)
+       lvl0: Unique downloaded records
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(0.80,5.72) size=(11.80x0.55)
+       lvl0: An alternate API route recovered 14 records. Methofluthrin still shows WAIT.
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Show request status and pagination before calling a cell zero.
+  NOTES: Expanded audit performed after first 30-slide deck was prepared and rendered. The first deck and data were frozen in before-expanded-audit/. All 21 remaining unresolved entries were reviewed. UniChem connectivity candidates and PubChem candidate structures were compared using RDKit Cleanup, RemoveStereochemistry, and canonical non-isomeric SMILES. Three additional links passed: imiprothrin CHEMBL1437391, prallethrin CHEMBL1876311, methofluthrin CHEMBL3561952. Initial ChEMBL activity downloads returned HTTP 500. Pathless activity?format=json then returned 10 imiprothrin and 4 prallethrin activity records, with counts reconciled and assay descriptions reviewed. None maps to the selected AOP events. Methofluthrin downloads still failed and are marked WAIT. No extra values are invented. See expanded_identity_audit/ and expanded_activity_audit/ for URL, status, timestamps and structure strings.
+
+===== SLIDE 21 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 15 / REGENERATED AFTER THE EXPANDED AUDIT
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Updated Figure 1: all compounds checked
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 23
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Re-generate the plots and add the results to the deck.
+  [7] Picture 6 | PICTURE (13) | pos=(0.72,1.94) size=(3.11x4.10)
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(4.30,2.13) size=(8.00x0.35)
+       lvl0: ENLARGED EXCERPT
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(7.16,2.72) size=(1.07x0.54)
+       lvl0: All
+       lvl0: records
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(8.26,2.72) size=(1.07x0.54)
+       lvl0: AChE
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(9.37,2.72) size=(1.07x0.54)
+       lvl0: Na+
+       lvl0: current
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(10.48,2.72) size=(1.07x0.54)
+       lvl0: CYP3A4
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(11.59,2.72) size=(1.07x0.54)
+       lvl0: Neurite
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(4.30,3.35) size=(2.74x0.48)
+       lvl0: Imiprothrin
+  [15] Rectangle 14 | AUTO_SHAPE (1) | pos=(7.16,3.32) size=(1.08x0.47)
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(7.16,3.35) size=(1.08x0.47)
+       lvl0: 10
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(8.26,3.32) size=(1.08x0.47)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(8.26,3.35) size=(1.08x0.47)
+       lvl0: 0
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(9.37,3.32) size=(1.08x0.47)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(9.37,3.35) size=(1.08x0.47)
+       lvl0: 0
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(10.48,3.32) size=(1.08x0.47)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(10.48,3.35) size=(1.08x0.47)
+       lvl0: 0
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(11.59,3.32) size=(1.08x0.47)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(11.59,3.35) size=(1.08x0.47)
+       lvl0: 0
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(4.30,3.85) size=(2.74x0.48)
+       lvl0: Prallethrin
+  [26] Rectangle 25 | AUTO_SHAPE (1) | pos=(7.16,3.81) size=(1.08x0.47)
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(7.16,3.84) size=(1.08x0.47)
+       lvl0: 4
+  [28] Rectangle 27 | AUTO_SHAPE (1) | pos=(8.26,3.81) size=(1.08x0.47)
+  [29] TextBox 28 | TEXT_BOX (17) | pos=(8.26,3.84) size=(1.08x0.47)
+       lvl0: 0
+  [30] Rectangle 29 | AUTO_SHAPE (1) | pos=(9.37,3.81) size=(1.08x0.47)
+  [31] TextBox 30 | TEXT_BOX (17) | pos=(9.37,3.84) size=(1.08x0.47)
+       lvl0: 0
+  [32] Rectangle 31 | AUTO_SHAPE (1) | pos=(10.48,3.81) size=(1.08x0.47)
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(10.48,3.84) size=(1.08x0.47)
+       lvl0: 0
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(11.59,3.81) size=(1.08x0.47)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(11.59,3.84) size=(1.08x0.47)
+       lvl0: 0
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(4.30,4.34) size=(2.74x0.48)
+       lvl0: Methofluthrin
+  [37] Rectangle 36 | AUTO_SHAPE (1) | pos=(7.16,4.31) size=(1.08x0.47)
+  [38] TextBox 37 | TEXT_BOX (17) | pos=(7.16,4.33) size=(1.08x0.47)
+       lvl0: WAIT
+  [39] Rectangle 38 | AUTO_SHAPE (1) | pos=(8.26,4.31) size=(1.08x0.47)
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(8.26,4.33) size=(1.08x0.47)
+       lvl0: WAIT
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(9.37,4.31) size=(1.08x0.47)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(9.37,4.33) size=(1.08x0.47)
+       lvl0: WAIT
+  [43] Rectangle 42 | AUTO_SHAPE (1) | pos=(10.48,4.31) size=(1.08x0.47)
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(10.48,4.33) size=(1.08x0.47)
+       lvl0: WAIT
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(11.59,4.31) size=(1.08x0.47)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(11.59,4.33) size=(1.08x0.47)
+       lvl0: WAIT
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(4.30,4.83) size=(2.74x0.48)
+       lvl0: Alpha-cypermethrin
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(7.16,4.80) size=(1.08x0.47)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(7.16,4.83) size=(1.08x0.47)
+       lvl0: 137
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(8.26,4.80) size=(1.08x0.47)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(8.26,4.83) size=(1.08x0.47)
+       lvl0: 0
+  [52] Rectangle 51 | AUTO_SHAPE (1) | pos=(9.37,4.80) size=(1.08x0.47)
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(9.37,4.83) size=(1.08x0.47)
+       lvl0: 0
+  [54] Rectangle 53 | AUTO_SHAPE (1) | pos=(10.48,4.80) size=(1.08x0.47)
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(10.48,4.83) size=(1.08x0.47)
+       lvl0: 0
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(11.59,4.80) size=(1.08x0.47)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(11.59,4.83) size=(1.08x0.47)
+       lvl0: 0
+  [58] TextBox 57 | TEXT_BOX (17) | pos=(4.30,5.51) size=(8.40x0.50)
+       lvl0: New records do not automatically fill AOP gaps.
+  [59] Rectangle 58 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [60] TextBox 59 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [61] TextBox 60 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Keep the 18 unresolved entries visible; name alone does not prove structure identity.
+  NOTES: Expanded audit performed after first 30-slide deck was prepared and rendered. The first deck and data were frozen in before-expanded-audit/. All 21 remaining unresolved entries were reviewed. UniChem connectivity candidates and PubChem candidate structures were compared using RDKit Cleanup, RemoveStereochemistry, and canonical non-isomeric SMILES. Three additional links passed: imiprothrin CHEMBL1437391, prallethrin CHEMBL1876311, methofluthrin CHEMBL3561952. Initial ChEMBL activity downloads returned HTTP 500. Pathless activity?format=json then returned 10 imiprothrin and 4 prallethrin activity records, with counts reconciled and assay descriptions reviewed. None maps to the selected AOP events. Methofluthrin downloads still failed and are marked WAIT. No extra values are invented. See expanded_identity_audit/ and expanded_activity_audit/ for URL, status, timestamps and structure strings.
+
+===== SLIDE 22 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 15 / REGENERATED AFTER THE EXPANDED AUDIT
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Updated Figure 5: all compounds checked
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 24
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.65,1.50) size=(12.00x0.25)
+       lvl0: YOUR PROMPT (shortened): Re-generate the plots and add the results to the deck.
+  [7] Picture 6 | PICTURE (13) | pos=(0.72,1.94) size=(3.11x4.10)
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(4.30,2.13) size=(8.00x0.35)
+       lvl0: ENLARGED EXCERPT
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(7.16,2.72) size=(0.75x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(7.95,2.72) size=(0.75x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(8.74,2.72) size=(0.75x0.54)
+       lvl0: Action
+       lvl0: potential
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(9.53,2.72) size=(0.75x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(10.32,2.72) size=(0.75x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(11.12,2.72) size=(0.75x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(11.91,2.72) size=(0.75x0.54)
+       lvl0: Cognition
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(4.30,3.35) size=(2.74x0.48)
+       lvl0: Imiprothrin
+  [17] Rectangle 16 | AUTO_SHAPE (1) | pos=(7.16,3.32) size=(0.77x0.47)
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(7.16,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [19] Rectangle 18 | AUTO_SHAPE (1) | pos=(7.95,3.32) size=(0.77x0.47)
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(7.95,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [21] Rectangle 20 | AUTO_SHAPE (1) | pos=(8.74,3.32) size=(0.77x0.47)
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(8.74,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(9.53,3.32) size=(0.77x0.47)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(9.53,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [25] Rectangle 24 | AUTO_SHAPE (1) | pos=(10.32,3.32) size=(0.77x0.47)
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(10.32,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(11.12,3.32) size=(0.77x0.47)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(11.12,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(11.91,3.32) size=(0.77x0.47)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(11.91,3.35) size=(0.77x0.47)
+       lvl0: 0
+  [31] TextBox 30 | TEXT_BOX (17) | pos=(4.30,3.85) size=(2.74x0.48)
+       lvl0: Prallethrin
+  [32] Rectangle 31 | AUTO_SHAPE (1) | pos=(7.16,3.81) size=(0.77x0.47)
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(7.16,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(7.95,3.81) size=(0.77x0.47)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(7.95,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [36] Rectangle 35 | AUTO_SHAPE (1) | pos=(8.74,3.81) size=(0.77x0.47)
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(8.74,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(9.53,3.81) size=(0.77x0.47)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(9.53,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [40] Rectangle 39 | AUTO_SHAPE (1) | pos=(10.32,3.81) size=(0.77x0.47)
+  [41] TextBox 40 | TEXT_BOX (17) | pos=(10.32,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [42] Rectangle 41 | AUTO_SHAPE (1) | pos=(11.12,3.81) size=(0.77x0.47)
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(11.12,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [44] Rectangle 43 | AUTO_SHAPE (1) | pos=(11.91,3.81) size=(0.77x0.47)
+  [45] TextBox 44 | TEXT_BOX (17) | pos=(11.91,3.84) size=(0.77x0.47)
+       lvl0: 0
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(4.30,4.34) size=(2.74x0.48)
+       lvl0: Methofluthrin
+  [47] Rectangle 46 | AUTO_SHAPE (1) | pos=(7.16,4.31) size=(0.77x0.47)
+  [48] TextBox 47 | TEXT_BOX (17) | pos=(7.16,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [49] Rectangle 48 | AUTO_SHAPE (1) | pos=(7.95,4.31) size=(0.77x0.47)
+  [50] TextBox 49 | TEXT_BOX (17) | pos=(7.95,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [51] Rectangle 50 | AUTO_SHAPE (1) | pos=(8.74,4.31) size=(0.77x0.47)
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(8.74,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [53] Rectangle 52 | AUTO_SHAPE (1) | pos=(9.53,4.31) size=(0.77x0.47)
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(9.53,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [55] Rectangle 54 | AUTO_SHAPE (1) | pos=(10.32,4.31) size=(0.77x0.47)
+  [56] TextBox 55 | TEXT_BOX (17) | pos=(10.32,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [57] Rectangle 56 | AUTO_SHAPE (1) | pos=(11.12,4.31) size=(0.77x0.47)
+  [58] TextBox 57 | TEXT_BOX (17) | pos=(11.12,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [59] Rectangle 58 | AUTO_SHAPE (1) | pos=(11.91,4.31) size=(0.77x0.47)
+  [60] TextBox 59 | TEXT_BOX (17) | pos=(11.91,4.33) size=(0.77x0.47)
+       lvl0: WAIT
+  [61] TextBox 60 | TEXT_BOX (17) | pos=(4.30,4.83) size=(2.74x0.48)
+       lvl0: Alpha-cypermethrin
+  [62] Rectangle 61 | AUTO_SHAPE (1) | pos=(7.16,4.80) size=(0.77x0.47)
+  [63] TextBox 62 | TEXT_BOX (17) | pos=(7.16,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [64] Rectangle 63 | AUTO_SHAPE (1) | pos=(7.95,4.80) size=(0.77x0.47)
+  [65] TextBox 64 | TEXT_BOX (17) | pos=(7.95,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [66] Rectangle 65 | AUTO_SHAPE (1) | pos=(8.74,4.80) size=(0.77x0.47)
+  [67] TextBox 66 | TEXT_BOX (17) | pos=(8.74,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [68] Rectangle 67 | AUTO_SHAPE (1) | pos=(9.53,4.80) size=(0.77x0.47)
+  [69] TextBox 68 | TEXT_BOX (17) | pos=(9.53,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [70] Rectangle 69 | AUTO_SHAPE (1) | pos=(10.32,4.80) size=(0.77x0.47)
+  [71] TextBox 70 | TEXT_BOX (17) | pos=(10.32,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [72] Rectangle 71 | AUTO_SHAPE (1) | pos=(11.12,4.80) size=(0.77x0.47)
+  [73] TextBox 72 | TEXT_BOX (17) | pos=(11.12,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [74] Rectangle 73 | AUTO_SHAPE (1) | pos=(11.91,4.80) size=(0.77x0.47)
+  [75] TextBox 74 | TEXT_BOX (17) | pos=(11.91,4.83) size=(0.77x0.47)
+       lvl0: 0
+  [76] TextBox 75 | TEXT_BOX (17) | pos=(4.30,5.51) size=(8.40x0.50)
+       lvl0: New records do not automatically fill AOP gaps.
+  [77] Rectangle 76 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [78] TextBox 77 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Keep the 18 unresolved entries visible; name alone does not prove structure identity.
+  NOTES: Expanded audit performed after first 30-slide deck was prepared and rendered. The first deck and data were frozen in before-expanded-audit/. All 21 remaining unresolved entries were reviewed. UniChem connectivity candidates and PubChem candidate structures were compared using RDKit Cleanup, RemoveStereochemistry, and canonical non-isomeric SMILES. Three additional links passed: imiprothrin CHEMBL1437391, prallethrin CHEMBL1876311, methofluthrin CHEMBL3561952. Initial ChEMBL activity downloads returned HTTP 500. Pathless activity?format=json then returned 10 imiprothrin and 4 prallethrin activity records, with counts reconciled and assay descriptions reviewed. None maps to the selected AOP events. Methofluthrin downloads still failed and are marked WAIT. No extra values are invented. See expanded_identity_audit/ and expanded_activity_audit/ for URL, status, timestamps and structure strings.
+
+===== SLIDE 23 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 16 / THE REVIEW LOOP
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Every follow-up changed what the plot meant
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 25
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.80,1.90) size=(0.55x0.55)
+       lvl0: 1
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(1.70,1.90) size=(2.30x0.55)
+       lvl0: Question
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(4.25,1.90) size=(8.00x0.60)
+       lvl0: Does the plot help choose a pair?
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,2.72) size=(0.55x0.55)
+       lvl0: 2
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(1.70,2.72) size=(2.30x0.55)
+       lvl0: Coverage
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(4.25,2.72) size=(8.00x0.60)
+       lvl0: Are all workbook entries visible?
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(0.80,3.54) size=(0.55x0.55)
+       lvl0: 3
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(1.70,3.54) size=(2.30x0.55)
+       lvl0: Roles
+  [14] TextBox 13 | TEXT_BOX (17) | pos=(4.25,3.54) size=(8.00x0.60)
+       lvl0: Are actives and additives separated?
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(0.80,4.36) size=(0.55x0.55)
+       lvl0: 4
+  [16] TextBox 15 | TEXT_BOX (17) | pos=(1.70,4.36) size=(2.30x0.55)
+       lvl0: Identity
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(4.25,4.36) size=(8.00x0.60)
+       lvl0: Is the match rule appropriate?
+  [18] TextBox 17 | TEXT_BOX (17) | pos=(0.80,5.18) size=(0.55x0.55)
+       lvl0: 5
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(1.70,5.18) size=(2.30x0.55)
+       lvl0: Evidence
+  [20] TextBox 19 | TEXT_BOX (17) | pos=(4.25,5.18) size=(8.00x0.60)
+       lvl0: Can each cell be traced to a record?
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots.
+
+===== SLIDE 24 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: 17 / STUDENT PRACTICE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Your task: ask again, then show the change
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 26
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.80,1.96) size=(11.60x0.55)
+       lvl0: Keep your first plot.
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.80,2.89) size=(11.60x0.70)
+       lvl0: Choose one suspicious row, label, or blank cell.
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(0.80,3.87) size=(11.60x0.70)
+       lvl0: Ask the agent to show the source and matching rule.
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,4.84) size=(11.60x0.70)
+       lvl0: Revise the plot. Explain what changed and why.
+  [10] Rectangle 9 | AUTO_SHAPE (1) | pos=(0.55,6.37) size=(12.20x0.53)
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.74,6.48) size=(0.90x0.27)
+       lvl0: ASK AI
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(1.70,6.47) size=(10.80x0.35)
+       lvl0: Submit: before + follow-up question + after + source records.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Suggested practice 30??0 minutes. Students work from the original ingredient workbook and their saved records. Do not require a significance test for an evidence-status heatmap. Validate identity, denominators, duplicates, status meaning, and provenance. Submit the original and revised plot, agent follow-up, source table and one statement of what still cannot be concluded.
+
+===== SLIDE 25 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 1: Active ingredients
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 27
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.56x0.54)
+       lvl0: All
+       lvl0: records
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(6.32,1.70) size=(1.56x0.54)
+       lvl0: AChE
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.92,1.70) size=(1.56x0.54)
+       lvl0: Na+
+       lvl0: current
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(9.52,1.70) size=(1.56x0.54)
+       lvl0: CYP3A4
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(11.12,1.70) size=(1.56x0.54)
+       lvl0: Neurite
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.28)
+       lvl0: 1. Bifenthrin
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.57x0.27)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.57x0.28)
+       lvl0: 101
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(6.32,2.30) size=(1.57x0.27)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(6.32,2.32) size=(1.57x0.28)
+       lvl0: 0
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(7.92,2.30) size=(1.57x0.27)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(7.92,2.32) size=(1.57x0.28)
+       lvl0: 0
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(9.52,2.30) size=(1.57x0.27)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(9.52,2.32) size=(1.57x0.28)
+       lvl0: 0
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(11.12,2.30) size=(1.57x0.27)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(11.12,2.32) size=(1.57x0.28)
+       lvl0: 0
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(0.60,2.63) size=(4.00x0.28)
+       lvl0: 2. Cyphenothrin
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(4.72,2.60) size=(1.57x0.27)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(4.72,2.62) size=(1.57x0.28)
+       lvl0: 0
+  [25] Rectangle 24 | AUTO_SHAPE (1) | pos=(6.32,2.60) size=(1.57x0.27)
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(6.32,2.62) size=(1.57x0.28)
+       lvl0: 0
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(7.92,2.60) size=(1.57x0.27)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(7.92,2.62) size=(1.57x0.28)
+       lvl0: 0
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(9.52,2.60) size=(1.57x0.27)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(9.52,2.62) size=(1.57x0.28)
+       lvl0: 0
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(11.12,2.60) size=(1.57x0.27)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(11.12,2.62) size=(1.57x0.28)
+       lvl0: 0
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(0.60,2.93) size=(4.00x0.28)
+       lvl0: 3. Imiprothrin
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(4.72,2.90) size=(1.57x0.27)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(4.72,2.92) size=(1.57x0.28)
+       lvl0: 10
+  [36] Rectangle 35 | AUTO_SHAPE (1) | pos=(6.32,2.90) size=(1.57x0.27)
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(6.32,2.92) size=(1.57x0.28)
+       lvl0: 0
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(7.92,2.90) size=(1.57x0.27)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(7.92,2.92) size=(1.57x0.28)
+       lvl0: 0
+  [40] Rectangle 39 | AUTO_SHAPE (1) | pos=(9.52,2.90) size=(1.57x0.27)
+  [41] TextBox 40 | TEXT_BOX (17) | pos=(9.52,2.92) size=(1.57x0.28)
+       lvl0: 0
+  [42] Rectangle 41 | AUTO_SHAPE (1) | pos=(11.12,2.90) size=(1.57x0.27)
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(11.12,2.92) size=(1.57x0.28)
+       lvl0: 0
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(0.60,3.23) size=(4.00x0.28)
+       lvl0: 4. d-Phenothrin
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(4.72,3.20) size=(1.57x0.27)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(4.72,3.22) size=(1.57x0.28)
+       lvl0: 14
+  [47] Rectangle 46 | AUTO_SHAPE (1) | pos=(6.32,3.20) size=(1.57x0.27)
+  [48] TextBox 47 | TEXT_BOX (17) | pos=(6.32,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [49] Rectangle 48 | AUTO_SHAPE (1) | pos=(7.92,3.20) size=(1.57x0.27)
+  [50] TextBox 49 | TEXT_BOX (17) | pos=(7.92,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [51] Rectangle 50 | AUTO_SHAPE (1) | pos=(9.52,3.20) size=(1.57x0.27)
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(9.52,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [53] Rectangle 52 | AUTO_SHAPE (1) | pos=(11.12,3.20) size=(1.57x0.27)
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(11.12,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(0.60,3.53) size=(4.00x0.28)
+       lvl0: 5. Prallethrin
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(4.72,3.50) size=(1.57x0.27)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(4.72,3.52) size=(1.57x0.28)
+       lvl0: 4
+  [58] Rectangle 57 | AUTO_SHAPE (1) | pos=(6.32,3.50) size=(1.57x0.27)
+  [59] TextBox 58 | TEXT_BOX (17) | pos=(6.32,3.52) size=(1.57x0.28)
+       lvl0: 0
+  [60] Rectangle 59 | AUTO_SHAPE (1) | pos=(7.92,3.50) size=(1.57x0.27)
+  [61] TextBox 60 | TEXT_BOX (17) | pos=(7.92,3.52) size=(1.57x0.28)
+       lvl0: 0
+  [62] Rectangle 61 | AUTO_SHAPE (1) | pos=(9.52,3.50) size=(1.57x0.27)
+  [63] TextBox 62 | TEXT_BOX (17) | pos=(9.52,3.52) size=(1.57x0.28)
+       lvl0: 0
+  [64] Rectangle 63 | AUTO_SHAPE (1) | pos=(11.12,3.50) size=(1.57x0.27)
+  [65] TextBox 64 | TEXT_BOX (17) | pos=(11.12,3.52) size=(1.57x0.28)
+       lvl0: 0
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(0.60,3.83) size=(4.00x0.28)
+       lvl0: 6. Deltamethrin
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(4.72,3.80) size=(1.57x0.27)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(4.72,3.82) size=(1.57x0.28)
+       lvl0: 160
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(6.32,3.80) size=(1.57x0.27)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(6.32,3.82) size=(1.57x0.28)
+       lvl0: 0
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(7.92,3.80) size=(1.57x0.27)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(7.92,3.82) size=(1.57x0.28)
+       lvl0: 0
+  [73] Rectangle 72 | AUTO_SHAPE (1) | pos=(9.52,3.80) size=(1.57x0.27)
+  [74] TextBox 73 | TEXT_BOX (17) | pos=(9.52,3.82) size=(1.57x0.28)
+       lvl0: 0
+  [75] Rectangle 74 | AUTO_SHAPE (1) | pos=(11.12,3.80) size=(1.57x0.27)
+  [76] TextBox 75 | TEXT_BOX (17) | pos=(11.12,3.82) size=(1.57x0.28)
+       lvl0: 2*
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(0.60,4.13) size=(4.00x0.28)
+       lvl0: 7. Etofenprox
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(4.72,4.10) size=(1.57x0.27)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(4.72,4.12) size=(1.57x0.28)
+       lvl0: 51
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(6.32,4.10) size=(1.57x0.27)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(6.32,4.12) size=(1.57x0.28)
+       lvl0: 0
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(7.92,4.10) size=(1.57x0.27)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(7.92,4.12) size=(1.57x0.28)
+       lvl0: 1*
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(9.52,4.10) size=(1.57x0.27)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(9.52,4.12) size=(1.57x0.28)
+       lvl0: 0
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.12,4.10) size=(1.57x0.27)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.12,4.12) size=(1.57x0.28)
+       lvl0: 0
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,4.43) size=(4.00x0.28)
+       lvl0: 8. Zeta-cypermethrin
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,4.40) size=(1.57x0.27)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,4.42) size=(1.57x0.28)
+       lvl0: 137
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(6.32,4.40) size=(1.57x0.27)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(6.32,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.92,4.40) size=(1.57x0.27)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.92,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(9.52,4.40) size=(1.57x0.27)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(9.52,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(11.12,4.40) size=(1.57x0.27)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(11.12,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [99] TextBox 98 | TEXT_BOX (17) | pos=(0.60,4.73) size=(4.00x0.28)
+       lvl0: 9. Lambda-cyhalothrin
+  [100] Rectangle 99 | AUTO_SHAPE (1) | pos=(4.72,4.70) size=(1.57x0.27)
+  [101] TextBox 100 | TEXT_BOX (17) | pos=(4.72,4.72) size=(1.57x0.28)
+       lvl0: 53
+  [102] Rectangle 101 | AUTO_SHAPE (1) | pos=(6.32,4.70) size=(1.57x0.27)
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(6.32,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(7.92,4.70) size=(1.57x0.27)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(7.92,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(9.52,4.70) size=(1.57x0.27)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(9.52,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(11.12,4.70) size=(1.57x0.27)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(11.12,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [110] TextBox 109 | TEXT_BOX (17) | pos=(0.60,5.03) size=(4.00x0.28)
+       lvl0: 10. Methofluthrin
+  [111] Rectangle 110 | AUTO_SHAPE (1) | pos=(4.72,5.00) size=(1.57x0.27)
+  [112] TextBox 111 | TEXT_BOX (17) | pos=(4.72,5.02) size=(1.57x0.28)
+       lvl0: WAIT
+  [113] Rectangle 112 | AUTO_SHAPE (1) | pos=(6.32,5.00) size=(1.57x0.27)
+  [114] TextBox 113 | TEXT_BOX (17) | pos=(6.32,5.02) size=(1.57x0.28)
+       lvl0: WAIT
+  [115] Rectangle 114 | AUTO_SHAPE (1) | pos=(7.92,5.00) size=(1.57x0.27)
+  [116] TextBox 115 | TEXT_BOX (17) | pos=(7.92,5.02) size=(1.57x0.28)
+       lvl0: WAIT
+  [117] Rectangle 116 | AUTO_SHAPE (1) | pos=(9.52,5.00) size=(1.57x0.27)
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(9.52,5.02) size=(1.57x0.28)
+       lvl0: WAIT
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(11.12,5.00) size=(1.57x0.27)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(11.12,5.02) size=(1.57x0.28)
+       lvl0: WAIT
+  [121] TextBox 120 | TEXT_BOX (17) | pos=(0.60,5.33) size=(4.00x0.28)
+       lvl0: 11. Permethrin
+  [122] Rectangle 121 | AUTO_SHAPE (1) | pos=(4.72,5.30) size=(1.57x0.27)
+  [123] TextBox 122 | TEXT_BOX (17) | pos=(4.72,5.32) size=(1.57x0.28)
+       lvl0: 180
+  [124] Rectangle 123 | AUTO_SHAPE (1) | pos=(6.32,5.30) size=(1.57x0.27)
+  [125] TextBox 124 | TEXT_BOX (17) | pos=(6.32,5.32) size=(1.57x0.28)
+       lvl0: 0
+  [126] Rectangle 125 | AUTO_SHAPE (1) | pos=(7.92,5.30) size=(1.57x0.27)
+  [127] TextBox 126 | TEXT_BOX (17) | pos=(7.92,5.32) size=(1.57x0.28)
+       lvl0: 0
+  [128] Rectangle 127 | AUTO_SHAPE (1) | pos=(9.52,5.30) size=(1.57x0.27)
+  [129] TextBox 128 | TEXT_BOX (17) | pos=(9.52,5.32) size=(1.57x0.28)
+       lvl0: 0
+  [130] Rectangle 129 | AUTO_SHAPE (1) | pos=(11.12,5.30) size=(1.57x0.27)
+  [131] TextBox 130 | TEXT_BOX (17) | pos=(11.12,5.32) size=(1.57x0.28)
+       lvl0: 0
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(0.60,5.63) size=(4.00x0.28)
+       lvl0: 12. Pyrethrins
+  [133] Rectangle 132 | AUTO_SHAPE (1) | pos=(4.72,5.60) size=(1.57x0.27)
+  [134] TextBox 133 | TEXT_BOX (17) | pos=(4.72,5.62) size=(1.57x0.28)
+       lvl0: ID?
+  [135] Rectangle 134 | AUTO_SHAPE (1) | pos=(6.32,5.60) size=(1.57x0.27)
+  [136] TextBox 135 | TEXT_BOX (17) | pos=(6.32,5.62) size=(1.57x0.28)
+       lvl0: ID?
+  [137] Rectangle 136 | AUTO_SHAPE (1) | pos=(7.92,5.60) size=(1.57x0.27)
+  [138] TextBox 137 | TEXT_BOX (17) | pos=(7.92,5.62) size=(1.57x0.28)
+       lvl0: ID?
+  [139] Rectangle 138 | AUTO_SHAPE (1) | pos=(9.52,5.60) size=(1.57x0.27)
+  [140] TextBox 139 | TEXT_BOX (17) | pos=(9.52,5.62) size=(1.57x0.28)
+       lvl0: ID?
+  [141] Rectangle 140 | AUTO_SHAPE (1) | pos=(11.12,5.60) size=(1.57x0.27)
+  [142] TextBox 141 | TEXT_BOX (17) | pos=(11.12,5.62) size=(1.57x0.28)
+       lvl0: ID?
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(0.60,5.93) size=(4.00x0.28)
+       lvl0: 13. Transfluthrin
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(4.72,5.90) size=(1.57x0.27)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(4.72,5.92) size=(1.57x0.28)
+       lvl0: 0
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(6.32,5.90) size=(1.57x0.27)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(6.32,5.92) size=(1.57x0.28)
+       lvl0: 0
+  [148] Rectangle 147 | AUTO_SHAPE (1) | pos=(7.92,5.90) size=(1.57x0.27)
+  [149] TextBox 148 | TEXT_BOX (17) | pos=(7.92,5.92) size=(1.57x0.28)
+       lvl0: 0
+  [150] Rectangle 149 | AUTO_SHAPE (1) | pos=(9.52,5.90) size=(1.57x0.27)
+  [151] TextBox 150 | TEXT_BOX (17) | pos=(9.52,5.92) size=(1.57x0.28)
+       lvl0: 0
+  [152] Rectangle 151 | AUTO_SHAPE (1) | pos=(11.12,5.90) size=(1.57x0.27)
+  [153] TextBox 152 | TEXT_BOX (17) | pos=(11.12,5.92) size=(1.57x0.28)
+       lvl0: 0
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(0.60,6.23) size=(4.00x0.28)
+       lvl0: 14. Alpha-cypermethrin
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(4.72,6.20) size=(1.57x0.27)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(4.72,6.22) size=(1.57x0.28)
+       lvl0: 137
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(6.32,6.20) size=(1.57x0.27)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(6.32,6.22) size=(1.57x0.28)
+       lvl0: 0
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(7.92,6.20) size=(1.57x0.27)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(7.92,6.22) size=(1.57x0.28)
+       lvl0: 0
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(9.52,6.20) size=(1.57x0.27)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(9.52,6.22) size=(1.57x0.28)
+       lvl0: 0
+  [163] Rectangle 162 | AUTO_SHAPE (1) | pos=(11.12,6.20) size=(1.57x0.27)
+  [164] TextBox 163 | TEXT_BOX (17) | pos=(11.12,6.22) size=(1.57x0.28)
+       lvl0: 0
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 26 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 1: Additives ??part 1
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 28
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.56x0.54)
+       lvl0: All
+       lvl0: records
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(6.32,1.70) size=(1.56x0.54)
+       lvl0: AChE
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.92,1.70) size=(1.56x0.54)
+       lvl0: Na+
+       lvl0: current
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(9.52,1.70) size=(1.56x0.54)
+       lvl0: CYP3A4
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(11.12,1.70) size=(1.56x0.54)
+       lvl0: Neurite
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.26)
+       lvl0: 15. Ethoxylated castor oil
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.57x0.25)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.57x0.26)
+       lvl0: ID?
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(6.32,2.30) size=(1.57x0.25)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(6.32,2.32) size=(1.57x0.26)
+       lvl0: ID?
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(7.92,2.30) size=(1.57x0.25)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(7.92,2.32) size=(1.57x0.26)
+       lvl0: ID?
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(9.52,2.30) size=(1.57x0.25)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(9.52,2.32) size=(1.57x0.26)
+       lvl0: ID?
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(11.12,2.30) size=(1.57x0.25)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(11.12,2.32) size=(1.57x0.26)
+       lvl0: ID?
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(0.60,2.61) size=(4.00x0.26)
+       lvl0: 16. Polyethylene glycol(1,1,3,3-tet??
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(4.72,2.58) size=(1.57x0.25)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(4.72,2.60) size=(1.57x0.26)
+       lvl0: ID?
+  [25] Rectangle 24 | AUTO_SHAPE (1) | pos=(6.32,2.58) size=(1.57x0.25)
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(6.32,2.60) size=(1.57x0.26)
+       lvl0: ID?
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(7.92,2.58) size=(1.57x0.25)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(7.92,2.60) size=(1.57x0.26)
+       lvl0: ID?
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(9.52,2.58) size=(1.57x0.25)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(9.52,2.60) size=(1.57x0.26)
+       lvl0: ID?
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(11.12,2.58) size=(1.57x0.25)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(11.12,2.60) size=(1.57x0.26)
+       lvl0: ID?
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(0.60,2.89) size=(4.00x0.26)
+       lvl0: 17. 慣-Dodecyl-?-hydroxy-poly(oxy-1,??
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(4.72,2.86) size=(1.57x0.25)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(4.72,2.88) size=(1.57x0.26)
+       lvl0: ID?
+  [36] Rectangle 35 | AUTO_SHAPE (1) | pos=(6.32,2.86) size=(1.57x0.25)
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(6.32,2.88) size=(1.57x0.26)
+       lvl0: ID?
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(7.92,2.86) size=(1.57x0.25)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(7.92,2.88) size=(1.57x0.26)
+       lvl0: ID?
+  [40] Rectangle 39 | AUTO_SHAPE (1) | pos=(9.52,2.86) size=(1.57x0.25)
+  [41] TextBox 40 | TEXT_BOX (17) | pos=(9.52,2.88) size=(1.57x0.26)
+       lvl0: ID?
+  [42] Rectangle 41 | AUTO_SHAPE (1) | pos=(11.12,2.86) size=(1.57x0.25)
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(11.12,2.88) size=(1.57x0.26)
+       lvl0: ID?
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(0.60,3.17) size=(4.00x0.26)
+       lvl0: 18. Cyphenothrin
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(4.72,3.14) size=(1.57x0.25)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(4.72,3.16) size=(1.57x0.26)
+       lvl0: 0
+  [47] Rectangle 46 | AUTO_SHAPE (1) | pos=(6.32,3.14) size=(1.57x0.25)
+  [48] TextBox 47 | TEXT_BOX (17) | pos=(6.32,3.16) size=(1.57x0.26)
+       lvl0: 0
+  [49] Rectangle 48 | AUTO_SHAPE (1) | pos=(7.92,3.14) size=(1.57x0.25)
+  [50] TextBox 49 | TEXT_BOX (17) | pos=(7.92,3.16) size=(1.57x0.26)
+       lvl0: 0
+  [51] Rectangle 50 | AUTO_SHAPE (1) | pos=(9.52,3.14) size=(1.57x0.25)
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(9.52,3.16) size=(1.57x0.26)
+       lvl0: 0
+  [53] Rectangle 52 | AUTO_SHAPE (1) | pos=(11.12,3.14) size=(1.57x0.25)
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(11.12,3.16) size=(1.57x0.26)
+       lvl0: 0
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(0.60,3.45) size=(4.00x0.26)
+       lvl0: 19. Imiprothrin
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(4.72,3.42) size=(1.57x0.25)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(4.72,3.44) size=(1.57x0.26)
+       lvl0: 10
+  [58] Rectangle 57 | AUTO_SHAPE (1) | pos=(6.32,3.42) size=(1.57x0.25)
+  [59] TextBox 58 | TEXT_BOX (17) | pos=(6.32,3.44) size=(1.57x0.26)
+       lvl0: 0
+  [60] Rectangle 59 | AUTO_SHAPE (1) | pos=(7.92,3.42) size=(1.57x0.25)
+  [61] TextBox 60 | TEXT_BOX (17) | pos=(7.92,3.44) size=(1.57x0.26)
+       lvl0: 0
+  [62] Rectangle 61 | AUTO_SHAPE (1) | pos=(9.52,3.42) size=(1.57x0.25)
+  [63] TextBox 62 | TEXT_BOX (17) | pos=(9.52,3.44) size=(1.57x0.26)
+       lvl0: 0
+  [64] Rectangle 63 | AUTO_SHAPE (1) | pos=(11.12,3.42) size=(1.57x0.25)
+  [65] TextBox 64 | TEXT_BOX (17) | pos=(11.12,3.44) size=(1.57x0.26)
+       lvl0: 0
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(0.60,3.73) size=(4.00x0.26)
+       lvl0: 20. d-Phenothrin
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(4.72,3.70) size=(1.57x0.25)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(4.72,3.72) size=(1.57x0.26)
+       lvl0: 14
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(6.32,3.70) size=(1.57x0.25)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(6.32,3.72) size=(1.57x0.26)
+       lvl0: 0
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(7.92,3.70) size=(1.57x0.25)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(7.92,3.72) size=(1.57x0.26)
+       lvl0: 0
+  [73] Rectangle 72 | AUTO_SHAPE (1) | pos=(9.52,3.70) size=(1.57x0.25)
+  [74] TextBox 73 | TEXT_BOX (17) | pos=(9.52,3.72) size=(1.57x0.26)
+       lvl0: 0
+  [75] Rectangle 74 | AUTO_SHAPE (1) | pos=(11.12,3.70) size=(1.57x0.25)
+  [76] TextBox 75 | TEXT_BOX (17) | pos=(11.12,3.72) size=(1.57x0.26)
+       lvl0: 0
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(0.60,4.01) size=(4.00x0.26)
+       lvl0: 21. Prallethrin
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(4.72,3.98) size=(1.57x0.25)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(4.72,4.00) size=(1.57x0.26)
+       lvl0: 4
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(6.32,3.98) size=(1.57x0.25)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(6.32,4.00) size=(1.57x0.26)
+       lvl0: 0
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(7.92,3.98) size=(1.57x0.25)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(7.92,4.00) size=(1.57x0.26)
+       lvl0: 0
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(9.52,3.98) size=(1.57x0.25)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(9.52,4.00) size=(1.57x0.26)
+       lvl0: 0
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.12,3.98) size=(1.57x0.25)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.12,4.00) size=(1.57x0.26)
+       lvl0: 0
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,4.29) size=(4.00x0.26)
+       lvl0: 22. Polyethylene glycolmono (tristy??
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,4.26) size=(1.57x0.25)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,4.29) size=(1.57x0.26)
+       lvl0: ID?
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(6.32,4.26) size=(1.57x0.25)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(6.32,4.29) size=(1.57x0.26)
+       lvl0: ID?
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.92,4.26) size=(1.57x0.25)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.92,4.29) size=(1.57x0.26)
+       lvl0: ID?
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(9.52,4.26) size=(1.57x0.25)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(9.52,4.29) size=(1.57x0.26)
+       lvl0: ID?
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(11.12,4.26) size=(1.57x0.25)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(11.12,4.29) size=(1.57x0.26)
+       lvl0: ID?
+  [99] TextBox 98 | TEXT_BOX (17) | pos=(0.60,4.57) size=(4.00x0.26)
+       lvl0: 23. Bis(2-ethylhexyl) maleate
+  [100] Rectangle 99 | AUTO_SHAPE (1) | pos=(4.72,4.54) size=(1.57x0.25)
+  [101] TextBox 100 | TEXT_BOX (17) | pos=(4.72,4.56) size=(1.57x0.26)
+       lvl0: 6
+  [102] Rectangle 101 | AUTO_SHAPE (1) | pos=(6.32,4.54) size=(1.57x0.25)
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(6.32,4.56) size=(1.57x0.26)
+       lvl0: 0
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(7.92,4.54) size=(1.57x0.25)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(7.92,4.56) size=(1.57x0.26)
+       lvl0: 0
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(9.52,4.54) size=(1.57x0.25)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(9.52,4.56) size=(1.57x0.26)
+       lvl0: 0
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(11.12,4.54) size=(1.57x0.25)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(11.12,4.56) size=(1.57x0.26)
+       lvl0: 0
+  [110] TextBox 109 | TEXT_BOX (17) | pos=(0.60,4.85) size=(4.00x0.26)
+       lvl0: 24. Calcium dodecylbenzenesulfonate
+  [111] Rectangle 110 | AUTO_SHAPE (1) | pos=(4.72,4.82) size=(1.57x0.25)
+  [112] TextBox 111 | TEXT_BOX (17) | pos=(4.72,4.84) size=(1.57x0.26)
+       lvl0: ID?
+  [113] Rectangle 112 | AUTO_SHAPE (1) | pos=(6.32,4.82) size=(1.57x0.25)
+  [114] TextBox 113 | TEXT_BOX (17) | pos=(6.32,4.84) size=(1.57x0.26)
+       lvl0: ID?
+  [115] Rectangle 114 | AUTO_SHAPE (1) | pos=(7.92,4.82) size=(1.57x0.25)
+  [116] TextBox 115 | TEXT_BOX (17) | pos=(7.92,4.84) size=(1.57x0.26)
+       lvl0: ID?
+  [117] Rectangle 116 | AUTO_SHAPE (1) | pos=(9.52,4.82) size=(1.57x0.25)
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(9.52,4.84) size=(1.57x0.26)
+       lvl0: ID?
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(11.12,4.82) size=(1.57x0.25)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(11.12,4.84) size=(1.57x0.26)
+       lvl0: ID?
+  [121] TextBox 120 | TEXT_BOX (17) | pos=(0.60,5.13) size=(4.00x0.26)
+       lvl0: 25. Polyoxyethylene(1,1,3,3-tetrame??
+  [122] Rectangle 121 | AUTO_SHAPE (1) | pos=(4.72,5.10) size=(1.57x0.25)
+  [123] TextBox 122 | TEXT_BOX (17) | pos=(4.72,5.12) size=(1.57x0.26)
+       lvl0: ID?
+  [124] Rectangle 123 | AUTO_SHAPE (1) | pos=(6.32,5.10) size=(1.57x0.25)
+  [125] TextBox 124 | TEXT_BOX (17) | pos=(6.32,5.12) size=(1.57x0.26)
+       lvl0: ID?
+  [126] Rectangle 125 | AUTO_SHAPE (1) | pos=(7.92,5.10) size=(1.57x0.25)
+  [127] TextBox 126 | TEXT_BOX (17) | pos=(7.92,5.12) size=(1.57x0.26)
+       lvl0: ID?
+  [128] Rectangle 127 | AUTO_SHAPE (1) | pos=(9.52,5.10) size=(1.57x0.25)
+  [129] TextBox 128 | TEXT_BOX (17) | pos=(9.52,5.12) size=(1.57x0.26)
+       lvl0: ID?
+  [130] Rectangle 129 | AUTO_SHAPE (1) | pos=(11.12,5.10) size=(1.57x0.25)
+  [131] TextBox 130 | TEXT_BOX (17) | pos=(11.12,5.12) size=(1.57x0.26)
+       lvl0: ID?
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(0.60,5.41) size=(4.00x0.26)
+       lvl0: 26. Sodium dodecyl sulfate
+  [133] Rectangle 132 | AUTO_SHAPE (1) | pos=(4.72,5.38) size=(1.57x0.25)
+  [134] TextBox 133 | TEXT_BOX (17) | pos=(4.72,5.40) size=(1.57x0.26)
+       lvl0: 132
+  [135] Rectangle 134 | AUTO_SHAPE (1) | pos=(6.32,5.38) size=(1.57x0.25)
+  [136] TextBox 135 | TEXT_BOX (17) | pos=(6.32,5.40) size=(1.57x0.26)
+       lvl0: 0
+  [137] Rectangle 136 | AUTO_SHAPE (1) | pos=(7.92,5.38) size=(1.57x0.25)
+  [138] TextBox 137 | TEXT_BOX (17) | pos=(7.92,5.40) size=(1.57x0.26)
+       lvl0: 0
+  [139] Rectangle 138 | AUTO_SHAPE (1) | pos=(9.52,5.38) size=(1.57x0.25)
+  [140] TextBox 139 | TEXT_BOX (17) | pos=(9.52,5.40) size=(1.57x0.26)
+       lvl0: 0
+  [141] Rectangle 140 | AUTO_SHAPE (1) | pos=(11.12,5.38) size=(1.57x0.25)
+  [142] TextBox 141 | TEXT_BOX (17) | pos=(11.12,5.40) size=(1.57x0.26)
+       lvl0: 0
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(0.60,5.69) size=(4.00x0.26)
+       lvl0: 27. Piperonyl butoxide
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(4.72,5.66) size=(1.57x0.25)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(4.72,5.68) size=(1.57x0.26)
+       lvl0: 54
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(6.32,5.66) size=(1.57x0.25)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(6.32,5.68) size=(1.57x0.26)
+       lvl0: 0
+  [148] Rectangle 147 | AUTO_SHAPE (1) | pos=(7.92,5.66) size=(1.57x0.25)
+  [149] TextBox 148 | TEXT_BOX (17) | pos=(7.92,5.68) size=(1.57x0.26)
+       lvl0: 0
+  [150] Rectangle 149 | AUTO_SHAPE (1) | pos=(9.52,5.66) size=(1.57x0.25)
+  [151] TextBox 150 | TEXT_BOX (17) | pos=(9.52,5.68) size=(1.57x0.26)
+       lvl0: 4
+  [152] Rectangle 151 | AUTO_SHAPE (1) | pos=(11.12,5.66) size=(1.57x0.25)
+  [153] TextBox 152 | TEXT_BOX (17) | pos=(11.12,5.68) size=(1.57x0.26)
+       lvl0: 0
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(0.60,5.97) size=(4.00x0.26)
+       lvl0: 28. Polyoxyethylene octylphenylether
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(4.72,5.94) size=(1.57x0.25)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(4.72,5.96) size=(1.57x0.26)
+       lvl0: ID?
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(6.32,5.94) size=(1.57x0.25)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(6.32,5.96) size=(1.57x0.26)
+       lvl0: ID?
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(7.92,5.94) size=(1.57x0.25)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(7.92,5.96) size=(1.57x0.26)
+       lvl0: ID?
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(9.52,5.94) size=(1.57x0.25)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(9.52,5.96) size=(1.57x0.26)
+       lvl0: ID?
+  [163] Rectangle 162 | AUTO_SHAPE (1) | pos=(11.12,5.94) size=(1.57x0.25)
+  [164] TextBox 163 | TEXT_BOX (17) | pos=(11.12,5.96) size=(1.57x0.26)
+       lvl0: ID?
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(0.60,6.25) size=(4.00x0.26)
+       lvl0: 29. Zeta-cypermethrin
+  [166] Rectangle 165 | AUTO_SHAPE (1) | pos=(4.72,6.22) size=(1.57x0.25)
+  [167] TextBox 166 | TEXT_BOX (17) | pos=(4.72,6.24) size=(1.57x0.26)
+       lvl0: 137
+  [168] Rectangle 167 | AUTO_SHAPE (1) | pos=(6.32,6.22) size=(1.57x0.25)
+  [169] TextBox 168 | TEXT_BOX (17) | pos=(6.32,6.24) size=(1.57x0.26)
+       lvl0: 0
+  [170] Rectangle 169 | AUTO_SHAPE (1) | pos=(7.92,6.22) size=(1.57x0.25)
+  [171] TextBox 170 | TEXT_BOX (17) | pos=(7.92,6.24) size=(1.57x0.26)
+       lvl0: 0
+  [172] Rectangle 171 | AUTO_SHAPE (1) | pos=(9.52,6.22) size=(1.57x0.25)
+  [173] TextBox 172 | TEXT_BOX (17) | pos=(9.52,6.24) size=(1.57x0.26)
+       lvl0: 0
+  [174] Rectangle 173 | AUTO_SHAPE (1) | pos=(11.12,6.22) size=(1.57x0.25)
+  [175] TextBox 174 | TEXT_BOX (17) | pos=(11.12,6.24) size=(1.57x0.26)
+       lvl0: 0
+  [176] TextBox 175 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 27 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 1: Additives ??part 2
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 29
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.56x0.54)
+       lvl0: All
+       lvl0: records
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(6.32,1.70) size=(1.56x0.54)
+       lvl0: AChE
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.92,1.70) size=(1.56x0.54)
+       lvl0: Na+
+       lvl0: current
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(9.52,1.70) size=(1.56x0.54)
+       lvl0: CYP3A4
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(11.12,1.70) size=(1.56x0.54)
+       lvl0: Neurite
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.28)
+       lvl0: 30. PBO (invalid CAS)
+  [12] Rectangle 11 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.57x0.27)
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.57x0.28)
+       lvl0: ID?
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(6.32,2.30) size=(1.57x0.27)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(6.32,2.32) size=(1.57x0.28)
+       lvl0: ID?
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(7.92,2.30) size=(1.57x0.27)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(7.92,2.32) size=(1.57x0.28)
+       lvl0: ID?
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(9.52,2.30) size=(1.57x0.27)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(9.52,2.32) size=(1.57x0.28)
+       lvl0: ID?
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(11.12,2.30) size=(1.57x0.27)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(11.12,2.32) size=(1.57x0.28)
+       lvl0: ID?
+  [22] TextBox 21 | TEXT_BOX (17) | pos=(0.60,2.63) size=(4.00x0.28)
+       lvl0: 31. Benzenesulfonic acid, mono-C7-1??
+  [23] Rectangle 22 | AUTO_SHAPE (1) | pos=(4.72,2.60) size=(1.57x0.27)
+  [24] TextBox 23 | TEXT_BOX (17) | pos=(4.72,2.62) size=(1.57x0.28)
+       lvl0: ID?
+  [25] Rectangle 24 | AUTO_SHAPE (1) | pos=(6.32,2.60) size=(1.57x0.27)
+  [26] TextBox 25 | TEXT_BOX (17) | pos=(6.32,2.62) size=(1.57x0.28)
+       lvl0: ID?
+  [27] Rectangle 26 | AUTO_SHAPE (1) | pos=(7.92,2.60) size=(1.57x0.27)
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(7.92,2.62) size=(1.57x0.28)
+       lvl0: ID?
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(9.52,2.60) size=(1.57x0.27)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(9.52,2.62) size=(1.57x0.28)
+       lvl0: ID?
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(11.12,2.60) size=(1.57x0.27)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(11.12,2.62) size=(1.57x0.28)
+       lvl0: ID?
+  [33] TextBox 32 | TEXT_BOX (17) | pos=(0.60,2.93) size=(4.00x0.28)
+       lvl0: 32. Ethoxylated propoxylated alcoho??
+  [34] Rectangle 33 | AUTO_SHAPE (1) | pos=(4.72,2.90) size=(1.57x0.27)
+  [35] TextBox 34 | TEXT_BOX (17) | pos=(4.72,2.92) size=(1.57x0.28)
+       lvl0: ID?
+  [36] Rectangle 35 | AUTO_SHAPE (1) | pos=(6.32,2.90) size=(1.57x0.27)
+  [37] TextBox 36 | TEXT_BOX (17) | pos=(6.32,2.92) size=(1.57x0.28)
+       lvl0: ID?
+  [38] Rectangle 37 | AUTO_SHAPE (1) | pos=(7.92,2.90) size=(1.57x0.27)
+  [39] TextBox 38 | TEXT_BOX (17) | pos=(7.92,2.92) size=(1.57x0.28)
+       lvl0: ID?
+  [40] Rectangle 39 | AUTO_SHAPE (1) | pos=(9.52,2.90) size=(1.57x0.27)
+  [41] TextBox 40 | TEXT_BOX (17) | pos=(9.52,2.92) size=(1.57x0.28)
+       lvl0: ID?
+  [42] Rectangle 41 | AUTO_SHAPE (1) | pos=(11.12,2.90) size=(1.57x0.27)
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(11.12,2.92) size=(1.57x0.28)
+       lvl0: ID?
+  [44] TextBox 43 | TEXT_BOX (17) | pos=(0.60,3.23) size=(4.00x0.28)
+       lvl0: 33. Permethrin
+  [45] Rectangle 44 | AUTO_SHAPE (1) | pos=(4.72,3.20) size=(1.57x0.27)
+  [46] TextBox 45 | TEXT_BOX (17) | pos=(4.72,3.22) size=(1.57x0.28)
+       lvl0: 180
+  [47] Rectangle 46 | AUTO_SHAPE (1) | pos=(6.32,3.20) size=(1.57x0.27)
+  [48] TextBox 47 | TEXT_BOX (17) | pos=(6.32,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [49] Rectangle 48 | AUTO_SHAPE (1) | pos=(7.92,3.20) size=(1.57x0.27)
+  [50] TextBox 49 | TEXT_BOX (17) | pos=(7.92,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [51] Rectangle 50 | AUTO_SHAPE (1) | pos=(9.52,3.20) size=(1.57x0.27)
+  [52] TextBox 51 | TEXT_BOX (17) | pos=(9.52,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [53] Rectangle 52 | AUTO_SHAPE (1) | pos=(11.12,3.20) size=(1.57x0.27)
+  [54] TextBox 53 | TEXT_BOX (17) | pos=(11.12,3.22) size=(1.57x0.28)
+       lvl0: 0
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(0.60,3.53) size=(4.00x0.28)
+       lvl0: 34. Ethylene oxide/Propylene oxide ??
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(4.72,3.50) size=(1.57x0.27)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(4.72,3.52) size=(1.57x0.28)
+       lvl0: ID?
+  [58] Rectangle 57 | AUTO_SHAPE (1) | pos=(6.32,3.50) size=(1.57x0.27)
+  [59] TextBox 58 | TEXT_BOX (17) | pos=(6.32,3.52) size=(1.57x0.28)
+       lvl0: ID?
+  [60] Rectangle 59 | AUTO_SHAPE (1) | pos=(7.92,3.50) size=(1.57x0.27)
+  [61] TextBox 60 | TEXT_BOX (17) | pos=(7.92,3.52) size=(1.57x0.28)
+       lvl0: ID?
+  [62] Rectangle 61 | AUTO_SHAPE (1) | pos=(9.52,3.50) size=(1.57x0.27)
+  [63] TextBox 62 | TEXT_BOX (17) | pos=(9.52,3.52) size=(1.57x0.28)
+       lvl0: ID?
+  [64] Rectangle 63 | AUTO_SHAPE (1) | pos=(11.12,3.50) size=(1.57x0.27)
+  [65] TextBox 64 | TEXT_BOX (17) | pos=(11.12,3.52) size=(1.57x0.28)
+       lvl0: ID?
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(0.60,3.83) size=(4.00x0.28)
+       lvl0: 35. Polyoxyethylene sorbitan monool??
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(4.72,3.80) size=(1.57x0.27)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(4.72,3.82) size=(1.57x0.28)
+       lvl0: ID?
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(6.32,3.80) size=(1.57x0.27)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(6.32,3.82) size=(1.57x0.28)
+       lvl0: ID?
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(7.92,3.80) size=(1.57x0.27)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(7.92,3.82) size=(1.57x0.28)
+       lvl0: ID?
+  [73] Rectangle 72 | AUTO_SHAPE (1) | pos=(9.52,3.80) size=(1.57x0.27)
+  [74] TextBox 73 | TEXT_BOX (17) | pos=(9.52,3.82) size=(1.57x0.28)
+       lvl0: ID?
+  [75] Rectangle 74 | AUTO_SHAPE (1) | pos=(11.12,3.80) size=(1.57x0.27)
+  [76] TextBox 75 | TEXT_BOX (17) | pos=(11.12,3.82) size=(1.57x0.28)
+       lvl0: ID?
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(0.60,4.13) size=(4.00x0.28)
+       lvl0: 36. Polyoxyethylene Sorbitan Trioleate
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(4.72,4.10) size=(1.57x0.27)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(4.72,4.12) size=(1.57x0.28)
+       lvl0: ID?
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(6.32,4.10) size=(1.57x0.27)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(6.32,4.12) size=(1.57x0.28)
+       lvl0: ID?
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(7.92,4.10) size=(1.57x0.27)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(7.92,4.12) size=(1.57x0.28)
+       lvl0: ID?
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(9.52,4.10) size=(1.57x0.27)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(9.52,4.12) size=(1.57x0.28)
+       lvl0: ID?
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.12,4.10) size=(1.57x0.27)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.12,4.12) size=(1.57x0.28)
+       lvl0: ID?
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,4.43) size=(4.00x0.28)
+       lvl0: 37. PEG monostearate
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,4.40) size=(1.57x0.27)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,4.42) size=(1.57x0.28)
+       lvl0: 1
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(6.32,4.40) size=(1.57x0.27)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(6.32,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.92,4.40) size=(1.57x0.27)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.92,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(9.52,4.40) size=(1.57x0.27)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(9.52,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(11.12,4.40) size=(1.57x0.27)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(11.12,4.42) size=(1.57x0.28)
+       lvl0: 0
+  [99] TextBox 98 | TEXT_BOX (17) | pos=(0.60,4.73) size=(4.00x0.28)
+       lvl0: 38. Sorbitan monooleate
+  [100] Rectangle 99 | AUTO_SHAPE (1) | pos=(4.72,4.70) size=(1.57x0.27)
+  [101] TextBox 100 | TEXT_BOX (17) | pos=(4.72,4.72) size=(1.57x0.28)
+       lvl0: 3
+  [102] Rectangle 101 | AUTO_SHAPE (1) | pos=(6.32,4.70) size=(1.57x0.27)
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(6.32,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(7.92,4.70) size=(1.57x0.27)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(7.92,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(9.52,4.70) size=(1.57x0.27)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(9.52,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(11.12,4.70) size=(1.57x0.27)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(11.12,4.72) size=(1.57x0.28)
+       lvl0: 0
+  [110] TextBox 109 | TEXT_BOX (17) | pos=(0.60,5.03) size=(4.00x0.28)
+       lvl0: 39. 慣-Hydro-?-hydroxyp oly(oxy-1,2-??
+  [111] Rectangle 110 | AUTO_SHAPE (1) | pos=(4.72,5.00) size=(1.57x0.27)
+  [112] TextBox 111 | TEXT_BOX (17) | pos=(4.72,5.02) size=(1.57x0.28)
+       lvl0: ID?
+  [113] Rectangle 112 | AUTO_SHAPE (1) | pos=(6.32,5.00) size=(1.57x0.27)
+  [114] TextBox 113 | TEXT_BOX (17) | pos=(6.32,5.02) size=(1.57x0.28)
+       lvl0: ID?
+  [115] Rectangle 114 | AUTO_SHAPE (1) | pos=(7.92,5.00) size=(1.57x0.27)
+  [116] TextBox 115 | TEXT_BOX (17) | pos=(7.92,5.02) size=(1.57x0.28)
+       lvl0: ID?
+  [117] Rectangle 116 | AUTO_SHAPE (1) | pos=(9.52,5.00) size=(1.57x0.27)
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(9.52,5.02) size=(1.57x0.28)
+       lvl0: ID?
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(11.12,5.00) size=(1.57x0.27)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(11.12,5.02) size=(1.57x0.28)
+       lvl0: ID?
+  [121] TextBox 120 | TEXT_BOX (17) | pos=(0.60,5.33) size=(4.00x0.28)
+       lvl0: 40. Peppermint oil
+  [122] Rectangle 121 | AUTO_SHAPE (1) | pos=(4.72,5.30) size=(1.57x0.27)
+  [123] TextBox 122 | TEXT_BOX (17) | pos=(4.72,5.32) size=(1.57x0.28)
+       lvl0: ID?
+  [124] Rectangle 123 | AUTO_SHAPE (1) | pos=(6.32,5.30) size=(1.57x0.27)
+  [125] TextBox 124 | TEXT_BOX (17) | pos=(6.32,5.32) size=(1.57x0.28)
+       lvl0: ID?
+  [126] Rectangle 125 | AUTO_SHAPE (1) | pos=(7.92,5.30) size=(1.57x0.27)
+  [127] TextBox 126 | TEXT_BOX (17) | pos=(7.92,5.32) size=(1.57x0.28)
+       lvl0: ID?
+  [128] Rectangle 127 | AUTO_SHAPE (1) | pos=(9.52,5.30) size=(1.57x0.27)
+  [129] TextBox 128 | TEXT_BOX (17) | pos=(9.52,5.32) size=(1.57x0.28)
+       lvl0: ID?
+  [130] Rectangle 129 | AUTO_SHAPE (1) | pos=(11.12,5.30) size=(1.57x0.27)
+  [131] TextBox 130 | TEXT_BOX (17) | pos=(11.12,5.32) size=(1.57x0.28)
+       lvl0: ID?
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(0.60,5.63) size=(4.00x0.28)
+       lvl0: 41. Oleic acid
+  [133] Rectangle 132 | AUTO_SHAPE (1) | pos=(4.72,5.60) size=(1.57x0.27)
+  [134] TextBox 133 | TEXT_BOX (17) | pos=(4.72,5.62) size=(1.57x0.28)
+       lvl0: 345
+  [135] Rectangle 134 | AUTO_SHAPE (1) | pos=(6.32,5.60) size=(1.57x0.27)
+  [136] TextBox 135 | TEXT_BOX (17) | pos=(6.32,5.62) size=(1.57x0.28)
+       lvl0: 1
+  [137] Rectangle 136 | AUTO_SHAPE (1) | pos=(7.92,5.60) size=(1.57x0.27)
+  [138] TextBox 137 | TEXT_BOX (17) | pos=(7.92,5.62) size=(1.57x0.28)
+       lvl0: 0
+  [139] Rectangle 138 | AUTO_SHAPE (1) | pos=(9.52,5.60) size=(1.57x0.27)
+  [140] TextBox 139 | TEXT_BOX (17) | pos=(9.52,5.62) size=(1.57x0.28)
+       lvl0: 0
+  [141] Rectangle 140 | AUTO_SHAPE (1) | pos=(11.12,5.60) size=(1.57x0.27)
+  [142] TextBox 141 | TEXT_BOX (17) | pos=(11.12,5.62) size=(1.57x0.28)
+       lvl0: 0
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(0.60,5.93) size=(4.00x0.28)
+       lvl0: 42. (Z)-慣-9-Octadecenyl-?-hydroxypo??
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(4.72,5.90) size=(1.57x0.27)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(4.72,5.92) size=(1.57x0.28)
+       lvl0: ID?
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(6.32,5.90) size=(1.57x0.27)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(6.32,5.92) size=(1.57x0.28)
+       lvl0: ID?
+  [148] Rectangle 147 | AUTO_SHAPE (1) | pos=(7.92,5.90) size=(1.57x0.27)
+  [149] TextBox 148 | TEXT_BOX (17) | pos=(7.92,5.92) size=(1.57x0.28)
+       lvl0: ID?
+  [150] Rectangle 149 | AUTO_SHAPE (1) | pos=(9.52,5.90) size=(1.57x0.27)
+  [151] TextBox 150 | TEXT_BOX (17) | pos=(9.52,5.92) size=(1.57x0.28)
+       lvl0: ID?
+  [152] Rectangle 151 | AUTO_SHAPE (1) | pos=(11.12,5.90) size=(1.57x0.27)
+  [153] TextBox 152 | TEXT_BOX (17) | pos=(11.12,5.92) size=(1.57x0.28)
+       lvl0: ID?
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(0.60,6.23) size=(4.00x0.28)
+       lvl0: 43. Alcohols, C12-14, ethoxylated
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(4.72,6.20) size=(1.57x0.27)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(4.72,6.22) size=(1.57x0.28)
+       lvl0: ID?
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(6.32,6.20) size=(1.57x0.27)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(6.32,6.22) size=(1.57x0.28)
+       lvl0: ID?
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(7.92,6.20) size=(1.57x0.27)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(7.92,6.22) size=(1.57x0.28)
+       lvl0: ID?
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(9.52,6.20) size=(1.57x0.27)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(9.52,6.22) size=(1.57x0.28)
+       lvl0: ID?
+  [163] Rectangle 162 | AUTO_SHAPE (1) | pos=(11.12,6.20) size=(1.57x0.27)
+  [164] TextBox 163 | TEXT_BOX (17) | pos=(11.12,6.22) size=(1.57x0.28)
+       lvl0: ID?
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 28 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 5: Active ingredients
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 30
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.10x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(5.86,1.70) size=(1.10x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.01,1.70) size=(1.10x0.54)
+       lvl0: Action
+       lvl0: potential
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(8.15,1.70) size=(1.10x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(9.29,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(10.43,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(11.58,1.70) size=(1.10x0.54)
+       lvl0: Cognition
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.28)
+       lvl0: 1. Bifenthrin
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.12x0.27)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(5.86,2.30) size=(1.12x0.27)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(5.86,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(7.01,2.30) size=(1.12x0.27)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(7.01,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(8.15,2.30) size=(1.12x0.27)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(8.15,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [22] Rectangle 21 | AUTO_SHAPE (1) | pos=(9.29,2.30) size=(1.12x0.27)
+  [23] TextBox 22 | TEXT_BOX (17) | pos=(9.29,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [24] Rectangle 23 | AUTO_SHAPE (1) | pos=(10.43,2.30) size=(1.12x0.27)
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(10.43,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [26] Rectangle 25 | AUTO_SHAPE (1) | pos=(11.58,2.30) size=(1.12x0.27)
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(11.58,2.32) size=(1.12x0.28)
+       lvl0: 0
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(0.60,2.63) size=(4.00x0.28)
+       lvl0: 2. Cyphenothrin
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(4.72,2.60) size=(1.12x0.27)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(4.72,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(5.86,2.60) size=(1.12x0.27)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(5.86,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [33] Rectangle 32 | AUTO_SHAPE (1) | pos=(7.01,2.60) size=(1.12x0.27)
+  [34] TextBox 33 | TEXT_BOX (17) | pos=(7.01,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [35] Rectangle 34 | AUTO_SHAPE (1) | pos=(8.15,2.60) size=(1.12x0.27)
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(8.15,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [37] Rectangle 36 | AUTO_SHAPE (1) | pos=(9.29,2.60) size=(1.12x0.27)
+  [38] TextBox 37 | TEXT_BOX (17) | pos=(9.29,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [39] Rectangle 38 | AUTO_SHAPE (1) | pos=(10.43,2.60) size=(1.12x0.27)
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(10.43,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(11.58,2.60) size=(1.12x0.27)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(11.58,2.62) size=(1.12x0.28)
+       lvl0: 0
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(0.60,2.93) size=(4.00x0.28)
+       lvl0: 3. Imiprothrin
+  [44] Rectangle 43 | AUTO_SHAPE (1) | pos=(4.72,2.90) size=(1.12x0.27)
+  [45] TextBox 44 | TEXT_BOX (17) | pos=(4.72,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [46] Rectangle 45 | AUTO_SHAPE (1) | pos=(5.86,2.90) size=(1.12x0.27)
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(5.86,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(7.01,2.90) size=(1.12x0.27)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(7.01,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(8.15,2.90) size=(1.12x0.27)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(8.15,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [52] Rectangle 51 | AUTO_SHAPE (1) | pos=(9.29,2.90) size=(1.12x0.27)
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(9.29,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [54] Rectangle 53 | AUTO_SHAPE (1) | pos=(10.43,2.90) size=(1.12x0.27)
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(10.43,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(11.58,2.90) size=(1.12x0.27)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(11.58,2.92) size=(1.12x0.28)
+       lvl0: 0
+  [58] TextBox 57 | TEXT_BOX (17) | pos=(0.60,3.23) size=(4.00x0.28)
+       lvl0: 4. d-Phenothrin
+  [59] Rectangle 58 | AUTO_SHAPE (1) | pos=(4.72,3.20) size=(1.12x0.27)
+  [60] TextBox 59 | TEXT_BOX (17) | pos=(4.72,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [61] Rectangle 60 | AUTO_SHAPE (1) | pos=(5.86,3.20) size=(1.12x0.27)
+  [62] TextBox 61 | TEXT_BOX (17) | pos=(5.86,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [63] Rectangle 62 | AUTO_SHAPE (1) | pos=(7.01,3.20) size=(1.12x0.27)
+  [64] TextBox 63 | TEXT_BOX (17) | pos=(7.01,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [65] Rectangle 64 | AUTO_SHAPE (1) | pos=(8.15,3.20) size=(1.12x0.27)
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(8.15,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(9.29,3.20) size=(1.12x0.27)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(9.29,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(10.43,3.20) size=(1.12x0.27)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(10.43,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(11.58,3.20) size=(1.12x0.27)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(11.58,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [73] TextBox 72 | TEXT_BOX (17) | pos=(0.60,3.53) size=(4.00x0.28)
+       lvl0: 5. Prallethrin
+  [74] Rectangle 73 | AUTO_SHAPE (1) | pos=(4.72,3.50) size=(1.12x0.27)
+  [75] TextBox 74 | TEXT_BOX (17) | pos=(4.72,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [76] Rectangle 75 | AUTO_SHAPE (1) | pos=(5.86,3.50) size=(1.12x0.27)
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(5.86,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(7.01,3.50) size=(1.12x0.27)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(7.01,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(8.15,3.50) size=(1.12x0.27)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(8.15,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(9.29,3.50) size=(1.12x0.27)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(9.29,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(10.43,3.50) size=(1.12x0.27)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(10.43,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.58,3.50) size=(1.12x0.27)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.58,3.52) size=(1.12x0.28)
+       lvl0: 0
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,3.83) size=(4.00x0.28)
+       lvl0: 6. Deltamethrin
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,3.80) size=(1.12x0.27)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(5.86,3.80) size=(1.12x0.27)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(5.86,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.01,3.80) size=(1.12x0.27)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.01,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(8.15,3.80) size=(1.12x0.27)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(8.15,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(9.29,3.80) size=(1.12x0.27)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(9.29,3.82) size=(1.12x0.28)
+       lvl0: P
+  [99] Rectangle 98 | AUTO_SHAPE (1) | pos=(10.43,3.80) size=(1.12x0.27)
+  [100] TextBox 99 | TEXT_BOX (17) | pos=(10.43,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [101] Rectangle 100 | AUTO_SHAPE (1) | pos=(11.58,3.80) size=(1.12x0.27)
+  [102] TextBox 101 | TEXT_BOX (17) | pos=(11.58,3.82) size=(1.12x0.28)
+       lvl0: 0
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(0.60,4.13) size=(4.00x0.28)
+       lvl0: 7. Etofenprox
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(4.72,4.10) size=(1.12x0.27)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(4.72,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(5.86,4.10) size=(1.12x0.27)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(5.86,4.12) size=(1.12x0.28)
+       lvl0: R
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(7.01,4.10) size=(1.12x0.27)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(7.01,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [110] Rectangle 109 | AUTO_SHAPE (1) | pos=(8.15,4.10) size=(1.12x0.27)
+  [111] TextBox 110 | TEXT_BOX (17) | pos=(8.15,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [112] Rectangle 111 | AUTO_SHAPE (1) | pos=(9.29,4.10) size=(1.12x0.27)
+  [113] TextBox 112 | TEXT_BOX (17) | pos=(9.29,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [114] Rectangle 113 | AUTO_SHAPE (1) | pos=(10.43,4.10) size=(1.12x0.27)
+  [115] TextBox 114 | TEXT_BOX (17) | pos=(10.43,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [116] Rectangle 115 | AUTO_SHAPE (1) | pos=(11.58,4.10) size=(1.12x0.27)
+  [117] TextBox 116 | TEXT_BOX (17) | pos=(11.58,4.12) size=(1.12x0.28)
+       lvl0: 0
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(0.60,4.43) size=(4.00x0.28)
+       lvl0: 8. Zeta-cypermethrin
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(4.72,4.40) size=(1.12x0.27)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(4.72,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [121] Rectangle 120 | AUTO_SHAPE (1) | pos=(5.86,4.40) size=(1.12x0.27)
+  [122] TextBox 121 | TEXT_BOX (17) | pos=(5.86,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [123] Rectangle 122 | AUTO_SHAPE (1) | pos=(7.01,4.40) size=(1.12x0.27)
+  [124] TextBox 123 | TEXT_BOX (17) | pos=(7.01,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [125] Rectangle 124 | AUTO_SHAPE (1) | pos=(8.15,4.40) size=(1.12x0.27)
+  [126] TextBox 125 | TEXT_BOX (17) | pos=(8.15,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [127] Rectangle 126 | AUTO_SHAPE (1) | pos=(9.29,4.40) size=(1.12x0.27)
+  [128] TextBox 127 | TEXT_BOX (17) | pos=(9.29,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [129] Rectangle 128 | AUTO_SHAPE (1) | pos=(10.43,4.40) size=(1.12x0.27)
+  [130] TextBox 129 | TEXT_BOX (17) | pos=(10.43,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [131] Rectangle 130 | AUTO_SHAPE (1) | pos=(11.58,4.40) size=(1.12x0.27)
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(11.58,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [133] TextBox 132 | TEXT_BOX (17) | pos=(0.60,4.73) size=(4.00x0.28)
+       lvl0: 9. Lambda-cyhalothrin
+  [134] Rectangle 133 | AUTO_SHAPE (1) | pos=(4.72,4.70) size=(1.12x0.27)
+  [135] TextBox 134 | TEXT_BOX (17) | pos=(4.72,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [136] Rectangle 135 | AUTO_SHAPE (1) | pos=(5.86,4.70) size=(1.12x0.27)
+  [137] TextBox 136 | TEXT_BOX (17) | pos=(5.86,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [138] Rectangle 137 | AUTO_SHAPE (1) | pos=(7.01,4.70) size=(1.12x0.27)
+  [139] TextBox 138 | TEXT_BOX (17) | pos=(7.01,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [140] Rectangle 139 | AUTO_SHAPE (1) | pos=(8.15,4.70) size=(1.12x0.27)
+  [141] TextBox 140 | TEXT_BOX (17) | pos=(8.15,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [142] Rectangle 141 | AUTO_SHAPE (1) | pos=(9.29,4.70) size=(1.12x0.27)
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(9.29,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(10.43,4.70) size=(1.12x0.27)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(10.43,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(11.58,4.70) size=(1.12x0.27)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(11.58,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [148] TextBox 147 | TEXT_BOX (17) | pos=(0.60,5.03) size=(4.00x0.28)
+       lvl0: 10. Methofluthrin
+  [149] Rectangle 148 | AUTO_SHAPE (1) | pos=(4.72,5.00) size=(1.12x0.27)
+  [150] TextBox 149 | TEXT_BOX (17) | pos=(4.72,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [151] Rectangle 150 | AUTO_SHAPE (1) | pos=(5.86,5.00) size=(1.12x0.27)
+  [152] TextBox 151 | TEXT_BOX (17) | pos=(5.86,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [153] Rectangle 152 | AUTO_SHAPE (1) | pos=(7.01,5.00) size=(1.12x0.27)
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(7.01,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(8.15,5.00) size=(1.12x0.27)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(8.15,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(9.29,5.00) size=(1.12x0.27)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(9.29,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(10.43,5.00) size=(1.12x0.27)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(10.43,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(11.58,5.00) size=(1.12x0.27)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(11.58,5.02) size=(1.12x0.28)
+       lvl0: WAIT
+  [163] TextBox 162 | TEXT_BOX (17) | pos=(0.60,5.33) size=(4.00x0.28)
+       lvl0: 11. Permethrin
+  [164] Rectangle 163 | AUTO_SHAPE (1) | pos=(4.72,5.30) size=(1.12x0.27)
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(4.72,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [166] Rectangle 165 | AUTO_SHAPE (1) | pos=(5.86,5.30) size=(1.12x0.27)
+  [167] TextBox 166 | TEXT_BOX (17) | pos=(5.86,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [168] Rectangle 167 | AUTO_SHAPE (1) | pos=(7.01,5.30) size=(1.12x0.27)
+  [169] TextBox 168 | TEXT_BOX (17) | pos=(7.01,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [170] Rectangle 169 | AUTO_SHAPE (1) | pos=(8.15,5.30) size=(1.12x0.27)
+  [171] TextBox 170 | TEXT_BOX (17) | pos=(8.15,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [172] Rectangle 171 | AUTO_SHAPE (1) | pos=(9.29,5.30) size=(1.12x0.27)
+  [173] TextBox 172 | TEXT_BOX (17) | pos=(9.29,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [174] Rectangle 173 | AUTO_SHAPE (1) | pos=(10.43,5.30) size=(1.12x0.27)
+  [175] TextBox 174 | TEXT_BOX (17) | pos=(10.43,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [176] Rectangle 175 | AUTO_SHAPE (1) | pos=(11.58,5.30) size=(1.12x0.27)
+  [177] TextBox 176 | TEXT_BOX (17) | pos=(11.58,5.32) size=(1.12x0.28)
+       lvl0: 0
+  [178] TextBox 177 | TEXT_BOX (17) | pos=(0.60,5.63) size=(4.00x0.28)
+       lvl0: 12. Pyrethrins
+  [179] Rectangle 178 | AUTO_SHAPE (1) | pos=(4.72,5.60) size=(1.12x0.27)
+  [180] TextBox 179 | TEXT_BOX (17) | pos=(4.72,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [181] Rectangle 180 | AUTO_SHAPE (1) | pos=(5.86,5.60) size=(1.12x0.27)
+  [182] TextBox 181 | TEXT_BOX (17) | pos=(5.86,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [183] Rectangle 182 | AUTO_SHAPE (1) | pos=(7.01,5.60) size=(1.12x0.27)
+  [184] TextBox 183 | TEXT_BOX (17) | pos=(7.01,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [185] Rectangle 184 | AUTO_SHAPE (1) | pos=(8.15,5.60) size=(1.12x0.27)
+  [186] TextBox 185 | TEXT_BOX (17) | pos=(8.15,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [187] Rectangle 186 | AUTO_SHAPE (1) | pos=(9.29,5.60) size=(1.12x0.27)
+  [188] TextBox 187 | TEXT_BOX (17) | pos=(9.29,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [189] Rectangle 188 | AUTO_SHAPE (1) | pos=(10.43,5.60) size=(1.12x0.27)
+  [190] TextBox 189 | TEXT_BOX (17) | pos=(10.43,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [191] Rectangle 190 | AUTO_SHAPE (1) | pos=(11.58,5.60) size=(1.12x0.27)
+  [192] TextBox 191 | TEXT_BOX (17) | pos=(11.58,5.62) size=(1.12x0.28)
+       lvl0: ID?
+  [193] TextBox 192 | TEXT_BOX (17) | pos=(0.60,5.93) size=(4.00x0.28)
+       lvl0: 13. Transfluthrin
+  [194] Rectangle 193 | AUTO_SHAPE (1) | pos=(4.72,5.90) size=(1.12x0.27)
+  [195] TextBox 194 | TEXT_BOX (17) | pos=(4.72,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [196] Rectangle 195 | AUTO_SHAPE (1) | pos=(5.86,5.90) size=(1.12x0.27)
+  [197] TextBox 196 | TEXT_BOX (17) | pos=(5.86,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [198] Rectangle 197 | AUTO_SHAPE (1) | pos=(7.01,5.90) size=(1.12x0.27)
+  [199] TextBox 198 | TEXT_BOX (17) | pos=(7.01,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [200] Rectangle 199 | AUTO_SHAPE (1) | pos=(8.15,5.90) size=(1.12x0.27)
+  [201] TextBox 200 | TEXT_BOX (17) | pos=(8.15,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [202] Rectangle 201 | AUTO_SHAPE (1) | pos=(9.29,5.90) size=(1.12x0.27)
+  [203] TextBox 202 | TEXT_BOX (17) | pos=(9.29,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [204] Rectangle 203 | AUTO_SHAPE (1) | pos=(10.43,5.90) size=(1.12x0.27)
+  [205] TextBox 204 | TEXT_BOX (17) | pos=(10.43,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [206] Rectangle 205 | AUTO_SHAPE (1) | pos=(11.58,5.90) size=(1.12x0.27)
+  [207] TextBox 206 | TEXT_BOX (17) | pos=(11.58,5.92) size=(1.12x0.28)
+       lvl0: 0
+  [208] TextBox 207 | TEXT_BOX (17) | pos=(0.60,6.23) size=(4.00x0.28)
+       lvl0: 14. Alpha-cypermethrin
+  [209] Rectangle 208 | AUTO_SHAPE (1) | pos=(4.72,6.20) size=(1.12x0.27)
+  [210] TextBox 209 | TEXT_BOX (17) | pos=(4.72,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [211] Rectangle 210 | AUTO_SHAPE (1) | pos=(5.86,6.20) size=(1.12x0.27)
+  [212] TextBox 211 | TEXT_BOX (17) | pos=(5.86,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [213] Rectangle 212 | AUTO_SHAPE (1) | pos=(7.01,6.20) size=(1.12x0.27)
+  [214] TextBox 213 | TEXT_BOX (17) | pos=(7.01,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [215] Rectangle 214 | AUTO_SHAPE (1) | pos=(8.15,6.20) size=(1.12x0.27)
+  [216] TextBox 215 | TEXT_BOX (17) | pos=(8.15,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [217] Rectangle 216 | AUTO_SHAPE (1) | pos=(9.29,6.20) size=(1.12x0.27)
+  [218] TextBox 217 | TEXT_BOX (17) | pos=(9.29,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [219] Rectangle 218 | AUTO_SHAPE (1) | pos=(10.43,6.20) size=(1.12x0.27)
+  [220] TextBox 219 | TEXT_BOX (17) | pos=(10.43,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [221] Rectangle 220 | AUTO_SHAPE (1) | pos=(11.58,6.20) size=(1.12x0.27)
+  [222] TextBox 221 | TEXT_BOX (17) | pos=(11.58,6.22) size=(1.12x0.28)
+       lvl0: 0
+  [223] TextBox 222 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 29 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 5: Additives ??part 1
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 31
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.10x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(5.86,1.70) size=(1.10x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.01,1.70) size=(1.10x0.54)
+       lvl0: Action
+       lvl0: potential
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(8.15,1.70) size=(1.10x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(9.29,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(10.43,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(11.58,1.70) size=(1.10x0.54)
+       lvl0: Cognition
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.26)
+       lvl0: 15. Ethoxylated castor oil
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.12x0.25)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(5.86,2.30) size=(1.12x0.25)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(5.86,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(7.01,2.30) size=(1.12x0.25)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(7.01,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(8.15,2.30) size=(1.12x0.25)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(8.15,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [22] Rectangle 21 | AUTO_SHAPE (1) | pos=(9.29,2.30) size=(1.12x0.25)
+  [23] TextBox 22 | TEXT_BOX (17) | pos=(9.29,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [24] Rectangle 23 | AUTO_SHAPE (1) | pos=(10.43,2.30) size=(1.12x0.25)
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(10.43,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [26] Rectangle 25 | AUTO_SHAPE (1) | pos=(11.58,2.30) size=(1.12x0.25)
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(11.58,2.32) size=(1.12x0.26)
+       lvl0: ID?
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(0.60,2.61) size=(4.00x0.26)
+       lvl0: 16. Polyethylene glycol(1,1,3,3-tet??
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(4.72,2.58) size=(1.12x0.25)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(4.72,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(5.86,2.58) size=(1.12x0.25)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(5.86,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [33] Rectangle 32 | AUTO_SHAPE (1) | pos=(7.01,2.58) size=(1.12x0.25)
+  [34] TextBox 33 | TEXT_BOX (17) | pos=(7.01,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [35] Rectangle 34 | AUTO_SHAPE (1) | pos=(8.15,2.58) size=(1.12x0.25)
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(8.15,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [37] Rectangle 36 | AUTO_SHAPE (1) | pos=(9.29,2.58) size=(1.12x0.25)
+  [38] TextBox 37 | TEXT_BOX (17) | pos=(9.29,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [39] Rectangle 38 | AUTO_SHAPE (1) | pos=(10.43,2.58) size=(1.12x0.25)
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(10.43,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(11.58,2.58) size=(1.12x0.25)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(11.58,2.60) size=(1.12x0.26)
+       lvl0: ID?
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(0.60,2.89) size=(4.00x0.26)
+       lvl0: 17. 慣-Dodecyl-?-hydroxy-poly(oxy-1,??
+  [44] Rectangle 43 | AUTO_SHAPE (1) | pos=(4.72,2.86) size=(1.12x0.25)
+  [45] TextBox 44 | TEXT_BOX (17) | pos=(4.72,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [46] Rectangle 45 | AUTO_SHAPE (1) | pos=(5.86,2.86) size=(1.12x0.25)
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(5.86,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(7.01,2.86) size=(1.12x0.25)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(7.01,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(8.15,2.86) size=(1.12x0.25)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(8.15,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [52] Rectangle 51 | AUTO_SHAPE (1) | pos=(9.29,2.86) size=(1.12x0.25)
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(9.29,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [54] Rectangle 53 | AUTO_SHAPE (1) | pos=(10.43,2.86) size=(1.12x0.25)
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(10.43,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(11.58,2.86) size=(1.12x0.25)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(11.58,2.88) size=(1.12x0.26)
+       lvl0: ID?
+  [58] TextBox 57 | TEXT_BOX (17) | pos=(0.60,3.17) size=(4.00x0.26)
+       lvl0: 18. Cyphenothrin
+  [59] Rectangle 58 | AUTO_SHAPE (1) | pos=(4.72,3.14) size=(1.12x0.25)
+  [60] TextBox 59 | TEXT_BOX (17) | pos=(4.72,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [61] Rectangle 60 | AUTO_SHAPE (1) | pos=(5.86,3.14) size=(1.12x0.25)
+  [62] TextBox 61 | TEXT_BOX (17) | pos=(5.86,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [63] Rectangle 62 | AUTO_SHAPE (1) | pos=(7.01,3.14) size=(1.12x0.25)
+  [64] TextBox 63 | TEXT_BOX (17) | pos=(7.01,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [65] Rectangle 64 | AUTO_SHAPE (1) | pos=(8.15,3.14) size=(1.12x0.25)
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(8.15,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(9.29,3.14) size=(1.12x0.25)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(9.29,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(10.43,3.14) size=(1.12x0.25)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(10.43,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(11.58,3.14) size=(1.12x0.25)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(11.58,3.16) size=(1.12x0.26)
+       lvl0: 0
+  [73] TextBox 72 | TEXT_BOX (17) | pos=(0.60,3.45) size=(4.00x0.26)
+       lvl0: 19. Imiprothrin
+  [74] Rectangle 73 | AUTO_SHAPE (1) | pos=(4.72,3.42) size=(1.12x0.25)
+  [75] TextBox 74 | TEXT_BOX (17) | pos=(4.72,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [76] Rectangle 75 | AUTO_SHAPE (1) | pos=(5.86,3.42) size=(1.12x0.25)
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(5.86,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(7.01,3.42) size=(1.12x0.25)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(7.01,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(8.15,3.42) size=(1.12x0.25)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(8.15,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(9.29,3.42) size=(1.12x0.25)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(9.29,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(10.43,3.42) size=(1.12x0.25)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(10.43,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.58,3.42) size=(1.12x0.25)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.58,3.44) size=(1.12x0.26)
+       lvl0: 0
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,3.73) size=(4.00x0.26)
+       lvl0: 20. d-Phenothrin
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,3.70) size=(1.12x0.25)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(5.86,3.70) size=(1.12x0.25)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(5.86,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.01,3.70) size=(1.12x0.25)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.01,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(8.15,3.70) size=(1.12x0.25)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(8.15,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(9.29,3.70) size=(1.12x0.25)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(9.29,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [99] Rectangle 98 | AUTO_SHAPE (1) | pos=(10.43,3.70) size=(1.12x0.25)
+  [100] TextBox 99 | TEXT_BOX (17) | pos=(10.43,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [101] Rectangle 100 | AUTO_SHAPE (1) | pos=(11.58,3.70) size=(1.12x0.25)
+  [102] TextBox 101 | TEXT_BOX (17) | pos=(11.58,3.72) size=(1.12x0.26)
+       lvl0: 0
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(0.60,4.01) size=(4.00x0.26)
+       lvl0: 21. Prallethrin
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(4.72,3.98) size=(1.12x0.25)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(4.72,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(5.86,3.98) size=(1.12x0.25)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(5.86,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(7.01,3.98) size=(1.12x0.25)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(7.01,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [110] Rectangle 109 | AUTO_SHAPE (1) | pos=(8.15,3.98) size=(1.12x0.25)
+  [111] TextBox 110 | TEXT_BOX (17) | pos=(8.15,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [112] Rectangle 111 | AUTO_SHAPE (1) | pos=(9.29,3.98) size=(1.12x0.25)
+  [113] TextBox 112 | TEXT_BOX (17) | pos=(9.29,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [114] Rectangle 113 | AUTO_SHAPE (1) | pos=(10.43,3.98) size=(1.12x0.25)
+  [115] TextBox 114 | TEXT_BOX (17) | pos=(10.43,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [116] Rectangle 115 | AUTO_SHAPE (1) | pos=(11.58,3.98) size=(1.12x0.25)
+  [117] TextBox 116 | TEXT_BOX (17) | pos=(11.58,4.00) size=(1.12x0.26)
+       lvl0: 0
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(0.60,4.29) size=(4.00x0.26)
+       lvl0: 22. Polyethylene glycolmono (tristy??
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(4.72,4.26) size=(1.12x0.25)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(4.72,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [121] Rectangle 120 | AUTO_SHAPE (1) | pos=(5.86,4.26) size=(1.12x0.25)
+  [122] TextBox 121 | TEXT_BOX (17) | pos=(5.86,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [123] Rectangle 122 | AUTO_SHAPE (1) | pos=(7.01,4.26) size=(1.12x0.25)
+  [124] TextBox 123 | TEXT_BOX (17) | pos=(7.01,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [125] Rectangle 124 | AUTO_SHAPE (1) | pos=(8.15,4.26) size=(1.12x0.25)
+  [126] TextBox 125 | TEXT_BOX (17) | pos=(8.15,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [127] Rectangle 126 | AUTO_SHAPE (1) | pos=(9.29,4.26) size=(1.12x0.25)
+  [128] TextBox 127 | TEXT_BOX (17) | pos=(9.29,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [129] Rectangle 128 | AUTO_SHAPE (1) | pos=(10.43,4.26) size=(1.12x0.25)
+  [130] TextBox 129 | TEXT_BOX (17) | pos=(10.43,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [131] Rectangle 130 | AUTO_SHAPE (1) | pos=(11.58,4.26) size=(1.12x0.25)
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(11.58,4.29) size=(1.12x0.26)
+       lvl0: ID?
+  [133] TextBox 132 | TEXT_BOX (17) | pos=(0.60,4.57) size=(4.00x0.26)
+       lvl0: 23. Bis(2-ethylhexyl) maleate
+  [134] Rectangle 133 | AUTO_SHAPE (1) | pos=(4.72,4.54) size=(1.12x0.25)
+  [135] TextBox 134 | TEXT_BOX (17) | pos=(4.72,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [136] Rectangle 135 | AUTO_SHAPE (1) | pos=(5.86,4.54) size=(1.12x0.25)
+  [137] TextBox 136 | TEXT_BOX (17) | pos=(5.86,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [138] Rectangle 137 | AUTO_SHAPE (1) | pos=(7.01,4.54) size=(1.12x0.25)
+  [139] TextBox 138 | TEXT_BOX (17) | pos=(7.01,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [140] Rectangle 139 | AUTO_SHAPE (1) | pos=(8.15,4.54) size=(1.12x0.25)
+  [141] TextBox 140 | TEXT_BOX (17) | pos=(8.15,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [142] Rectangle 141 | AUTO_SHAPE (1) | pos=(9.29,4.54) size=(1.12x0.25)
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(9.29,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(10.43,4.54) size=(1.12x0.25)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(10.43,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(11.58,4.54) size=(1.12x0.25)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(11.58,4.56) size=(1.12x0.26)
+       lvl0: 0
+  [148] TextBox 147 | TEXT_BOX (17) | pos=(0.60,4.85) size=(4.00x0.26)
+       lvl0: 24. Calcium dodecylbenzenesulfonate
+  [149] Rectangle 148 | AUTO_SHAPE (1) | pos=(4.72,4.82) size=(1.12x0.25)
+  [150] TextBox 149 | TEXT_BOX (17) | pos=(4.72,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [151] Rectangle 150 | AUTO_SHAPE (1) | pos=(5.86,4.82) size=(1.12x0.25)
+  [152] TextBox 151 | TEXT_BOX (17) | pos=(5.86,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [153] Rectangle 152 | AUTO_SHAPE (1) | pos=(7.01,4.82) size=(1.12x0.25)
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(7.01,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(8.15,4.82) size=(1.12x0.25)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(8.15,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(9.29,4.82) size=(1.12x0.25)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(9.29,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(10.43,4.82) size=(1.12x0.25)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(10.43,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(11.58,4.82) size=(1.12x0.25)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(11.58,4.84) size=(1.12x0.26)
+       lvl0: ID?
+  [163] TextBox 162 | TEXT_BOX (17) | pos=(0.60,5.13) size=(4.00x0.26)
+       lvl0: 25. Polyoxyethylene(1,1,3,3-tetrame??
+  [164] Rectangle 163 | AUTO_SHAPE (1) | pos=(4.72,5.10) size=(1.12x0.25)
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(4.72,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [166] Rectangle 165 | AUTO_SHAPE (1) | pos=(5.86,5.10) size=(1.12x0.25)
+  [167] TextBox 166 | TEXT_BOX (17) | pos=(5.86,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [168] Rectangle 167 | AUTO_SHAPE (1) | pos=(7.01,5.10) size=(1.12x0.25)
+  [169] TextBox 168 | TEXT_BOX (17) | pos=(7.01,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [170] Rectangle 169 | AUTO_SHAPE (1) | pos=(8.15,5.10) size=(1.12x0.25)
+  [171] TextBox 170 | TEXT_BOX (17) | pos=(8.15,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [172] Rectangle 171 | AUTO_SHAPE (1) | pos=(9.29,5.10) size=(1.12x0.25)
+  [173] TextBox 172 | TEXT_BOX (17) | pos=(9.29,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [174] Rectangle 173 | AUTO_SHAPE (1) | pos=(10.43,5.10) size=(1.12x0.25)
+  [175] TextBox 174 | TEXT_BOX (17) | pos=(10.43,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [176] Rectangle 175 | AUTO_SHAPE (1) | pos=(11.58,5.10) size=(1.12x0.25)
+  [177] TextBox 176 | TEXT_BOX (17) | pos=(11.58,5.12) size=(1.12x0.26)
+       lvl0: ID?
+  [178] TextBox 177 | TEXT_BOX (17) | pos=(0.60,5.41) size=(4.00x0.26)
+       lvl0: 26. Sodium dodecyl sulfate
+  [179] Rectangle 178 | AUTO_SHAPE (1) | pos=(4.72,5.38) size=(1.12x0.25)
+  [180] TextBox 179 | TEXT_BOX (17) | pos=(4.72,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [181] Rectangle 180 | AUTO_SHAPE (1) | pos=(5.86,5.38) size=(1.12x0.25)
+  [182] TextBox 181 | TEXT_BOX (17) | pos=(5.86,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [183] Rectangle 182 | AUTO_SHAPE (1) | pos=(7.01,5.38) size=(1.12x0.25)
+  [184] TextBox 183 | TEXT_BOX (17) | pos=(7.01,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [185] Rectangle 184 | AUTO_SHAPE (1) | pos=(8.15,5.38) size=(1.12x0.25)
+  [186] TextBox 185 | TEXT_BOX (17) | pos=(8.15,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [187] Rectangle 186 | AUTO_SHAPE (1) | pos=(9.29,5.38) size=(1.12x0.25)
+  [188] TextBox 187 | TEXT_BOX (17) | pos=(9.29,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [189] Rectangle 188 | AUTO_SHAPE (1) | pos=(10.43,5.38) size=(1.12x0.25)
+  [190] TextBox 189 | TEXT_BOX (17) | pos=(10.43,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [191] Rectangle 190 | AUTO_SHAPE (1) | pos=(11.58,5.38) size=(1.12x0.25)
+  [192] TextBox 191 | TEXT_BOX (17) | pos=(11.58,5.40) size=(1.12x0.26)
+       lvl0: 0
+  [193] TextBox 192 | TEXT_BOX (17) | pos=(0.60,5.69) size=(4.00x0.26)
+       lvl0: 27. Piperonyl butoxide
+  [194] Rectangle 193 | AUTO_SHAPE (1) | pos=(4.72,5.66) size=(1.12x0.25)
+  [195] TextBox 194 | TEXT_BOX (17) | pos=(4.72,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [196] Rectangle 195 | AUTO_SHAPE (1) | pos=(5.86,5.66) size=(1.12x0.25)
+  [197] TextBox 196 | TEXT_BOX (17) | pos=(5.86,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [198] Rectangle 197 | AUTO_SHAPE (1) | pos=(7.01,5.66) size=(1.12x0.25)
+  [199] TextBox 198 | TEXT_BOX (17) | pos=(7.01,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [200] Rectangle 199 | AUTO_SHAPE (1) | pos=(8.15,5.66) size=(1.12x0.25)
+  [201] TextBox 200 | TEXT_BOX (17) | pos=(8.15,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [202] Rectangle 201 | AUTO_SHAPE (1) | pos=(9.29,5.66) size=(1.12x0.25)
+  [203] TextBox 202 | TEXT_BOX (17) | pos=(9.29,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [204] Rectangle 203 | AUTO_SHAPE (1) | pos=(10.43,5.66) size=(1.12x0.25)
+  [205] TextBox 204 | TEXT_BOX (17) | pos=(10.43,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [206] Rectangle 205 | AUTO_SHAPE (1) | pos=(11.58,5.66) size=(1.12x0.25)
+  [207] TextBox 206 | TEXT_BOX (17) | pos=(11.58,5.68) size=(1.12x0.26)
+       lvl0: 0
+  [208] TextBox 207 | TEXT_BOX (17) | pos=(0.60,5.97) size=(4.00x0.26)
+       lvl0: 28. Polyoxyethylene octylphenylether
+  [209] Rectangle 208 | AUTO_SHAPE (1) | pos=(4.72,5.94) size=(1.12x0.25)
+  [210] TextBox 209 | TEXT_BOX (17) | pos=(4.72,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [211] Rectangle 210 | AUTO_SHAPE (1) | pos=(5.86,5.94) size=(1.12x0.25)
+  [212] TextBox 211 | TEXT_BOX (17) | pos=(5.86,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [213] Rectangle 212 | AUTO_SHAPE (1) | pos=(7.01,5.94) size=(1.12x0.25)
+  [214] TextBox 213 | TEXT_BOX (17) | pos=(7.01,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [215] Rectangle 214 | AUTO_SHAPE (1) | pos=(8.15,5.94) size=(1.12x0.25)
+  [216] TextBox 215 | TEXT_BOX (17) | pos=(8.15,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [217] Rectangle 216 | AUTO_SHAPE (1) | pos=(9.29,5.94) size=(1.12x0.25)
+  [218] TextBox 217 | TEXT_BOX (17) | pos=(9.29,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [219] Rectangle 218 | AUTO_SHAPE (1) | pos=(10.43,5.94) size=(1.12x0.25)
+  [220] TextBox 219 | TEXT_BOX (17) | pos=(10.43,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [221] Rectangle 220 | AUTO_SHAPE (1) | pos=(11.58,5.94) size=(1.12x0.25)
+  [222] TextBox 221 | TEXT_BOX (17) | pos=(11.58,5.96) size=(1.12x0.26)
+       lvl0: ID?
+  [223] TextBox 222 | TEXT_BOX (17) | pos=(0.60,6.25) size=(4.00x0.26)
+       lvl0: 29. Zeta-cypermethrin
+  [224] Rectangle 223 | AUTO_SHAPE (1) | pos=(4.72,6.22) size=(1.12x0.25)
+  [225] TextBox 224 | TEXT_BOX (17) | pos=(4.72,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [226] Rectangle 225 | AUTO_SHAPE (1) | pos=(5.86,6.22) size=(1.12x0.25)
+  [227] TextBox 226 | TEXT_BOX (17) | pos=(5.86,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [228] Rectangle 227 | AUTO_SHAPE (1) | pos=(7.01,6.22) size=(1.12x0.25)
+  [229] TextBox 228 | TEXT_BOX (17) | pos=(7.01,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [230] Rectangle 229 | AUTO_SHAPE (1) | pos=(8.15,6.22) size=(1.12x0.25)
+  [231] TextBox 230 | TEXT_BOX (17) | pos=(8.15,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [232] Rectangle 231 | AUTO_SHAPE (1) | pos=(9.29,6.22) size=(1.12x0.25)
+  [233] TextBox 232 | TEXT_BOX (17) | pos=(9.29,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [234] Rectangle 233 | AUTO_SHAPE (1) | pos=(10.43,6.22) size=(1.12x0.25)
+  [235] TextBox 234 | TEXT_BOX (17) | pos=(10.43,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [236] Rectangle 235 | AUTO_SHAPE (1) | pos=(11.58,6.22) size=(1.12x0.25)
+  [237] TextBox 236 | TEXT_BOX (17) | pos=(11.58,6.24) size=(1.12x0.26)
+       lvl0: 0
+  [238] TextBox 237 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 30 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: APPENDIX / ALL ROWS FROM THE CURRENT SOURCE TABLE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.90)
+       lvl0: Figure 5: Additives ??part 2
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 32
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(4.72,1.70) size=(1.10x0.54)
+       lvl0: VGSC
+       lvl0: binding
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(5.86,1.70) size=(1.10x0.54)
+       lvl0: Na+
+       lvl0: gating
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(7.01,1.70) size=(1.10x0.54)
+       lvl0: Action
+       lvl0: potential
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(8.15,1.70) size=(1.10x0.54)
+       lvl0: Develop.
+       lvl0: signaling
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(9.29,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: anatomy
+  [11] TextBox 10 | TEXT_BOX (17) | pos=(10.43,1.70) size=(1.10x0.54)
+       lvl0: Hippo.
+       lvl0: function
+  [12] TextBox 11 | TEXT_BOX (17) | pos=(11.58,1.70) size=(1.10x0.54)
+       lvl0: Cognition
+  [13] TextBox 12 | TEXT_BOX (17) | pos=(0.60,2.33) size=(4.00x0.28)
+       lvl0: 30. PBO (invalid CAS)
+  [14] Rectangle 13 | AUTO_SHAPE (1) | pos=(4.72,2.30) size=(1.12x0.27)
+  [15] TextBox 14 | TEXT_BOX (17) | pos=(4.72,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [16] Rectangle 15 | AUTO_SHAPE (1) | pos=(5.86,2.30) size=(1.12x0.27)
+  [17] TextBox 16 | TEXT_BOX (17) | pos=(5.86,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [18] Rectangle 17 | AUTO_SHAPE (1) | pos=(7.01,2.30) size=(1.12x0.27)
+  [19] TextBox 18 | TEXT_BOX (17) | pos=(7.01,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [20] Rectangle 19 | AUTO_SHAPE (1) | pos=(8.15,2.30) size=(1.12x0.27)
+  [21] TextBox 20 | TEXT_BOX (17) | pos=(8.15,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [22] Rectangle 21 | AUTO_SHAPE (1) | pos=(9.29,2.30) size=(1.12x0.27)
+  [23] TextBox 22 | TEXT_BOX (17) | pos=(9.29,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [24] Rectangle 23 | AUTO_SHAPE (1) | pos=(10.43,2.30) size=(1.12x0.27)
+  [25] TextBox 24 | TEXT_BOX (17) | pos=(10.43,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [26] Rectangle 25 | AUTO_SHAPE (1) | pos=(11.58,2.30) size=(1.12x0.27)
+  [27] TextBox 26 | TEXT_BOX (17) | pos=(11.58,2.32) size=(1.12x0.28)
+       lvl0: ID?
+  [28] TextBox 27 | TEXT_BOX (17) | pos=(0.60,2.63) size=(4.00x0.28)
+       lvl0: 31. Benzenesulfonic acid, mono-C7-1??
+  [29] Rectangle 28 | AUTO_SHAPE (1) | pos=(4.72,2.60) size=(1.12x0.27)
+  [30] TextBox 29 | TEXT_BOX (17) | pos=(4.72,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [31] Rectangle 30 | AUTO_SHAPE (1) | pos=(5.86,2.60) size=(1.12x0.27)
+  [32] TextBox 31 | TEXT_BOX (17) | pos=(5.86,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [33] Rectangle 32 | AUTO_SHAPE (1) | pos=(7.01,2.60) size=(1.12x0.27)
+  [34] TextBox 33 | TEXT_BOX (17) | pos=(7.01,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [35] Rectangle 34 | AUTO_SHAPE (1) | pos=(8.15,2.60) size=(1.12x0.27)
+  [36] TextBox 35 | TEXT_BOX (17) | pos=(8.15,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [37] Rectangle 36 | AUTO_SHAPE (1) | pos=(9.29,2.60) size=(1.12x0.27)
+  [38] TextBox 37 | TEXT_BOX (17) | pos=(9.29,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [39] Rectangle 38 | AUTO_SHAPE (1) | pos=(10.43,2.60) size=(1.12x0.27)
+  [40] TextBox 39 | TEXT_BOX (17) | pos=(10.43,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [41] Rectangle 40 | AUTO_SHAPE (1) | pos=(11.58,2.60) size=(1.12x0.27)
+  [42] TextBox 41 | TEXT_BOX (17) | pos=(11.58,2.62) size=(1.12x0.28)
+       lvl0: ID?
+  [43] TextBox 42 | TEXT_BOX (17) | pos=(0.60,2.93) size=(4.00x0.28)
+       lvl0: 32. Ethoxylated propoxylated alcoho??
+  [44] Rectangle 43 | AUTO_SHAPE (1) | pos=(4.72,2.90) size=(1.12x0.27)
+  [45] TextBox 44 | TEXT_BOX (17) | pos=(4.72,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [46] Rectangle 45 | AUTO_SHAPE (1) | pos=(5.86,2.90) size=(1.12x0.27)
+  [47] TextBox 46 | TEXT_BOX (17) | pos=(5.86,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [48] Rectangle 47 | AUTO_SHAPE (1) | pos=(7.01,2.90) size=(1.12x0.27)
+  [49] TextBox 48 | TEXT_BOX (17) | pos=(7.01,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [50] Rectangle 49 | AUTO_SHAPE (1) | pos=(8.15,2.90) size=(1.12x0.27)
+  [51] TextBox 50 | TEXT_BOX (17) | pos=(8.15,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [52] Rectangle 51 | AUTO_SHAPE (1) | pos=(9.29,2.90) size=(1.12x0.27)
+  [53] TextBox 52 | TEXT_BOX (17) | pos=(9.29,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [54] Rectangle 53 | AUTO_SHAPE (1) | pos=(10.43,2.90) size=(1.12x0.27)
+  [55] TextBox 54 | TEXT_BOX (17) | pos=(10.43,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [56] Rectangle 55 | AUTO_SHAPE (1) | pos=(11.58,2.90) size=(1.12x0.27)
+  [57] TextBox 56 | TEXT_BOX (17) | pos=(11.58,2.92) size=(1.12x0.28)
+       lvl0: ID?
+  [58] TextBox 57 | TEXT_BOX (17) | pos=(0.60,3.23) size=(4.00x0.28)
+       lvl0: 33. Permethrin
+  [59] Rectangle 58 | AUTO_SHAPE (1) | pos=(4.72,3.20) size=(1.12x0.27)
+  [60] TextBox 59 | TEXT_BOX (17) | pos=(4.72,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [61] Rectangle 60 | AUTO_SHAPE (1) | pos=(5.86,3.20) size=(1.12x0.27)
+  [62] TextBox 61 | TEXT_BOX (17) | pos=(5.86,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [63] Rectangle 62 | AUTO_SHAPE (1) | pos=(7.01,3.20) size=(1.12x0.27)
+  [64] TextBox 63 | TEXT_BOX (17) | pos=(7.01,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [65] Rectangle 64 | AUTO_SHAPE (1) | pos=(8.15,3.20) size=(1.12x0.27)
+  [66] TextBox 65 | TEXT_BOX (17) | pos=(8.15,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [67] Rectangle 66 | AUTO_SHAPE (1) | pos=(9.29,3.20) size=(1.12x0.27)
+  [68] TextBox 67 | TEXT_BOX (17) | pos=(9.29,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [69] Rectangle 68 | AUTO_SHAPE (1) | pos=(10.43,3.20) size=(1.12x0.27)
+  [70] TextBox 69 | TEXT_BOX (17) | pos=(10.43,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [71] Rectangle 70 | AUTO_SHAPE (1) | pos=(11.58,3.20) size=(1.12x0.27)
+  [72] TextBox 71 | TEXT_BOX (17) | pos=(11.58,3.22) size=(1.12x0.28)
+       lvl0: 0
+  [73] TextBox 72 | TEXT_BOX (17) | pos=(0.60,3.53) size=(4.00x0.28)
+       lvl0: 34. Ethylene oxide/Propylene oxide ??
+  [74] Rectangle 73 | AUTO_SHAPE (1) | pos=(4.72,3.50) size=(1.12x0.27)
+  [75] TextBox 74 | TEXT_BOX (17) | pos=(4.72,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [76] Rectangle 75 | AUTO_SHAPE (1) | pos=(5.86,3.50) size=(1.12x0.27)
+  [77] TextBox 76 | TEXT_BOX (17) | pos=(5.86,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [78] Rectangle 77 | AUTO_SHAPE (1) | pos=(7.01,3.50) size=(1.12x0.27)
+  [79] TextBox 78 | TEXT_BOX (17) | pos=(7.01,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [80] Rectangle 79 | AUTO_SHAPE (1) | pos=(8.15,3.50) size=(1.12x0.27)
+  [81] TextBox 80 | TEXT_BOX (17) | pos=(8.15,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [82] Rectangle 81 | AUTO_SHAPE (1) | pos=(9.29,3.50) size=(1.12x0.27)
+  [83] TextBox 82 | TEXT_BOX (17) | pos=(9.29,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [84] Rectangle 83 | AUTO_SHAPE (1) | pos=(10.43,3.50) size=(1.12x0.27)
+  [85] TextBox 84 | TEXT_BOX (17) | pos=(10.43,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [86] Rectangle 85 | AUTO_SHAPE (1) | pos=(11.58,3.50) size=(1.12x0.27)
+  [87] TextBox 86 | TEXT_BOX (17) | pos=(11.58,3.52) size=(1.12x0.28)
+       lvl0: ID?
+  [88] TextBox 87 | TEXT_BOX (17) | pos=(0.60,3.83) size=(4.00x0.28)
+       lvl0: 35. Polyoxyethylene sorbitan monool??
+  [89] Rectangle 88 | AUTO_SHAPE (1) | pos=(4.72,3.80) size=(1.12x0.27)
+  [90] TextBox 89 | TEXT_BOX (17) | pos=(4.72,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [91] Rectangle 90 | AUTO_SHAPE (1) | pos=(5.86,3.80) size=(1.12x0.27)
+  [92] TextBox 91 | TEXT_BOX (17) | pos=(5.86,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [93] Rectangle 92 | AUTO_SHAPE (1) | pos=(7.01,3.80) size=(1.12x0.27)
+  [94] TextBox 93 | TEXT_BOX (17) | pos=(7.01,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [95] Rectangle 94 | AUTO_SHAPE (1) | pos=(8.15,3.80) size=(1.12x0.27)
+  [96] TextBox 95 | TEXT_BOX (17) | pos=(8.15,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [97] Rectangle 96 | AUTO_SHAPE (1) | pos=(9.29,3.80) size=(1.12x0.27)
+  [98] TextBox 97 | TEXT_BOX (17) | pos=(9.29,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [99] Rectangle 98 | AUTO_SHAPE (1) | pos=(10.43,3.80) size=(1.12x0.27)
+  [100] TextBox 99 | TEXT_BOX (17) | pos=(10.43,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [101] Rectangle 100 | AUTO_SHAPE (1) | pos=(11.58,3.80) size=(1.12x0.27)
+  [102] TextBox 101 | TEXT_BOX (17) | pos=(11.58,3.82) size=(1.12x0.28)
+       lvl0: ID?
+  [103] TextBox 102 | TEXT_BOX (17) | pos=(0.60,4.13) size=(4.00x0.28)
+       lvl0: 36. Polyoxyethylene Sorbitan Trioleate
+  [104] Rectangle 103 | AUTO_SHAPE (1) | pos=(4.72,4.10) size=(1.12x0.27)
+  [105] TextBox 104 | TEXT_BOX (17) | pos=(4.72,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [106] Rectangle 105 | AUTO_SHAPE (1) | pos=(5.86,4.10) size=(1.12x0.27)
+  [107] TextBox 106 | TEXT_BOX (17) | pos=(5.86,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [108] Rectangle 107 | AUTO_SHAPE (1) | pos=(7.01,4.10) size=(1.12x0.27)
+  [109] TextBox 108 | TEXT_BOX (17) | pos=(7.01,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [110] Rectangle 109 | AUTO_SHAPE (1) | pos=(8.15,4.10) size=(1.12x0.27)
+  [111] TextBox 110 | TEXT_BOX (17) | pos=(8.15,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [112] Rectangle 111 | AUTO_SHAPE (1) | pos=(9.29,4.10) size=(1.12x0.27)
+  [113] TextBox 112 | TEXT_BOX (17) | pos=(9.29,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [114] Rectangle 113 | AUTO_SHAPE (1) | pos=(10.43,4.10) size=(1.12x0.27)
+  [115] TextBox 114 | TEXT_BOX (17) | pos=(10.43,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [116] Rectangle 115 | AUTO_SHAPE (1) | pos=(11.58,4.10) size=(1.12x0.27)
+  [117] TextBox 116 | TEXT_BOX (17) | pos=(11.58,4.12) size=(1.12x0.28)
+       lvl0: ID?
+  [118] TextBox 117 | TEXT_BOX (17) | pos=(0.60,4.43) size=(4.00x0.28)
+       lvl0: 37. PEG monostearate
+  [119] Rectangle 118 | AUTO_SHAPE (1) | pos=(4.72,4.40) size=(1.12x0.27)
+  [120] TextBox 119 | TEXT_BOX (17) | pos=(4.72,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [121] Rectangle 120 | AUTO_SHAPE (1) | pos=(5.86,4.40) size=(1.12x0.27)
+  [122] TextBox 121 | TEXT_BOX (17) | pos=(5.86,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [123] Rectangle 122 | AUTO_SHAPE (1) | pos=(7.01,4.40) size=(1.12x0.27)
+  [124] TextBox 123 | TEXT_BOX (17) | pos=(7.01,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [125] Rectangle 124 | AUTO_SHAPE (1) | pos=(8.15,4.40) size=(1.12x0.27)
+  [126] TextBox 125 | TEXT_BOX (17) | pos=(8.15,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [127] Rectangle 126 | AUTO_SHAPE (1) | pos=(9.29,4.40) size=(1.12x0.27)
+  [128] TextBox 127 | TEXT_BOX (17) | pos=(9.29,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [129] Rectangle 128 | AUTO_SHAPE (1) | pos=(10.43,4.40) size=(1.12x0.27)
+  [130] TextBox 129 | TEXT_BOX (17) | pos=(10.43,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [131] Rectangle 130 | AUTO_SHAPE (1) | pos=(11.58,4.40) size=(1.12x0.27)
+  [132] TextBox 131 | TEXT_BOX (17) | pos=(11.58,4.42) size=(1.12x0.28)
+       lvl0: 0
+  [133] TextBox 132 | TEXT_BOX (17) | pos=(0.60,4.73) size=(4.00x0.28)
+       lvl0: 38. Sorbitan monooleate
+  [134] Rectangle 133 | AUTO_SHAPE (1) | pos=(4.72,4.70) size=(1.12x0.27)
+  [135] TextBox 134 | TEXT_BOX (17) | pos=(4.72,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [136] Rectangle 135 | AUTO_SHAPE (1) | pos=(5.86,4.70) size=(1.12x0.27)
+  [137] TextBox 136 | TEXT_BOX (17) | pos=(5.86,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [138] Rectangle 137 | AUTO_SHAPE (1) | pos=(7.01,4.70) size=(1.12x0.27)
+  [139] TextBox 138 | TEXT_BOX (17) | pos=(7.01,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [140] Rectangle 139 | AUTO_SHAPE (1) | pos=(8.15,4.70) size=(1.12x0.27)
+  [141] TextBox 140 | TEXT_BOX (17) | pos=(8.15,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [142] Rectangle 141 | AUTO_SHAPE (1) | pos=(9.29,4.70) size=(1.12x0.27)
+  [143] TextBox 142 | TEXT_BOX (17) | pos=(9.29,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [144] Rectangle 143 | AUTO_SHAPE (1) | pos=(10.43,4.70) size=(1.12x0.27)
+  [145] TextBox 144 | TEXT_BOX (17) | pos=(10.43,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [146] Rectangle 145 | AUTO_SHAPE (1) | pos=(11.58,4.70) size=(1.12x0.27)
+  [147] TextBox 146 | TEXT_BOX (17) | pos=(11.58,4.72) size=(1.12x0.28)
+       lvl0: 0
+  [148] TextBox 147 | TEXT_BOX (17) | pos=(0.60,5.03) size=(4.00x0.28)
+       lvl0: 39. 慣-Hydro-?-hydroxyp oly(oxy-1,2-??
+  [149] Rectangle 148 | AUTO_SHAPE (1) | pos=(4.72,5.00) size=(1.12x0.27)
+  [150] TextBox 149 | TEXT_BOX (17) | pos=(4.72,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [151] Rectangle 150 | AUTO_SHAPE (1) | pos=(5.86,5.00) size=(1.12x0.27)
+  [152] TextBox 151 | TEXT_BOX (17) | pos=(5.86,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [153] Rectangle 152 | AUTO_SHAPE (1) | pos=(7.01,5.00) size=(1.12x0.27)
+  [154] TextBox 153 | TEXT_BOX (17) | pos=(7.01,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [155] Rectangle 154 | AUTO_SHAPE (1) | pos=(8.15,5.00) size=(1.12x0.27)
+  [156] TextBox 155 | TEXT_BOX (17) | pos=(8.15,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [157] Rectangle 156 | AUTO_SHAPE (1) | pos=(9.29,5.00) size=(1.12x0.27)
+  [158] TextBox 157 | TEXT_BOX (17) | pos=(9.29,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [159] Rectangle 158 | AUTO_SHAPE (1) | pos=(10.43,5.00) size=(1.12x0.27)
+  [160] TextBox 159 | TEXT_BOX (17) | pos=(10.43,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [161] Rectangle 160 | AUTO_SHAPE (1) | pos=(11.58,5.00) size=(1.12x0.27)
+  [162] TextBox 161 | TEXT_BOX (17) | pos=(11.58,5.02) size=(1.12x0.28)
+       lvl0: ID?
+  [163] TextBox 162 | TEXT_BOX (17) | pos=(0.60,5.33) size=(4.00x0.28)
+       lvl0: 40. Peppermint oil
+  [164] Rectangle 163 | AUTO_SHAPE (1) | pos=(4.72,5.30) size=(1.12x0.27)
+  [165] TextBox 164 | TEXT_BOX (17) | pos=(4.72,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [166] Rectangle 165 | AUTO_SHAPE (1) | pos=(5.86,5.30) size=(1.12x0.27)
+  [167] TextBox 166 | TEXT_BOX (17) | pos=(5.86,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [168] Rectangle 167 | AUTO_SHAPE (1) | pos=(7.01,5.30) size=(1.12x0.27)
+  [169] TextBox 168 | TEXT_BOX (17) | pos=(7.01,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [170] Rectangle 169 | AUTO_SHAPE (1) | pos=(8.15,5.30) size=(1.12x0.27)
+  [171] TextBox 170 | TEXT_BOX (17) | pos=(8.15,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [172] Rectangle 171 | AUTO_SHAPE (1) | pos=(9.29,5.30) size=(1.12x0.27)
+  [173] TextBox 172 | TEXT_BOX (17) | pos=(9.29,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [174] Rectangle 173 | AUTO_SHAPE (1) | pos=(10.43,5.30) size=(1.12x0.27)
+  [175] TextBox 174 | TEXT_BOX (17) | pos=(10.43,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [176] Rectangle 175 | AUTO_SHAPE (1) | pos=(11.58,5.30) size=(1.12x0.27)
+  [177] TextBox 176 | TEXT_BOX (17) | pos=(11.58,5.32) size=(1.12x0.28)
+       lvl0: ID?
+  [178] TextBox 177 | TEXT_BOX (17) | pos=(0.60,5.63) size=(4.00x0.28)
+       lvl0: 41. Oleic acid
+  [179] Rectangle 178 | AUTO_SHAPE (1) | pos=(4.72,5.60) size=(1.12x0.27)
+  [180] TextBox 179 | TEXT_BOX (17) | pos=(4.72,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [181] Rectangle 180 | AUTO_SHAPE (1) | pos=(5.86,5.60) size=(1.12x0.27)
+  [182] TextBox 181 | TEXT_BOX (17) | pos=(5.86,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [183] Rectangle 182 | AUTO_SHAPE (1) | pos=(7.01,5.60) size=(1.12x0.27)
+  [184] TextBox 183 | TEXT_BOX (17) | pos=(7.01,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [185] Rectangle 184 | AUTO_SHAPE (1) | pos=(8.15,5.60) size=(1.12x0.27)
+  [186] TextBox 185 | TEXT_BOX (17) | pos=(8.15,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [187] Rectangle 186 | AUTO_SHAPE (1) | pos=(9.29,5.60) size=(1.12x0.27)
+  [188] TextBox 187 | TEXT_BOX (17) | pos=(9.29,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [189] Rectangle 188 | AUTO_SHAPE (1) | pos=(10.43,5.60) size=(1.12x0.27)
+  [190] TextBox 189 | TEXT_BOX (17) | pos=(10.43,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [191] Rectangle 190 | AUTO_SHAPE (1) | pos=(11.58,5.60) size=(1.12x0.27)
+  [192] TextBox 191 | TEXT_BOX (17) | pos=(11.58,5.62) size=(1.12x0.28)
+       lvl0: 0
+  [193] TextBox 192 | TEXT_BOX (17) | pos=(0.60,5.93) size=(4.00x0.28)
+       lvl0: 42. (Z)-慣-9-Octadecenyl-?-hydroxypo??
+  [194] Rectangle 193 | AUTO_SHAPE (1) | pos=(4.72,5.90) size=(1.12x0.27)
+  [195] TextBox 194 | TEXT_BOX (17) | pos=(4.72,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [196] Rectangle 195 | AUTO_SHAPE (1) | pos=(5.86,5.90) size=(1.12x0.27)
+  [197] TextBox 196 | TEXT_BOX (17) | pos=(5.86,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [198] Rectangle 197 | AUTO_SHAPE (1) | pos=(7.01,5.90) size=(1.12x0.27)
+  [199] TextBox 198 | TEXT_BOX (17) | pos=(7.01,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [200] Rectangle 199 | AUTO_SHAPE (1) | pos=(8.15,5.90) size=(1.12x0.27)
+  [201] TextBox 200 | TEXT_BOX (17) | pos=(8.15,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [202] Rectangle 201 | AUTO_SHAPE (1) | pos=(9.29,5.90) size=(1.12x0.27)
+  [203] TextBox 202 | TEXT_BOX (17) | pos=(9.29,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [204] Rectangle 203 | AUTO_SHAPE (1) | pos=(10.43,5.90) size=(1.12x0.27)
+  [205] TextBox 204 | TEXT_BOX (17) | pos=(10.43,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [206] Rectangle 205 | AUTO_SHAPE (1) | pos=(11.58,5.90) size=(1.12x0.27)
+  [207] TextBox 206 | TEXT_BOX (17) | pos=(11.58,5.92) size=(1.12x0.28)
+       lvl0: ID?
+  [208] TextBox 207 | TEXT_BOX (17) | pos=(0.60,6.23) size=(4.00x0.28)
+       lvl0: 43. Alcohols, C12-14, ethoxylated
+  [209] Rectangle 208 | AUTO_SHAPE (1) | pos=(4.72,6.20) size=(1.12x0.27)
+  [210] TextBox 209 | TEXT_BOX (17) | pos=(4.72,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [211] Rectangle 210 | AUTO_SHAPE (1) | pos=(5.86,6.20) size=(1.12x0.27)
+  [212] TextBox 211 | TEXT_BOX (17) | pos=(5.86,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [213] Rectangle 212 | AUTO_SHAPE (1) | pos=(7.01,6.20) size=(1.12x0.27)
+  [214] TextBox 213 | TEXT_BOX (17) | pos=(7.01,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [215] Rectangle 214 | AUTO_SHAPE (1) | pos=(8.15,6.20) size=(1.12x0.27)
+  [216] TextBox 215 | TEXT_BOX (17) | pos=(8.15,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [217] Rectangle 216 | AUTO_SHAPE (1) | pos=(9.29,6.20) size=(1.12x0.27)
+  [218] TextBox 217 | TEXT_BOX (17) | pos=(9.29,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [219] Rectangle 218 | AUTO_SHAPE (1) | pos=(10.43,6.20) size=(1.12x0.27)
+  [220] TextBox 219 | TEXT_BOX (17) | pos=(10.43,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [221] Rectangle 220 | AUTO_SHAPE (1) | pos=(11.58,6.20) size=(1.12x0.27)
+  [222] TextBox 221 | TEXT_BOX (17) | pos=(11.58,6.22) size=(1.12x0.28)
+       lvl0: ID?
+  [223] TextBox 222 | TEXT_BOX (17) | pos=(0.65,6.64) size=(12.00x0.30)
+       lvl0: 0: no retrieved record   ID?: unresolved   WAIT: download pending   *: no numeric value   R: described assay   P: proxy
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots. Row order follows tables/09_all_compound_figure_row_key.csv. Table values copied from saved CSV. Long names shortened on slide; row number and CAS shown in accompanying slide-data.json and source tables. ID? remains unresolved, not absent. 0 remains no eligible retrieved record, not inactive.
+
+===== SLIDE 31 (layout=Blank) =====
+  [2] TextBox 1 | TEXT_BOX (17) | pos=(0.55,0.28) size=(12.00x0.32)
+       lvl0: REFERENCE / PROVENANCE
+  [3] TextBox 2 | TEXT_BOX (17) | pos=(0.55,0.84) size=(12.20x0.54)
+       lvl0: What to do?
+  [4] TextBox 3 | TEXT_BOX (17) | pos=(0.55,7.12) size=(11.00x0.20)
+       lvl0: DATA MINING  /  W4-2  /  ASK AGAIN AFTER THE PLOT
+  [5] TextBox 4 | TEXT_BOX (17) | pos=(12.20,7.10) size=(0.55x0.25)
+       lvl0: 33
+  [6] TextBox 5 | TEXT_BOX (17) | pos=(0.80,1.92) size=(4.00x0.45)
+       lvl0: Reproduce the plot
+  [7] TextBox 6 | TEXT_BOX (17) | pos=(0.80,2.59) size=(11.70x0.40)
+       lvl0: Plot available data status
+  [8] TextBox 7 | TEXT_BOX (17) | pos=(0.80,3.83) size=(4.00x0.45)
+       lvl0: Improve the plot
+  [9] TextBox 8 | TEXT_BOX (17) | pos=(0.80,4.51) size=(11.70x1.21)
+       lvl0: Ask codex to use matplotlib (python library for visualization)
+       lvl0: Use contrasting color in the plot to visualize data status (different color for high and low)
+  [10] TextBox 9 | TEXT_BOX (17) | pos=(0.80,5.91) size=(11.70x0.90)
+       lvl0: ChEMBL 37 | PubChem | UniChem | CTD | AOP-Wiki 442
+       lvl0: Matching details, request failures, and teaching notes are in the speaker notes.
+  NOTES: Source: saved real data in w4-2-real-data-visualizations. ChEMBL 37, accessed 24 September 2026. Original workbook unchanged. This deck documents this conversation; the earliest Figure 1 and Figure 5 images were overwritten. Earlier states are explicitly reconstructed from the saved records, with alpha-cypermethrin reset to the previous ID? state. Complete historical plots use recovered source row order and grouping. They are reconstructions, not original screenshots.

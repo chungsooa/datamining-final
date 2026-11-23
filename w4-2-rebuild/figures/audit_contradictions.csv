@@ -1,0 +1,6 @@
+﻿order,ingredient,cid,target,target_source,target_how,outcome,value_uM,aid,pAC50
+12,Deltamethrin,40585,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,5.2306,1671201,5.281448490531722
+12,Deltamethrin,40585,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,7.9641,1671201,5.098863295458348
+17,Etofenprox,71245,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,35.5742,1671201,4.448864857638396
+24,Permethrin,40326,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,11.1762,1671201,4.951705835050711
+24,Permethrin,40326,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,17.8293,1671201,4.748865707419434

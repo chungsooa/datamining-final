@@ -1,0 +1,10 @@
+﻿query_text,candidate_compound_id,candidate_hit,pathway_id,pathway_name,exact_name_match
+prallethrin,C18510,Prallethrin,,,yes
+permethrin,C10984,Cypermethrin,,,no
+permethrin,C14388,Permethrin,,,yes
+permethrin,C18715,alpha-Cypermethrin; Alphamethrin,,,no
+permethrin,C19864,trans-Permethrin,,,no
+piperonyl butoxide,C18880,Piperonyl butoxide,,,yes
+decamethrin,C10985,Deltamethrin; Decamethrin,,,yes
+deltamethrin,C10985,Deltamethrin; Decamethrin,,,yes
+bifenthrin,C10980,Bifenthrin,,,yes

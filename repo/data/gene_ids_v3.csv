@@ -1,0 +1,36 @@
+﻿symbol,ensembl_id,entrez_geneid,species,source,lookup_date,failure_reason,failure_type,gene_type
+UTS2,ENSG00000049247,10911,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+G0S2,ENSG00000123689,50486,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+FOSB,ENSG00000125740,2354,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+ID1,ENSG00000125968,3397,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+KCNJ1,ENSG00000151704,3758,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+NR4A2,ENSG00000153234,4929,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+FOSL1,ENSG00000175592,8061,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+EGR3,ENSG00000179388,1960,human,MyGene.info v3 REST API,2026-11-02,,resolved,protein-coding
+SNORD117,ENSG00000201785,692233,human,MyGene.info v3 REST API,2026-11-02,,resolved,snoRNA
+RNVU1-7,ENSG00000206585,26864,human,MyGene.info v3 REST API,2026-11-02,,resolved,snRNA
+RNU1-28P,ENSG00000206588,26866,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+RNU1-27P,ENSG00000206596,26865,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+RNU1-11P,ENSG00000206702,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+RNU1-67P,ENSG00000207175,106480169,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+RNU1-89P,ENSG00000207322,106480412,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+SCYL2P1,ENSG00000213090,100420110,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+DIP2A-IT1,ENSG00000223692,100862692,human,MyGene.info v3 REST API,2026-11-02,,resolved,ncRNA
+MTND1P23,ENSG00000225972,100887749,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+확인 못 함,ENSG00000231794,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+RPL29P14,ENSG00000241112,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000249138,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+RNU6-415P,ENSG00000252061,106481309,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+확인 못 함,ENSG00000258355,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000258811,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000261026,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000261267,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000262332,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+RN7SL15P,ENSG00000264573,106479230,human,MyGene.info v3 REST API,2026-11-02,,resolved,pseudo
+확인 못 함,ENSG00000266378,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000269489,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+RNVU1-31,ENSG00000270722,124904619,human,MyGene.info v3 REST API,2026-11-02,,resolved,snRNA
+확인 못 함,ENSG00000272256,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000279663,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000283849,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,
+확인 못 함,ENSG00000284669,,human,MyGene.info v3 REST API,2026-11-02,"Exact Ensembl match found, but Entrez GeneID was unavailable",ensembl_only_no_entrez,

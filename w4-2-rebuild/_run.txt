@@ -1,0 +1,22 @@
+﻿====================================================================
+COVERAGE
+coverage
+ID? identity unresolved    20
+measured                   11
+no assay record             6
+
+TARGETS AFTER MERGE: ['AChE', 'CYP1A2', 'CYP2C19', 'CYP2C9', 'CYP2D6', 'CYP3A4', 'CYP3A7']
+records recovered by merge/drop fix: 2
+
+AChE: records 44 | Active 0 | numeric 0
+
+CONTRADICTIONS (Inactive with a number): 5
+  ingredient target  value_uM     aid
+Deltamethrin CYP3A4    5.2306 1671201
+Deltamethrin CYP3A4    7.9641 1671201
+  Etofenprox CYP3A4   35.5742 1671201
+  Permethrin CYP3A4   11.1762 1671201
+  Permethrin CYP3A4   17.8293 1671201
+
+measured cells: 44 | cells with records but no number: 24
+====================================================================

@@ -1,0 +1,52 @@
+﻿tidy_records: (141, 9) | unique ingredients: 11
+targets: ['AChE', 'CYP1A2', 'CYP2C19', 'CYP2C9', 'CYP2D6', 'CYP3A4', 'CYP3A7', 'qHTS Assay for Activators of Cytochrome P450 3A4', 'qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4']
+outcomes: {'Inactive': 82, 'Active': 38, 'Inconclusive': 21}
+roles: {'Additive': 55, 'Active + Additive': 51, 'Active': 35}
+
+records per ingredient:
+ ingredient
+d-Phenothrin                 19
+Sodium dodecyl sulfate       18
+Bifenthrin                   14
+Bis(2-ethylhexyl) maleate    14
+Permethrin                   14
+(Z)-9-octadecenoic acid      14
+Deltamethrin                 12
+Cyphenothrin                  9
+Prallethrin                   9
+Etofenprox                    9
+Sorbitan monooleate           9
+Name: count, dtype: int64
+
+AChE outcomes: {'Inactive': 44}
+AChE active count: 0
+
+numeric value present by outcome:
+outcome
+Active          38
+Inactive         5
+Inconclusive    21
+Name: value_uM, dtype: int64
+
+value range by outcome:
+               count     min      50%      max
+outcome                                      
+Active         38.0  1.8559  10.6241  78.5375
+Inactive        5.0  5.2306  11.1762  35.5742
+Inconclusive   21.0  5.6335  35.5742  89.8689
+
+AIDs: 15 [np.int64(884), np.int64(885), np.int64(1347395), np.int64(1347397), np.int64(1347398), np.int64(1347399), np.int64(1645840), np.int64(1645841), np.int64(1645842), np.int64(1671196), np.int64(1671197), np.int64(1671198), np.int64(1671199), np.int64(1671201), np.int64(1963596)]
+
+best status counts:
+ status
+Active          28
+Inactive        26
+Inconclusive    12
+Name: count, dtype: int64
+
+best rows: (66, 13)
+
+data_status:
+ data_status
+Records found    66
+Name: count, dtype: int64

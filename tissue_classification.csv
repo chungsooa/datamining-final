@@ -1,0 +1,17 @@
+﻿tissue,CNS_or_PNS_or_other,reason
+leukocyte,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+prostate,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+lung,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+thyroid,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+colon,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+testis,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+adipose,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+adrenal,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+lymph node,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+ovary,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+breast,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+kidney,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+liver,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+skeletal muscle,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+heart,other,"The official tissue name is not brain, nerve, spinal cord, peripheral, or ganglion."
+brain,CNS,The tissue name in the official file is 'brain'; brain is classified as central nervous system (CNS).

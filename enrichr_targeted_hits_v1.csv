@@ -1,0 +1,156 @@
+﻿library,keyword,term_short,rank_in_library,adj_p_value,combined_score,overlap_genes
+LINCS_L1000_Chem_Pert_Consensus_Sigs,piperonyl,Piperonyl-Butoxide Up,1008,0.0521558007576997,43.775090087472456,ID1;G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,diazepam,Diazepam Down,3000,0.1925909842794389,8.4744861584892,G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,diazepam,Diazepam Up,3115,0.1925909842794389,8.420620466952183,NR4A2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,lorazepam,Lorazepam Up,3083,0.1925909842794389,8.420620466952183,FOSL1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,lorazepam,Lorazepam Down,5172,0.1925909842794389,8.262146833873096,ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,alprazolam,Alprazolam Up,2316,0.1925909842794389,8.583822410474758,ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,clonazepam,Clonazepam Down,1207,0.0521558007576997,43.5093379691352,EGR3;ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,clonazepam,Clonazepam Up,4195,0.1925909842794389,8.314457839276931,FOSL1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,morphine,Apomorphine Up,4503,0.1925909842794389,8.314457839276931,NR4A2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,ketamine,Norketamine Down,1416,0.0521558007576997,43.24613328239535,NR4A2;EGR3
+LINCS_L1000_Chem_Pert_Consensus_Sigs,nicotine,Nornicotine Down,798,0.0521558007576997,44.314376337832044,ID1;G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,nicotine,Nicotine Down,3029,0.1925909842794389,8.4744861584892,EGR3
+LINCS_L1000_Chem_Pert_Consensus_Sigs,haloperidol,Haloperidol Down,1638,0.0521558007576997,42.985441858824935,NR4A2;ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,clozapine,Desmethylclozapine Down,1217,0.0521558007576997,43.5093379691352,NR4A2;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,clozapine,Clozapine Up,3584,0.1925909842794389,8.367280059696222,ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,clozapine,Clozapine Down,5176,0.1925909842794389,8.262146833873096,NR4A2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,citalopram,Escitalopram Down,562,0.01037881650103835,117.1995393453366,NR4A2;EGR3;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,citalopram,Dinorcitalopram-Oxalate Down,1992,0.0521558007576997,42.21811426803006,ID1;G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,citalopram,Norcitalopram Down,4975,0.1925909842794389,8.262146833873096,ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,escitalopram,Escitalopram Down,562,0.01037881650103835,117.1995393453366,NR4A2;EGR3;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,fluoxetine,Fluoxetine Down,111,0.0015445576447168337,250.20044217441352,NR4A2;FOSL1;ID1;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,sertraline,Sertraline Down,1844,0.0521558007576997,42.727230120385286,ID1;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,paroxetine,Paroxetine Down,736,0.0521558007576997,44.587981883343126,FOSL1;ID1
+LINCS_L1000_Chem_Pert_Consensus_Sigs,venlafaxine,Desvenlafaxine Down,1349,0.0521558007576997,43.24613328239535,ID1;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,venlafaxine,Desvenlafaxine Up,2975,0.1925909842794389,8.4744861584892,EGR3
+LINCS_L1000_Chem_Pert_Consensus_Sigs,venlafaxine,Venlafaxine Up,3705,0.1925909842794389,8.367280059696222,EGR3
+LINCS_L1000_Chem_Pert_Consensus_Sigs,lithium,Lithium-Chloride Up,4198,0.1925909842794389,8.314457839276931,NR4A2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,valpro,Valproic-Acid Down,786,0.0521558007576997,44.314376337832044,FOSL1;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,valpro,Enevalproate Up,1026,0.0521558007576997,43.775090087472456,NR4A2;FOSB
+LINCS_L1000_Chem_Pert_Consensus_Sigs,valpro,Enevalproate Down,2824,0.1925909842794389,8.4744861584892,G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,valpro,Valproxam Down,3785,0.1925909842794389,8.367280059696222,G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,valpro,Valproic-Acid Up,4179,0.1925909842794389,8.314457839276931,G0S2
+LINCS_L1000_Chem_Pert_Consensus_Sigs,methylphenidate,Methylphenidate Up,921,0.0521558007576997,43.775090087472456,ID1;FOSB
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Heart-3d-up,138,0.26839200878833974,30.17287880421965,ID1;G0S2
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Kidney-3d-up,142,0.26839200878833974,29.877150130377366,ID1;G0S2
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Kidney-5d-dn,742,0.26839200878833974,6.783289141525979,G0S2
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Kidney-1d-up,1009,0.26839200878833974,6.521617041280387,ID1
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Heart-1d-up,1151,0.26839200878833974,6.41413129928822,ID1
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Liver-3d-dn,1358,0.26839200878833974,6.27493547038683,G0S2
+DrugMatrix,diazepam,Diazepam-710 mg/kg in CMC-Rat-Heart-1d-dn,2136,0.26839200878833974,5.82201044913563,G0S2
+DrugMatrix,lorazepam,Lorazepam-2000 mg/kg in CMC-Rat-Liver-3d-dn,455,0.26839200878833974,7.270537966542489,G0S2
+DrugMatrix,alprazolam,Alprazolam-115 mg/kg in Corn Oil-Rat-Liver-3d-dn,1908,0.26839200878833974,5.946258522169711,G0S2
+DrugMatrix,alprazolam,Alprazolam-115 mg/kg in Corn Oil-Rat-Liver-1d-dn,2124,0.26839200878833974,5.82201044913563,G0S2
+DrugMatrix,alprazolam,Alprazolam-115 mg/kg in Corn Oil-Rat-Liver-5d-up,2529,0.26839200878833974,5.527930912844676,G0S2
+DrugMatrix,clonazepam,Clonazepam-2500 mg/kg in CMC-Rat-Heart-3d-up,86,0.26839200878833974,32.543383642146736,ID1;G0S2
+DrugMatrix,clonazepam,Clonazepam-2500 mg/kg in CMC-Rat-Heart-5d-up,717,0.26839200878833974,6.821968091985136,G0S2
+DrugMatrix,clonazepam,Clonazepam-2500 mg/kg in CMC-Rat-Liver-1d-dn,718,0.26839200878833974,6.821968091985136,G0S2
+DrugMatrix,clonazepam,Clonazepam-2500 mg/kg in CMC-Rat-Liver-5d-up,1145,0.26839200878833974,6.41413129928822,G0S2
+DrugMatrix,clonazepam,Clonazepam-2500 mg/kg in CMC-Rat-Liver-0.25d-dn,1352,0.26839200878833974,6.27493547038683,G0S2
+DrugMatrix,ketamine,Ketamine-30 mg/kg in Saline-Rat-Heart-5d-dn,97,0.26839200878833974,32.21089483713391,ID1;G0S2
+DrugMatrix,ketamine,Ketamine-30 mg/kg in Saline-Rat-Heart-1d-dn,727,0.26839200878833974,6.821968091985136,G0S2
+DrugMatrix,ketamine,Ketamine-30 mg/kg in Saline-Rat-Heart-1d-up,2576,0.26839200878833974,5.49975440642272,ID1
+DrugMatrix,ketamine,Ketamine-30 mg/kg in Saline-Rat-Heart-3d-dn,2874,0.26839200878833974,5.126826631023182,G0S2
+DrugMatrix,nicotine,Nicotine-75 mg/kg in Water-Rat-Brain-5d-dn,3,0.26839200878833974,86.52400754799537,SEMA6B;SCN3B;DDN
+DrugMatrix,nicotine,Nicotine-75 mg/kg in Water-Rat-Brain-3d-up,292,0.26839200878833974,8.210340189986086,SLC12A5
+DrugMatrix,nicotine,Nicotine-75 mg/kg in Water-Rat-Brain-5d-up,1379,0.26839200878833974,6.27493547038683,SLC12A5
+DrugMatrix,nicotine,Nicotine-75 mg/kg in Water-Rat-Brain-3d-dn,3012,0.2698520560647858,4.722547527732248,DDN
+DrugMatrix,haloperidol,Haloperidol-21 mg/kg in Corn Oil-Rat-Heart-5d-dn,259,0.26839200878833974,8.63930780500622,G0S2
+DrugMatrix,haloperidol,Haloperidol-21 mg/kg in Corn Oil-Rat-Heart-3d-up,1582,0.26839200878833974,6.140253101071745,ID1
+DrugMatrix,haloperidol,Haloperidol-21 mg/kg in Corn Oil-Rat-Heart-3d-dn,1711,0.26839200878833974,6.074541608430529,G0S2
+DrugMatrix,haloperidol,Haloperidol-77 uM in DMSO-Rat-Primary rat hepatocytes-1d-dn,2998,0.26901652722546116,4.790369820422841,G0S2
+DrugMatrix,haloperidol,Haloperidol-21 mg/kg in Corn Oil-Rat-Heart-5d-up,3040,0.27243905121440826,4.548489105101925,ID1
+DrugMatrix,clozapine,Clozapine-69 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,16,0.26839200878833974,38.68711188575306,FOSL1;G0S2
+DrugMatrix,clozapine,Clozapine-69 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,93,0.26839200878833974,32.376474665190806,FOSL1;G0S2
+DrugMatrix,clozapine,Clozapine-95 mg/kg in CMC-Rat-Heart-3d-dn,2081,0.26839200878833974,5.852703814228096,G0S2
+DrugMatrix,clozapine,Clozapine-95 mg/kg in CMC-Rat-Heart-5d-dn,2628,0.26839200878833974,5.444042702738241,G0S2
+DrugMatrix,clozapine,Clozapine-95 mg/kg in CMC-Rat-Heart-1d-dn,2837,0.26839200878833974,5.177748032165826,G0S2
+DrugMatrix,olanzapine,Olanzapine-250 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,8,0.26839200878833974,42.21811426803006,FOSL1;G0S2
+DrugMatrix,olanzapine,Olanzapine-23 mg/kg in CMC-Rat-Heart-1d-dn,982,0.26839200878833974,6.558052355431711,G0S2
+DrugMatrix,olanzapine,Olanzapine-23 mg/kg in CMC-Rat-Heart-5d-up,1592,0.26839200878833974,6.140253101071745,G0S2
+DrugMatrix,olanzapine,Olanzapine-23 mg/kg in CMC-Rat-Liver-1d-up,2215,0.26839200878833974,5.791558410833886,G0S2
+DrugMatrix,olanzapine,Olanzapine-23 mg/kg in CMC-Rat-Liver-5d-up,2704,0.26839200878833974,5.362045219873505,G0S2
+DrugMatrix,olanzapine,Olanzapine-23 mg/kg in CMC-Rat-Liver-3d-up,2887,0.26839200878833974,5.101645394668971,G0S2
+DrugMatrix,olanzapine,Olanzapine-250 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,3124,0.2995342926621362,3.572136172451768,G0S2
+DrugMatrix,risperidone,Risperidone-400 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,54,0.26839200878833974,34.47154525304842,FOSL1;G0S2
+DrugMatrix,risperidone,Risperidone-22 mg/kg in CMC-Rat-Heart-1d-dn,76,0.26839200878833974,33.05223613209701,ID1;G0S2
+DrugMatrix,risperidone,Risperidone-22 mg/kg in CMC-Rat-Heart-3d-dn,1072,0.26839200878833974,6.485487442745123,G0S2
+DrugMatrix,risperidone,Risperidone-22 mg/kg in CMC-Rat-Heart-5d-dn,1954,0.26839200878833974,5.946258522169711,G0S2
+DrugMatrix,citalopram,Citalopram-150 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,10,0.26839200878833974,41.71852846292799,FOSL1;G0S2
+DrugMatrix,citalopram,Citalopram-150 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,57,0.26839200878833974,34.28897842123785,FOSL1;G0S2
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Heart-3d-dn,331,0.26839200878833974,7.813259593293775,G0S2
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Heart-5d-dn,740,0.26839200878833974,6.783289141525979,G0S2
+DrugMatrix,citalopram,Citalopram-40 mg/kg in Corn Oil-Rat-Liver-1d-dn,769,0.26839200878833974,6.744942214254885,G0S2
+DrugMatrix,citalopram,Citalopram-40 mg/kg in Corn Oil-Rat-Liver-3d-up,1294,0.26839200878833974,6.309303231237857,G0S2
+DrugMatrix,citalopram,Citalopram-40 mg/kg in Corn Oil-Rat-Liver-0.25d-up,1919,0.26839200878833974,5.946258522169711,G0S2
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Liver-0.25d-up,2133,0.26839200878833974,5.82201044913563,G0S2
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Liver-5d-dn,2242,0.26839200878833974,5.761345090797039,G0S2
+DrugMatrix,citalopram,Citalopram-40 mg/kg in Corn Oil-Rat-Liver-5d-up,2361,0.26839200878833974,5.672111882319859,G0S2
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Heart-5d-up,2537,0.26839200878833974,5.527930912844676,ID1
+DrugMatrix,citalopram,Citalopram-90 mg/kg in Corn Oil-Rat-Liver-3d-up,2695,0.26839200878833974,5.362045219873505,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Heart-1d-dn,12,0.26839200878833974,40.27450696289241,ID1;G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Heart-5d-dn,42,0.26839200878833974,35.21723205307951,ID1;G0S2
+DrugMatrix,fluoxetine,Fluoxetine-39.6 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,334,0.26839200878833974,7.813259593293775,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Liver-1d-dn,474,0.26839200878833974,7.2279289668404445,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Liver-3d-dn,801,0.26839200878833974,6.706923376920277,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Kidney-1d-up,886,0.26839200878833974,6.6318545412996945,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Kidney-5d-dn,1366,0.26839200878833974,6.27493547038683,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-52 mg/kg in CMC-Rat-Liver-5d-dn,1419,0.26839200878833974,6.240849741664735,G0S2
+DrugMatrix,fluoxetine,Fluoxetine-39.6 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,3125,0.31330522129854965,3.2528756857126138,G0S2
+DrugMatrix,sertraline,Sertraline-210 mg/kg in Corn Oil-Rat-Heart-1d-dn,1499,0.26839200878833974,6.207042857614634,G0S2
+DrugMatrix,sertraline,Sertraline-23 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-dn,1674,0.26839200878833974,6.1072640814360994,G0S2
+DrugMatrix,sertraline,Sertraline-210 mg/kg in Corn Oil-Rat-Liver-1d-dn,2013,0.26839200878833974,5.914825148095459,G0S2
+DrugMatrix,sertraline,Sertraline-210 mg/kg in Corn Oil-Rat-Heart-5d-dn,2490,0.26839200878833974,5.584936603459278,G0S2
+DrugMatrix,paroxetine,Paroxetine-104 mg/kg in Water-Rat-Brain-3d-up,106,0.26839200878833974,31.883663869732935,SLC12A5;SCN3B
+DrugMatrix,paroxetine,Paroxetine-104 mg/kg in Water-Rat-Brain-5d-dn,851,0.26839200878833974,6.6692287565769535,DDN
+DrugMatrix,paroxetine,Paroxetine-104 mg/kg in Water-Rat-Heart-5d-up,938,0.26839200878833974,6.594796973952363,G0S2
+DrugMatrix,paroxetine,Paroxetine-104 mg/kg in Water-Rat-Brain-5d-up,2449,0.26839200878833974,5.613770428346038,SLC12A5
+DrugMatrix,paroxetine,Paroxetine-30 uM in DMSO-Rat-Primary rat hepatocytes-0.67d-up,2450,0.26839200878833974,5.613770428346038,G0S2
+DrugMatrix,paroxetine,Paroxetine-30 uM in DMSO-Rat-Primary rat hepatocytes-1d-dn,2486,0.26839200878833974,5.584936603459278,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Liver-1d-dn,403,0.26839200878833974,7.489445268488009,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-1481 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,870,0.26839200878833974,6.6692287565769535,FOSL1
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Heart-3d-dn,908,0.26839200878833974,6.6318545412996945,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Kidney-5d-dn,944,0.26839200878833974,6.594796973952363,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Liver-5d-dn,1183,0.26839200878833974,6.41413129928822,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Heart-5d-up,1393,0.26839200878833974,6.27493547038683,ID1
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Heart-5d-dn,1959,0.26839200878833974,5.946258522169711,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Heart-3d-up,2421,0.26839200878833974,5.642828054472181,ID1
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Liver-3d-dn,2711,0.26839200878833974,5.362045219873505,G0S2
+DrugMatrix,venlafaxine,Venlafaxine-320 mg/kg in Water-Rat-Kidney-1d-up,3120,0.2962519401994127,3.662883239140194,G0S2
+DrugMatrix,valpro,Valproic Acid-1500 mg/kg in Water-Rat-Heart-3d-up,143,0.26839200878833974,29.877150130377366,ID1;G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Liver-3d-dn,200,0.26839200878833974,10.375809037256893,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Liver-3d-dn,323,0.26839200878833974,7.9097227460953645,G0S2
+DrugMatrix,valpro,Valproic Acid-1340 mg/kg in Water-Rat-Liver-3d-dn,350,0.26839200878833974,7.718587401604732,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Liver-1d-dn,1036,0.26839200878833974,6.521617041280387,G0S2
+DrugMatrix,valpro,Valproic Acid-1500 mg/kg in Water-Rat-Liver-1d-up,1235,0.26839200878833974,6.378897838192312,G0S2
+DrugMatrix,valpro,Valproic Acid-1500 mg/kg in Water-Rat-Liver-3d-up,1272,0.26839200878833974,6.343956259624852,G0S2
+DrugMatrix,valpro,Valproic Acid-3168 uM in DMSO-Rat-Primary rat hepatocytes-1d-up,1273,0.26839200878833974,6.343956259624852,G0S2
+DrugMatrix,valpro,Valproic Acid-1500 mg/kg in Water-Rat-Heart-1d-up,1552,0.26839200878833974,6.173511676066833,ID1
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Kidney-1d-up,1738,0.26839200878833974,6.074541608430529,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Liver-5d-dn,1904,0.26839200878833974,5.977944035224847,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Liver-0.25d-up,1958,0.26839200878833974,5.946258522169711,G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Kidney-1d-up,2315,0.26839200878833974,5.731367914949758,G0S2
+DrugMatrix,valpro,Valproic Acid-1340 mg/kg in Water-Rat-Liver-1d-dn,2351,0.26839200878833974,5.701624346414991,G0S2
+DrugMatrix,valpro,Valproic Acid-1340 mg/kg in Water-Rat-Liver-5d-up,2525,0.26839200878833974,5.5563242101419075,G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Liver-5d-up,2558,0.26839200878833974,5.527930912844676,G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Bone marrow-1d-up,2640,0.26839200878833974,5.444042702738241,ID1
+DrugMatrix,valpro,Valproic Acid-1340 mg/kg in Water-Rat-Liver-0.25d-up,2740,0.26839200878833974,5.335122765120753,G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Liver-0.25d-up,2781,0.26839200878833974,5.281880284578506,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Kidney-5d-up,2813,0.26839200878833974,5.2294273813020515,G0S2
+DrugMatrix,valpro,Valproic Acid-1500 mg/kg in Water-Rat-Liver-5d-up,3019,0.26988928070655016,4.700256164431664,G0S2
+DrugMatrix,valpro,Valproic Acid-850 mg/kg in Water-Rat-Kidney-3d-up,3033,0.27127755872312403,4.612631086714371,G0S2
+DrugMatrix,valpro,Valproic Acid-235 mg/kg in Water-Rat-Kidney-3d-up,3085,0.27889120966540704,4.227653466067097,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-80 mg/kg in Water-Rat-Liver-3d-dn,445,0.26839200878833974,7.3135312774069865,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-25 mg/kg in Water-Rat-Liver-0.25d-dn,614,0.26839200878833974,6.98008491152903,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-80 mg/kg in Water-Rat-Liver-1d-dn,899,0.26839200878833974,6.6318545412996945,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-25 mg/kg in Water-Rat-Liver-1d-dn,1169,0.26839200878833974,6.41413129928822,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-54 mg/kg in Water-Rat-Liver-1d-dn,1542,0.26839200878833974,6.173511676066833,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-54 mg/kg in Water-Rat-Liver-5d-dn,1782,0.26839200878833974,6.042082717955007,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-80 mg/kg in Water-Rat-Liver-5d-dn,2582,0.26839200878833974,5.49975440642272,G0S2
+DrugMatrix,phenobarbital,Phenobarbital-54 mg/kg in Water-Rat-Liver-3d-up,2845,0.26839200878833974,5.177748032165826,G0S2
+TG_GATES_2020,diazepam,6hr diazepam,188,0.6045031690942034,2.205890053162485,G0S2
+TG_GATES_2020,haloperidol,3hr haloperidol,2,0.5638348291298358,50.34371056132652,SEMA6B;G0S2
+TG_GATES_2020,haloperidol,24hr haloperidol,112,0.5638348291298358,5.82201044913563,G0S2
+TG_GATES_2020,haloperidol,6hr haloperidol,133,0.5638348291298358,4.74499590701247,G0S2
+TG_GATES_2020,phenobarbital,9hr phenobarbital,51,0.5638348291298358,17.290239041489134,ID1

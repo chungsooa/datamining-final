@@ -1,0 +1,142 @@
+﻿order,ingredient,cid,target,target_source,target_how,outcome,value_uM,aid,pAC50
+1,Bifenthrin,6442842,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+1,Bifenthrin,6442842,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+1,Bifenthrin,6442842,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+1,Bifenthrin,6442842,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+1,Bifenthrin,6442842,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+1,Bifenthrin,6442842,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inconclusive,39.8173,1671196,4.399928192697783
+1,Bifenthrin,6442842,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,7.789,1671197,5.10851829616048
+1,Bifenthrin,6442842,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,8.914,1671197,5.049927370249843
+1,Bifenthrin,6442842,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,19.565,1671198,4.708520147763301
+1,Bifenthrin,6442842,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,11.222,1671198,4.949929735632562
+1,Bifenthrin,6442842,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,69.4194,1671199,4.158519144306428
+1,Bifenthrin,6442842,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inactive,,1671199,
+1,Bifenthrin,6442842,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inconclusive,61.8701,1671201,4.208519182033772
+1,Bifenthrin,6442842,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,
+5,Cyphenothrin,38283,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+5,Cyphenothrin,38283,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+5,Cyphenothrin,38283,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+5,Cyphenothrin,38283,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+5,Cyphenothrin,38283,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inconclusive,63.2609,1671196,4.198864633756791
+5,Cyphenothrin,38283,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,31.7055,1671197,4.498865393540615
+5,Cyphenothrin,38283,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,10.0262,1671198,4.998863636444484
+5,Cyphenothrin,38283,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,39.9149,1671199,4.3988649544426
+5,Cyphenothrin,38283,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,
+7,d-Phenothrin,4767,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+7,d-Phenothrin,4767,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+7,d-Phenothrin,4767,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+7,d-Phenothrin,4767,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+7,d-Phenothrin,4767,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+7,d-Phenothrin,4767,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,
+7,d-Phenothrin,4767,CYP2D6,CYP2 subfamily D member 6 (CYP2D6),parenthetical,Inconclusive,27.5404,1645840,4.560029756289291
+7,d-Phenothrin,4767,CYP3A4,CYP3 subfamily A member 4 (CYP3A4),parenthetical,Active,3.8902,1645841,5.410028070483141
+7,d-Phenothrin,4767,CYP2C9,CYP2 subfamily C member 9 (CYP2C9),parenthetical,Active,3.8902,1645842,5.410028070483141
+7,d-Phenothrin,4767,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Active,39.9149,1671196,4.3988649544426
+7,d-Phenothrin,4767,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+7,d-Phenothrin,4767,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,7.9641,1671197,5.098863295458348
+7,d-Phenothrin,4767,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Inconclusive,17.3768,1671197,4.760030197409634
+7,d-Phenothrin,4767,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,3.1706,1671198,5.498858544712217
+7,d-Phenothrin,4767,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,3.0901,1671198,5.510027465964983
+7,d-Phenothrin,4767,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,31.7055,1671199,4.498865393540615
+7,d-Phenothrin,4767,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,34.6713,1671199,4.460029874171644
+7,d-Phenothrin,4767,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,
+7,d-Phenothrin,4767,CYP3A7,CYP3 subfamily A member 7 (CYP3A7),parenthetical,Inconclusive,8.709,1963596,5.060031709448664
+8,Prallethrin,9839306,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+8,Prallethrin,9839306,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+8,Prallethrin,9839306,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+8,Prallethrin,9839306,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+8,Prallethrin,9839306,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Active,39.6546,1671196,4.401706426537025
+8,Prallethrin,9839306,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,4.9922,1671197,5.3017080240555075
+8,Prallethrin,9839306,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,12.5399,1671198,4.901705926792491
+8,Prallethrin,9839306,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Active,25.0203,1671199,4.601707487305929
+8,Prallethrin,9839306,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Active,8.8776,1671201,5.051704426973
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+10,Bis(2-ethylhexyl) maleate,5365125,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inconclusive,35.5742,1671196,4.448864857638396
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,39.8824,1671197,4.3992187150696465
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,70.9799,1671197,4.148864616843579
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Inconclusive,22.4275,1671198,4.649219134652261
+10,Bis(2-ethylhexyl) maleate,5365125,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,39.9149,1671198,4.3988649544426
+10,Bis(2-ethylhexyl) maleate,5365125,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,39.8824,1671199,4.3992187150696465
+10,Bis(2-ethylhexyl) maleate,5365125,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Active,35.5742,1671199,4.448864857638396
+10,Bis(2-ethylhexyl) maleate,5365125,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inconclusive,5.6335,1671201,5.249221701346889
+10,Bis(2-ethylhexyl) maleate,5365125,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Active,5.6381,1671201,5.2488672255444015
+12,Deltamethrin,40585,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+12,Deltamethrin,40585,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+12,Deltamethrin,40585,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+12,Deltamethrin,40585,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+12,Deltamethrin,40585,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+12,Deltamethrin,40585,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,5.8689,1671197,5.231443290353216
+12,Deltamethrin,40585,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,7.098,1671197,5.148864004988426
+12,Deltamethrin,40585,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,1.8559,1671198,5.731445428234725
+12,Deltamethrin,40585,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,3.9915,1671198,5.39886386639293
+12,Deltamethrin,40585,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inactive,,1671199,
+12,Deltamethrin,40585,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,5.2306,1671201,5.281448490531722
+12,Deltamethrin,40585,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,7.9641,1671201,5.098863295458348
+14,Sodium dodecyl sulfate,3423265,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+14,Sodium dodecyl sulfate,3423265,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+14,Sodium dodecyl sulfate,3423265,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+14,Sodium dodecyl sulfate,3423265,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,
+14,Sodium dodecyl sulfate,3423265,CYP2D6,CYP2 subfamily D member 6 (CYP2D6),parenthetical,Inactive,,1645840,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,CYP3 subfamily A member 4 (CYP3A4),parenthetical,Inactive,,1645841,
+14,Sodium dodecyl sulfate,3423265,CYP2C9,CYP2 subfamily C member 9 (CYP2C9),parenthetical,Inactive,,1645842,
+14,Sodium dodecyl sulfate,3423265,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+14,Sodium dodecyl sulfate,3423265,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,78.5375,1671197,4.104922927276005
+14,Sodium dodecyl sulfate,3423265,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Inactive,,1671197,
+14,Sodium dodecyl sulfate,3423265,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,78.5375,1671198,4.104922927276005
+14,Sodium dodecyl sulfate,3423265,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,70.9799,1671198,4.148864616843579
+14,Sodium dodecyl sulfate,3423265,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Inactive,,1671198,
+14,Sodium dodecyl sulfate,3423265,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inactive,,1671199,
+14,Sodium dodecyl sulfate,3423265,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,
+14,Sodium dodecyl sulfate,3423265,CYP3A7,CYP3 subfamily A member 7 (CYP3A7),parenthetical,Inactive,,1963596,
+17,Etofenprox,71245,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+17,Etofenprox,71245,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+17,Etofenprox,71245,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+17,Etofenprox,71245,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+17,Etofenprox,71245,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Active,35.5742,1671196,4.448864857638396
+17,Etofenprox,71245,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,17.8293,1671197,4.748865707419434
+17,Etofenprox,71245,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,6.3261,1671198,5.19886394724405
+17,Etofenprox,71245,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,25.1846,1671199,4.598864942530007
+17,Etofenprox,71245,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,35.5742,1671201,4.448864857638396
+24,Permethrin,40326,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+24,Permethrin,40326,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+24,Permethrin,40326,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+24,Permethrin,40326,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+24,Permethrin,40326,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inconclusive,35.3422,1671196,4.451706419794678
+24,Permethrin,40326,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inconclusive,15.8904,1671196,4.798865170407076
+24,Permethrin,40326,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,7.9121,1671197,5.1017082323848735
+24,Permethrin,40326,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,3.1706,1671197,5.498858544712217
+24,Permethrin,40326,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,15.7868,1671198,4.801705892992571
+24,Permethrin,40326,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,8.9358,1671198,5.048866560110487
+24,Permethrin,40326,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,62.8483,1671199,4.201706465163455
+24,Permethrin,40326,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,39.9149,1671199,4.3988649544426
+24,Permethrin,40326,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,11.1762,1671201,4.951705835050711
+24,Permethrin,40326,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,17.8293,1671201,4.748865707419434
+29,Sorbitan monooleate,9920342,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+29,Sorbitan monooleate,9920342,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+29,Sorbitan monooleate,9920342,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+29,Sorbitan monooleate,9920342,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+29,Sorbitan monooleate,9920342,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+29,Sorbitan monooleate,9920342,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Inactive,,1671197,
+29,Sorbitan monooleate,9920342,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Active,31.7055,1671198,4.498865393540615
+29,Sorbitan monooleate,9920342,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inactive,,1671199,
+29,Sorbitan monooleate,9920342,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,
+34,(Z)-9-octadecenoic acid,445639,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347395,
+34,(Z)-9-octadecenoic acid,445639,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347397,
+34,(Z)-9-octadecenoic acid,445639,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347398,
+34,(Z)-9-octadecenoic acid,445639,AChE,Acetylcholinesterase (AChE),parenthetical,Inactive,,1347399,
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,884,
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,qHTS Assay for Activators of Cytochrome P450 3A4,alias: qHTS assay title,Inactive,,885,
+34,(Z)-9-octadecenoic acid,445639,CYP2D6,CYP2 Subfamily D Member 6 (CYP2D6),parenthetical,Inactive,,1671196,
+34,(Z)-9-octadecenoic acid,445639,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Active,71.3854,1671197,4.146390602618825
+34,(Z)-9-octadecenoic acid,445639,CYP2C19,CYP2 Subfamily C Member 19 (CYP2C19),parenthetical,Inactive,,1671197,
+34,(Z)-9-octadecenoic acid,445639,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Inconclusive,89.8689,1671198,4.046390574063825
+34,(Z)-9-octadecenoic acid,445639,CYP2C9,CYP2 Subfamily C Member 9 (CYP2C9),parenthetical,Inactive,,1671198,
+34,(Z)-9-octadecenoic acid,445639,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inconclusive,89.8689,1671199,4.046390574063825
+34,(Z)-9-octadecenoic acid,445639,CYP1A2,CYP1 Subfamily A Member 2 (CYP1A2),parenthetical,Inactive,,1671199,
+34,(Z)-9-octadecenoic acid,445639,CYP3A4,CYP3 Subfamily A Member 4 (CYP3A4),parenthetical,Inactive,,1671201,

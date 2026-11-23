@@ -1,0 +1,5 @@
+count columns: 169
+matched: 169
+match failures: 0
+group counts: {'control': 89, 'MDD': 80}
+MDD/control in count-column names: {'MDD': 0, 'control': 0}

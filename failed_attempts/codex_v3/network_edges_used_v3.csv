@@ -1,0 +1,54 @@
+﻿figure,source,target,gene_id,distinct_pmid_count,edge_width,organisms,chemical_group
+A,bifenthrin,NR4A2,4929,1,1.3,Rattus norvegicus,pyrethroid
+A,decamethrin,DDN,23109,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,DDX3Y,8653,3,2.3,Rattus norvegicus,pyrethroid
+A,decamethrin,EGR3,1960,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,ENTPD3,956,2,1.8,Mus musculus,pyrethroid
+A,decamethrin,G0S2,50486,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,ID1,3397,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,KCNJ1,3758,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,NR4A2,4929,2,1.8,Mus musculus,pyrethroid
+A,decamethrin,SCN3B,55800,2,1.8,Mus musculus,pyrethroid
+A,decamethrin,SEMA6B,10501,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,SLC12A5,57468,1,1.3,Mus musculus,pyrethroid
+A,decamethrin,TMEM132A,54972,1,1.3,Mus musculus,pyrethroid
+A,permethrin,FOSB,2354,1,1.3,Mus musculus,pyrethroid
+A,permethrin,NR4A2,4929,7,4.3,Homo sapiens|Rattus norvegicus,pyrethroid
+A,permethrin,SEMA6B,10501,1,1.3,Mus musculus,pyrethroid
+A,amphetamine,ENTPD3,956,1,1.3,Mus musculus,INCB
+A,amphetamine,FOSB,2354,6,3.8,Homo sapiens|Mus musculus|Rattus norvegicus,INCB
+A,amphetamine,FOSL1,8061,2,1.8,Homo sapiens|Rattus norvegicus,INCB
+A,amphetamine,G0S2,50486,1,1.3,Rattus norvegicus,INCB
+A,amphetamine,ID1,3397,1,1.3,Rattus norvegicus,INCB
+A,amphetamine,KCNJ1,3758,1,1.3,Rattus norvegicus,INCB
+A,amphetamine,SEMA6B,10501,1,1.3,Rattus norvegicus,INCB
+A,amphetamine,SLC12A5,57468,1,1.3,Rattus norvegicus,INCB
+A,cocaine,EGR3,1960,4,2.8,Mus musculus|Rattus norvegicus,INCB
+A,cocaine,EIF1AY,9086,1,1.3,Rattus norvegicus,INCB
+A,cocaine,ENTPD3,956,1,1.3,Mus musculus,INCB
+A,cocaine,FOSB,2354,17,6,|Homo sapiens|Mus musculus|Rattus norvegicus,INCB
+A,cocaine,FOSL1,8061,3,2.3,|Homo sapiens|Rattus norvegicus,INCB
+A,cocaine,NR4A2,4929,1,1.3,Homo sapiens,INCB
+A,cocaine,SEMA6B,10501,1,1.3,Rattus norvegicus,INCB
+A,dextroamphetamine,FOSB,2354,4,2.8,Mus musculus|Rattus norvegicus,INCB
+A,dextroamphetamine,KCNJ1,3758,1,1.3,Rattus norvegicus,INCB
+A,diazepam,SLC12A5,57468,1,1.3,Mus musculus,INCB
+A,methamphetamine,DDN,23109,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,ENTPD3,956,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,FOSB,2354,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,FOSL1,8061,1,1.3,Rattus norvegicus,INCB
+A,methamphetamine,G0S2,50486,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,ID1,3397,2,1.8,Homo sapiens|Macaca fascicularis,INCB
+A,methamphetamine,NR4A2,4929,3,2.3,Mus musculus|Rattus norvegicus,INCB
+A,methamphetamine,SCN3B,55800,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,SLC12A5,57468,1,1.3,Macaca fascicularis,INCB
+A,methamphetamine,TMEM132A,54972,1,1.3,Macaca fascicularis,INCB
+A,methylphenidate,FOSB,2354,1,1.3,Rattus norvegicus,INCB
+A,morphine,EGR3,1960,1,1.3,Mus musculus,INCB
+A,morphine,FOSB,2354,4,2.8,Mus musculus|Rattus norvegicus,INCB
+A,morphine,NR4A2,4929,1,1.3,Mus musculus|Rattus norvegicus,INCB
+A,phencyclidine,FOSB,2354,1,1.3,Rattus norvegicus,INCB
+A,phencyclidine,NR4A2,4929,1,1.3,Mus musculus,INCB
+A,phenobarbital,DDX3Y,8653,1,1.3,Mus musculus,INCB
+A,phenobarbital,ENTPD3,956,1,1.3,Rattus norvegicus,INCB
+A,phenobarbital,G0S2,50486,3,2.3,Homo sapiens|Mus musculus|Rattus norvegicus,INCB

@@ -1,0 +1,43 @@
+﻿# 1. Nested Git Repositories (avoid submodule 404 errors)
+scientific-agent-skills/
+
+# 2. Large Public DB Dumps & Archives (downloadable / >50MB)
+lihc_tcga_pan_can_atlas_2018/
+lihc_tcga_pan_can_atlas_2018.tar.gz
+CTD_chem_gene_ixns.csv/
+CTD_chem_gene_ixns.csv.gz
+GSE208338_family.soft.gz
+*.tar.gz
+*.soft.gz
+*.gz
+
+# 3. Model weights, large binaries & archives
+*.tar
+*.ckpt
+*.pt
+*.joblib
+*.bin
+*.iso
+
+# 4. Python, Jupyter & Environment caches
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+envs/
+.venv/
+venv/
+
+# 5. OS & Office temporary lock files
+~$*
+Thumbs.db
+desktop.ini
+새 폴더/
+
+# 6. Sensitive keys & credentials
+.env
+.env.*
+*.key
+opencode.json
+*credentials*
+*secret*

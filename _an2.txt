@@ -1,0 +1,96 @@
+﻿=== 1. Inactive rows that DO carry a numeric value (contradiction) ===
+ order   ingredient   cid target  outcome  value_uM     aid    pAC50              role
+    12 Deltamethrin 40585 CYP3A4 Inactive    5.2306 1671201 5.281448            Active
+    12 Deltamethrin 40585 CYP3A4 Inactive    7.9641 1671201 5.098863            Active
+    17   Etofenprox 71245 CYP3A4 Inactive   35.5742 1671201 4.448865            Active
+    24   Permethrin 40326 CYP3A4 Inactive   11.1762 1671201 4.951706 Active + Additive
+    24   Permethrin 40326 CYP3A4 Inactive   17.8293 1671201 4.748866 Active + Additive
+
+=== 2. AChE: any numeric at all? ===
+n= 44 | numeric values: 0 | outcomes: <StringArray>
+['Inactive']
+Length: 1, dtype: str | AIDs: [np.int64(1347395), np.int64(1347397), np.int64(1347398), np.int64(1347399)]
+
+=== 3. 'best' selection bias: how many Active records per cell, and how big is the spread? ===
+                                   n     best    worst  ratio_worst_over_best
+ingredient                target                                             
+Deltamethrin              CYP2C9   2   1.8559   3.9915                    2.2
+d-Phenothrin              CYP2C9   3   3.0901   3.8902                    1.3
+Permethrin                CYP2C19  2   3.1706   7.9121                    2.5
+d-Phenothrin              CYP3A4   1   3.8902   3.8902                    1.0
+Prallethrin               CYP2C19  1   4.9922   4.9922                    1.0
+Bis(2-ethylhexyl) maleate CYP3A4   1   5.6381   5.6381                    1.0
+Deltamethrin              CYP2C19  2   5.8689   7.0980                    1.2
+Etofenprox                CYP2C9   1   6.3261   6.3261                    1.0
+Bifenthrin                CYP2C19  2   7.7890   8.9140                    1.1
+d-Phenothrin              CYP2C19  1   7.9641   7.9641                    1.0
+Prallethrin               CYP3A4   1   8.8776   8.8776                    1.0
+Permethrin                CYP2C9   2   8.9358  15.7868                    1.8
+Cyphenothrin              CYP2C9   1  10.0262  10.0262                    1.0
+Bifenthrin                CYP2C9   2  11.2220  19.5650                    1.7
+Prallethrin               CYP2C9   1  12.5399  12.5399                    1.0
+Etofenprox                CYP2C19  1  17.8293  17.8293                    1.0
+Prallethrin               CYP1A2   1  25.0203  25.0203                    1.0
+Cyphenothrin              CYP2C19  1  31.7055  31.7055                    1.0
+Sorbitan monooleate       CYP2C9   1  31.7055  31.7055                    1.0
+Bis(2-ethylhexyl) maleate CYP1A2   1  35.5742  35.5742                    1.0
+Etofenprox                CYP2D6   1  35.5742  35.5742                    1.0
+Prallethrin               CYP2D6   1  39.6546  39.6546                    1.0
+Bis(2-ethylhexyl) maleate CYP2C19  2  39.8824  70.9799                    1.8
+                          CYP2C9   1  39.9149  39.9149                    1.0
+d-Phenothrin              CYP2D6   1  39.9149  39.9149                    1.0
+Sodium dodecyl sulfate    CYP2C9   2  70.9799  78.5375                    1.1
+(Z)-9-octadecenoic acid   CYP2C19  1  71.3854  71.3854                    1.0
+Sodium dodecyl sulfate    CYP2C19  1  78.5375  78.5375                    1.0
+
+=== 4. duplicate AID reuse across targets (same assay, multiple endpoints) ===
+aid
+884        1
+885        1
+1347395    1
+1347397    1
+1347398    1
+1347399    1
+1645840    1
+1645841    1
+1645842    1
+1671196    1
+
+=== 5. workbook coverage: 37 ingredients vs 11 with records ===
+workbook ingredient rows: 37
+with numeric records: 11 | without: 26
+
+-- ingredients with NO records, by PubChem assay-record count col G --
+  Ethoxylated castor oil                           G=0
+  Polyethylene glycol(1,1,3,3-tetramethylbutyl)p   G=0
+  慣-Dodecyl-?-hydroxy-poly(oxy-1,2-ethanediyl)     G=0
+  Imiprothrin                                      G=0
+  Polyethylene glycolmono (tristyrylphenyl) ethe   G=0
+  Calcium dodecylbenzenesulfonate                  G=0
+  Polyoxyethylene(1,1,3,3-tetramethylbutyl) phen   G=0
+  Piperonyl butoxide (PBO)                         G=0
+  Polyoxyethylene octylphenylether                 G=0
+  Zeta-Cypermethrin                                G=0
+  Lambda-cyhalothrin                               G=0
+  PBO                                              G=0
+  Methofluthrin                                    G=0
+  Benzenesulfonic acid, mono-C7-17-alkyl derivs.   G=0
+  Ethoxylated propoxylated alcohols (C=8-18)       G=0
+  Ethylene oxide/Propylene oxide copolymer (Poly   G=0
+  Polyoxyethylene sorbitan monooleate              G=0
+  Polyoxyethylene Sorbitan Trioleate               G=0
+  Polyethylene glycol monostearate                 G=0
+  Pyrethrins                                       G=0
+  慣-Hydro-?-hydroxyp oly(oxy-1,2-ethanediyl)       G=0
+  ?섑띁誘쇳듃?ㅼ씪                                           G=0
+  Transfluthrin                                    G=0
+  (Z)-慣-9-Octadecenyl-?-hydroxypoly(oxy-1,2-etha   G=0
+  Alcohols, C12-14, ethoxylated                    G=0
+  慣-Cypermethrin                                   G=0
+
+=== 6. role of the 11 with records ===
+role
+Active               3
+Active + Additive    4
+Additive             4
+PBO / Piperonyl butoxide has records? False

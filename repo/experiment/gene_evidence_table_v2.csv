@@ -1,0 +1,25 @@
+﻿symbol,entrez_geneid,gene_type,model_support,group_direction,platform_direction,sex_linked_flag,ctd_pyrethroid_chem_count,ctd_pyrethroid_chems,ctd_pyrethroid_pmid_count,ctd_incb_chem_count,ctd_incb_chems,ctd_incb_pmid_count,string_full_degree,string_full_partners,string_physical_degree,kegg_pathway_count,kegg_pathways
+TMEM132A,54972,protein-coding,group_only,up_in_MDD,,,1,deltamethrin,1,1,methamphetamine,1,0,,0,0,
+UTS2,10911,protein-coding,both,up_in_MDD,up_in_MDD,,0,,0,0,,0,0,,0,1,hsa04080 Neuroactive ligand-receptor interaction
+G0S2,50486,protein-coding,both,up_in_MDD,up_in_MDD,,1,deltamethrin,1,3,amphetamine; methamphetamine; phenobarbital,5,0,,0,1,hsa04923 Regulation of lipolysis in adipocytes
+SLC12A5,57468,protein-coding,group_only,up_in_MDD,,,1,deltamethrin,1,3,amphetamine; diazepam; methamphetamine,3,0,,0,1,hsa04727 GABAergic synapse
+FOSB,2354,protein-coding,both,up_in_MDD,up_in_MDD,,1,permethrin,1,7,amphetamine; cocaine; dextroamphetamine; methamphetamine; methylphenidate; morphine; phencyclidine,29,3,EGR3 (0.921); FOSL1 (0.989); NR4A2 (0.860),1,5,hsa04380 Osteoclast differentiation; hsa04657 IL-17 signaling pathway; hsa05030 Cocaine addiction; hsa05031 Amphetamine addiction; hsa05034 Alcoholism
+ID1,3397,protein-coding,both,up_in_MDD,up_in_MDD,,1,deltamethrin,1,2,amphetamine; methamphetamine,3,0,,0,4,hsa04015 Rap1 signaling pathway; hsa04350 TGF-beta signaling pathway; hsa04390 Hippo signaling pathway; hsa04550 Signaling pathways regulating pluripotency of stem cells
+KCNJ1,3758,protein-coding,both,up_in_MDD,up_in_MDD,,1,deltamethrin,1,2,amphetamine; dextroamphetamine,2,0,,0,2,hsa04960 Aldosterone-regulated sodium reabsorption; hsa04971 Gastric acid secretion
+NR4A2,4929,protein-coding,both,up_in_MDD,up_in_MDD,,3,bifenthrin; deltamethrin; permethrin,10,4,cocaine; methamphetamine; morphine; phencyclidine,6,1,FOSB (0.860),0,2,"hsa04925 Aldosterone synthesis and secretion; hsa04928 Parathyroid hormone synthesis, secretion and action"
+SCGB3A1,92304,protein-coding,group_only,up_in_MDD,,,0,,0,0,,0,0,,0,0,
+SCN3B,55800,protein-coding,group_only,up_in_MDD,,,1,deltamethrin,2,1,methamphetamine,1,0,,0,1,hsa04519 Cadherin signaling
+SEMA6B,10501,protein-coding,group_only,up_in_MDD,,,2,deltamethrin; permethrin,2,2,amphetamine; cocaine,2,0,,0,1,hsa04360 Axon guidance
+ENTPD3,956,protein-coding,group_only,up_in_MDD,,,1,deltamethrin,2,4,amphetamine; cocaine; methamphetamine; phenobarbital,4,0,,0,5,hsa00230 Purine metabolism; hsa00240 Pyrimidine metabolism; hsa01100 Metabolic pathways; hsa01232 Nucleotide metabolism; hsa05169 Epstein-Barr virus infection
+FOSL1,8061,protein-coding,both,up_in_MDD,up_in_MDD,,0,,0,3,amphetamine; cocaine; methamphetamine,6,1,FOSB (0.989),1,4,hsa04310 Wnt signaling pathway; hsa04380 Osteoclast differentiation; hsa04657 IL-17 signaling pathway; hsa05166 Human T-cell leukemia virus 1 infection
+EGR3,1960,protein-coding,both,up_in_MDD,up_in_MDD,,1,deltamethrin,1,2,cocaine; morphine,5,1,FOSB (0.921),0,3,hsa04625 C-type lectin receptor signaling pathway; hsa05161 Hepatitis B; hsa05203 Viral carcinogenesis
+DDN,23109,protein-coding,group_only,up_in_MDD,,,1,deltamethrin,1,1,methamphetamine,1,0,,0,0,
+KLRF2,100431172,protein-coding,group_only,up_in_MDD,,,0,,0,0,,0,0,,0,0,
+KDM5D,8284,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,0,,0,6,DDX3Y (0.998); EIF1AY (0.994); RPS4Y1 (0.994); USP9Y (0.998); UTY (0.999); ZFY (0.962),0,0,
+DDX3Y,8653,protein-coding,platform_only,,up_in_MDD,Y-linked,1,deltamethrin,3,1,phenobarbital,1,6,EIF1AY (0.993); KDM5D (0.998); RPS4Y1 (0.970); USP9Y (0.999); UTY (0.999); ZFY (0.964),0,0,
+ZFY,7544,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,0,,0,6,DDX3Y (0.964); EIF1AY (0.965); KDM5D (0.962); RPS4Y1 (0.956); USP9Y (0.994); UTY (0.966),0,0,
+USP9Y,8287,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,0,,0,6,DDX3Y (0.999); EIF1AY (0.994); KDM5D (0.998); RPS4Y1 (0.965); UTY (0.999); ZFY (0.994),0,0,
+RPS4Y1,6192,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,0,,0,7,DDX3Y (0.970); EIF1AY (0.997); KDM5D (0.994); RPL3L (0.791); USP9Y (0.965); UTY (0.928); ZFY (0.956),0,2,hsa03010 Ribosome; hsa05171 Coronavirus disease
+RPL3L,6123,protein-coding,platform_only,,down_in_MDD,not Y-linked,0,,0,0,,0,1,RPS4Y1 (0.791),0,2,hsa03010 Ribosome; hsa05171 Coronavirus disease
+UTY,7404,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,0,,0,6,DDX3Y (0.999); EIF1AY (0.958); KDM5D (0.999); RPS4Y1 (0.928); USP9Y (0.999); ZFY (0.966),0,0,
+EIF1AY,9086,protein-coding,platform_only,,up_in_MDD,Y-linked,0,,0,1,cocaine,1,6,DDX3Y (0.993); KDM5D (0.994); RPS4Y1 (0.997); USP9Y (0.994); UTY (0.958); ZFY (0.965),0,0,

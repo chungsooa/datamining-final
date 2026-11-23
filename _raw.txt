@@ -1,0 +1,21 @@
+﻿--- row 2: Bifenthrin
+  D: Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347395; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347397; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347398
+  F: CYP2 Subfamily D Member 6 (CYP2D6) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1671196; CYP2 Subfamily D Member 6 (CYP2D6) | Inconclusive | 39.8173 uM | AID 1671196; CYP2 Subfamily C Member 19 (CYP2C19) | Active | 7.789 uM | AID 1671197; CYP2 Subfamily C Member 19 (CYP2C19) | Active | 8.914 uM | AID 1671197; CYP2 Subfamily C Member 9 (CYP2C9) | 
+--- row 3: Ethoxylated castor oil
+  D: No numerical IC50 reported or available; do not use for potency comparison
+  F: No numerical IC50 reported or available; do not use for potency comparison
+--- row 4: Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate
+  D: No numerical IC50 reported or available; do not use for potency comparison
+  F: No numerical IC50 reported or available; do not use for potency comparison
+--- row 5: 慣-Dodecyl-?-hydroxy-poly(oxy-1,2-ethanediyl)
+  D: No numerical IC50 reported or available; do not use for potency comparison
+  F: No numerical IC50 reported or available; do not use for potency comparison
+--- row 6: Cyphenothrin
+  D: Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347395; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347397; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347398
+  F: CYP2 Subfamily D Member 6 (CYP2D6) | Inconclusive | 63.2609 uM | AID 1671196; CYP2 Subfamily C Member 19 (CYP2C19) | Active | 31.7055 uM | AID 1671197; CYP2 Subfamily C Member 9 (CYP2C9) | Active | 10.0262 uM | AID 1671198; CYP1 Subfamily A Member 2 (CYP1A2) | Inconclusive | 39.9149 uM | AID 1671199; CYP3 Subfamily A Member 4 (CYP3A4) | Inactive | No numerical IC50 reported or available; do not us
+--- row 7: Imiprothrin
+  D: No numerical IC50 reported or available; do not use for potency comparison
+  F: No numerical IC50 reported or available; do not use for potency comparison
+--- row 8: d-Phenothrin
+  D: Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347395; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347397; Acetylcholinesterase (AChE) | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 1347398
+  F: qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4 | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 884; qHTS Assay for Activators of Cytochrome P450 3A4 | Inactive | No numerical IC50 reported or available; do not use for potency comparison uM | AID 885; CYP2 subfamily D member 6 (CYP2D6) | Inconclusive | 27.5404 uM | AID 1645840; CYP3 

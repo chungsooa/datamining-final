@@ -1,0 +1,228 @@
+﻿==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | NR | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | NR | NR | NR | NR | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | NR | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | NR | NR | NR | NR | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B9 max_row=9 max_col=2
+      PPT-based assignment result | 
+      Decision | NO TEST-FIRST CANDIDATE CAN BE DEFENSIBL
+      Reason | The workbook has only a Lookup results s
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, NR uM; no i | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL | KEEP SEARCHING; cannot nominate under PP | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, NR uM; no in | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL | KEEP SEARCHING; cannot nominate under PP | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C8 max_row=8 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/NR; AChE v | Does not satisfy measured interpretable 
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | NR | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | NR | NR | NR | NR | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B9 max_row=9 max_col=2
+      PPT-based assignment result | 
+      Decision | NO TEST-FIRST CANDIDATE CAN BE DEFENSIBL
+      Reason | The workbook has only a Lookup results s
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, NR uM; no i | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL | KEEP SEARCHING; cannot nominate under PP | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, NR uM; no in | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL | KEEP SEARCHING; cannot nominate under PP | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C8 max_row=8 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/NR; AChE v | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive NR; CYP2C19 3 | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      1 CONDITIONAL | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | PubChem AChE: Inactive; NR; AID 1347395/ | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured records; not comparable context | Extends observed pyrethroid + PBO patter | AChE measured inhibition; PBO species/sy
+      2 CONDITIONAL | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | AChE Inactive; NR; AID 1347395/1347397/1 | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured records; not comparable context | New non-ester pyrethroid-like active + r | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | Bifenthrin + Piperonyl butoxide (PBO)
+      Status | CONDITIONAL CANDIDATE FOR COMBINATION TE
+      Existing-product connection | Earlier source combinations included Del
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended_IC50_clarified.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | NR | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | NR | NR | NR | NR | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B10 max_row=10 max_col=2
+      PPT-based assignment result | 
+      NR definition | NR = Not reported/Not available. It is n
+      Decision | NO TEST-FIRST CANDIDATE / KEEP SEARCHING
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, Not reporte | PBO: Not reported (NR; no usable IC50) i | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, Not reported | PBO: Not reported (NR; no usable IC50) i | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C10 max_row=10 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/Not report | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive Not reported  | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority (IC50 rule applied) | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      KEEP SEARCHING - NO AChE IC50 | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE measured inhibition; PBO species/sy
+      KEEP SEARCHING - NO AChE IC50 | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | No new combination can be selected as th
+      Status | KEEP SEARCHING - NO PPT-ELIGIBLE TEST-FI
+      Existing-product connection | The previously listed Bifenthrin + PBO i
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended_IC50_corrected.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | NR | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | NR | NR | NR | NR | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B9 max_row=9 max_col=2
+      PPT-based assignment result | 
+      Decision | NO TEST-FIRST CANDIDATE / KEEP SEARCHING
+      Reason | The workbook has only a Lookup results s
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, NR uM; no i | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, NR uM; no in | PBO: NR in current workbook; no isoform/ | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C9 max_row=9 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/NR; AChE v | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive NR; CYP2C19 3 | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority (IC50 rule applied) | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      KEEP SEARCHING - NO AChE IC50 | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE measured inhibition; PBO species/sy
+      KEEP SEARCHING - NO AChE IC50 | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | No new combination can be selected as th
+      Status | KEEP SEARCHING - NO PPT-ELIGIBLE TEST-FI
+      Existing-product connection | The previously listed Bifenthrin + PBO i
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended_final.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | No numerical IC50 reported or available; | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B10 max_row=10 max_col=2
+      PPT-based assignment result | 
+      No numerical IC50 reported or available; | No numerical IC50 was reported or is ava
+      Decision | NO TEST-FIRST CANDIDATE / KEEP SEARCHING
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, No numerica | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, No numerical | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C11 max_row=11 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/No numeric | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive No numerical  | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority (IC50 rule applied) | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      KEEP SEARCHING - NO AChE IC50 | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE measured inhibition; PBO species/sy
+      KEEP SEARCHING - NO AChE IC50 | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | No new combination can be selected as th
+      Status | KEEP SEARCHING - NO PPT-ELIGIBLE TEST-FI
+      Existing-product connection | The previously listed Bifenthrin + PBO i
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended_final_VGSC_analysis.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | No numerical IC50 reported or available; | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B10 max_row=10 max_col=2
+      PPT-based assignment result | 
+      No numerical IC50 reported or available; | No numerical IC50 was reported or is ava
+      Decision | NO TEST-FIRST CANDIDATE / KEEP SEARCHING
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, No numerica | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, No numerical | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C11 max_row=11 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/No numeric | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive No numerical  | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority (IC50 rule applied) | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      KEEP SEARCHING - NO AChE IC50 | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE measured inhibition; PBO species/sy
+      KEEP SEARCHING - NO AChE IC50 | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | No new combination can be selected as th
+      Status | KEEP SEARCHING - NO PPT-ELIGIBLE TEST-FI
+      Existing-product connection | The previously listed Bifenthrin + PBO i
+  SHEET 'External_DB_AChE_Search' dims=A1:H12 max_row=12 max_col=8
+      Section | Compound / target | Database / route | Search identifier / endpoint | Observed result | How to interpret | Gate impact | Reproducible source
+      Retrieval contract | Bifenthrin, Etofenprox, Permethrin, Pipe | ChEMBL REST | Resolve molecule by name; query /activit | ChEMBL IDs resolved: Bifenthrin CHEMBL22 | No direct ChEMBL AChE activity record wa | AChE Gate 1 remains unmet. | https://www.ebi.ac.uk/chembl/api/data/mo
+      PubChem BioAssay | Bifenthrin (CID 6442842) | PubChem AID 1347395 / 1347397 / 1347398  | /rest/pug/assay/aid/{AID}/CSV and /summa | All four AChE assays show qualitative ou | Do not convert a fitted LogAC50 from an  | Qualitative negative evidence only; Gate | https://pubchem.ncbi.nlm.nih.gov/rest/pu
+  SHEET 'External_DB_Mechanism_Map' dims=A1:E5 max_row=5 max_col=5
+      Mechanistic question | Data needed | How to join sources | What can be concluded | What cannot be concluded
+      Does PBO inhibit a CYP pathway? | CYP isoform, species, assay system, endp | Join by exact CYP isoform and compatible | A context-specific CYP inhibition observ | It does not prove PBO increases pyrethro
+      Is the active ingredient a CYP substrate | Metabolism assay, substrate/clearance en | Join active ingredient identifier to ChE | Can identify a plausible metabolism inte | A CYP inhibitor record for one compound 
+  SHEET 'VGSC_External_DB_Analysis' dims=A1:J6 max_row=6 max_col=10
+      Compound | Role | PubChem CID | ChEMBL ID | VGSC target route | External search result | Numeric IC50/EC50 status | Evidence type | Interpretation / missing evidence | Source
+      Bifenthrin | Active pyrethroid | 6442842 | CHEMBL2227975 | ChEMBL target family CHEMBL3988641; brai | Targeted ChEMBL activity queries returne | No context-complete numeric VGSC IC50/EC | Mechanism/class and bounded database sea | Need VGSC assay record with channel subt | https://www.ebi.ac.uk/chembl/api/data/ac
+      Etofenprox | Active pyrethroid-like ether | 71245 | CHEMBL2105573 | Same ChEMBL VGSC target-family and Nav r | Targeted ChEMBL activity queries returne | No context-complete numeric VGSC IC50/EC | Mechanism/class and bounded database sea | Need exact VGSC subtype/system and funct | https://www.ebi.ac.uk/chembl/api/data/ac
+  SHEET 'VGSC_CYP_Test_Hypothesis' dims=A1:E7 max_row=7 max_col=5
+      Element | Reconstructed interpretation | Required evidence / assay fields | Gate status | Permitted wording
+      AChE limitation | The AChE records in the workbook are Ina | Keep the AChE limitation as a separate n | AChE gate: unresolved / KEEP SEARCHING | AChE evidence is insufficient; do not cl
+      VGSC active mechanism | Pyrethroids are evaluated through functi | Compound, channel subtype, species, expr | VGSC mechanism: plausible class hypothes | Bifenthrin/Etofenprox/Permethrin are can
+==========================================================================================
+Insecticide_Ingredient_Combinations_Classroom_screened_extended_final_external_db.xlsx
+  SHEET 'Lookup results' dims=A1:L38 max_row=38 max_col=12
+      CAS | Ingredient | PubChem CID | AChE outcomes | AChE values (uM) | CYP outcomes/values (uM) | PubChem assay records | ChEMBL | BindingDB | CompTox | DrugBank | Notes
+      82657-04-3 | Bifenthrin | 6442842 | Acetylcholinesterase (AChE) | Inactive | | No numerical IC50 reported or available; | CYP2 Subfamily D Member 6 (CYP2D6) | Ina | 28 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+      61791-12-6 | Ethoxylated castor oil | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | No numerical IC50 reported or available; | 0 | Query ChEMBL by name/CAS | Query by PubChem SMILES | Public assay record not accessed | Restricted/paid API | PubChem assay-summary records; mixtures/
+  SHEET 'Assignment Summary' dims=A1:B10 max_row=10 max_col=2
+      PPT-based assignment result | 
+      No numerical IC50 reported or available; | No numerical IC50 was reported or is ava
+      Decision | NO TEST-FIRST CANDIDATE / KEEP SEARCHING
+  SHEET 'Candidate Screening' dims=A1:H4 max_row=4 max_col=8
+      Candidate / pair hypothesis | Active ingredient evidence | Additive evidence | Existing pair in workbook | Feasibility | Gate result | Decision / reason | Traceability
+      Deltamethrin + PBO | Deltamethrin: AChE Inactive, No numerica | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Deltamethrin row 13; PBO row 16 in Looku
+      Prallethrin + PBO | Prallethrin: AChE Inactive, No numerical | PBO: No numerical IC50 reported or avail | NOT VERIFIABLE; no pair columns | NOT ASSESSABLE | FAIL / KEEP SEARCHING | AChE gate fails: no measured interpretab | Prallethrin row 9; PBO row 16 in Lookup 
+  SHEET 'Evidence Notes' dims=A1:C11 max_row=11 max_col=3
+      Field | Finding | Interpretation
+      Workbook structure | Only sheet is Lookup results; columns A: | No existing pair/composition evidence ca
+      AChE | Recorded entries are Inactive/No numeric | Does not satisfy measured interpretable 
+  SHEET 'Existing_Product_Pairs' dims=A1:G6 max_row=6 max_col=7
+      Existing pair documented in source combi | Active | Additive | Active scaffold/class | Additive scaffold/class | Evidence in current Lookup results | Status/provenance
+      Cyphenothrin + Imiprothrin | Cyphenothrin | Imiprothrin | Synthetic pyrethroid; exact stereochemis | Synthetic pyrethroid; exact stereochemis | Cyphenothrin AChE Inactive No numerical  | Existing in earlier source combination t
+      Imiprothrin + Zeta-Cypermethrin | Imiprothrin | Zeta-Cypermethrin | Synthetic pyrethroid | Synthetic pyrethroid; zeta stereoisomer  | Both have no interpretable AChE/CYP valu | Existing in earlier source combination t
+  SHEET 'New_Combination_Candidates' dims=A1:O4 max_row=4 max_col=15
+      Priority (IC50 rule applied) | Active | Additive | Existing pair? | Active scaffold/feature | Additive scaffold/feature | AChE evidence | CYP evidence | CYP isoform | Species | Assay system | Endpoint/relation/value/unit | Measured/predicted | New test rationale | Missing evidence/next check
+      KEEP SEARCHING - NO AChE IC50 | Bifenthrin | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Synthetic pyrethroid; defined identity P | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Bifenthrin CYP2C19 Active 7.789, 8.914 u | 2C19/2C9; PBO 3A4/2D6 | Not available | PubChem AIDs; PBO NCATS/DrugBank-linked  | Categorical Active + uM for bifenthrin;  | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE measured inhibition; PBO species/sy
+      KEEP SEARCHING - NO AChE IC50 | Etofenprox | Piperonyl butoxide (PBO) | No in inspected list; verify complete ta | Non-ester pyrethroid-like aryl ether | Benzodioxole-containing polyether synerg | No interpretable AChE IC50: PubChem resu | Etofenprox CYP2C9 Active 6.3261 uM; CYP2 | 2C9/2C19/2D6; PBO 3A4/2D6 | Not available | PubChem AID; PBO NCATS/DrugBank-linked r | Categorical Active + uM; contexts differ | Measured assay record may exist as inact | Scaffold hypothesis only; cannot advance | AChE evidence; matched assay context; pa
+  SHEET 'Final_New_Candidate' dims=A1:B10 max_row=10 max_col=2
+      Final new candidate (provisional) | No new combination can be selected as th
+      Status | KEEP SEARCHING - NO PPT-ELIGIBLE TEST-FI
+      Existing-product connection | The previously listed Bifenthrin + PBO i
+  SHEET 'External_DB_AChE_Search' dims=A1:H12 max_row=12 max_col=8
+      Section | Compound / target | Database / route | Search identifier / endpoint | Observed result | How to interpret | Gate impact | Reproducible source
+      Retrieval contract | Bifenthrin, Etofenprox, Permethrin, Pipe | ChEMBL REST | Resolve molecule by name; query /activit | ChEMBL IDs resolved: Bifenthrin CHEMBL22 | No direct ChEMBL AChE activity record wa | AChE Gate 1 remains unmet. | https://www.ebi.ac.uk/chembl/api/data/mo
+      PubChem BioAssay | Bifenthrin (CID 6442842) | PubChem AID 1347395 / 1347397 / 1347398  | /rest/pug/assay/aid/{AID}/CSV and /summa | All four AChE assays show qualitative ou | Do not convert a fitted LogAC50 from an  | Qualitative negative evidence only; Gate | https://pubchem.ncbi.nlm.nih.gov/rest/pu
+  SHEET 'External_DB_Mechanism_Map' dims=A1:E5 max_row=5 max_col=5
+      Mechanistic question | Data needed | How to join sources | What can be concluded | What cannot be concluded
+      Does PBO inhibit a CYP pathway? | CYP isoform, species, assay system, endp | Join by exact CYP isoform and compatible | A context-specific CYP inhibition observ | It does not prove PBO increases pyrethro
+      Is the active ingredient a CYP substrate | Metabolism assay, substrate/clearance en | Join active ingredient identifier to ChE | Can identify a plausible metabolism inte | A CYP inhibitor record for one compound 

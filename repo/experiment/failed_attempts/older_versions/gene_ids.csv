@@ -1,0 +1,36 @@
+﻿symbol,ensembl_id,entrez_geneid,species,source,lookup_date,failure_reason
+UTS2,ENSG00000049247,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+G0S2,ENSG00000123689,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+FOSB,ENSG00000125740,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+ID1,ENSG00000125968,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+KCNJ1,ENSG00000151704,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+NR4A2,ENSG00000153234,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+FOSL1,ENSG00000175592,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+EGR3,ENSG00000179388,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+SNORD117,ENSG00000201785,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNVU1-7,ENSG00000206585,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU1-28P,ENSG00000206588,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU1-27P,ENSG00000206596,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU1-11P,ENSG00000206702,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU1-67P,ENSG00000207175,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU1-89P,ENSG00000207322,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+SCYL2P1,ENSG00000213090,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+DIP2A-IT1,ENSG00000223692,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+MTND1P23,ENSG00000225972,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000231794,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RPL29P14,ENSG00000241112,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000249138,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNU6-415P,ENSG00000252061,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000258355,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000258811,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000261026,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000261267,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000262332,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RN7SL15P,ENSG00000264573,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000266378,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000269489,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+RNVU1-31,ENSG00000270722,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000272256,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000279663,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000283849,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함
+확인 못 함,ENSG00000284669,,human,MyGene.info v3 REST API,2026-11-02,MyGene.info에서 human Entrez GeneID를 찾지 못함

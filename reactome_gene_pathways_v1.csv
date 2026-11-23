@@ -1,0 +1,25 @@
+﻿symbol,accession,pathway_count,top_pathways
+TMEM132A,Q24JP5,2,Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs); Post-translational protein phosphorylation
+UTS2,O95399,2,Peptide ligand-binding receptors; G alpha (q) signalling events
+G0S2,P27469,1,PPARA activates gene expression
+SLC12A5,Q9H2X9,1,Cation-coupled Chloride cotransporters
+FOSB,P53539,4,Estrogen-dependent gene expression; NGF-stimulated transcription; Regulation of PD-L1(CD274) transcription; Somatic hypermutation of immunoglobulin genes
+ID1,P41134,3,Oncogene Induced Senescence; NGF-stimulated transcription; Transcriptional and post-translational regulation of MITF-M expression and activity
+KCNJ1,P48048,1,Potassium transport channels
+NR4A2,P43354,2,Nuclear Receptor transcription pathway; SUMOylation of intracellular receptors
+SCGB3A1,Q96QR1,0,
+SCN3B,Q9NY72,2,Interaction between L1 and Ankyrins; Phase 0 - rapid depolarisation
+SEMA6B,Q9H3T3,0,
+ENTPD3,O75355,1,Phosphate bond hydrolysis by NTPDase proteins
+FOSL1,P15407,1,NGF-stimulated transcription
+EGR3,Q06889,1,NGF-stimulated transcription
+DDN,O94850,0,
+KLRF2,D3W0D1,0,
+KDM5D,Q9BY66,1,HDMs demethylate histones
+DDX3Y,O15523,0,
+ZFY,P08048,0,
+USP9Y,O00507,0,
+RPS4Y1,P22090,21,L13a-mediated translational silencing of Ceruloplasmin expression; Peptide chain elongation; Viral mRNA Translation; Selenocysteine synthesis; Major pathway of rRNA processing in the nucleolus and cytosol
+RPL3L,Q92901,16,L13a-mediated translational silencing of Ceruloplasmin expression; Peptide chain elongation; Viral mRNA Translation; Selenocysteine synthesis; Major pathway of rRNA processing in the nucleolus and cytosol
+UTY,O14607,1,HDMs demethylate histones
+EIF1AY,O14602,0,
