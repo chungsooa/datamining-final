@@ -1,0 +1,16 @@
+﻿rule_id,requirement,status,severity,detail,evidence
+IDENTITY,유전자 심볼이 아니라 UniProt accession 으로 단백질 신원 표현,PASS,critical,20 타겟 모두 accession 보유.,{'n_targets': 20}
+GENE_PROTEIN_SPLIT,유전자 노드와 단백질 노드를 합치지 않음,PASS,critical,"노드 타입 구분됨: ['gene', 'pathway', 'protein'] (중복 심볼 0개 보존).","{'node_types': ['gene', 'pathway', 'protein'], 'shared_symbols': 0}"
+CTD_EXPRESSION,CTD 'affects expression' 를 'binds protein' 으로 바꾸지 않음,PASS,critical,CTD 엣지 4건이 발현 레벨 관계로 유지됨.,{'n_ctd': 4}
+RETRIEVAL_STATUS,0 / ID? / WAIT / * / R / P 를 구분 (부재≠미해결),PASS,critical,"검색 상태 2종 구분: ['HAS_RECORD', 'IDENTITY_UNRESOLVED'] (실패 요청 0건 — PENDING 표기 적용됨)","{'present': ['HAS_RECORD', 'IDENTITY_UNRESOLVED'], 'n_failed_requests': 0}"
+DEDUP_ID,중복 ChEMBL ID 를 합산하지 않음,PASS,critical,공유 ID 없음.,{}
+NULL_MODEL,시너지에 선언된 무작용(null) 모델이 있음,PASS,critical,관측 층위에 선언된 null model: ['linear_sum_of_singles']; 단독/혼합 matched 측정 보유.,"{'null_models': ['linear_sum_of_singles'], 'layer': '관측'}"
+MATCHED_PAIRS,경로 공유만으로 시너지를 판정하지 않음,PASS,critical,관측 42건이 paired 측정 기반 (경로 공유 아님).,{'n': 42}
+DASHED_GAP,미확인 단계는 점선으로 표시,PASS,major,미근거 6건이 점선으로 구분됨.,{'n_no_evidence': 6}
+EDGE_PROVENANCE,엣지에 source/species/dose/time/status 보존,PASS,major,엣지 출처 필드齐全.,{}
+PATHWAY_IS_NOT_EDGE,경로 소속 ≠ 직접 상호작용,PASS,major,member_of 37건이 사인 관계와 구분됨.,{'n_member_of': 37}
+LAYERS,측정 층(단백질/인산화/전사)을 구분 유지,PASS,major,"측정 층 ['phosphosite', 'protein', 'transcript'] 구분 유지.","{'layers': ['phosphosite', 'protein', 'transcript']}"
+AOP_CLAIM,AOP 경로는 가설 수준으로 표기,PASS,major,경로 20건의 주장 수준: ['hypothesis'].,{}
+ROLE_ROW_LEVEL,역할은 행/케이스 단위 속성,PASS,major,역할이 케이스 단위로 기록됨 (복수 역할 1개).,{'n_multi_role': 1}
+REQUEST_STATUS,요청 상태/실패를 기록한 뒤에 0 으로 표기,PASS,major,"요청 상태 6건 기록, 실패 0건.",{'n_requests': 6}
+STATUS_GLOSS,상태 의미를 셀에 병기 (0 ≠ 비활성),PASS,minor,상태별 의미가 셀에 병기됨.,{}

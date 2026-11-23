@@ -1,0 +1,7 @@
+﻿source_id,source_db,url,request_status,n_records,page,note
+CPD-001,ChEMBL,(demo: no network call),ok,17,,합성 데이터 — 실제 요청 아님
+CPD-002,ChEMBL,(demo: no network call),ok,15,,합성 데이터 — 실제 요청 아님
+CPD-003,ChEMBL,(demo: no network call),ok,13,,합성 데이터 — 실제 요청 아님
+CPD-004,ChEMBL,(demo: no network call),ok,4,,합성 데이터 — 실제 요청 아님
+CPD-005,ChEMBL,(demo: no network call),ok,3,,합성 데이터 — 실제 요청 아님
+CPD-006,ChEMBL,(demo: no network call),ok,10,,합성 데이터 — 실제 요청 아님

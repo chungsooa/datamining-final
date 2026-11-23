@@ -1,0 +1,8 @@
+﻿compound_id,chembl_id,pubchem_cid,match_method,match_status,note,is_shared_id,counting_rule
+CPD-001,CHEMBL939,,standardized_smiles,MATCHED,,False,unique record
+CPD-002,CHEMBL553,,standardized_smiles,MATCHED,,False,unique record
+CPD-003,CHEMBL3353410,,standardized_smiles,MATCHED,,False,unique record
+CPD-004,,,standardized_smiles,MATCHED,,False,unique record
+CPD-005,CHEMBL307,,standardized_smiles,MATCHED,,False,unique record
+CPD-006,,,standardized_smiles,MATCHED,,False,unique record
+CPD-001,CHEMBL939,,standardized_smiles,MATCHED,,False,unique record

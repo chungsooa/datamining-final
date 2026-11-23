@@ -1,0 +1,45 @@
+﻿node_id,layer,label,state,pac50,confidence,family,protein_class,is_neuro_relevant,node_type,uniprot_accession,identity_resolved,aop_id,step_type
+c::CPD-001,compound,CPD-001,Inconclusive,7.975976414647974,0.25,,,,,,,,
+c::CPD-002,compound,CPD-002,Active,7.65138760007254,0.8601475761893007,,,,,,,,
+c::CPD-003,compound,CPD-003,Inconclusive,7.702723723999906,0.25,,,,,,,,
+c::CPD-004,compound,CPD-004,Inconclusive,5.60902851429297,0.4377368735654416,,,,,,,,
+c::CPD-005,compound,CPD-005,Inconclusive,5.414440122506118,0.5795098107396913,,,,,,,,
+c::CPD-006,compound,CPD-006,Inconclusive,7.870977631248002,0.25,,,,,,,,
+t::EGFR,target,EGFR,Active,7.65138760007254,1.0,RTK-MAPK,kinase,True,protein,P00533,True,,
+t::ERBB2,target,ERBB2,Active,7.199036779669128,1.0,RTK-MAPK,kinase,True,protein,P04626,True,,
+t::SRC,target,SRC,Active,6.0468590947528185,1.0,RTK-MAPK,kinase,True,protein,P05480,True,,
+t::MAPK1,target,MAPK1,Active,5.586825945274926,1.0,MAPK,kinase,True,protein,P28482,True,,
+t::MAPK3,target,MAPK3,Active,7.702723723999906,1.0,MAPK,kinase,True,protein,P27361,True,,
+t::PIK3CA,target,PIK3CA,Active,7.870977631248002,1.0,PI3K-AKT,kinase,True,protein,P42336,True,,
+t::AKT1,target,AKT1,Active,5.60902851429297,1.0,PI3K-AKT,kinase,True,protein,P31749,True,,
+t::MTOR,target,MTOR,Active,5.742844813295585,1.0,PI3K-AKT-mTOR,kinase,True,protein,P42345,True,,
+t::JAK2,target,JAK2,Active,6.856317080986306,1.0,JAK-STAT,kinase,True,protein,O60674,True,,
+g::STAT3,target,STAT3,Active,7.975976414647974,1.0,JAK-STAT,transcription_factor,True,gene,P40763,True,,
+t::CASP3,target,CASP3,Active,5.290352739985954,1.0,apoptosis,protease,True,protein,P42574,True,,
+t::BAX,target,BAX,Active,5.077574552668154,1.0,apoptosis,apoptosis_regulator,True,protein,Q07817,True,,
+t::GSK3B,target,GSK3B,Active,5.545170378661711,1.0,WNT,kinase,True,protein,P49841,True,,
+g::NR2E1,target,NR2E1,Active,5.2787534272350705,1.0,NR,nuclear_receptor,True,gene,P21644,True,,
+t::SLC30A10,target,SLC30A10,Missing,,1.0,metal_homeostasis,transporter,True,protein,Q6P4A7,True,,
+g::GCLC,target,GCLC,Missing,,1.0,glutathione,enzyme,True,gene,P48637,True,,
+t::CAT,target,CAT,Active,7.063383418686081,1.0,oxidative_stress,enzyme,True,protein,P04035,True,,
+g::NFE2L2,target,NFE2L2,Active,6.410523768353304,1.0,NRF2,tf,True,gene,Q16236,True,,
+t::GAPDH,target,GAPDH,Active,4.301029995663982,1.0,glycolysis,enzyme,False,protein,P04406,True,,
+t::ACTB,target,ACTB,Active,4.318758762624413,1.0,cytoskeleton,cytoskeletal,False,protein,P60709,True,,
+p::hsa04012,pathway,ErbB signaling pathway,Active,,0.8,,,,pathway,,,,
+p::hsa04010,pathway,MAPK signaling pathway,Active,,0.8,,,,pathway,,,,
+p::hsa04151,pathway,PI3K-Akt signaling pathway,Active,,0.8,,,,pathway,,,,
+p::hsa04630,pathway,JAK-STAT signaling pathway,Active,,0.8,,,,pathway,,,,
+p::hsa04210,pathway,Apoptosis,Active,,0.8,,,,pathway,,,,
+p::hsa04310,pathway,WNT signaling pathway,Active,,0.8,,,,pathway,,,,
+p::hsa04216,pathway,Ferroptosis,Active,,0.8,,,,pathway,,,,
+p::hsa05100,pathway,Non-alcoholic fatty liver (Neuro),Active,,0.8,,,,pathway,,,,
+p::hsa04725,pathway,Cholinergic synapse (Neuro),Active,,0.8,,,,pathway,,,,
+p::R-HSA-8935311,pathway,NRF2: Oxidative stress (Reactome),Active,,0.8,,,,pathway,,,,
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,event,MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,Active,,0.4,,,,,,,AOP-327,MIE
+e::AOP-327::KE::KE: MAPK 하강 (pERK/pMEK 감소),event,KE: MAPK 하강 (pERK/pMEK 감소),Active,,0.9,,,,,,,AOP-327,KE
+e::AOP-327::KE::KE: AKT/mTOR 하강,event,KE: AKT/mTOR 하강,Active,,0.8,,,,,,,AOP-327,KE
+e::AOP-327::KE::KE: GSK3β 해제 → tau 과인산화,event,KE: GSK3β 해제 → tau 과인산화,Active,,0.6,,,,,,,AOP-327,KE
+e::AOP-327::KE::KE: NRF2/ARE 항산화 반응 조절,event,KE: NRF2/ARE 항산화 반응 조절,Active,,0.8,,,,,,,AOP-327,KE
+e::AOP-327::KE::KE: Caspase-3 활성 증가 (apoptosis),event,KE: Caspase-3 활성 증가 (apoptosis),Active,,0.9,,,,,,,AOP-327,KE
+e::AOP-327::KE::KE: NR2E1(RORα) 발현 저하,event,KE: NR2E1(RORα) 발현 저하,Active,,0.6,,,,,,,AOP-327,KE
+"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",ao,"AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",Active,,0.4,,,,,,,AOP-327,AO

@@ -1,0 +1,92 @@
+﻿source,target,edge_type,weight,confidence,evidence,source_id,species,dose,timepoint,evidence_status,node_type,edge_status,is_dashed
+c::CPD-001,t::EGFR,binds,0.8283648024606519,0.9324215150501343,EvidenceState.ACTIVE pAC50=7.46,CHEMBL000001,Homo sapiens,,,supported,protein,supported,False
+c::CPD-001,t::ERBB2,binds,0.7670931712243628,0.8601550676445279,EvidenceState.ACTIVE pAC50=6.90,CHEMBL000005,Homo sapiens,,,supported,protein,supported,False
+c::CPD-001,t::MAPK3,binds,0.6761281335793988,0.7809020035311608,EvidenceState.ACTIVE pAC50=6.09,CHEMBL000008,Homo sapiens,,,supported,protein,supported,False
+c::CPD-001,t::AKT1,binds,0.5983576984105139,0.7808346565544444,EvidenceState.WEAK pAC50=5.39,CHEMBL000010,Homo sapiens,,,supported,protein,supported,False
+c::CPD-002,t::EGFR,binds,0.8501541777858378,0.8601475761893007,EvidenceState.ACTIVE pAC50=7.65,CHEMBL000015,Homo sapiens,,,supported,protein,supported,False
+c::CPD-002,t::ERBB2,binds,0.799892975518792,0.8597974102757342,EvidenceState.ACTIVE pAC50=7.20,CHEMBL000018,Homo sapiens,,,supported,protein,supported,False
+c::CPD-002,t::MAPK3,binds,0.6892871890453933,0.7808670389979975,EvidenceState.ACTIVE pAC50=6.20,CHEMBL000021,Homo sapiens,,,supported,protein,supported,False
+c::CPD-002,t::SRC,binds,0.6504770564340395,0.7808847097225255,EvidenceState.WEAK pAC50=5.85,CHEMBL000023,Homo sapiens,,,supported,protein,supported,False
+c::CPD-003,t::EGFR,binds,0.8053839281115053,0.8602025094800869,EvidenceState.ACTIVE pAC50=7.25,CHEMBL000027,Homo sapiens,,,supported,protein,supported,False
+c::CPD-003,t::ERBB2,binds,0.7414667150850226,0.780886264153236,EvidenceState.ACTIVE pAC50=6.67,CHEMBL000030,Homo sapiens,,,supported,protein,supported,False
+c::CPD-003,t::SRC,binds,0.6718732327503132,0.7809371641103275,EvidenceState.ACTIVE pAC50=6.05,CHEMBL000032,Homo sapiens,,,supported,protein,supported,False
+c::CPD-003,t::MAPK1,binds,0.6207584383638807,0.7807568909074349,EvidenceState.WEAK pAC50=5.59,CHEMBL000034,Homo sapiens,,,supported,protein,supported,False
+c::CPD-006,t::CAT,binds,0.784820379854009,0.8600315982743542,EvidenceState.ACTIVE pAC50=7.06,CHEMBL000042,Homo sapiens,,,supported,protein,supported,False
+c::CPD-006,g::NFE2L2,binds,0.7122804187059226,0.7808708292433613,EvidenceState.ACTIVE pAC50=6.41,CHEMBL000045,Homo sapiens,,,supported,gene,supported,False
+c::CPD-006,t::GSK3B,binds,0.5855403135088659,0.7807269082855768,EvidenceState.WEAK pAC50=5.27,CHEMBL000047,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,p::hsa04012,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,p::hsa04010,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::ERBB2,p::hsa04012,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::ERBB2,p::hsa04010,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::SRC,p::hsa04012,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::SRC,p::hsa04310,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::SRC,p::hsa04010,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::MAPK1,p::hsa04010,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::MAPK1,p::hsa04725,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::MAPK3,p::hsa04010,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::MAPK3,p::hsa04725,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::PIK3CA,p::hsa04151,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::PIK3CA,p::hsa04012,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,p::hsa04151,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,p::hsa04010,member_of,1.0,0.9,KEGG/Reactome (hub),KEGG,Homo sapiens,,,supported,protein,supported,False
+t::MTOR,p::hsa04151,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::JAK2,p::hsa04630,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+g::STAT3,p::hsa04630,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+g::STAT3,p::hsa04151,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+t::CASP3,p::hsa04210,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::BAX,p::hsa04210,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::GSK3B,p::hsa04310,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::GSK3B,p::hsa04210,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+g::NR2E1,p::hsa04210,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+t::SLC30A10,p::hsa05100,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::SLC30A10,p::hsa04216,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+g::GCLC,p::R-HSA-8935311,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+t::CAT,p::R-HSA-8935311,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+g::NFE2L2,p::R-HSA-8935311,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+g::NFE2L2,p::hsa04216,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,gene,supported,False
+t::GAPDH,p::hsa05100,member_of,0.6,0.75,KEGG/Reactome,KEGG,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,t::ERBB2,binds,1.0,0.95,A (n=320),omnipath:EGFR->ERBB2,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,t::SRC,phosphorylates,1.0,0.92,A (n=210),omnipath:EGFR->SRC,Homo sapiens,,,supported,protein,supported,False
+t::ERBB2,t::SRC,phosphorylates,1.0,0.88,A (n=150),omnipath:ERBB2->SRC,Homo sapiens,,,supported,protein,supported,False
+t::SRC,t::MAPK3,phosphorylates,1.0,0.9,A (n=180),omnipath:SRC->MAPK3,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,t::MAPK3,phosphorylates,1.0,0.93,A (n=260),omnipath:EGFR->MAPK3,Homo sapiens,,,supported,protein,supported,False
+t::MAPK3,t::MAPK1,phosphorylates,1.0,0.94,A (n=240),omnipath:MAPK3->MAPK1,Homo sapiens,,,supported,protein,supported,False
+t::MAPK1,t::AKT1,phosphorylates,1.0,0.72,B (n=95),omnipath:MAPK1->AKT1,Homo sapiens,,,supported,protein,supported,False
+t::MAPK3,t::AKT1,phosphorylates,1.0,0.7,B (n=88),omnipath:MAPK3->AKT1,Homo sapiens,,,supported,protein,supported,False
+t::PIK3CA,t::AKT1,phosphorylates,1.0,0.95,A (n=300),omnipath:PIK3CA->AKT1,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,t::MTOR,inhibits,1.0,0.88,A (n=140),omnipath:AKT1->MTOR,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,t::GSK3B,inhibits,1.0,0.91,A (n=175),omnipath:AKT1->GSK3B,Homo sapiens,,,supported,protein,supported,False
+t::GSK3B,t::CASP3,inhibits,1.0,0.6,B (n=70),omnipath:GSK3B->CASP3,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,t::BAX,inhibits,1.0,0.86,A (n=130),omnipath:AKT1->BAX,Homo sapiens,,,supported,protein,supported,False
+t::JAK2,t::STAT3,phosphorylates,1.0,0.94,A (n=290),omnipath:JAK2->STAT3,Homo sapiens,,,supported,protein,supported,False
+t::AKT1,t::STAT3,phosphorylates,1.0,0.55,B (n=60),omnipath:AKT1->STAT3,Homo sapiens,,,supported,protein,supported,False
+t::CASP3,t::BAX,activates,1.0,0.87,A (n=120),omnipath:CASP3->BAX,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,t::CASP3,activates,0.9,0.4,C (n=45),omnipath:EGFR->CASP3,Homo sapiens,,,supported,protein,supported,False
+t::SLC30A10,t::BAX,activates,1.0,0.58,B (n=55),omnipath:SLC30A10->BAX,Homo sapiens,,,supported,protein,supported,False
+t::NFE2L2,t::CAT,activates,1.0,0.9,A (n=200),omnipath:NFE2L2->CAT,Homo sapiens,,,supported,protein,supported,False
+t::NFE2L2,t::GCLC,activates,1.0,0.89,A (n=185),omnipath:NFE2L2->GCLC,Homo sapiens,,,supported,protein,supported,False
+t::MAPK1,t::SLC30A10,activates,1.0,0.52,B (n=52),omnipath:MAPK1->SLC30A10,Homo sapiens,,,supported,protein,supported,False
+t::STAT3,t::NR2E1,inhibits,0.96,0.45,B (n=48),omnipath:STAT3->NR2E1,Homo sapiens,,,supported,protein,supported,False
+t::EGFR,t::NFE2L2,inhibits,1.0,0.62,B (n=66),omnipath:EGFR->NFE2L2,Homo sapiens,,,supported,protein,supported,False
+g::CPD-001,g::NFE2L2,affects_expression,0.2,0.45,CTD (n=0),PMID:0,Homo sapiens,,,supported,gene,supported,False
+g::CPD-001,g::GCLC,affects_expression,0.2,0.45,CTD (n=0),PMID:0,Homo sapiens,,,supported,gene,supported,False
+g::CPD-004,g::CAT,affects_expression,0.2,0.42,CTD (n=0),PMID:0,Homo sapiens,,,supported,gene,supported,False
+g::CPD-006,g::NFE2L2,affects_expression,0.2,0.4,CTD (n=0),PMID:0,Homo sapiens,,,supported,gene,supported,False
+p::hsa04010,e::AOP-327::KE::KE: MAPK 하강 (pERK/pMEK 감소),member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Human,,"0,2,7,12,15,21,30 day",supported,event,supported,False
+p::hsa04151,e::AOP-327::KE::KE: AKT/mTOR 하강,member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Human,,"0,2,7,12,15,21,30 day",supported,event,supported,False
+p::hsa04310,e::AOP-327::KE::KE: GSK3β 해제 → tau 과인산화,member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Rat,,"1,3,7,14 day",supported,event,supported,False
+p::R-HSA-8935311,e::AOP-327::KE::KE: NRF2/ARE 항산화 반응 조절,member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Human,,"1,3,7,14 day",supported,event,supported,False
+p::hsa04210,e::AOP-327::KE::KE: Caspase-3 활성 증가 (apoptosis),member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Human,,"0,1,3,7 day",supported,event,supported,False
+p::hsa04210,e::AOP-327::KE::KE: NR2E1(RORα) 발현 저하,member_of,0.9,0.85,AOP mapping,AOPWIKI::AOP-327,Mouse,,"3,7,14,28 day",supported,event,supported,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: MAPK 하강 (pERK/pMEK 감소),leads_to,0.7,0.9,AOP (QAR),AOPWIKI::AOP-327,Homo sapiens,,,supported,event,supported,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: AKT/mTOR 하강,leads_to,0.7,0.8,AOP (Wehi-KE),AOPWIKI::AOP-327,Homo sapiens,,,supported,event,supported,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: GSK3β 해제 → tau 과인산화,leads_to,0.7,0.6,AOP (NR-KE),AOPWIKI::AOP-327,Homo sapiens,,,inferred,event,inferred,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: NRF2/ARE 항산화 반응 조절,leads_to,0.7,0.8,AOP (Wehi-KE),AOPWIKI::AOP-327,Homo sapiens,,,supported,event,supported,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: Caspase-3 활성 증가 (apoptosis),leads_to,0.7,0.9,AOP (QAR),AOPWIKI::AOP-327,Homo sapiens,,,supported,event,supported,False
+e::AOP-327::MIE::MIE: EGFR 억제에 의한 MAPK 신호 차단 → 세포사멸/산화스트레스,e::AOP-327::KE::KE: NR2E1(RORα) 발현 저하,leads_to,0.7,0.6,AOP (NR-KE),AOPWIKI::AOP-327,Homo sapiens,,,inferred,event,inferred,False
+e::AOP-327::KE::KE: MAPK 하강 (pERK/pMEK 감소),"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
+e::AOP-327::KE::KE: AKT/mTOR 하강,"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
+e::AOP-327::KE::KE: GSK3β 해제 → tau 과인산화,"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
+e::AOP-327::KE::KE: NRF2/ARE 항산화 반응 조절,"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
+e::AOP-327::KE::KE: Caspase-3 활성 증가 (apoptosis),"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
+e::AOP-327::KE::KE: NR2E1(RORα) 발현 저하,"e::AOP-327::AO::AO: 전신 신경독성 (인지·운동 저하, 말초 신경병증)",leads_to,0.8,0.4,AOP (Expert),AOPWIKI::AOP-327,Homo sapiens,,,no_evidence,event,no_evidence,True
