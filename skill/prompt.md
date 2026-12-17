@@ -33,7 +33,7 @@ the environment and nothing else:
 
 ```bash
 export UPSTAGE_API_KEY=...        # do not commit this
-cd repo/skill
+cd skill
 python3 run_solar.py              # writes ../report/report_draft.md
 python3 run_solar.py --check      # word counts per section against outline.md
 ```

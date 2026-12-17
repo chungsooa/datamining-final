@@ -54,34 +54,3 @@
 
 2026-11-09 | repo 점검 | 메인 폴더 search\_log.md는 10월 7일 구버전(35줄), 진짜 로그는 experiment\\search\_log.md(52줄)였음. data\\GSE251778\_family.soft.gz, geo\_sample\_map\_output\\도 누락 → v6에서 반영
 
-2026-11-09 | repo 중간 저장본 확정 (build\_repo\_v6.py 직접 실행) | 223 복사, 경로 집합 223=223, 읽기 오류 0, 분류 누락 0, 로그 SHA 일치, 65 MB. 실행 뒤 Codex가 스크립트를 고쳐 자기복사본 해시가 어긋난 1회 실패 → 직접 재실행으로 통과(규칙: 자기 자신을 복사하는 스크립트는 실행 뒤 수정 금지)
-
-2026-11-09 | UniProt + Reactome API v1 (24개 유전자, query\_uniprot\_reactome\_v1.py) | UniProt 24/24 성공. Reactome FDR<0.05 경로 49개: NGF-stimulated transcription(5개 유전자, IEG 묶음과 동일 증거), Potassium transport channels(KCNJ1), Cation-coupled Chloride cotransporters(SLC12A5), Axon guidance, Nervous system development. 번역·리보솜 경로 다수는 Y연관 유전자(RPS4Y1, EIF1AY 등) 포함 때문이라 성별 교란 가능성 → 17개(non-Y)로 재조회 예정. 경로 0개 유전자 8개 중 Reactome 404는 '경로 없음'(오류 아님)
-
-2026-11-11 | KEGG 유전자 항목 확인 (kegg\_gene\_entry\_pathways\_v1.csv, 4개 시드 유전자) | FOSB: Cocaine·Amphetamine addiction, Alcoholism, IL-17, Osteoclast differentiation / SLC12A5: GABAergic synapse / NR4A2: Aldosterone·PTH 경로 / SCN3B: Cadherin signaling(원본과 대조 필요). 약물 중독·GABA 경로는 마약류·정신과 약 연결 후보(경로 소속은 기전 증명 아님, 혈액 발현과 뇌 약물 반응은 다름)
-
-2026-11-11 | Reactome v2 실패 (query\_reactome\_v2.py) | ① AnalysisService 응답의 identifiersNotFound가 목록이 아니라 숫자인데 join 사용 → TypeError ② 오류 출력 중 Windows 콘솔(cp949)이 '—'를 못 찍어 UnicodeEncodeError ③ 요약 작성 전에 CSV가 먼저 저장돼 부분 결과가 남음. 부분 결과는 failed\_attempts\\reactome\_v2에 보관, v3에서 수정
-
-2026-11-11 | KEGG 지도 확인 (map05030 Cocaine addiction, map04727 GABAergic synapse) | 분류 Human Diseases; Substance dependence / Organismal Systems; Nervous system. 일반 지도 페이지만 캡처(유전자 강조는 hsa05030+2354, hsa04727+57468로 재캡처 예정). 문헌 후보: PMID 15582154, 14566342 (ΔFosB, 뇌 측좌핵 만성 노출 기준), PMID 12888801 (GABAergic dysfunction in mood disorders). 혈액 발현과 뇌 약물 반응은 달라 연결 후보로만 사용
-
-2026-11-11 | STRING 채널 열 확인 (string\_network\_full\_v1.tsv, string\_seed\_NR4A2\_v1.tsv) | 채널 열 있음(nscore\~tscore). ZFY–RPS4Y1 0.956은 공발현 0.824+텍스트 0.765(Y 모듈=성별 공발현). 수업 증거 한 줄 요건 충족
-
-2026-11-11 | iLINCS 웹 haloperidol 검색 | Found 0 LINCS datasets / 11 NON LINCS datasets / 29 signatures / 1 compounds / 5 genes (슬라이드 11/06 캡처와 화면 구성 다름). 서명 상세는 펼쳐서 확인 예정
-
-2026-11-11 | Reactome v3 성공 (release 98, 17개 non-Y 유전자, query\_reactome\_v3.py) | FDR<0.05 경로 5개(NGF-stimulated transcription, Nuclear Events, NTRK1, NTRKs, RTK signaling): 포함 관계인 경로에 같은 5개 유전자가 들어가 독립 증거 아님(IEG/NGF 묶음). 24개 때 유의했던 49개 중 44개는 Y연관 유전자를 빼자 사라짐(번역·리보솜 등, 성별 교란). 신경 흥분성 경로(Potassium channels FDR 0.069, Cl cotransporters 0.147)는 17개에서 비유의. identifiersNotFound=4(이름 미확인). 화합물 7개 전부 no\_entry(404, 2026-11-11). found\_symbols는 비어 있어 확인 필요(토큰 이중 인코딩 의심)
-
-2026-11-11 | Reactome v3 첫 시도 | 응답에서 token이 최상위가 아니라 summary.token 에 있어 중단 → 코드 보완 후 재실행. 규칙: 응답 구조를 확인하고 키 위치를 가정하지 않는다
-
-2026-11-11 | KEGG 지도 확인 (hsa05030+2354, hsa04727+57468) | FOSB→Cocaine addiction 지도의 "Adaptation to long-term cocaine exposure"에서 ΔFosB 상자 빨간색(KEGG는 변이체 이름으로 표기, 우리 데이터는 변이체 구분 못 함). SLC12A5→GABAergic synapse 지도에서 KCC2 상자 빨간색(Cl-/K+ 수송, hyperpolarization 쪽). 경로 소속 ≠ 기전, 뇌 조직 설명 ≠ 혈액 발현
-
-2026-11-11 | ID 크로스워크 v1 (build\_id\_crosswalk\_v1.py) | 24개 유전자 Entrez/KEGG/UniProt/STRING ID 연결, 누락·충돌 0. KEGG 항목의 Other DBs(FOSB, SLC12A5)와 수동 대조 일치. kegg\_gene\_id는 Entrez 숫자와 동일(hsa:+Entrez)
-
-2026-11-11 | Reactome Y-confound dumbbell 그림 v1 (plot\_reactome\_ycontrol\_v1.py) | 49개(both\_sig 5, only\_24 44) 정상 생성. 점검: 범례가 하단 점 가림, FDR 라벨 겹침, 긴 경로명 겹침, 반복 문구 → v2에서 수정. 관찰: both\_sig 5개는 17개에서 더 유의, FDR은 입력 크기 영향이므로 '유의하지 않음 ≠ 효과 없음'
-
-2026-11-11 | ID 크로스워크/KEGG 지도 (위 항목)
-
-2026-11-11 | Reactome Y-confound dumbbell 그림 v2 (plot\_reactome\_ycontrol\_v2.py) | v1 문제(범례가 점 가림, 라벨 겹침, 반복 문구) 수정. 남은 점검: 제목 길이, 회색 점 범례 부재. 관찰: both\_sig 5개 중 4개는 17개에서 더 유의, Receptor Tyrosine Kinases는 거의 동일(0.012→0.017). v1은 failed\_attempts\\figures\_v5로 이동 예정
-
-2026-11-16 | W12-1 TCGA/GDC/cBioPortal 수업 (선택 내용, 기말 필수 아님) | 슬라이드(24장)와 학생 안내 HTML 2개 확인. 핵심: 한 코호트·한 유전자·한 그림, 메모는 관찰/한계/다음 질문. CYP3A4 예시는 우리 프로젝트(PBO·CYP 대사 개인차 가설)와 닿을 수 있으나 간암 조직 데이터라 해석 범위 제한. 직접 확인 예정: cBioPortal CYP3A4 OncoPrint/mRNA-CNA 캡처 (study ID, 날짜, 분모 기록)
-
-2026-11-16 | GDC TCGA-LIHC 임상·생체시료 TSV 10개 확인 (다운로드 2026-11-16) | 모든 파일 case 377명(행 수는 파일마다 다름). exposure.tsv는 헤더만 있고 0행. GDC(남255/여122, 생존245/사망132)와 cBioPortal(372명, 남251/여121, 생존241/사망131)은 숫자가 달라 둘 다 기록(원인 미확인, 어느 쪽이 틀렸다고 단정하지 않음)

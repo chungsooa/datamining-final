@@ -35,7 +35,7 @@ Codex 작업에서 뺐습니다.
 
 ## 공통 규칙 (모든 프롬프트에 반복해서 들어가 있음)
 
-- 출력은 `repo/data/` 에, 스크립트와 로그는 `repo/experiment/` 에 저장한다.
+- 출력은 `data/` 에, 스크립트와 로그는 `experiment/` 에 저장한다.
 - 표준 라이브러리만 쓴다 (`urllib`, `csv`, `json`). pandas/requests 설치 금지.
 - CSV 는 `utf-8-sig` 로 쓴다 (엑셀 호환).
 - 요청 사이에 1초 이상 간격을 둔다.

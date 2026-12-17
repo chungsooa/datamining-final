@@ -13,6 +13,12 @@ and whether people differ in that route.
 | `experiment/` | every script that was run, the logs they wrote, the intermediate tables, the figures, and `failed_attempts/` with the versions that did not work. |
 | `skill/` | what the report-writing model reads: instructions, outline, style rules, the generated fact sheet, and the prompt. |
 | `report/` | the final report, in English. |
+| `coursework/` | the classroom practice files this project grew out of: lecture material, earlier spreadsheets, scratch scripts and `failed_attempts/`. Nothing in the four folders above reads from here. It is kept so the working history is visible, not because the report depends on it. |
+
+`MANIFEST.csv` records the one-off step that chose which coursework files were
+copied into the submission folders and which were left out, with a checksum for
+each. It is a record of that selection, not a listing of the repository as it
+stands now.
 
 ## Databases used
 

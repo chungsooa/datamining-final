@@ -97,7 +97,7 @@ in `prompt.md`. The report is whatever that produces.
 ## Reproducing the report from scratch
 
 ```bash
-cd repo/experiment
+cd experiment
 python3 build_gene_evidence_table_v3.py     # gene x database evidence table
 python3 build_combination_candidates_v1.py  # candidate pairs and their evidence axes
 python3 build_report_figures_v1.py          # the figures the report uses
