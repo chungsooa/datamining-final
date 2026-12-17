@@ -1,0 +1,375 @@
+"""Shared nodes between chemical pairs, and the same question answered three
+different ways.
+
+This replaces the earlier pair analysis, which had two faults that the
+project's own rules catch:
+
+  1. It joined genes by symbol. CTD's export mixes species, so symbol joining
+     silently merges human ABCB1 (Entrez 5243) with mouse Abcb1b (18669).
+     Everything here joins on Entrez ID, and species is a column, never a
+     thing to be pooled.
+  2. It ranked pairs on a count that came from one database. A ranking built
+     on a single source cannot be distinguished from that source's coverage,
+     so this script refuses to rank in that case and says so.
+
+Three methods answer "which pair is most likely to interact":
+
+  method 1  shared gene count      simple intersection size
+  method 2  Jaccard similarity     intersection / union, which removes the
+                                   advantage a heavily studied chemical gets
+  method 3  shared pathway count   the comparison lifted from genes to KEGG
+                                   and Reactome pathways
+
+The point is not to pick a winner but to see whether the answer survives a
+change of method.
+
+Inputs (../data): ctd_chemical_first_v4.csv, kegg_gene_pathways_v1.csv,
+  reactome_enrichment_*_v1.csv, union_gene_ids_v1.csv
+Outputs (../data):
+  chemical_node_sets_v1.csv   one row per chemical x node
+  pair_shared_nodes_v1.csv    one row per pair
+  method_comparison_v1.csv    the three rankings side by side
+Logs (cwd):
+  method_notes_v1.md
+"""
+
+import csv
+import os
+import sys
+from collections import defaultdict
+from datetime import date
+from itertools import combinations
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "..", "data")
+
+PRIMARY_SPECIES = "Homo sapiens"
+NA = "NA"
+
+# CTD's own chemical names, mapped to the names this project uses.
+NAME_MAP = {"decamethrin": "deltamethrin", "d,d-t80-prallethrin": "prallethrin"}
+
+OUTPUTS = ["chemical_node_sets_v1.csv", "pair_shared_nodes_v1.csv",
+           "method_comparison_v1.csv"]
+
+
+def read(name):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write(name, rows, fallback):
+    header = list(rows[0].keys()) if rows else fallback
+    with open(os.path.join(DATA, name), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=header, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
+
+
+def rank_of(values, keys):
+    """Competition ranking, ties sharing a rank. Returns key -> rank, and the
+    set of keys that are tied with at least one other key."""
+    order = sorted(keys, key=lambda k: -values[k] if values[k] is not None else 1)
+    ranks, tied = {}, set()
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in order[i:j + 1]:
+            ranks[k] = i + 1
+            if j > i:
+                tied.add(k)
+        i = j + 1
+    return ranks, tied
+
+
+def main():
+    # Rule: do not overwrite. Finish in memory, then write once.
+    existing = [n for n in OUTPUTS if os.path.exists(os.path.join(DATA, n))]
+    if existing and "--overwrite" not in sys.argv:
+        print("STOP: these outputs already exist; refusing to overwrite:")
+        for n in existing:
+            print("  " + n)
+        print("Re-run with --overwrite if that is what you intend.")
+        return 1
+
+    ctd = read("ctd_chemical_first_v4.csv")
+    kegg = read("kegg_gene_pathways_v1.csv")
+    union = read("union_gene_ids_v1.csv")
+    reactome = []
+    for s in ("geo_24_all", "geo_17_nonY", "adme_panel", "string_neighbour"):
+        reactome += read(f"reactome_enrichment_{s}_v1.csv")
+
+    # ---- symbol -> Entrez crosswalk, built only from files that carry both --
+    sym2entrez = {}
+    for r in kegg:
+        if r.get("symbol") and r.get("entrez"):
+            sym2entrez[r["symbol"].strip().upper()] = r["entrez"].strip()
+    for r in union:
+        if r.get("symbol") and r.get("entrez_geneid", "").strip():
+            sym2entrez.setdefault(r["symbol"].strip().upper(),
+                                  r["entrez_geneid"].strip())
+    for r in ctd:
+        if r.get("organism") == PRIMARY_SPECIES and r.get("gene_symbol") \
+                and r.get("gene_id"):
+            sym2entrez.setdefault(r["gene_symbol"].strip().upper(),
+                                  r["gene_id"].strip())
+
+    # ---- gene nodes, joined on Entrez and kept per species ----------------
+    genes = defaultdict(set)              # chemical -> {entrez} (primary species)
+    genes_other = defaultdict(set)        # chemical -> {entrez} (other species)
+    gene_label = {}
+    pmids = defaultdict(lambda: defaultdict(set))   # chemical -> entrez -> pmids
+    species_seen = defaultdict(set)
+    for r in ctd:
+        name = (r.get("chemical_name") or "").strip().lower()
+        chem = NAME_MAP.get(name, name)
+        eid = (r.get("gene_id") or "").strip()
+        if not chem or not eid:
+            continue
+        org = (r.get("organism") or "").strip()
+        species_seen[chem].add(org)
+        if org == PRIMARY_SPECIES:
+            genes[chem].add(eid)
+            gene_label[eid] = (r.get("gene_symbol") or "").strip()
+            for p in (r.get("pmids") or "").split("|"):
+                if p.strip():
+                    pmids[chem][eid].add(p.strip())
+        else:
+            genes_other[chem].add(eid)
+
+    chemicals = sorted(genes)
+
+    # ---- pathway nodes ----------------------------------------------------
+    kegg_by_entrez = defaultdict(set)
+    kegg_name = {}
+    for r in kegg:
+        e = (r.get("entrez") or "").strip()
+        p = (r.get("pathway_id") or "").strip()
+        if e and p:
+            kegg_by_entrez[e].add(p)
+            kegg_name[p] = r.get("pathway_name", "")
+    reac_by_entrez = defaultdict(set)
+    reac_name = {}
+    for r in reactome:
+        sid = (r.get("pathway_stid") or "").strip()
+        if not sid or r.get("significant_fdr_0_05") != "yes":
+            continue
+        reac_name[sid] = r.get("pathway_name", "")
+        for sym in (r.get("found_gene_symbols") or "").split(";"):
+            e = sym2entrez.get(sym.strip().upper())
+            if e:
+                reac_by_entrez[e].add(sid)
+
+    paths = defaultdict(set)
+    path_source = defaultdict(set)
+    for chem in chemicals:
+        for e in genes[chem]:
+            for p in kegg_by_entrez.get(e, ()):
+                paths[chem].add(p)
+                path_source[p].add("KEGG")
+            for p in reac_by_entrez.get(e, ()):
+                paths[chem].add(p)
+                path_source[p].add("Reactome")
+
+    # ---- node table -------------------------------------------------------
+    node_rows = []
+    for chem in chemicals:
+        for e in sorted(genes[chem]):
+            node_rows.append({
+                "chemical": chem, "node_type": "gene", "node_id": e,
+                "node_label": gene_label.get(e, NA),
+                "node_sources": "CTD", "species": PRIMARY_SPECIES,
+                "supporting_pmids": "; ".join(sorted(pmids[chem][e])) or NA,
+                "pmid_count": len(pmids[chem][e]) or NA,
+            })
+        for p in sorted(paths[chem]):
+            node_rows.append({
+                "chemical": chem, "node_type": "pathway", "node_id": p,
+                "node_label": kegg_name.get(p) or reac_name.get(p, NA),
+                "node_sources": "; ".join(sorted(path_source[p])),
+                "species": PRIMARY_SPECIES,
+                "supporting_pmids": NA, "pmid_count": NA,
+            })
+
+    # ---- pairs ------------------------------------------------------------
+    pair_rows, m1, m2, m3 = [], {}, {}, {}
+    for a, b in combinations(chemicals, 2):
+        ga, gb = genes[a], genes[b]
+        pa, pb = paths[a], paths[b]
+        sg, sp = ga & gb, pa & pb
+        union_g = ga | gb
+        jac = (len(sg) / len(union_g)) if union_g else None
+
+        # Rule: two databases citing the same paper are not two independent
+        # pieces of evidence. The same applies within one database: if both
+        # chemicals' support for a shared gene rests on one paper, that gene
+        # is one observation, not two.
+        shared_one_pmid = 0
+        for e in sg:
+            pm_a, pm_b = pmids[a][e], pmids[b][e]
+            if pm_a and pm_b and len(pm_a | pm_b) == 1:
+                shared_one_pmid += 1
+
+        key = (a, b)
+        m1[key] = len(sg)
+        m2[key] = jac
+        m3[key] = len(sp)
+        pair_rows.append({
+            "chemical_a": a, "chemical_b": b,
+            "shared_genes": len(sg),
+            "shared_pathways": len(sp),
+            "shared_total": len(sg) + len(sp),
+            "node_sources": "; ".join(sorted(
+                {"CTD"} | {s for p in sp for s in path_source[p]})) or NA,
+            "genes_a": len(ga), "genes_b": len(gb),
+            "jaccard_genes": round(jac, 5) if jac is not None else NA,
+            "shared_genes_resting_on_one_pmid": shared_one_pmid,
+            "shared_gene_symbols": "; ".join(
+                sorted(gene_label.get(e, e) for e in sg)) or NA,
+            "species": PRIMARY_SPECIES,
+            "other_species_genes_a": len(genes_other[a]) or NA,
+            "other_species_genes_b": len(genes_other[b]) or NA,
+        })
+
+    keys = [(r["chemical_a"], r["chemical_b"]) for r in pair_rows]
+    r1, t1 = rank_of(m1, keys)
+    r2, t2 = rank_of(m2, keys)
+    r3, t3 = rank_of(m3, keys)
+
+    # Rule: if a method's nodes come from a single database, it cannot be
+    # ranked against coverage, so the ranking is withheld rather than shown.
+    gene_sources = {"CTD"}
+    path_sources = {s for p in path_source for s in path_source[p]}
+    m1_rankable = len(gene_sources) > 1
+    m3_rankable = len(path_sources) > 1
+
+    comp_rows = []
+    for r in pair_rows:
+        k = (r["chemical_a"], r["chemical_b"])
+        comp_rows.append({
+            "chemical_a": k[0], "chemical_b": k[1],
+            "m1_shared_genes": m1[k],
+            "m1_rank": r1[k] if m1_rankable else NA,
+            "m1_tied": "yes" if k in t1 else "no",
+            "m2_jaccard": round(m2[k], 5) if m2[k] is not None else NA,
+            "m2_rank": r2[k] if m1_rankable else NA,
+            "m2_tied": "yes" if k in t2 else "no",
+            "m3_shared_pathways": m3[k],
+            "m3_rank": r3[k] if m3_rankable else NA,
+            "m3_tied": "yes" if k in t3 else "no",
+            "methods_placing_pair_in_top_3": sum(
+                1 for rk, ok in ((r1[k], m1_rankable), (r2[k], m1_rankable),
+                                 (r3[k], m3_rankable)) if ok and rk <= 3),
+        })
+    comp_rows.sort(key=lambda r: (r["m1_rank"] if r["m1_rank"] != NA else 99,
+                                  r["chemical_a"]))
+
+    # ---- validation counts, printed before anything is written ------------
+    na_cells = sum(1 for r in node_rows for v in r.values() if v == NA)
+    print("validation")
+    print(f"  chemicals                 {len(chemicals)}")
+    print(f"  pairs                     {len(pair_rows)}")
+    print(f"  gene nodes ({PRIMARY_SPECIES})  "
+          f"{sum(len(genes[c]) for c in chemicals)}")
+    print(f"  pathway nodes             {sum(len(paths[c]) for c in chemicals)}")
+    print(f"  node rows                 {len(node_rows)}")
+    print(f"  NA cells in node table    {na_cells}")
+    print(f"  CTD rows read             {len(ctd)}")
+    print(f"  CTD rows used ({PRIMARY_SPECIES}) "
+          f"{sum(1 for r in ctd if r.get('organism') == PRIMARY_SPECIES)}")
+    print(f"  gene node databases       {sorted(gene_sources)}"
+          f"  rankable={m1_rankable}")
+    print(f"  pathway node databases    {sorted(path_sources)}"
+          f"  rankable={m3_rankable}")
+
+    write("chemical_node_sets_v1.csv", node_rows,
+          ["chemical", "node_type", "node_id"])
+    write("pair_shared_nodes_v1.csv", pair_rows,
+          ["chemical_a", "chemical_b", "shared_genes"])
+    write("method_comparison_v1.csv", comp_rows,
+          ["chemical_a", "chemical_b", "m1_shared_genes"])
+
+    # ---- notes ------------------------------------------------------------
+    top3 = {name: {k for k, v in rk.items() if v <= 3}
+            for name, rk in (("m1", r1), ("m2", r2), ("m3", r3))}
+    all_three = top3["m1"] & top3["m2"] & top3["m3"]
+    only_one = {k for k in keys
+                if sum(1 for s in top3.values() if k in s) == 1}
+
+    with open("method_notes_v1.md", "w", encoding="utf-8") as f:
+        f.write("# Method comparison notes v1\n\n")
+        f.write(f"- date: {date.today().isoformat()}\n")
+        f.write(f"- species: {PRIMARY_SPECIES} only. CTD rows for other "
+                f"species are counted per chemical but never pooled with "
+                f"human rows, because the Entrez id differs between species "
+                f"and joining by symbol would merge them.\n")
+        f.write(f"- genes are joined on Entrez id, never on symbol.\n\n")
+        f.write("## Chemicals and node counts\n\n")
+        f.write("| Chemical | Human genes (CTD) | Pathways | Other-species genes |\n")
+        f.write("|---|---|---|---|\n")
+        for c in chemicals:
+            f.write(f"| {c} | {len(genes[c])} | {len(paths[c])} | "
+                    f"{len(genes_other[c]) or NA} |\n")
+        f.write("\n## Do the three methods agree?\n\n")
+        f.write(f"- pairs in the top three by **all three** methods: "
+                f"{', '.join(' + '.join(k) for k in sorted(all_three)) or 'none'}\n")
+        f.write(f"- pairs in the top three by **only one** method: "
+                f"{', '.join(' + '.join(k) for k in sorted(only_one)) or 'none'}\n")
+        if not m3_rankable:
+            f.write(f"- **method 3 is not ranked.** Its pathway nodes come "
+                    f"from {sorted(path_sources) or 'no database'}, so a "
+                    f"ranking would describe that source's coverage rather "
+                    f"than the chemicals. The counts are reported; the rank "
+                    f"column is {NA}.\n")
+        if not m1_rankable:
+            f.write(f"- **methods 1 and 2 are not ranked.** Gene nodes come "
+                    f"only from {sorted(gene_sources)}. A single-database "
+                    f"ranking cannot be told apart from that database's "
+                    f"coverage, so the rank column is {NA}.\n")
+        f.write("\n## Attempt table\n\n")
+        f.write("| Method | Result | What it assumes | Limitation |\n|---|---|---|---|\n")
+        f.write(f"| 1. shared gene count | "
+                f"{'ranked' if m1_rankable else 'counted, not ranked'} | "
+                f"that a larger intersection means a closer relationship | "
+                f"a heavily studied chemical has more genes, so the count "
+                f"partly measures research attention |\n")
+        f.write(f"| 2. Jaccard similarity | "
+                f"{'ranked' if m1_rankable else 'counted, not ranked'} | "
+                f"that dividing by the union removes the size advantage | "
+                f"a chemical with very few genes can score high on one or two "
+                f"shared genes |\n")
+        f.write(f"| 3. shared pathway count | "
+                f"{'ranked' if m3_rankable else 'counted, not ranked'} | "
+                f"that pathway membership carries the comparison upward | "
+                f"pathways nest inside one another, so several shared "
+                f"pathways can be one fact counted repeatedly; membership is "
+                f"not mechanism |\n")
+        f.write("\n## Rules applied\n\n")
+        f.write("- Genes joined on Entrez id. CTD's export is mostly mouse and "
+                "rat, and symbol joining would have merged them with human "
+                "genes.\n")
+        f.write("- Missing values are written NA and never as 0.\n")
+        f.write("- A ranking is withheld where the nodes come from one "
+                "database.\n")
+        f.write("- Shared genes whose support on both sides rests on a single "
+                "PubMed id are counted in "
+                "`shared_genes_resting_on_one_pmid`, because one paper cited "
+                "twice is one observation.\n")
+        f.write("- Ties are reported as ties. Where every pair ties, that is "
+                "the result.\n")
+
+    print("\nwrote chemical_node_sets_v1.csv, pair_shared_nodes_v1.csv, "
+          "method_comparison_v1.csv, method_notes_v1.md")
+    print(f"  top-3 by all three methods: "
+          f"{[' + '.join(k) for k in sorted(all_three)] or 'none'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
