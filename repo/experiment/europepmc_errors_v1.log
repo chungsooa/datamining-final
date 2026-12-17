@@ -1,0 +1,2 @@
+https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22permethrin%22%29%20AND%20%28%22cognitive%20impairment%22%29&format=json&pageSize=10&resultType=lite&sort=CITED%20desc	HTTPError: HTTP Error 503: Service Temporarily Unavailable
+https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22permethrin%22%29%20AND%20%28%22Parkinson%20disease%22%29&format=json&pageSize=10&resultType=lite&sort=CITED%20desc	HTTPError: HTTP Error 503: Service Temporarily Unavailable

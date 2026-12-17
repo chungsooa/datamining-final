@@ -1,0 +1,172 @@
+"""Generate data_dictionary.md from the files that actually exist.
+
+A hand-written data dictionary goes stale the moment a column changes. This one
+reads `data/` and `experiment/`, records each table's shape and columns, and
+attaches a one-line description from the DESCRIPTIONS map below. A file with no
+description is still listed, marked as undescribed, so nothing is silently
+hidden from the writing model.
+
+Run from this folder:  python3 build_data_dictionary.py
+"""
+
+import csv
+import os
+from datetime import date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "..", "data")
+EXP = os.path.join(HERE, "..", "experiment")
+
+DESCRIPTIONS = {
+    # --- source lists and identifiers
+    "union_gene_ids_v1.csv": "The differentially expressed genes from GSE251778 with fold change, adjusted p and which model found them. The starting point of everything else.",
+    "gene_ids_v3.csv": "Gene symbol to Ensembl and Entrez identifier mapping, with the failures recorded rather than dropped.",
+    "kegg_compound_ids_v2.csv": "The five chemicals with KEGG compound id, CAS number and a check that the CAS matched the expected value.",
+    "INCB_PubChem_대조표.xlsx": "INCB controlled substances (Yellow and Green lists) matched to PubChem identifiers. 373 substances.",
+    "id_crosswalk_v1.csv": "Cross-database identifier table built when the same entity carried different ids.",
+    # --- chemical to gene
+    "ctd_gene_chemical_v4.csv": "CTD chemical-gene interactions retrieved gene-first for the 24 genes.",
+    "ctd_chemical_first_v4.csv": "CTD interactions retrieved chemical-first for the five chemicals. Larger and less specific than the gene-first table.",
+    "ctd_pyrethroid_hits_v4.csv": "The subset of CTD records linking a pyrethroid to one of the 24 genes, with PMIDs and interaction type.",
+    "ctd_incb_hits_v4.csv": "The subset of CTD records linking an INCB controlled substance to one of the 24 genes.",
+    # --- assay and metabolism
+    "chembl_compound_map_v1.csv": "The five chemicals looked up in ChEMBL, with whether the preferred name matched exactly. Prallethrin was not found.",
+    "chembl_pyrethroid_activities_v1.csv": "Every ChEMBL activity record for the matched compounds: target, assay description, measurement type, value and units. This is the assay evidence.",
+    "chembl_metabolism_v1.csv": "ChEMBL's full curated drug-metabolism table: substrate, metabolite, enzyme, references.",
+    "chembl_cyp_metabolism_v1.csv": "The subset of that table where the enzyme is a cytochrome P450 or a carboxylesterase, with drug name, ATC codes and a psychotropic flag.",
+    "chembl_cns_drug_cyp_v1.csv": "The further subset for WHO ATC class N drugs. This is the drug-interaction panel used in the report.",
+    "chembl_incb_metabolism_link_v1.csv": "The attempted match between INCB substances and ChEMBL metabolism records. Mostly unmatched, and kept as the record of that check.",
+    "compound_enzyme_links_v1.csv": "Compound to receptor or enzyme links assembled from the assay and metabolism tables, with the source and measurement behind each one.",
+    # --- network and pathway
+    "string_ids_v1.csv": "STRING protein identifiers for the 24 genes.",
+    "string_network_full_v1.tsv": "STRING functional interactions among the 24 genes at confidence 0.700 and above.",
+    "string_network_physical_v1.tsv": "The physical-interaction subset of the same network.",
+    "string_seed_NR1I2_v1.tsv": "STRING neighbourhood of NR1I2 (PXR). Contains CYP3A4, CYP2B6, CYP2C9 and ABCB1.",
+    "string_seed_NR4A2_v1.tsv": "STRING neighbourhood of NR4A2. Contains dopaminergic genes TH, SLC6A3 and PITX3.",
+    "string_seed_FOSB_v1.tsv": "STRING neighbourhood of FOSB. AP-1 family.",
+    "string_seed_SCN3B_v1.tsv": "STRING neighbourhood of SCN3B. Sodium channel subunits only.",
+    "kegg_gene_pathways_v1.csv": "KEGG pathways for the 24 genes.",
+    # --- disease, trait, variant
+    "opentargets_gene_disease_v1.csv": "Open Targets gene-disease associations with overall scores, for the 24 genes plus the ADME panel and STRING neighbours.",
+    "opentargets_psychiatric_v1.csv": "The subset whose disease name matches a neurological or psychiatric term.",
+    "gwas_gene_associations_v1.csv": "GWAS Catalog associations mapped to the same genes, with p value split into mantissa and exponent.",
+    "gwas_psychiatric_associations_v1.csv": "The neurological and psychiatric subset of those associations.",
+    "uniprot_proteins_v1.csv": "Reviewed human UniProt entry for each gene, with a function summary.",
+    "uniprot_variants_v1.csv": "Every annotated natural variant of those proteins, with consequence, clinical significance and dbSNP identifiers.",
+    "uniprot_variant_frequencies_v1.csv": "Reported allele frequencies for those variants, by population and source panel. The quantitative basis for interindividual variability.",
+    # --- literature
+    "europepmc_claim_hits_v1.csv": "One row per claim the report makes, with the Europe PMC query and how many indexed articles it returns. Zero-hit claims are kept.",
+    "europepmc_articles_v1.csv": "The most-cited articles per claim, with PMID, DOI, journal, year and citation count. Cite from here.",
+    # --- integrated tables
+    "gene_evidence_table_v3.csv": "One row per gene, one column group per database. The integration result at gene level.",
+    "gene_evidence_db_coverage_v3.csv": "Long form of the same thing: gene by database, with whether evidence exists. Drives the coverage figure.",
+    "combination_candidates_v1.csv": "Candidate chemical pairs with the five independent evidence axes and the rationale text for each.",
+    # --- Codex-collected (may be absent)
+    "cpic_gene_drug_pairs_v1.csv": "CPIC gene-drug pairs with CPIC level and guideline. Collected separately because the host is unreachable from the analysis machine.",
+    "cpic_allele_frequency_v1.csv": "CPIC allele frequencies by biogeographical group.",
+    "cpic_phenotype_recommendation_v1.csv": "CPIC prescribing recommendations by metaboliser phenotype.",
+    "pharmgkb_clinical_annotations_v1.csv": "PharmGKB clinical annotations with level of evidence.",
+    "pubchem_assaysummary_v1.csv": "PubChem BioAssay summaries for the five chemicals.",
+    "pubchem_cyp_assays_v1.csv": "The CYP-related subset of those assays.",
+    "aopwiki_neurotox_aops_v1.csv": "AOP-Wiki adverse outcome pathways matching neurotoxicity terms.",
+    "aopwiki_event_gene_map_v1.csv": "Genes and proteins annotated to AOP key events.",
+    "aopwiki_geo_gene_overlap_v1.csv": "Overlap between those genes and the 24 differentially expressed genes.",
+    "reactome_enrichment_geo_17_nonY_v1.csv": "Reactome over-representation result for the 17 non-Y genes, with FDR.",
+    "reactome_enrichment_geo_24_all_v1.csv": "The same for all 24 genes, so the effect of the Y-linked genes can be seen.",
+    "reactome_enrichment_adme_panel_v1.csv": "The same for the drug-metabolism panel.",
+}
+
+FIGURES = {
+    "fig_01_db_coverage.png": "24 genes by 10 databases: which database holds a record for which gene, and how many.",
+    "fig_02_psychiatric_landscape.png": "Gene by neurological or psychiatric disease, shaded by Open Targets association score, with GWAS agreement marked.",
+    "fig_03_variability.png": "Variant load per clearance enzyme, and where those variants sit in the population.",
+    "fig_04_mechanism_chain.png": "The three measured steps of the proposed mechanism, each on its own axis.",
+    "fig_05_integration_map.png": "How the databases were joined and on which identifier.",
+    "fig_06_literature_support.png": "Europe PMC article counts for every claim the report makes, grouped by kind of claim.",
+    "fig_07_combination_axes.png": "Candidate chemical pairs by the independent evidence axes that support each.",
+}
+
+LOGS = {
+    "search_log.md": "Dated running log of every lookup, including the ones that failed and how they were resolved. The deltamethrin CAS discrepancy is recorded here.",
+    "figure_notes_v5.md": "Validation results for the earlier STRING and KEGG figures.",
+    "chembl_log_v1.md": "ChEMBL collection log, including the INCB match rate and why it is low.",
+    "gwas_catalog_log_v1.md": "GWAS Catalog collection log, including why the trait-side pass was dropped.",
+    "uniprot_variation_log_v1.md": "UniProt collection log with self-checks.",
+    "opentargets_log_v1.md": "Open Targets collection log with self-checks.",
+    "europepmc_log_v1.md": "Europe PMC log: claims tested, zero-hit claims, failures.",
+    "combination_candidates_log_v1.md": "How the candidate pairs were scored, and the caveats that must reach the report.",
+    "gene_evidence_v3_log.md": "Coverage per database and which sources were missing when the table was built.",
+    "report_figures_log_v1.md": "Which figures were built, which were skipped, and the design rules applied.",
+}
+
+
+def describe(folder, name):
+    path = os.path.join(folder, name)
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            sample = f.read(4096)
+            f.seek(0)
+            delim = "\t" if name.endswith(".tsv") else ","
+            reader = csv.reader(f, delimiter=delim)
+            header = next(reader, [])
+            rows = sum(1 for _ in reader)
+        return rows, header
+    except Exception:
+        return None, None
+
+
+def main():
+    lines = ["# Data dictionary", "",
+             f"Generated {date.today().isoformat()} by `skill/build_data_dictionary.py`.",
+             "",
+             "Every table the report can draw on. Row counts are what is committed in this "
+             "repository. A file listed as *not collected* means the step that produces it "
+             "has not been run; say so in the report rather than working around it.",
+             ""]
+
+    for folder, label in ((DATA, "data"), (EXP, "experiment")):
+        tables = sorted(n for n in os.listdir(folder)
+                        if n.endswith((".csv", ".tsv")))
+        lines.append(f"\n## `{label}/` tables\n")
+        lines.append("| file | rows | description | columns |")
+        lines.append("|---|---|---|---|")
+        for name in tables:
+            rows, header = describe(folder, name)
+            desc = DESCRIPTIONS.get(name, "_(undescribed; inspect before using)_")
+            cols = ", ".join(header[:10]) + (" ..." if header and len(header) > 10 else "")
+            lines.append(f"| `{label}/{name}` | {rows if rows is not None else '?'} | "
+                         f"{desc} | {cols} |")
+
+    lines.append("\n## Figures\n")
+    lines.append("| file | what it shows |")
+    lines.append("|---|---|")
+    for name, desc in FIGURES.items():
+        exists = os.path.exists(os.path.join(EXP, name))
+        lines.append(f"| `experiment/{name}` | {desc}"
+                     f"{'' if exists else '  **(not built)**'} |")
+
+    lines.append("\n## Logs worth reading before writing\n")
+    lines.append("| file | what it records |")
+    lines.append("|---|---|")
+    for name, desc in LOGS.items():
+        exists = os.path.exists(os.path.join(EXP, name))
+        lines.append(f"| `experiment/{name}` | {desc}"
+                     f"{'' if exists else '  **(absent)**'} |")
+
+    missing = [n for n in DESCRIPTIONS
+               if not os.path.exists(os.path.join(DATA, n))
+               and not os.path.exists(os.path.join(EXP, n))]
+    if missing:
+        lines.append("\n## Not collected\n")
+        lines.append("These tables are described above but are not in the repository yet:")
+        lines.append("")
+        for n in sorted(missing):
+            lines.append(f"- `{n}`")
+
+    with open(os.path.join(HERE, "data_dictionary.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"data_dictionary.md written; {len(missing)} described files not yet collected")
+
+
+if __name__ == "__main__":
+    main()

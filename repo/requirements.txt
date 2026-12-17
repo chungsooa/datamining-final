@@ -1,0 +1,11 @@
+# Only the figure and spreadsheet steps need third-party packages. Every
+# collection script (query_*.py) and every build script that writes CSV or
+# Markdown runs on the Python standard library alone, so the tables and the
+# fact sheet can be rebuilt with no install at all.
+#
+# These are the versions the committed figures were rendered with. Pinning
+# them reproduces the committed PNG bytes; a nearby version will produce the
+# same figures but may differ byte for byte.
+matplotlib==3.11.2
+numpy==2.5.3
+openpyxl==3.1.5

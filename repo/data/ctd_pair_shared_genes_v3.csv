@@ -1,0 +1,11 @@
+﻿compound_a,compound_b,ctd_genes_a,ctd_genes_b,shared_genes_all,shared_genes_panel,shared_panel_genes,shared_genes_geo24,shared_geo24_genes,shared_genes_psychiatric,shared_psychiatric_genes
+permethrin,deltamethrin,2264,9330,1296,14,CES1; CYP1A2; CYP2B6; CYP2C19; CYP3A4; EGR1; FOS; NR1I2; NR1I3; NR4A2; SCN9A; SEMA6B; SLC6A3; TH,2,NR4A2; SEMA6B,14,CES1; CYP1A2; CYP2B6; CYP2C19; CYP3A4; EGR1; FOS; NR1I2; NR1I3; NR4A2; SCN9A; SEMA6B; SLC6A3; TH
+permethrin,piperonyl butoxide,2264,470,124,7,CES2; CYP1A2; FOS; JUN; NR1I2; NR1I3; TH,0,,7,CES2; CYP1A2; FOS; JUN; NR1I2; NR1I3; TH
+deltamethrin,piperonyl butoxide,9330,470,290,5,CYP1A2; FOS; NR1I2; NR1I3; TH,0,,5,CYP1A2; FOS; NR1I2; NR1I3; TH
+permethrin,bifenthrin,2264,207,89,4,CES2; CYP3A4; NR1I2; NR4A2,1,NR4A2,4,CES2; CYP3A4; NR1I2; NR4A2
+deltamethrin,bifenthrin,9330,207,132,3,CYP3A4; NR1I2; NR4A2,1,NR4A2,3,CYP3A4; NR1I2; NR4A2
+bifenthrin,piperonyl butoxide,207,470,33,2,CES2; NR1I2,0,,2,CES2; NR1I2
+permethrin,prallethrin,2264,15,13,1,NR1I2,0,,1,NR1I2
+deltamethrin,prallethrin,9330,15,6,1,NR1I2,0,,1,NR1I2
+bifenthrin,prallethrin,207,15,9,1,NR1I2,0,,1,NR1I2
+prallethrin,piperonyl butoxide,15,470,4,1,NR1I2,0,,1,NR1I2

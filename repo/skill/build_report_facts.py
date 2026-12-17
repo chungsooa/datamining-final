@@ -1,0 +1,365 @@
+"""Generate report_facts.md - the only numbers the report is allowed to state.
+
+Why this exists: a language model asked to write a report from a folder of CSVs
+will produce numbers that look right. This script reads the CSVs and writes out
+every figure the report needs, each labelled with the file it came from, so the
+writing step quotes rather than computes. If a number is not in report_facts.md,
+it does not go in the report.
+
+Run from this folder:  python3 build_report_facts.py
+Reads:   ../data/*.csv, ../experiment/*.csv
+Writes:  report_facts.md  (and report_facts.json for any downstream code)
+"""
+
+import csv
+import json
+import os
+import re
+from collections import Counter, defaultdict
+from datetime import date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "..", "data")
+EXP = os.path.join(HERE, "..", "experiment")
+
+GEO_24 = [
+    "TMEM132A", "UTS2", "G0S2", "SLC12A5", "FOSB", "ID1", "KCNJ1", "NR4A2",
+    "SCGB3A1", "SCN3B", "SEMA6B", "ENTPD3", "FOSL1", "EGR3", "DDN", "KLRF2",
+    "RPL3L", "KDM5D", "DDX3Y", "ZFY", "USP9Y", "RPS4Y1", "UTY", "EIF1AY",
+]
+Y_LINKED = ["KDM5D", "DDX3Y", "ZFY", "USP9Y", "RPS4Y1", "UTY", "EIF1AY"]
+
+absent = []
+
+
+def read(folder, name):
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        absent.append(name)
+        return []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def fnum(x, d=0.0):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return d
+
+
+def inum(x, d=0):
+    try:
+        return int(float(x))
+    except (TypeError, ValueError):
+        return d
+
+
+def main():
+    facts = {}
+    lines = []
+
+    def section(title):
+        lines.append(f"\n## {title}\n")
+
+    def fact(key, value, source, note=""):
+        facts[key] = value
+        lines.append(f"| `{key}` | {value} | `{source}` | {note} |")
+
+    def table_head():
+        lines.append("| fact | value | source file | note |")
+        lines.append("|---|---|---|---|")
+
+    # ------------------------------------------------------------------ data
+    ot = read(DATA, "opentargets_gene_disease_v1.csv")
+    ot_psy = read(DATA, "opentargets_psychiatric_v1.csv")
+    gw = read(DATA, "gwas_gene_associations_v1.csv")
+    gw_psy = read(DATA, "gwas_psychiatric_associations_v1.csv")
+    up_var = read(DATA, "uniprot_variants_v1.csv")
+    up_freq = read(DATA, "uniprot_variant_frequencies_v1.csv")
+    up_prot = read(DATA, "uniprot_proteins_v1.csv")
+    acts = read(DATA, "chembl_pyrethroid_activities_v1.csv")
+    cyp_met = read(DATA, "chembl_cyp_metabolism_v1.csv")
+    cns = read(DATA, "chembl_cns_drug_cyp_v1.csv")
+    met = read(DATA, "chembl_metabolism_v1.csv")
+    ctd_gc = read(DATA, "ctd_gene_chemical_v4.csv")
+    ctd_pyr = read(DATA, "ctd_pyrethroid_hits_v4.csv")
+    ctd_incb = read(DATA, "ctd_incb_hits_v4.csv")
+    kegg = read(DATA, "kegg_gene_pathways_v1.csv")
+    epmc_hits = read(DATA, "europepmc_claim_hits_v1.csv")
+    epmc_art = read(DATA, "europepmc_articles_v1.csv")
+    cand = read(DATA, "combination_candidates_v1.csv")
+    cov = read(DATA, "gene_evidence_db_coverage_v3.csv")
+    aop = read(DATA, "aopwiki_geo_gene_overlap_v1.csv")
+    cpic_pairs = read(DATA, "cpic_gene_drug_pairs_v1.csv")
+    cpic_freq = read(DATA, "cpic_allele_frequency_v1.csv")
+    reactome = read(DATA, "reactome_enrichment_geo_17_nonY_v1.csv")
+
+    lines.append("# Report facts")
+    lines.append("")
+    lines.append(f"Generated {date.today().isoformat()} by `skill/build_report_facts.py`.")
+    lines.append("")
+    lines.append("**Every number in the report must come from this file.** If a number you "
+                 "want is not here, either it was not measured or the collection step that "
+                 "would produce it has not been run. Do not compute, estimate or round a "
+                 "value that is not listed. Do not carry a number from your own knowledge.")
+
+    # --------------------------------------------------- study design
+    section("Study design")
+    table_head()
+    fact("geo_accession", "GSE251778", "data/GSE251778_sample_columns.csv",
+         "blood transcriptome, major depressive disorder")
+    fact("n_de_genes", len(GEO_24), "data/union_gene_ids_v1.csv",
+         "differentially expressed genes carried through the whole analysis")
+    fact("n_y_linked_genes", len(Y_LINKED), "data/union_gene_ids_v1.csv",
+         "of those, Y-linked: " + ", ".join(Y_LINKED))
+    fact("n_non_y_genes", len(GEO_24) - len(Y_LINKED), "data/union_gene_ids_v1.csv", "")
+    fact("n_pyrethroids", 4, "data/kegg_compound_ids_v2.csv",
+         "permethrin, deltamethrin, bifenthrin, prallethrin")
+    fact("synergist", "piperonyl butoxide", "data/kegg_compound_ids_v2.csv",
+         "a synergist, not an insecticide")
+
+    # --------------------------------------------------- database counts
+    section("Database contents retrieved")
+    table_head()
+    fact("n_opentargets_rows", len(ot), "data/opentargets_gene_disease_v1.csv", "")
+    fact("n_opentargets_psychiatric_rows", len(ot_psy), "data/opentargets_psychiatric_v1.csv", "")
+    fact("n_gwas_rows", len(gw), "data/gwas_gene_associations_v1.csv", "")
+    fact("n_gwas_psychiatric_rows", len(gw_psy), "data/gwas_psychiatric_associations_v1.csv", "")
+    gw_sig = sum(1 for r in gw if str(r["p_value_exponent"]).lstrip("-").isdigit()
+                 and int(r["p_value_exponent"]) <= -8)
+    fact("n_gwas_genomewide_significant", gw_sig, "data/gwas_gene_associations_v1.csv",
+         "p <= 1e-8")
+    fact("n_uniprot_proteins", len(up_prot), "data/uniprot_proteins_v1.csv", "")
+    fact("n_uniprot_variants", len(up_var), "data/uniprot_variants_v1.csv", "")
+    fact("n_uniprot_clinsig_variants",
+         sum(1 for r in up_var if r["clinical_significances"]),
+         "data/uniprot_variants_v1.csv", "")
+    fact("n_uniprot_frequency_rows", len(up_freq), "data/uniprot_variant_frequencies_v1.csv", "")
+    fact("n_uniprot_variants_with_frequency",
+         len({r["variant_id"] for r in up_freq}),
+         "data/uniprot_variant_frequencies_v1.csv", "")
+    fact("n_chembl_activity_rows", len(acts), "data/chembl_pyrethroid_activities_v1.csv", "")
+    fact("n_chembl_metabolism_rows", len(met), "data/chembl_metabolism_v1.csv", "")
+    fact("n_chembl_cyp_metabolism_rows", len(cyp_met), "data/chembl_cyp_metabolism_v1.csv", "")
+    fact("n_ctd_gene_chemical_rows", len(ctd_gc), "data/ctd_gene_chemical_v4.csv", "")
+    fact("n_ctd_pyrethroid_hits", len(ctd_pyr), "data/ctd_pyrethroid_hits_v4.csv", "")
+    fact("n_ctd_incb_hits", len(ctd_incb), "data/ctd_incb_hits_v4.csv", "")
+    fact("n_kegg_gene_pathway_links", len(kegg), "data/kegg_gene_pathways_v1.csv", "")
+    fact("n_europepmc_claims", len(epmc_hits), "data/europepmc_claim_hits_v1.csv", "")
+    fact("n_europepmc_articles", len(epmc_art), "data/europepmc_articles_v1.csv", "")
+    if aop:
+        fact("n_aop_gene_overlap_rows", len(aop), "data/aopwiki_geo_gene_overlap_v1.csv", "")
+    if cpic_pairs:
+        fact("n_cpic_gene_drug_pairs", len(cpic_pairs), "data/cpic_gene_drug_pairs_v1.csv", "")
+    if reactome:
+        sig = sum(1 for r in reactome if fnum(r.get("entities_fdr"), 1) < 0.05)
+        fact("n_reactome_pathways_fdr005", sig,
+             "data/reactome_enrichment_geo_17_nonY_v1.csv", "")
+
+    # --------------------------------------------------- coverage
+    if cov:
+        section("Database coverage of the differentially expressed genes")
+        lines.append("| database | genes with at least one record | of |")
+        lines.append("|---|---|---|")
+        per = defaultdict(int)
+        dbs = []
+        for r in cov:
+            if r["database"] not in dbs:
+                dbs.append(r["database"])
+            if r["has_evidence"] == "yes":
+                per[r["database"]] += 1
+        for db in dbs:
+            lines.append(f"| {db} | {per[db]} | {len(GEO_24)} |")
+            facts[f"coverage::{db}"] = per[db]
+        lines.append("")
+        lines.append("Source: `data/gene_evidence_db_coverage_v3.csv`.")
+
+    # --------------------------------------------------- the mechanism
+    section("Measured steps of the proposed mechanism")
+    pxr_rows, cyp_rows = [], []
+    for r in acts:
+        tgt = (r["target_pref_name"] or "") + " " + (r["assay_description"] or "")
+        if r["standard_units"] != "nM" or fnum(r["standard_value"], -1) <= 0:
+            continue
+        um = fnum(r["standard_value"]) / 1000.0
+        if re.search(r"group I member 2|NR1I2|pregnane", tgt, re.I):
+            species = ("rat" if re.search(r"rat pregnane|rPXR", tgt, re.I)
+                       else "human" if (re.search(r"human", tgt, re.I)
+                                        or r["target_organism"] == "Homo sapiens")
+                       else "unstated")
+            pxr_rows.append((r["compound_name"], species, r["standard_type"], um))
+        elif re.search(r"cytochrome p450|CYP", tgt, re.I):
+            pxr_iso = "CYP3A4" if re.search(r"CYP ?3A4|P450 3A4", tgt, re.I) else "CYP"
+            cyp_rows.append((r["compound_name"], pxr_iso, r["standard_type"], um))
+
+    lines.append("### PXR (NR1I2) activation, every record")
+    lines.append("")
+    lines.append("| compound | assay species | measure | value (uM) |")
+    lines.append("|---|---|---|---|")
+    for c, sp, m, v in sorted(pxr_rows):
+        lines.append(f"| {c} | {sp} | {m} | {v:g} |")
+    lines.append("")
+    lines.append("Source: `data/chembl_pyrethroid_activities_v1.csv`.")
+    for comp in sorted({c for c, *_ in pxr_rows}):
+        hum = [v for c, sp, m, v in pxr_rows if c == comp and sp == "human"]
+        rat = [v for c, sp, m, v in pxr_rows if c == comp and sp == "rat"]
+        facts[f"pxr::{comp}::human_records"] = len(hum)
+        facts[f"pxr::{comp}::rat_records"] = len(rat)
+        if hum:
+            facts[f"pxr::{comp}::human_min_uM"] = min(hum)
+            facts[f"pxr::{comp}::human_max_uM"] = max(hum)
+
+    lines.append("")
+    lines.append("### Activity on cytochrome P450, every record")
+    lines.append("")
+    lines.append("| compound | enzyme | measure | value (uM) |")
+    lines.append("|---|---|---|---|")
+    for c, iso, m, v in sorted(cyp_rows):
+        lines.append(f"| {c} | {iso} | {m} | {v:g} |")
+    lines.append("")
+    lines.append("Source: `data/chembl_pyrethroid_activities_v1.csv`.")
+    ic50 = [v for c, iso, m, v in cyp_rows if m == "IC50"]
+    if ic50:
+        facts["pbo::cyp3a4_ic50_uM"] = min(ic50)
+
+    # --------------------------------------------------- the drug panel
+    if cns:
+        section("Nervous-system drugs that share a metabolising enzyme")
+        drugs = defaultdict(set)
+        for r in cns:
+            d = (r.get("drug_pref_name") or "").title()
+            if d and r.get("enzyme_name") and r.get("is_psychotropic") == "yes":
+                drugs[d].add(r["enzyme_name"])
+        lines.append("| drug (ATC class N03/N05/N06/N07) | metabolising enzymes on record |")
+        lines.append("|---|---|")
+        for d in sorted(drugs):
+            lines.append(f"| {d} | {', '.join(sorted(drugs[d]))} |")
+        lines.append("")
+        lines.append("Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification "
+                     "as ChEMBL records it).")
+        facts["n_psychotropic_drugs_sharing_cyp"] = len(drugs)
+
+    # --------------------------------------------------- variability
+    section("Interindividual variability of the clearance route")
+    lines.append("| protein | annotated variants | with clinical significance | "
+                 "with a reported frequency |")
+    lines.append("|---|---|---|---|")
+    panel = ["CYP3A4", "CYP3A5", "CYP2B6", "CYP2C9", "CYP2C19", "CYP2D6",
+             "CYP1A2", "CES1", "CES2", "ABCB1", "NR1I2"]
+    nv = Counter(r["query_gene"] for r in up_var)
+    nc = Counter(r["query_gene"] for r in up_var if r["clinical_significances"])
+    nf = defaultdict(set)
+    for r in up_freq:
+        nf[r["query_gene"]].add(r["variant_id"])
+    for g in panel:
+        if nv.get(g):
+            lines.append(f"| {g} | {nv[g]:,} | {nc[g]:,} | {len(nf[g]):,} |")
+            facts[f"variants::{g}::total"] = nv[g]
+            facts[f"variants::{g}::clinical"] = nc[g]
+    lines.append("")
+    lines.append("Source: `data/uniprot_variants_v1.csv`, "
+                 "`data/uniprot_variant_frequencies_v1.csv`.")
+    if cpic_freq:
+        lines.append("")
+        lines.append(f"CPIC allele-frequency rows available: {len(cpic_freq):,} "
+                     "(`data/cpic_allele_frequency_v1.csv`).")
+
+    # --------------------------------------------------- candidates
+    if cand:
+        section("Candidate combinations")
+        top = [r for r in cand if inum(r["evidence_axes_supported"]) >= 3]
+        lines.append(f"Pairs evaluated: {len(cand)}. "
+                     f"Pairs supported by three or more independent evidence axes: {len(top)}.")
+        lines.append("")
+        lines.append("| A | B | type | axes | shared CYP | shared genes (CTD) |")
+        lines.append("|---|---|---|---|---|---|")
+        for r in (top or cand)[:15]:
+            lines.append(f"| {r['compound_a']} | {r['compound_b']} | {r['pair_type']} | "
+                         f"{r['evidence_axes_supported']}/5 | "
+                         f"{r['shared_cyp_isoforms'] or '-'} | "
+                         f"{r['ctd_shared_gene_count']} |")
+        lines.append("")
+        lines.append("Source: `data/combination_candidates_v1.csv`. The axis count says how "
+                     "many independent kinds of evidence exist, not how large the effect is.")
+        facts["n_candidate_pairs"] = len(cand)
+        facts["n_candidate_pairs_3plus_axes"] = len(top)
+
+    # --------------------------------------------------- literature
+    if epmc_hits:
+        section("Literature support")
+        groups = defaultdict(list)
+        for r in epmc_hits:
+            groups[r["claim_group"]].append(inum(r["hit_count"], -1))
+        lines.append("| claim group | claims | claims with at least one paper | total hits |")
+        lines.append("|---|---|---|---|")
+        for g in sorted(groups):
+            vals = groups[g]
+            lines.append(f"| {g.replace('_', ' ')} | {len(vals)} | "
+                         f"{sum(1 for v in vals if v > 0)} | {sum(v for v in vals if v > 0):,} |")
+        lines.append("")
+        zero = [r["claim"] for r in epmc_hits if r["status"] == "no_hits"]
+        lines.append(f"Claims with no indexed paper at all: {len(zero)}"
+                     + (" (" + "; ".join(zero) + ")" if zero else "") + ".")
+        lines.append("")
+        lines.append("Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how "
+                     "much has been published, not whether the claim is correct.")
+        for r in epmc_hits:
+            facts[f"epmc::{r['claim_id']}"] = inum(r["hit_count"], -1)
+
+    # --------------------------------------------------- caveats
+    section("Caveats that the report must state")
+    lines.append("1. The PXR activation records come from two species. Both human and rat "
+                 "PXR assays are on record; the counts per compound are in the PXR table "
+                 "above and must be reported as they are.")
+    lines.append("2. `Potency` from a qHTS screen and `IC50` from an enzyme assay are "
+                 "different measurements. Do not put them on one scale or compare them "
+                 "point for point.")
+    lines.append("3. PXR activation induces CYP3A4 while piperonyl butoxide inhibits it. "
+                 "The two effects act in opposite directions, so the net effect of a "
+                 "mixture depends on exposure order and ratio and is not predicted here.")
+    lines.append("4. GSE251778 is a blood transcriptome from people with major depressive "
+                 "disorder, not from people exposed to pyrethroids. The gene set marks a "
+                 "disease state; the chemical link is made through other databases, not "
+                 "through exposure measured in those samples.")
+    lines.append("5. Seven of the 24 genes are Y-linked and track sex rather than exposure. "
+                 "Results are reported with and without them.")
+    lines.append("6. The INCB controlled-substance lists and ChEMBL's curated metabolism "
+                 "table barely overlap, so the drug panel comes from the WHO ATC class N "
+                 "set instead. The attempted INCB match and its low rate are reported.")
+    lines.append("7. Association scores, hit counts and record counts are evidence of "
+                 "attention, not of causation.")
+    lines.append("8. In the combination table, the shared-CYP axis counts a link that rests "
+                 "either on an assay record or on at least three indexed Europe PMC "
+                 "articles for that compound-enzyme claim. Among the five study compounds "
+                 "only piperonyl butoxide has CYP assay records, so every pyrethroid-CYP "
+                 "link is from literature. Report such a link as reported in the "
+                 "literature, never as measured in this project, and never give an "
+                 "article count as if it were a kinetic value. The "
+                 "`shared_cyp_evidence_kind` column marks each link.")
+    lines.append("9. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, "
+                 "prallethrin 15). A pair can reach a high axis count on a single shared "
+                 "gene. Always report the shared-gene count beside the axis count, and say "
+                 "that a low count for prallethrin reflects how little has been published "
+                 "on it rather than an absence of mechanism.")
+
+    # --------------------------------------------------- not collected
+    if absent:
+        section("Data not available at generation time")
+        lines.append("These files were missing when this fact sheet was generated, so any "
+                     "section depending on them must say so rather than fill the gap:")
+        lines.append("")
+        for a in sorted(set(absent)):
+            lines.append(f"- `{a}`")
+
+    with open(os.path.join(HERE, "report_facts.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    with open(os.path.join(HERE, "report_facts.json"), "w", encoding="utf-8") as f:
+        json.dump(facts, f, indent=1, ensure_ascii=False)
+
+    print(f"report_facts.md written: {len(lines)} lines, {len(facts)} named facts, "
+          f"{len(set(absent))} source files missing")
+
+
+if __name__ == "__main__":
+    main()

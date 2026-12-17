@@ -1,0 +1,123 @@
+﻿claim_id,claim_group,claim,query,hit_count,articles_kept,status
+metabolism::permethrin::CYP3A4,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP3A4,"(""permethrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)",115,10,ok
+metabolism::permethrin::CYP2B6,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP2B6,"(""permethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",35,10,ok
+metabolism::permethrin::CYP2C9,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP2C9,"(""permethrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)",45,10,ok
+metabolism::permethrin::CYP2C19,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP2C19,"(""permethrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)",39,10,ok
+metabolism::permethrin::CYP2D6,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP2D6,"(""permethrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",46,10,ok
+metabolism::permethrin::CYP1A2,pyrethroid_CYP_metabolism,permethrin is metabolised by CYP1A2,"(""permethrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)",51,10,ok
+metabolism::deltamethrin::CYP3A4,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP3A4,"(""deltamethrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)",82,10,ok
+metabolism::deltamethrin::CYP2B6,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP2B6,"(""deltamethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",22,10,ok
+metabolism::deltamethrin::CYP2C9,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP2C9,"(""deltamethrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)",31,10,ok
+metabolism::deltamethrin::CYP2C19,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP2C19,"(""deltamethrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)",33,10,ok
+metabolism::deltamethrin::CYP2D6,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP2D6,"(""deltamethrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",34,10,ok
+metabolism::deltamethrin::CYP1A2,pyrethroid_CYP_metabolism,deltamethrin is metabolised by CYP1A2,"(""deltamethrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)",46,10,ok
+metabolism::bifenthrin::CYP3A4,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP3A4,"(""bifenthrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)",17,10,ok
+metabolism::bifenthrin::CYP2B6,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP2B6,"(""bifenthrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",6,6,ok
+metabolism::bifenthrin::CYP2C9,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP2C9,"(""bifenthrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)",8,8,ok
+metabolism::bifenthrin::CYP2C19,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP2C19,"(""bifenthrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)",10,10,ok
+metabolism::bifenthrin::CYP2D6,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP2D6,"(""bifenthrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",8,8,ok
+metabolism::bifenthrin::CYP1A2,pyrethroid_CYP_metabolism,bifenthrin is metabolised by CYP1A2,"(""bifenthrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)",9,9,ok
+metabolism::prallethrin::CYP3A4,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP3A4,"(""prallethrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)",1,1,ok
+metabolism::prallethrin::CYP2B6,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP2B6,"(""prallethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",3,3,ok
+metabolism::prallethrin::CYP2C9,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP2C9,"(""prallethrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)",0,0,no_hits
+metabolism::prallethrin::CYP2C19,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP2C19,"(""prallethrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)",1,1,ok
+metabolism::prallethrin::CYP2D6,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP2D6,"(""prallethrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)",1,1,ok
+metabolism::prallethrin::CYP1A2,pyrethroid_CYP_metabolism,prallethrin is metabolised by CYP1A2,"(""prallethrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)",1,1,ok
+synergy::permethrin::PBO,pyrethroid_synergist,piperonyl butoxide increases permethrin toxicity or exposure,"(""permethrin"") AND (""piperonyl butoxide"") AND (synerg* OR potentiat* OR inhibit*)",1078,10,ok
+synergy::deltamethrin::PBO,pyrethroid_synergist,piperonyl butoxide increases deltamethrin toxicity or exposure,"(""deltamethrin"") AND (""piperonyl butoxide"") AND (synerg* OR potentiat* OR inhibit*)",1022,10,ok
+synergy::bifenthrin::PBO,pyrethroid_synergist,piperonyl butoxide increases bifenthrin toxicity or exposure,"(""bifenthrin"") AND (""piperonyl butoxide"") AND (synerg* OR potentiat* OR inhibit*)",193,10,ok
+synergy::prallethrin::PBO,pyrethroid_synergist,piperonyl butoxide increases prallethrin toxicity or exposure,"(""prallethrin"") AND (""piperonyl butoxide"") AND (synerg* OR potentiat* OR inhibit*)",51,10,ok
+synergy::PBO::CYP_inhibition,pyrethroid_synergist,piperonyl butoxide inhibits cytochrome P450,"(""piperonyl butoxide"") AND (CYP OR ""cytochrome P450"") AND (inhibit* OR inactivat*)",1065,10,ok
+mixture::pyrethroid_mixture_toxicity,mixture_toxicity,pyrethroid mixtures show greater than additive toxicity,"(pyrethroid) AND (mixture OR ""co-exposure"" OR combined) AND (synerg* OR ""greater than additive"" OR potentiat*)",3282,10,ok
+mixture::pyrethroid_drug_interaction,mixture_toxicity,pyrethroid exposure interacts with drug metabolism,"(pyrethroid) AND (""drug interaction"" OR ""drug metabolism"" OR ""metabolic interaction"") AND (CYP OR ""cytochrome P450"")",230,10,ok
+outcome::permethrin::depression,pyrethroid_outcome,permethrin exposure is associated with depression,"(""permethrin"") AND (""depression"")",673,10,ok
+outcome::permethrin::major depressive disorder,pyrethroid_outcome,permethrin exposure is associated with major depressive disorder,"(""permethrin"") AND (""major depressive disorder"")",31,10,ok
+outcome::permethrin::anxiety,pyrethroid_outcome,permethrin exposure is associated with anxiety,"(""permethrin"") AND (""anxiety"")",523,10,ok
+outcome::permethrin::schizophrenia,pyrethroid_outcome,permethrin exposure is associated with schizophrenia,"(""permethrin"") AND (""schizophrenia"")",127,10,ok
+outcome::permethrin::neurotoxicity,pyrethroid_outcome,permethrin exposure is associated with neurotoxicity,"(""permethrin"") AND (""neurotoxicity"")",733,10,ok
+outcome::permethrin::cognitive impairment,pyrethroid_outcome,permethrin exposure is associated with cognitive impairment,"(""permethrin"") AND (""cognitive impairment"")",176,10,ok
+outcome::permethrin::Parkinson disease,pyrethroid_outcome,permethrin exposure is associated with Parkinson disease,"(""permethrin"") AND (""Parkinson disease"")",68,10,ok
+outcome::deltamethrin::depression,pyrethroid_outcome,deltamethrin exposure is associated with depression,"(""deltamethrin"") AND (""depression"")",360,10,ok
+outcome::deltamethrin::major depressive disorder,pyrethroid_outcome,deltamethrin exposure is associated with major depressive disorder,"(""deltamethrin"") AND (""major depressive disorder"")",24,10,ok
+outcome::deltamethrin::anxiety,pyrethroid_outcome,deltamethrin exposure is associated with anxiety,"(""deltamethrin"") AND (""anxiety"")",243,10,ok
+outcome::deltamethrin::schizophrenia,pyrethroid_outcome,deltamethrin exposure is associated with schizophrenia,"(""deltamethrin"") AND (""schizophrenia"")",68,10,ok
+outcome::deltamethrin::neurotoxicity,pyrethroid_outcome,deltamethrin exposure is associated with neurotoxicity,"(""deltamethrin"") AND (""neurotoxicity"")",736,10,ok
+outcome::deltamethrin::cognitive impairment,pyrethroid_outcome,deltamethrin exposure is associated with cognitive impairment,"(""deltamethrin"") AND (""cognitive impairment"")",101,10,ok
+outcome::deltamethrin::Parkinson disease,pyrethroid_outcome,deltamethrin exposure is associated with Parkinson disease,"(""deltamethrin"") AND (""Parkinson disease"")",38,10,ok
+outcome::bifenthrin::depression,pyrethroid_outcome,bifenthrin exposure is associated with depression,"(""bifenthrin"") AND (""depression"")",101,10,ok
+outcome::bifenthrin::major depressive disorder,pyrethroid_outcome,bifenthrin exposure is associated with major depressive disorder,"(""bifenthrin"") AND (""major depressive disorder"")",4,4,ok
+outcome::bifenthrin::anxiety,pyrethroid_outcome,bifenthrin exposure is associated with anxiety,"(""bifenthrin"") AND (""anxiety"")",74,10,ok
+outcome::bifenthrin::schizophrenia,pyrethroid_outcome,bifenthrin exposure is associated with schizophrenia,"(""bifenthrin"") AND (""schizophrenia"")",15,10,ok
+outcome::bifenthrin::neurotoxicity,pyrethroid_outcome,bifenthrin exposure is associated with neurotoxicity,"(""bifenthrin"") AND (""neurotoxicity"")",279,10,ok
+outcome::bifenthrin::cognitive impairment,pyrethroid_outcome,bifenthrin exposure is associated with cognitive impairment,"(""bifenthrin"") AND (""cognitive impairment"")",29,10,ok
+outcome::bifenthrin::Parkinson disease,pyrethroid_outcome,bifenthrin exposure is associated with Parkinson disease,"(""bifenthrin"") AND (""Parkinson disease"")",9,9,ok
+outcome::prallethrin::depression,pyrethroid_outcome,prallethrin exposure is associated with depression,"(""prallethrin"") AND (""depression"")",12,10,ok
+outcome::prallethrin::major depressive disorder,pyrethroid_outcome,prallethrin exposure is associated with major depressive disorder,"(""prallethrin"") AND (""major depressive disorder"")",2,2,ok
+outcome::prallethrin::anxiety,pyrethroid_outcome,prallethrin exposure is associated with anxiety,"(""prallethrin"") AND (""anxiety"")",10,10,ok
+outcome::prallethrin::schizophrenia,pyrethroid_outcome,prallethrin exposure is associated with schizophrenia,"(""prallethrin"") AND (""schizophrenia"")",6,6,ok
+outcome::prallethrin::neurotoxicity,pyrethroid_outcome,prallethrin exposure is associated with neurotoxicity,"(""prallethrin"") AND (""neurotoxicity"")",27,10,ok
+outcome::prallethrin::cognitive impairment,pyrethroid_outcome,prallethrin exposure is associated with cognitive impairment,"(""prallethrin"") AND (""cognitive impairment"")",2,2,ok
+outcome::prallethrin::Parkinson disease,pyrethroid_outcome,prallethrin exposure is associated with Parkinson disease,"(""prallethrin"") AND (""Parkinson disease"")",3,3,ok
+outcome::pyrethroid::depression,pyrethroid_outcome,pyrethroid exposure is associated with depression,"(""pyrethroid"") AND (""depression"")",835,10,ok
+outcome::pyrethroid::major depressive disorder,pyrethroid_outcome,pyrethroid exposure is associated with major depressive disorder,"(""pyrethroid"") AND (""major depressive disorder"")",30,10,ok
+outcome::pyrethroid::anxiety,pyrethroid_outcome,pyrethroid exposure is associated with anxiety,"(""pyrethroid"") AND (""anxiety"")",531,10,ok
+outcome::pyrethroid::schizophrenia,pyrethroid_outcome,pyrethroid exposure is associated with schizophrenia,"(""pyrethroid"") AND (""schizophrenia"")",147,10,ok
+outcome::pyrethroid::neurotoxicity,pyrethroid_outcome,pyrethroid exposure is associated with neurotoxicity,"(""pyrethroid"") AND (""neurotoxicity"")",1394,10,ok
+outcome::pyrethroid::cognitive impairment,pyrethroid_outcome,pyrethroid exposure is associated with cognitive impairment,"(""pyrethroid"") AND (""cognitive impairment"")",209,10,ok
+outcome::pyrethroid::Parkinson disease,pyrethroid_outcome,pyrethroid exposure is associated with Parkinson disease,"(""pyrethroid"") AND (""Parkinson disease"")",96,10,ok
+gene_chem::TMEM132A::pyrethroid,gene_pyrethroid,TMEM132A expression responds to pyrethroid exposure,"(""TMEM132A"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::UTS2::pyrethroid,gene_pyrethroid,UTS2 expression responds to pyrethroid exposure,"(""UTS2"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::G0S2::pyrethroid,gene_pyrethroid,G0S2 expression responds to pyrethroid exposure,"(""G0S2"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",2,2,ok
+gene_chem::SLC12A5::pyrethroid,gene_pyrethroid,SLC12A5 expression responds to pyrethroid exposure,"(""SLC12A5"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",3,3,ok
+gene_chem::FOSB::pyrethroid,gene_pyrethroid,FOSB expression responds to pyrethroid exposure,"(""FOSB"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",5,5,ok
+gene_chem::ID1::pyrethroid,gene_pyrethroid,ID1 expression responds to pyrethroid exposure,"(""ID1"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",11,10,ok
+gene_chem::KCNJ1::pyrethroid,gene_pyrethroid,KCNJ1 expression responds to pyrethroid exposure,"(""KCNJ1"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",2,2,ok
+gene_chem::NR4A2::pyrethroid,gene_pyrethroid,NR4A2 expression responds to pyrethroid exposure,"(""NR4A2"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",25,10,ok
+gene_chem::SCGB3A1::pyrethroid,gene_pyrethroid,SCGB3A1 expression responds to pyrethroid exposure,"(""SCGB3A1"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::SCN3B::pyrethroid,gene_pyrethroid,SCN3B expression responds to pyrethroid exposure,"(""SCN3B"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",5,5,ok
+gene_chem::SEMA6B::pyrethroid,gene_pyrethroid,SEMA6B expression responds to pyrethroid exposure,"(""SEMA6B"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",2,2,ok
+gene_chem::ENTPD3::pyrethroid,gene_pyrethroid,ENTPD3 expression responds to pyrethroid exposure,"(""ENTPD3"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::FOSL1::pyrethroid,gene_pyrethroid,FOSL1 expression responds to pyrethroid exposure,"(""FOSL1"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",3,3,ok
+gene_chem::EGR3::pyrethroid,gene_pyrethroid,EGR3 expression responds to pyrethroid exposure,"(""EGR3"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",5,5,ok
+gene_chem::DDN::pyrethroid,gene_pyrethroid,DDN expression responds to pyrethroid exposure,"(""DDN"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",8,8,ok
+gene_chem::KLRF2::pyrethroid,gene_pyrethroid,KLRF2 expression responds to pyrethroid exposure,"(""KLRF2"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::RPL3L::pyrethroid,gene_pyrethroid,RPL3L expression responds to pyrethroid exposure,"(""RPL3L"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::KDM5D::pyrethroid,gene_pyrethroid,KDM5D expression responds to pyrethroid exposure,"(""KDM5D"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",3,3,ok
+gene_chem::DDX3Y::pyrethroid,gene_pyrethroid,DDX3Y expression responds to pyrethroid exposure,"(""DDX3Y"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",3,3,ok
+gene_chem::ZFY::pyrethroid,gene_pyrethroid,ZFY expression responds to pyrethroid exposure,"(""ZFY"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::USP9Y::pyrethroid,gene_pyrethroid,USP9Y expression responds to pyrethroid exposure,"(""USP9Y"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",1,1,ok
+gene_chem::RPS4Y1::pyrethroid,gene_pyrethroid,RPS4Y1 expression responds to pyrethroid exposure,"(""RPS4Y1"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_chem::UTY::pyrethroid,gene_pyrethroid,UTY expression responds to pyrethroid exposure,"(""UTY"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",2,2,ok
+gene_chem::EIF1AY::pyrethroid,gene_pyrethroid,EIF1AY expression responds to pyrethroid exposure,"(""EIF1AY"") AND (pyrethroid OR permethrin OR deltamethrin OR bifenthrin)",0,0,no_hits
+gene_psych::TMEM132A::depression,gene_psychiatric,TMEM132A is implicated in depression,"(""TMEM132A"") AND (depression OR ""depressive disorder"" OR antidepressant)",21,10,ok
+gene_psych::UTS2::depression,gene_psychiatric,UTS2 is implicated in depression,"(""UTS2"") AND (depression OR ""depressive disorder"" OR antidepressant)",38,10,ok
+gene_psych::G0S2::depression,gene_psychiatric,G0S2 is implicated in depression,"(""G0S2"") AND (depression OR ""depressive disorder"" OR antidepressant)",98,10,ok
+gene_psych::SLC12A5::depression,gene_psychiatric,SLC12A5 is implicated in depression,"(""SLC12A5"") AND (depression OR ""depressive disorder"" OR antidepressant)",250,10,ok
+gene_psych::FOSB::depression,gene_psychiatric,FOSB is implicated in depression,"(""FOSB"") AND (depression OR ""depressive disorder"" OR antidepressant)",1444,10,ok
+gene_psych::ID1::depression,gene_psychiatric,ID1 is implicated in depression,"(""ID1"") AND (depression OR ""depressive disorder"" OR antidepressant)",688,10,ok
+gene_psych::KCNJ1::depression,gene_psychiatric,KCNJ1 is implicated in depression,"(""KCNJ1"") AND (depression OR ""depressive disorder"" OR antidepressant)",101,10,ok
+gene_psych::NR4A2::depression,gene_psychiatric,NR4A2 is implicated in depression,"(""NR4A2"") AND (depression OR ""depressive disorder"" OR antidepressant)",798,10,ok
+gene_psych::SCGB3A1::depression,gene_psychiatric,SCGB3A1 is implicated in depression,"(""SCGB3A1"") AND (depression OR ""depressive disorder"" OR antidepressant)",36,10,ok
+gene_psych::SCN3B::depression,gene_psychiatric,SCN3B is implicated in depression,"(""SCN3B"") AND (depression OR ""depressive disorder"" OR antidepressant)",156,10,ok
+gene_psych::SEMA6B::depression,gene_psychiatric,SEMA6B is implicated in depression,"(""SEMA6B"") AND (depression OR ""depressive disorder"" OR antidepressant)",52,10,ok
+gene_psych::ENTPD3::depression,gene_psychiatric,ENTPD3 is implicated in depression,"(""ENTPD3"") AND (depression OR ""depressive disorder"" OR antidepressant)",35,10,ok
+gene_psych::FOSL1::depression,gene_psychiatric,FOSL1 is implicated in depression,"(""FOSL1"") AND (depression OR ""depressive disorder"" OR antidepressant)",247,10,ok
+gene_psych::EGR3::depression,gene_psychiatric,EGR3 is implicated in depression,"(""EGR3"") AND (depression OR ""depressive disorder"" OR antidepressant)",384,10,ok
+gene_psych::DDN::depression,gene_psychiatric,DDN is implicated in depression,"(""DDN"") AND (depression OR ""depressive disorder"" OR antidepressant)",203,10,ok
+gene_psych::KLRF2::depression,gene_psychiatric,KLRF2 is implicated in depression,"(""KLRF2"") AND (depression OR ""depressive disorder"" OR antidepressant)",2,2,ok
+gene_psych::RPL3L::depression,gene_psychiatric,RPL3L is implicated in depression,"(""RPL3L"") AND (depression OR ""depressive disorder"" OR antidepressant)",27,10,ok
+gene_psych::KDM5D::depression,gene_psychiatric,KDM5D is implicated in depression,"(""KDM5D"") AND (depression OR ""depressive disorder"" OR antidepressant)",148,10,ok
+gene_psych::DDX3Y::depression,gene_psychiatric,DDX3Y is implicated in depression,"(""DDX3Y"") AND (depression OR ""depressive disorder"" OR antidepressant)",140,10,ok
+gene_psych::ZFY::depression,gene_psychiatric,ZFY is implicated in depression,"(""ZFY"") AND (depression OR ""depressive disorder"" OR antidepressant)",128,10,ok
+gene_psych::USP9Y::depression,gene_psychiatric,USP9Y is implicated in depression,"(""USP9Y"") AND (depression OR ""depressive disorder"" OR antidepressant)",82,10,ok
+gene_psych::RPS4Y1::depression,gene_psychiatric,RPS4Y1 is implicated in depression,"(""RPS4Y1"") AND (depression OR ""depressive disorder"" OR antidepressant)",82,10,ok
+gene_psych::UTY::depression,gene_psychiatric,UTY is implicated in depression,"(""UTY"") AND (depression OR ""depressive disorder"" OR antidepressant)",177,10,ok
+gene_psych::EIF1AY::depression,gene_psychiatric,EIF1AY is implicated in depression,"(""EIF1AY"") AND (depression OR ""depressive disorder"" OR antidepressant)",60,10,ok
+pgx::CYP3A4::variability,pharmacogenomic_variability,CYP3A4 genotype changes drug response or adverse effects,"(""CYP3A4"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",10023,10,ok
+pgx::CYP2B6::variability,pharmacogenomic_variability,CYP2B6 genotype changes drug response or adverse effects,"(""CYP2B6"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",3505,10,ok
+pgx::CYP2C9::variability,pharmacogenomic_variability,CYP2C9 genotype changes drug response or adverse effects,"(""CYP2C9"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",7104,10,ok
+pgx::CYP2C19::variability,pharmacogenomic_variability,CYP2C19 genotype changes drug response or adverse effects,"(""CYP2C19"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",8919,10,ok
+pgx::CYP2D6::variability,pharmacogenomic_variability,CYP2D6 genotype changes drug response or adverse effects,"(""CYP2D6"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",8796,10,ok
+pgx::CYP1A2::variability,pharmacogenomic_variability,CYP1A2 genotype changes drug response or adverse effects,"(""CYP1A2"") AND (polymorphism OR genotype OR ""poor metaboliser"" OR ""poor metabolizer"") AND (""adverse"" OR ""side effect"" OR response)",4823,10,ok
+mie::pyrethroid::VGSC,molecular_initiating_event,pyrethroids act on voltage-gated sodium channels,"(pyrethroid) AND (""voltage-gated sodium channel"" OR ""sodium channel"") AND (gating OR prolong* OR modulat*)",1163,10,ok
+mie::SCN3B::sodium_channel,molecular_initiating_event,SCN3B is a sodium channel beta subunit relevant to excitability,"(""SCN3B"") AND (""sodium channel"") AND (excitability OR subunit)",594,10,ok

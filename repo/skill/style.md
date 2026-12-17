@@ -1,0 +1,97 @@
+# Style rules for the report
+
+The report is read by someone who knows the field and has ten minutes. Write for
+that reader. Every rule below exists because the first drafts broke it.
+
+## The three habits that matter most
+
+**Lead with the finding.** Put the result in the first sentence of a paragraph
+and the support after it. Do not build up to a conclusion over four sentences.
+
+**One idea per sentence.** If a sentence has two clauses joined by "and" or "as
+well as", it is usually two sentences.
+
+**Cut the sentence that says what you are about to say.** "In this section we
+examine the relationship between X and Y" is not a sentence, it is a delay.
+
+## Banned phrasings, with the rewrite
+
+| do not write | write instead |
+|---|---|
+| It is important to note that the overlap was small. | The overlap was small. |
+| This analysis aims to investigate whether... | This report asks whether... |
+| A comprehensive and multifaceted approach was taken. | Eleven databases were used. |
+| The results clearly demonstrate a strong relationship. | Four databases report the same link. |
+| Delve into / shed light on / underscore / highlight the importance of | examine / show / is / matters because |
+| It should be emphasized that limitations exist. | Three limitations affect this result. |
+| In conclusion, it can be said that... | (delete; just say it) |
+| plays a crucial role in | (name what it does) |
+| a wide range of / a variety of / numerous | (give the number) |
+| robust, novel, cutting-edge, significant (when not statistical) | (delete, or give the measurement) |
+| Furthermore, Moreover, Additionally (as a paragraph opener) | (delete, or join to the previous sentence) |
+| This finding suggests the possibility that there may be a potential link. | The databases point the same way. Nothing was measured end to end. |
+
+"Significant" is reserved for statistical significance with a p-value beside it.
+Anywhere else, delete it.
+
+## Sentence and paragraph shape
+
+- Sentences: 25 words or fewer. If one runs longer, split it.
+- Paragraphs: 2 to 5 sentences. A one-sentence paragraph is allowed when the
+  sentence is the point of the section.
+- No sentence begins with "There is" or "There are" when a subject is available.
+- Active voice by default. Passive is right when the actor does not matter:
+  "FOSB was reported to increase" is fine; "it was decided to exclude" is not.
+- No rhetorical questions.
+- No em dashes. Use a comma, a full stop, or a colon.
+- No bullet list where two sentences would do. Lists are for parallel items of
+  the same kind, not for avoiding prose.
+
+## Numbers
+
+- Write a number once. If it is on a figure or in a table, do not repeat it in
+  the prose unless the argument turns on it.
+- Give units every time: uM, nM, not "a low concentration".
+- Keep the precision of the source. If `report_facts.md` says 3 uM, write 3 uM,
+  not "approximately 3 uM" and not "3.0 uM".
+- Large counts take thousands separators: 20,963 not 20963.
+- Percentages need their denominator: "3 of 373 (0.8 %)", not "0.8 %".
+
+## Naming things
+
+- First use: full name with the identifier. "Pregnane X receptor (PXR, gene
+  NR1I2)". After that, the short form.
+- Gene symbols in the standard form: FOSB, NR4A2, CYP3A4. Not Fosb, not cyp3a4.
+- Database names as their owners write them: Open Targets, GWAS Catalog, Europe
+  PMC, ChEMBL, UniProt, CTD, STRING, KEGG, Reactome, AOP-Wiki.
+- "Piperonyl butoxide" on first use, "the synergist" or "PBO" after.
+- Call the dataset by its accession, GSE251778, not "the GEO dataset".
+
+## Hedging
+
+Hedge once, in the right place, and then stop. A sentence that already says
+"consistent with" does not also need "may", "could" and "potentially". Pick the
+verb that matches the evidence (see rule 5 in `SKILL.md`) and let it carry the
+uncertainty.
+
+Wrong: *These results may potentially suggest a possible mechanism that could
+conceivably contribute to increased risk.*
+
+Right: *This is consistent with a shared clearance route. No interaction was
+measured.*
+
+## What a figure paragraph looks like
+
+Three sentences, in this order: what to look at, what it means, the caveat.
+
+> Permethrin, deltamethrin and piperonyl butoxide each activate PXR, at
+> concentrations between 6 and 50 uM across nine, two and three assay records
+> (Figure 4, panel 1). Activation of this receptor is what links an insecticide
+> to the enzymes that clear psychotropic drugs. The records come from two
+> species, and the qHTS potency values are not comparable to the enzyme IC50 in
+> panel 2.
+
+## The last pass
+
+Before delivering, read each paragraph and ask: would deleting this sentence lose
+a fact? If not, delete it. Then count the words against `outline.md`.

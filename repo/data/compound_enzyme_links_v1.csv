@@ -1,0 +1,107 @@
+﻿compound,partner_type,partner,evidence_source,measure,relation,value,units,assay,organism_note
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,39810.7,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,19952.6,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,44668.4,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,44668.4,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,39810.7,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,50118.7,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,7943.3,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,44668.4,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+permethrin,receptor,NR1I2 (PXR),ChEMBL activity,AC50,>,30000.0,nM,Binding affinity towards human NR1I2 in an in vitro cell free assay measured by time-resolved fluorescence resonance energy transfer method,human or unspecified
+piperonyl butoxide,enzyme,CYP3A4,ChEMBL activity,Potency,=,501.2,nM,PUBCHEM_BIOASSAY: qHTS Assay for Activators of Cytochrome P450 3A4. (Class of assay: confirmatory) [Related pubchem assays: 410 ],
+piperonyl butoxide,enzyme,CYP3A4,ChEMBL activity,Potency,=,501.2,nM,PUBCHEM_BIOASSAY: qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4. (Class of assay: confirmatory) [Related pubchem assays: 410 ],
+piperonyl butoxide,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,44668.4,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+piperonyl butoxide,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,44668.4,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+piperonyl butoxide,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,6309.6,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+piperonyl butoxide,enzyme,CYP3A4,ChEMBL activity,IC50,=,3000.0,nM,"null: A commercially available P450-GLO Assay kit (Promega Corporation, Madison Wis.) is used to screen various compounds for CYP3A4A inhibition activity. CYP3A4A is thought to be one of the primary C",
+piperonyl butoxide,enzyme,CYP3A4,ChEMBL activity,IC50,=,3000.0,nM,In vitro CYP3A4 Inhibition Assay: Cytochrome P450 is a large and diverse group of enzymes that catalyze the oxidation of organic substances. Some members of the CYP family contribute to the eliminatio,
+deltamethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,25118.9,nM,PubChem BioAssay. qHTS assay for small molecule activators of the rat pregnane X receptor (rPXR) signaling pathway. (Class of assay: confirmatory) ,rat PXR assay
+deltamethrin,receptor,NR1I2 (PXR),ChEMBL activity,Potency,,11220.2,nM,PubChem BioAssay. qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway.   (Class of assay: confirmatory) ,human or unspecified
+permethrin,enzyme,CYP3A4,Europe PMC literature,indexed article count,>=,115,articles,"(""permethrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+permethrin,enzyme,CYP2B6,Europe PMC literature,indexed article count,>=,35,articles,"(""permethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+permethrin,enzyme,CYP2C9,Europe PMC literature,indexed article count,>=,45,articles,"(""permethrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+permethrin,enzyme,CYP2C19,Europe PMC literature,indexed article count,>=,39,articles,"(""permethrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+permethrin,enzyme,CYP2D6,Europe PMC literature,indexed article count,>=,46,articles,"(""permethrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+permethrin,enzyme,CYP1A2,Europe PMC literature,indexed article count,>=,51,articles,"(""permethrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP3A4,Europe PMC literature,indexed article count,>=,82,articles,"(""deltamethrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP2B6,Europe PMC literature,indexed article count,>=,22,articles,"(""deltamethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP2C9,Europe PMC literature,indexed article count,>=,31,articles,"(""deltamethrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP2C19,Europe PMC literature,indexed article count,>=,33,articles,"(""deltamethrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP2D6,Europe PMC literature,indexed article count,>=,34,articles,"(""deltamethrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+deltamethrin,enzyme,CYP1A2,Europe PMC literature,indexed article count,>=,46,articles,"(""deltamethrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP3A4,Europe PMC literature,indexed article count,>=,17,articles,"(""bifenthrin"") AND (""CYP3A4"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP2B6,Europe PMC literature,indexed article count,>=,6,articles,"(""bifenthrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP2C9,Europe PMC literature,indexed article count,>=,8,articles,"(""bifenthrin"") AND (""CYP2C9"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP2C19,Europe PMC literature,indexed article count,>=,10,articles,"(""bifenthrin"") AND (""CYP2C19"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP2D6,Europe PMC literature,indexed article count,>=,8,articles,"(""bifenthrin"") AND (""CYP2D6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+bifenthrin,enzyme,CYP1A2,Europe PMC literature,indexed article count,>=,9,articles,"(""bifenthrin"") AND (""CYP1A2"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+prallethrin,enzyme,CYP2B6,Europe PMC literature,indexed article count,>=,3,articles,"(""prallethrin"") AND (""CYP2B6"") AND (metabolism OR metabolis* OR oxidation OR clearance)","article count, not a measured parameter"
+methadone,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,,
+methadone,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,,
+methadone,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,,
+aspirin,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Plasma and Liver,
+aspirin,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Plasma and Liver,
+aspirin,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Plasma and Liver,
+aspirin,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Plasma and Liver,
+aspirin,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Plasma and Liver,
+olanzapine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Only a minor route of metabolism,
+alprazolam,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: Predominant metabolite. Active but due to its rapid conjugation with glucuronic acid, it is essentially inactive. Found in plasma and urine. 29 METABOLITES OF ALPRAZOLAM HAVE BEE",
+alprazolam,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Found in urine. 29 METABOLITES OF ALPRAZOLAM HAVE BEEN IDENTIFIED BUT NO FURTHER INFORMATION COULD BE FOUND.,
+alprazolam,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Found in urine. 29 METABOLITES OF ALPRAZOLAM HAVE BEEN IDENTIFIED BUT NO FURTHER INFORMATION COULD BE FOUND.,
+thioridazine,enzyme,CYP1A2,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: no psychoactive properties but is possibly responsible for cardiac side-effects associated with thioridazine therapy. Found at significant plasma concentrations level, exceeding ",
+thioridazine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: no psychoactive properties but is possibly responsible for cardiac side-effects associated with thioridazine therapy. Found at significant plasma concentrations level, exceeding ",
+thioridazine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: Active, 50% more potent than the parent drug thus contributing to the antipsychotic effect of the drug, also found at significant plasma level concentrations that exceed that of ",
+nicotine,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of nicotine. Only a minor pathway of metabolism. Possibly produced via an iminium ion intermediate which would hydrolyse,
+nicotine,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of cotinine. No significant pharmacological activity. Can be converted back to cotinine by bacterial gut flora.,
+nicotine,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,"Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of cotinine, is the precursor to a metabolic pathway responsible for the production of several nicotine metabolites. No ",
+acetaminophen,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: A small proportion of the dose is converted to reactive intermediate which is potentially hepatotoxicity: it covalentyl binds to macromolecules such as proteins within the cell c,
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Obtained from the urine as 4 stereoisomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Obtained from the urine as 4 stereoisomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Obtained from the urine as 2 enantiomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Obtained from the urine as 2 enantiomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+modafinil,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: One of the 2 major metabolites. Found in the urine and plasma. Appears to be inactive,
+modafinil,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Minor metabolite found in the urine.,
+thioridazine,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver,
+thioridazine,enzyme,CYP1A2,ChEMBL curated metabolism,curated,,,,Organ: Liver,
+thioridazine,enzyme,CYP1A2,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: A major route of transformation,
+thioridazine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: A major route of transformation,
+thioridazine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: Active, 50% more potent than the parent drug thus contributing to the antipsychotic effect of the drug, also found at significant plasma level concentrations that exceed that of ",
+olanzapine,enzyme,CYP1A2,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: One of the primary routes of the metabolism of Olanzapine. One of the primary circulating and urinal metabolites.,
+chlorpromazine,enzyme,CYP1A2,ChEMBL curated metabolism,curated,,,,Organ: Liver and intestines|Comment: Active but contribution to overall activity of the parent drug is unknown. The predominant route of metabolism. Can undergo glucuronide conjugation. THERE ARE ABOU,
+chlorpromazine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Organ: Liver and intestines|Comment: Active but contribution to overall activity of the parent drug is unknown. The predominant route of metabolism. Can undergo glucuronide conjugation. THERE ARE ABOU,
+modafinil,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Minor metabolite found in the urine.,
+nicotine,enzyme,CYP2A13,ChEMBL curated metabolism,curated,,,,Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of nicotine; product of first step of nicotine's conversion to cotinine. An alkylating agent. Is in equilibrium with 5'-,
+nicotine,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of nicotine; product of first step of nicotine's conversion to cotinine. An alkylating agent. Is in equilibrium with 5'-,
+nicotine,enzyme,Cytochrome P450s,ChEMBL curated metabolism,curated,,,,"Organ: Liver primarily and then Kidneys and Lungs|Comment: A primary metabolite of nicotine, It is the primary metabolite route of metabolism, it is the quickest route to the terminal metabolite.",
+alprazolam,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,"Organ: Liver|Comment: Predominant metabolite. Active but due to its rapid conjugation with glucuronic acid, it is essentially inactive. Found in plasma and urine. 29 METABOLITES OF ALPRAZOLAM HAVE BEE",
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: The major metabolite. Obtained from the urine as 4 stereoisomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological acti,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: The major metabolite. Obtained from the urine as 4 stereoisomers. Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological acti,
+ethosuximide,enzyme,CYP2E1,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+ethosuximide,enzyme,CYP3A,ChEMBL curated metabolism,curated,,,,Organ: Liver|Comment: Hydroxylation is a major route of metabolism. No known anticonvulsant activity or any other pharmacological activity.,
+valproic acid,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2B6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2C9,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2B6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2C9,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2B6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2C9,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+valproic acid,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,"Assay_tissue: Serum, Urine",Homo sapiens
+vortioxetine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Conditions: in-vitro liver S9 fraction and microsomes,Homo sapiens
+vortioxetine,enzyme,CYP3A4/CYP3A5,ChEMBL curated metabolism,curated,,,,Conditions: in-vitro liver S9 fraction and microsomes,Homo sapiens
+vortioxetine,enzyme,CYP2C9,ChEMBL curated metabolism,curated,,,,Conditions: in-vitro liver S9 fraction and microsomes,Homo sapiens
+vortioxetine,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Conditions: in-vitro liver S9 fraction and microsomes,Homo sapiens
+dextromethorphan,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Conditions:in vitro,Homo sapiens
+dextromethorphan,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Conditions:in vitro,Homo sapiens
+dextromethorphan,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,Conditions:in vitro,Homo sapiens
+dextromethorphan,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,Conditions:in vitro,Homo sapiens
+haloperidol,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,"Conditions:in vitro liver microsomes, supersomes",Homo sapiens
+haloperidol,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,"Conditions:in vitro liver microsomes, supersomes",Homo sapiens
+haloperidol,enzyme,CYP3A4,ChEMBL curated metabolism,curated,,,,"Conditions:in vitro liver microsomes, supersomes",Homo sapiens
+haloperidol,enzyme,CYP2D6,ChEMBL curated metabolism,curated,,,,"Conditions:in vitro liver microsomes, supersomes",Homo sapiens
+vortioxetine,enzyme,CYP2A6,ChEMBL curated metabolism,curated,,,,Conditions: in-vitro liver S9 fraction and microsomes,Homo sapiens

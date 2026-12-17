@@ -1,0 +1,126 @@
+# Data dictionary
+
+Generated 2026-12-17 by `skill/build_data_dictionary.py`.
+
+Every table the report can draw on. Row counts are what is committed in this repository. A file listed as *not collected* means the step that produces it has not been run; say so in the report rather than working around it.
+
+
+## `data/` tables
+
+| file | rows | description | columns |
+|---|---|---|---|
+| `data/GSE251778_sample_columns.csv` | 169 | _(undescribed; inspect before using)_ | column_order, sample_column_name, group_in_count_file, platform_in_count_file, GEO_GSM_mapping_status |
+| `data/chembl_cns_drug_cyp_v1.csv` | 69 | The further subset for WHO ATC class N drugs. This is the drug-interaction panel used in the report. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
+| `data/chembl_compound_map_v1.csv` | 13 | The five chemicals looked up in ChEMBL, with whether the preferred name matched exactly. Prallethrin was not found. | kegg_compound_id, name, cas, chembl_id, chembl_pref_name, inchikey, max_phase, match_rank, found |
+| `data/chembl_cyp_metabolism_v1.csv` | 636 | The subset of that table where the enzyme is a cytochrome P450 or a carboxylesterase, with drug name, ATC codes and a psychotropic flag. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
+| `data/chembl_incb_metabolism_link_v1.csv` | 382 | The attempted match between INCB substances and ChEMBL metabolism records. Mostly unmatched, and kept as the record of that check. | incb_ids_code, incb_schedule, incb_drug_name, incb_other_name, incb_cas, incb_cid, incb_inchikey, incb_list, match_method, enzyme_name ... |
+| `data/chembl_metabolism_v1.csv` | 2147 | ChEMBL's full curated drug-metabolism table: substrate, metabolite, enzyme, references. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
+| `data/chembl_pyrethroid_activities_v1.csv` | 495 | Every ChEMBL activity record for the matched compounds: target, assay description, measurement type, value and units. This is the assay evidence. | compound_name, molecule_chembl_id, assay_chembl_id, assay_description, assay_type, target_chembl_id, target_pref_name, target_organism, standard_type, standard_relation ... |
+| `data/combination_candidates_v1.csv` | 58 | Candidate chemical pairs with the five independent evidence axes and the rationale text for each. | compound_a, compound_b, pair_type, axis_A_shared_pxr, axis_B_shared_cyp, shared_cyp_isoforms, shared_cyp_evidence_kind, compound_a_cyp, compound_a_cyp_assay, compound_b_cyp ... |
+| `data/compound_enzyme_links_v1.csv` | 106 | Compound to receptor or enzyme links assembled from the assay and metabolism tables, with the source and measurement behind each one. | compound, partner_type, partner, evidence_source, measure, relation, value, units, assay, organism_note |
+| `data/ctd_chemical_first_v4.csv` | 14234 | CTD interactions retrieved chemical-first for the five chemicals. Larger and less specific than the gene-first table. | chemical_name, cas_rn, gene_symbol, gene_id, organism, interaction_text, interaction_actions, pmids |
+| `data/ctd_gene_chemical_v4.csv` | 4121 | CTD chemical-gene interactions retrieved gene-first for the 24 genes. | query_symbol, query_geneid, ctd_gene_symbol, chemical_name, chemical_id, cas_rn, interaction_text, interaction_actions, organism, pmids ... |
+| `data/ctd_incb_hits_v4.csv` | 102 | The subset of CTD records linking an INCB controlled substance to one of the 24 genes. | query_symbol, query_geneid, ctd_gene_symbol, chemical_name, chemical_id, cas_rn, interaction_text, interaction_actions, organism, pmids ... |
+| `data/ctd_pair_shared_genes_long_v3.csv` | 39 | _(undescribed; inspect before using)_ | compound_a, compound_b, symbol, in_geo24, psychiatric_association, actions_a, actions_b, pmid_count_a, pmid_count_b |
+| `data/ctd_pair_shared_genes_v3.csv` | 10 | _(undescribed; inspect before using)_ | compound_a, compound_b, ctd_genes_a, ctd_genes_b, shared_genes_all, shared_genes_panel, shared_panel_genes, shared_genes_geo24, shared_geo24_genes, shared_genes_psychiatric ... |
+| `data/ctd_pyrethroid_hits_v4.csv` | 28 | The subset of CTD records linking a pyrethroid to one of the 24 genes, with PMIDs and interaction type. | query_symbol, query_geneid, ctd_gene_symbol, chemical_name, chemical_id, cas_rn, interaction_text, interaction_actions, organism, pmids ... |
+| `data/enrichr_gene_hits_v2.csv` | 5 | _(undescribed; inspect before using)_ | gene, hit_count, libraries |
+| `data/enrichr_lincs_gene_freq_v1.csv` | 17 | _(undescribed; inspect before using)_ | gene, count, fraction_of_significant_terms, significant_term_count |
+| `data/enrichr_results_v2.csv` | 354 | _(undescribed; inspect before using)_ | library, rank, term, p_value, adj_p_value, z_score, combined_score, overlap_genes |
+| `data/enrichr_targeted_coverage_v1.csv` | 105 | _(undescribed; inspect before using)_ | keyword, library, hit_count, min_adj_p_value |
+| `data/enrichr_targeted_hits_v1.csv` | 155 | _(undescribed; inspect before using)_ | library, keyword, term_short, rank_in_library, adj_p_value, combined_score, overlap_genes |
+| `data/europepmc_articles_v1.csv` | 940 | The most-cited articles per claim, with PMID, DOI, journal, year and citation count. Cite from here. | claim_id, claim_group, pmid, pmcid, doi, title, journal, year, cited_by_count, is_open_access ... |
+| `data/europepmc_claim_hits_v1.csv` | 122 | One row per claim the report makes, with the Europe PMC query and how many indexed articles it returns. Zero-hit claims are kept. | claim_id, claim_group, claim, query, hit_count, articles_kept, status |
+| `data/gene_annotation.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, gene_symbol, gene_name, gene_function_summary, annotation_source, annotation_date, annotation_match |
+| `data/gene_evidence_db_coverage_v3.csv` | 240 | Long form of the same thing: gene by database, with whether evidence exists. Drives the coverage figure. | symbol, database, has_evidence, value |
+| `data/gene_evidence_table_v3.csv` | 24 | One row per gene, one column group per database. The integration result at gene level. | symbol, entrez_geneid, gene_type, model_support, group_direction, sex_linked_flag, ctd_pyrethroid_chem_count, ctd_pyrethroid_chems, ctd_pyrethroid_pmid_count, ctd_incb_chem_count ... |
+| `data/gene_ids_v3.csv` | 35 | Gene symbol to Ensembl and Entrez identifier mapping, with the failures recorded rather than dropped. | symbol, ensembl_id, entrez_geneid, species, source, lookup_date, failure_reason, failure_type, gene_type |
+| `data/gwas_gene_associations_v1.csv` | 1707 | GWAS Catalog associations mapped to the same genes, with p value split into mantissa and exponent. | query, query_type, gene_group, accession_id, pubmed_id, author, publication_date, trait_name, efo_trait_ids, efo_trait_labels ... |
+| `data/gwas_psychiatric_associations_v1.csv` | 141 | The neurological and psychiatric subset of those associations. | query, query_type, gene_group, accession_id, pubmed_id, author, publication_date, trait_name, efo_trait_ids, efo_trait_labels ... |
+| `data/kegg_compound_ids_v2.csv` | 5 | The five chemicals with KEGG compound id, CAS number and a check that the CAS matched the expected value. | compound_id, kegg_names, cas_kegg, pubchem_sid, chebi, cas_expected, cas_match |
+| `data/kegg_gene_entry_pathways_v1.csv` | 9 | _(undescribed; inspect before using)_ | symbol, entrez, pathway_id, pathway_name |
+| `data/kegg_gene_pathways_v1.csv` | 44 | KEGG pathways for the 24 genes. | symbol, entrez, pathway_id, pathway_name |
+| `data/opentargets_gene_disease_v1.csv` | 18376 | Open Targets gene-disease associations with overall scores, for the 24 genes plus the ADME panel and STRING neighbours. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
+| `data/opentargets_psychiatric_v1.csv` | 1410 | The subset whose disease name matches a neurological or psychiatric term. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
+| `data/string_ids_v1.csv` | 24 | STRING protein identifiers for the 24 genes. | query_symbol, string_id, preferred_name, query_match, preferred_name_differs |
+| `data/string_network_full_v1.tsv` | 25 | STRING functional interactions among the 24 genes at confidence 0.700 and above. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/string_network_physical_v1.tsv` | 1 | The physical-interaction subset of the same network. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/string_seed_FOSB_v1.tsv` | 48 | STRING neighbourhood of FOSB. AP-1 family. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/string_seed_NR1I2_v1.tsv` | 28 | STRING neighbourhood of NR1I2 (PXR). Contains CYP3A4, CYP2B6, CYP2C9 and ABCB1. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/string_seed_NR4A2_v1.tsv` | 16 | STRING neighbourhood of NR4A2. Contains dopaminergic genes TH, SLC6A3 and PITX3. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/string_seed_SCN3B_v1.tsv` | 55 | STRING neighbourhood of SCN3B. Sodium channel subunits only. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
+| `data/union_gene_ids_v1.csv` | 77 | The differentially expressed genes from GSE251778 with fold change, adjusted p and which model found them. The starting point of everything else. | ensembl_id, symbol, entrez_geneid, gene_type, model_support, group_log2FC, group_padj, group_direction, platform_log2FC, platform_padj ... |
+| `data/uniprot_proteins_v1.csv` | 36 | Reviewed human UniProt entry for each gene, with a function summary. | query_gene, gene_group, accession, entry_name, uniprot_gene_names, protein_name, sequence_length, function_summary, exact_gene_match |
+| `data/uniprot_variant_frequencies_v1.csv` | 11252 | Reported allele frequencies for those variants, by population and source panel. The quantitative basis for interindividual variability. | query_gene, accession, variant_id, rsids, protein_change, population_name, frequency, source |
+| `data/uniprot_variants_v1.csv` | 20963 | Every annotated natural variant of those proteins, with consequence, clinical significance and dbSNP identifiers. | query_gene, gene_group, accession, variant_id, ft_id, rsids, position, wild_type, mutated_type, protein_change ... |
+
+## `experiment/` tables
+
+| file | rows | description | columns |
+|---|---|---|---|
+| `experiment/candidate_experiments.csv` | 1 | _(undescribed; inspect before using)_ | accession, title, species, type, treatment_control, relevance_to_prallethrin_pbo, source_url, access_date, verification_note |
+| `experiment/common_35_annotated.csv` | 35 | _(undescribed; inspect before using)_ | gene_id, symbol, name, group_log2FC, group_padj, group_direction, platform_group_log2FC, platform_group_padj, platform_group_direction, annotation_source |
+| `experiment/ctd_overlap_stats_v2.csv` | 20 | _(undescribed; inspect before using)_ | universe, test_set, chemical, universe_size, chemical_gene_set_size_before_intersection, chemical_gene_set_size, test_set_size_before_intersection, test_set_size, test_genes_not_in_universe, overlap_k ... |
+| `experiment/ctd_pair_shared_genes_v2.csv` | 32 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, gene_id, symbol, prallethrin_distinct_pmid_count, other_distinct_pmid_count, prallethrin_distinct_organism_count, other_distinct_organism_count, single_pmid_prallethrin_side |
+| `experiment/gene_evidence_table_v2.csv` | 24 | _(undescribed; inspect before using)_ | symbol, entrez_geneid, gene_type, model_support, group_direction, platform_direction, sex_linked_flag, ctd_pyrethroid_chem_count, ctd_pyrethroid_chems, ctd_pyrethroid_pmid_count ... |
+| `experiment/geo_comparison.csv` | 2 | _(undescribed; inspect before using)_ | accession, title, organism, tissue_or_source, assay, group_sample_counts, GEO_record_files_or_downloads, source_url |
+| `experiment/group_platform_crosstab.csv` | 3 | _(undescribed; inspect before using)_ | group, GPL20301, GPL24676 |
+| `experiment/model_selection_comparison.csv` | 3 | _(undescribed; inspect before using)_ | model, selected_total, up_in_MDD, down_in_MDD |
+| `experiment/network_edges_used_v3.csv` | 75 | _(undescribed; inspect before using)_ | figure, source, target, distinct_pmid_count, edge_width, organisms, line_style, direction_symbol, collapsed_from |
+| `experiment/results_group_only_all.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj |
+| `experiment/results_group_only_all_annotated.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, gene_symbol, gene_name, gene_function_summary ... |
+| `experiment/results_group_only_selected.csv` | 59 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, direction |
+| `experiment/results_group_only_selected_annotated.csv` | 59 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, direction, gene_symbol, gene_name ... |
+| `experiment/results_platform_group_all.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj |
+| `experiment/results_platform_group_all_annotated.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, gene_symbol, gene_name, gene_function_summary ... |
+| `experiment/results_platform_group_selected.csv` | 53 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, direction |
+| `experiment/results_platform_group_selected_annotated.csv` | 53 | _(undescribed; inspect before using)_ | gene_id, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, direction, gene_symbol, gene_name ... |
+| `experiment/sample_map.csv` | 169 | _(undescribed; inspect before using)_ | count_column_name, GSM, title, group(MDD/control), platform(GPL), 원문 characteristics |
+| `experiment/sample_map_random10.csv` | 10 | _(undescribed; inspect before using)_ | count_column_name, GSM, title, group, platform |
+| `experiment/selected_failed_annotation_ensembl_retry.csv` | 47 | _(undescribed; inspect before using)_ | gene_symbol, gene_name, gene_function_summary, annotation_source, annotation_date, annotation_match, gene_id |
+| `experiment/structured_group_comparison.csv` | 169 | _(undescribed; inspect before using)_ | count_column_name, GSM, old_group, structured_characteristics_group, different |
+
+## Figures
+
+| file | what it shows |
+|---|---|
+| `experiment/fig_01_db_coverage.png` | 24 genes by 10 databases: which database holds a record for which gene, and how many. |
+| `experiment/fig_02_psychiatric_landscape.png` | Gene by neurological or psychiatric disease, shaded by Open Targets association score, with GWAS agreement marked. |
+| `experiment/fig_03_variability.png` | Variant load per clearance enzyme, and where those variants sit in the population. |
+| `experiment/fig_04_mechanism_chain.png` | The three measured steps of the proposed mechanism, each on its own axis. |
+| `experiment/fig_05_integration_map.png` | How the databases were joined and on which identifier. |
+| `experiment/fig_06_literature_support.png` | Europe PMC article counts for every claim the report makes, grouped by kind of claim. |
+| `experiment/fig_07_combination_axes.png` | Candidate chemical pairs by the independent evidence axes that support each. |
+
+## Logs worth reading before writing
+
+| file | what it records |
+|---|---|
+| `experiment/search_log.md` | Dated running log of every lookup, including the ones that failed and how they were resolved. The deltamethrin CAS discrepancy is recorded here. |
+| `experiment/figure_notes_v5.md` | Validation results for the earlier STRING and KEGG figures. |
+| `experiment/chembl_log_v1.md` | ChEMBL collection log, including the INCB match rate and why it is low. |
+| `experiment/gwas_catalog_log_v1.md` | GWAS Catalog collection log, including why the trait-side pass was dropped. |
+| `experiment/uniprot_variation_log_v1.md` | UniProt collection log with self-checks. |
+| `experiment/opentargets_log_v1.md` | Open Targets collection log with self-checks. |
+| `experiment/europepmc_log_v1.md` | Europe PMC log: claims tested, zero-hit claims, failures. |
+| `experiment/combination_candidates_log_v1.md` | How the candidate pairs were scored, and the caveats that must reach the report. |
+| `experiment/gene_evidence_v3_log.md` | Coverage per database and which sources were missing when the table was built. |
+| `experiment/report_figures_log_v1.md` | Which figures were built, which were skipped, and the design rules applied. |
+
+## Not collected
+
+These tables are described above but are not in the repository yet:
+
+- `aopwiki_event_gene_map_v1.csv`
+- `aopwiki_geo_gene_overlap_v1.csv`
+- `aopwiki_neurotox_aops_v1.csv`
+- `cpic_allele_frequency_v1.csv`
+- `cpic_gene_drug_pairs_v1.csv`
+- `cpic_phenotype_recommendation_v1.csv`
+- `id_crosswalk_v1.csv`
+- `pharmgkb_clinical_annotations_v1.csv`
+- `pubchem_assaysummary_v1.csv`
+- `pubchem_cyp_assays_v1.csv`
+- `reactome_enrichment_adme_panel_v1.csv`
+- `reactome_enrichment_geo_17_nonY_v1.csv`
+- `reactome_enrichment_geo_24_all_v1.csv`
