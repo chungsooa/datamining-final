@@ -17,12 +17,11 @@
 | UniProt | 24 | 24 |
 | Europe PMC | 24 | 24 |
 | AOP-Wiki | 0 | 24 |
-| Reactome | 0 | 24 |
+| Reactome | 12 | 24 |
 
 ## Sources not yet collected
 
-- `aopwiki_geo_gene_overlap_v1.csv` — the columns fed by this file are empty or zero
-- `reactome_enrichment_geo_17_nonY_v1.csv` — the columns fed by this file are empty or zero
+None; every source file was present.
 
 ## Self-check
 

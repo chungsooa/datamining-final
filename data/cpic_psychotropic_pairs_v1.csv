@@ -1,0 +1,117 @@
+﻿gene,drug,drug_id,atc_codes,cpic_level,pgx_on_fda_label,clinpgx_level,guideline_id,guideline_name,guideline_url,used_for_recommendation,citations
+ABCB1,antidepressants,ATC:N06A,N06A,A/B,,3,,,,False,
+ABCB1,fentanyl,RxNorm:4337,N01AH01; N02AB03,C,,3,,,,False,
+ABCB1,methadone,RxNorm:6813,N07BC02,C/D,,3,,,,False,
+ABCB1,morphine,RxNorm:7052,N02AA01,C/D,,3,,,,False,
+ABCB1,oxycodone,RxNorm:7804,N02AA05,C/D,,3,,,,False,
+ABCB1,tramadol,RxNorm:10689,N02AX02,C/D,,3,,,,False,
+COMT,Selective serotonin reuptake inhibitors,ATC:N06AB,N06AB,C,,3,,,,False,
+COMT,alfentanil,RxNorm:480,N01AH02,C,,,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,buprenorphine,RxNorm:1819,N02AE01; N07BC01,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,citalopram,RxNorm:2556,N06AB04,C,,,,,,False,
+COMT,codeine,RxNorm:2670,R05DA04; N02AA59; N02AA79,C,,,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,escitalopram,RxNorm:321988,N06AB10,C,,,,,,False,
+COMT,fentanyl,RxNorm:4337,N01AH01; N02AB03,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,hydromorphone,RxNorm:3423,N02AA03,C,,,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,levomethadone,RxNorm:236913,N07BC05,C,,,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,methadone,RxNorm:6813,N07BC02,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,morphine,RxNorm:7052,N02AA01,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,naltrexone,RxNorm:7243,N07BB04,C,,,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,nicotine,RxNorm:7407,N07BA01,C/D,,3,,,,False,
+COMT,oxycodone,RxNorm:7804,N02AA05,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,remifentanil,RxNorm:73032,N01AH06,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,sufentanil,RxNorm:56795,N01AH03,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+COMT,tramadol,RxNorm:10689,N02AX02,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+CYP2B6,bupropion,RxNorm:42347,N06AX12,B/C,,2A,,,,False,
+CYP2B6,methadone,RxNorm:6813,N07BC02,C,,2A,5290481,CYP2B6 and methadone,https://www.clinpgx.org/guideline/PA166411641,False,38863207
+CYP2B6,sertraline,RxNorm:36437,N06AB06,B,,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,37032427
+CYP2C19,amitriptyline,RxNorm:704,N06AA09; N06CA01,A,,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2C19,citalopram,RxNorm:2556,N06AB04,A,Actionable PGx,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,25974703; 37032427
+CYP2C19,clobazam,RxNorm:21241,N05BA09,B/C,Actionable PGx,2A,,,,False,
+CYP2C19,clomipramine,RxNorm:2597,N06AA04,B,,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2C19,diazepam,RxNorm:3322,N05BA01,B/C,Informative PGx,3,,,,False,
+CYP2C19,doxepin,RxNorm:3638,N06AA12,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2C19,duloxetine,RxNorm:72625,N06AX21,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C19,escitalopram,RxNorm:321988,N06AB10,A,Informative PGx,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,25974703; 37032427
+CYP2C19,fluoxetine,RxNorm:4493,N06AB03,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C19,fluvoxamine,RxNorm:42355,N06AB08,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C19,imipramine,RxNorm:5691,N06AA02,B,,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2C19,paroxetine,RxNorm:32937,N06AB05,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C19,sertraline,RxNorm:36437,N06AB06,A,,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,25974703; 37032427
+CYP2C19,trimipramine,RxNorm:10834,N06AA06,B,,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2C19,venlafaxine,RxNorm:39786,N06AX16,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C19,vortioxetine,RxNorm:1455099,N06AX26,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2C9,aspirin,RxNorm:1191,A01AD05; B01AC06; B01AC56; C10BX01; C10BX02; C10BX04; C10BX05; C10BX06; C10BX08; M01BA03; N02BA01; N02BA51; N02BA71,C,,,110058,CYP2C9 and NSAIDs,https://www.clinpgx.org/guideline/PA166251464,False,32189324
+CYP2C9,fosphenytoin,RxNorm:72236,N03AB05,A,Actionable PGx,,100412,"CYP2C9, HLA-B and Phenytoin",https://www.clinpgx.org/guideline/PA166251461,True,25099164; 32779747
+CYP2C9,metamizole,RxNorm:3523,N02BB02,C,,,,,,False,
+CYP2C9,phenytoin,RxNorm:8183,N03AB02; N03AB52,A,Actionable PGx,1A,100412,"CYP2C9, HLA-B and Phenytoin",https://www.clinpgx.org/guideline/PA166251461,True,25099164; 32779747
+CYP2D6,amitriptyline,RxNorm:704,N06AA09; N06CA01,A,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,amoxapine,RxNorm:722,N06AA17,B/C,Informative PGx,,,,,False,
+CYP2D6,amphetamine,RxNorm:725,N06BA01,B/C,Informative PGx,,,,,False,
+CYP2D6,aripiprazole,RxNorm:89013,N05AX12,B,Actionable PGx,1A,,,,False,
+CYP2D6,atomoxetine,RxNorm:38400,N06BA09,A,Actionable PGx,1A,104243,CYP2D6 and Atomoxetine,https://www.clinpgx.org/guideline/PA166251459,True,30801677
+CYP2D6,cevimeline,RxNorm:44281,N07AX03,B/C,Actionable PGx,,,,,False,
+CYP2D6,citalopram,RxNorm:2556,N06AB04,C,No Clinical PGx,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2D6,clomipramine,RxNorm:2597,N06AA04,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,clozapine,RxNorm:2626,N05AH02,B/C,Actionable PGx,,,,,False,
+CYP2D6,codeine,RxNorm:2670,R05DA04; N02AA59; N02AA79,A,Actionable PGx,1A,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,True,22205192; 24458010; 33387367
+CYP2D6,desipramine,RxNorm:3247,N06AA01,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,donepezil,RxNorm:135447,N06DA02,B/C,Informative PGx,3,,,,False,
+CYP2D6,doxepin,RxNorm:3638,N06AA12,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,duloxetine,RxNorm:72625,N06AX21,C,Informative PGx,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2D6,escitalopram,RxNorm:321988,N06AB10,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2D6,fluoxetine,RxNorm:4493,N06AB03,C,Actionable PGx,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2D6,fluvoxamine,RxNorm:42355,N06AB08,B,Actionable PGx,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,25974703; 37032427
+CYP2D6,galantamine,RxNorm:4637,N06DA04,C,No Clinical PGx,3,,,,False,
+CYP2D6,haloperidol,RxNorm:5093,N05AD01,B/C,,1A,,,,False,
+CYP2D6,imipramine,RxNorm:5691,N06AA02,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,lofexidine,RxNorm:28863,N07BC04,B/C,Actionable PGx,,,,,False,
+CYP2D6,methadone,RxNorm:6813,N07BC02,C,,3,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+CYP2D6,methylphenidate,RxNorm:6901,N06BA04,C,,3,,,,False,
+CYP2D6,mirtazapine,RxNorm:15996,N06AX11,B/C,,2A,,,,False,
+CYP2D6,modafinil,RxNorm:30125,N06BA07,C,,,,,,False,
+CYP2D6,nortriptyline,RxNorm:7531,N06AA10,A,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,olanzapine,RxNorm:61381,N05AH03,C,,3,,,,False,
+CYP2D6,oxycodone,RxNorm:7804,N02AA05,C,,2A,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,False,33387367
+CYP2D6,paroxetine,RxNorm:32937,N06AB05,A,,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,25974703; 37032427
+CYP2D6,perphenazine,RxNorm:8076,N05AB03,B/C,Informative PGx,,,,,False,
+CYP2D6,pimozide,RxNorm:8331,N05AG02,A/B,Testing Required,,,,,False,
+CYP2D6,pitolisant,RxNorm:2197878,N07XX11,A,Actionable PGx,,,,,False,
+CYP2D6,protriptyline,RxNorm:8886,N06AA11,B/C,Informative PGx,,,,,False,
+CYP2D6,risperidone,RxNorm:35636,N05AX08,B,No Clinical PGx,1A,,,,False,
+CYP2D6,sertraline,RxNorm:36437,N06AB06,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+CYP2D6,tetrabenazine,RxNorm:10390,N07XX06,A/B,Testing Required,,,,,False,
+CYP2D6,thioridazine,RxNorm:10502,N05AC02,B/C,Actionable PGx,3,,,,False,
+CYP2D6,tramadol,RxNorm:10689,N02AX02,A,Actionable PGx,1A,100416,"CYP2D6, OPRM1, COMT, and Opioids",https://www.clinpgx.org/guideline/PA166251454,True,33387367
+CYP2D6,trimipramine,RxNorm:10834,N06AA06,B,Informative PGx,1A,100414,"CYP2D6, CYP2C19 and Tricyclic Antidepressants",https://www.clinpgx.org/guideline/PA166251445,True,23486447; 27997040
+CYP2D6,venlafaxine,RxNorm:39786,N06AX16,B,Informative PGx,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,37032427
+CYP2D6,vortioxetine,RxNorm:1455099,N06AX26,A,Actionable PGx,1A,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,True,37032427
+CYP2D6,zuclopenthixol,RxNorm:114176,N05AF05,B/C,,1A,,,,False,
+CYP3A5,midazolam,RxNorm:6960,N05CD08,C/D,,3,,,,False,
+HTR2A,antidepressants,ATC:N06A,N06A,D,,3,,,,False,
+HTR2A,citalopram,RxNorm:2556,N06AB04,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,desvenlafaxine,RxNorm:734064,N06AX23,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,duloxetine,RxNorm:72625,N06AX21,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,escitalopram,RxNorm:321988,N06AB10,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,fluoxetine,RxNorm:4493,N06AB03,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,fluvoxamine,RxNorm:42355,N06AB08,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,levomilnacipran,RxNorm:1433212,N06AX28,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,milnacipran,RxNorm:588250,N06AX17,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,paroxetine,RxNorm:32937,N06AB05,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,sertraline,RxNorm:36437,N06AB06,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,venlafaxine,RxNorm:39786,N06AX16,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,vilazodone,RxNorm:1086769,N06AX24,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+HTR2A,vortioxetine,RxNorm:1455099,N06AX26,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,citalopram,RxNorm:2556,N06AB04,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,desvenlafaxine,RxNorm:734064,N06AX23,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,duloxetine,RxNorm:72625,N06AX21,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,escitalopram,RxNorm:321988,N06AB10,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,fluoxetine,RxNorm:4493,N06AB03,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,fluvoxamine,RxNorm:42355,N06AB08,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,levomilnacipran,RxNorm:1433212,N06AX28,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,milnacipran,RxNorm:588250,N06AX17,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,paroxetine,RxNorm:32937,N06AB05,C,,3,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,sertraline,RxNorm:36437,N06AB06,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,venlafaxine,RxNorm:39786,N06AX16,C,,4,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,vilazodone,RxNorm:1086769,N06AX24,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427
+SLC6A4,vortioxetine,RxNorm:1455099,N06AX26,C,,,100413,"CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",https://www.clinpgx.org/guideline/PA166251452,False,37032427

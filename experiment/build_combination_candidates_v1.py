@@ -112,23 +112,51 @@ def main():
                 "organism_note": "",
             })
 
+    # PubChem deposits both Active and Inactive outcomes. An Inactive record
+    # says the compound was tested against that target and did not act, which
+    # is evidence against a link, not for one. Only Active records create a
+    # link; the Inactive ones are counted in the log so the report can say how
+    # often a tested pair came back negative.
+    pubchem_inactive = defaultdict(set)
+    # (compound, target) -> the Active records, so a tied pair can be separated
+    # by how much measurement exists rather than by a weight someone chose.
+    pubchem_active = defaultdict(list)
     for r in pubchem_cyp:
         comp = (r.get("compound_name") or "").lower()
         iso = (r.get("target_gene_symbol") or "").upper()
-        if iso.startswith("CYP") or iso.startswith("CES"):
+        outcome = (r.get("activity_outcome") or "").strip().lower()
+        if outcome != "active":
+            if outcome:
+                pubchem_inactive[comp].add(iso)
+            continue
+        row = {
+            "compound": comp, "partner_type": "", "partner": iso,
+            "evidence_source": "PubChem BioAssay",
+            "measure": r.get("activity_name", ""),
+            "relation": "", "value": r.get("activity_value", ""),
+            "units": r.get("activity_units", "uM"),
+            "assay": (r.get("assay_name") or "")[:200],
+            "organism_note": "screening assay; see assay name for the system used",
+        }
+        pubchem_active[(comp, iso)].append(r)
+        if iso in ("NR1I2", "NR1I3"):
+            # NR1I2 is PXR and NR1I3 is CAR. Both sense xenobiotics and both
+            # induce the same clearance enzymes, but axis A is defined on PXR,
+            # so CAR is recorded without being scored.
+            row["partner_type"] = "receptor"
+            row["partner"] = "NR1I2 (PXR)" if iso == "NR1I2" else "NR1I3 (CAR)"
+            if iso == "NR1I2":
+                pxr_actives.add(comp)
+            link_rows.append(row)
+        elif iso.startswith("CYP") or iso.startswith("CES") or iso == "ABCB1":
             cyp_links[comp].add(iso)
-            link_rows.append({
-                "compound": comp, "partner_type": "enzyme", "partner": iso,
-                "evidence_source": "PubChem BioAssay", "measure": r.get("activity_name", ""),
-                "relation": "", "value": r.get("activity_value", ""), "units": "",
-                "assay": (r.get("assay_name") or "")[:200], "organism_note": "",
-            })
+            row["partner_type"] = "enzyme" if iso != "ABCB1" else "transporter"
+            link_rows.append(row)
 
-    # Assay records only cover the compounds someone ran a CYP assay on, which
-    # among these five is piperonyl butoxide alone. The pyrethroid-CYP
-    # relationships are in the literature instead, so they are read from the
-    # Europe PMC claim hits and kept in a separate dictionary, never merged
-    # into the assay evidence.
+    # Literature links are still read, because a compound-isoform pair that
+    # PubChem never tested can still be documented in the literature. They stay
+    # in their own dictionary and are labelled, so a measured link is never
+    # reported as if it were an article count or the other way round.
     cyp_assay = {c: set(v) for c, v in cyp_links.items()}
     cyp_lit = defaultdict(set)
     for r in epmc:
@@ -223,6 +251,34 @@ def main():
             return "assay" if set(kinds) == {"assay"} else "literature"
 
         shared_cyp_basis = [f"{iso} ({basis(iso)})" for iso in shared_cyp]
+
+        # How much measured evidence sits on the route the pair shares: the
+        # number of Active screening records and the number of distinct assays
+        # they come from, counted over both partners and every shared target.
+        # Both are counts of records, not scores, and neither is weighted.
+        shared_records, shared_aids = 0, set()
+        best_iso, best_n = "", -1
+        for iso in shared_cyp:
+            n_iso = 0
+            for c in (a, b):
+                recs = pubchem_active.get((c, iso), [])
+                n_iso += len(recs)
+                shared_records += len(recs)
+                shared_aids.update(r["aid"] for r in recs if r.get("aid"))
+            if n_iso > best_n:
+                best_iso, best_n = iso, n_iso
+
+        def potency(c, iso):
+            vals = []
+            for r in pubchem_active.get((c, iso), []):
+                try:
+                    vals.append(float(r["activity_value"]))
+                except (TypeError, ValueError):
+                    pass
+            if not vals:
+                return ""
+            return (f"{min(vals):.3g}-{max(vals):.3g} uM (n={len(vals)})"
+                    if len(vals) > 1 else f"{vals[0]:.3g} uM (n=1)")
         axis_a = a in pxr_actives and b in pxr_actives
         axis_b = bool(shared_cyp)
         axis_c = bool(shared)
@@ -250,6 +306,11 @@ def main():
             "compound_a_cyp_assay": "; ".join(sorted(set(cyp_assay.get(a, ())) | set(drug_cyp.get(a, ())))),
             "compound_b_cyp": "; ".join(sorted(cyps_b)),
             "compound_b_cyp_assay": "; ".join(sorted(set(cyp_assay.get(b, ())) | set(drug_cyp.get(b, ())))),
+            "shared_cyp_active_records": shared_records,
+            "shared_cyp_distinct_assays": len(shared_aids),
+            "best_documented_shared_target": best_iso,
+            "best_target_potency_a": potency(a, best_iso) if best_iso else "",
+            "best_target_potency_b": potency(b, best_iso) if best_iso else "",
             "axis_C_ctd_shared_genes": "yes" if axis_c else "no",
             "ctd_shared_gene_count": len(shared),
             "ctd_shared_genes": "; ".join(shared[:15]),
@@ -274,7 +335,15 @@ def main():
             add_pair(p, d, "pyrethroid_cns_drug", drug_int_hits,
                      "mixture::pyrethroid_drug_interaction")
 
-    rows.sort(key=lambda r: (-r["evidence_axes_supported"], r["pair_type"],
+    # Primary order is the axis count. Within a tie — and with PubChem in the
+    # mix most compound pairs now reach every axis — order by how much
+    # measurement sits on the shared route, then by shared target genes. Both
+    # tie-breaks are counts of records, so the ordering stays something the
+    # data decided rather than something weighted by hand.
+    rows.sort(key=lambda r: (-r["evidence_axes_supported"],
+                             -r["shared_cyp_distinct_assays"],
+                             -r["shared_cyp_active_records"],
+                             -r["ctd_shared_gene_count"],
                              r["compound_a"], r["compound_b"]))
     header = list(rows[0].keys())
     with open(os.path.join(DATA, "combination_candidates_v1.csv"), "w",
@@ -295,8 +364,11 @@ def main():
         f.write(f"- pairs evaluated: {len(rows)}\n")
         f.write(f"- compounds activating PXR in a ChEMBL assay: "
                 f"{', '.join(sorted(pxr_actives)) or 'none'}\n")
-        f.write(f"- compounds with a CYP/esterase assay link: "
+        f.write(f"- compounds with a CYP/esterase/transporter assay link: "
                 f"{', '.join(sorted(cyp_assay)) or 'none'}\n")
+        f.write(f"- compound-target pairs tested but scored Inactive (no link "
+                f"created): "
+                f"{sum(len(v) for v in pubchem_inactive.values())}\n")
         f.write(f"- compounds with a CYP link from indexed literature only "
                 f"(>= {MIN_LIT_HITS} articles): "
                 f"{', '.join(sorted(c for c in cyp_lit if c not in cyp_assay)) or 'none'}\n")
@@ -304,12 +376,17 @@ def main():
         f.write("## Pairs by number of supported evidence axes\n\n| Axes | Pairs |\n|---|---|\n")
         for k in sorted(by_axes, reverse=True):
             f.write(f"| {k} | {by_axes[k]} |\n")
-        f.write("\n## Top candidates\n\n| A | B | Type | Axes | Shared CYP | Shared genes |\n")
-        f.write("|---|---|---|---|---|---|\n")
+        f.write("\n## Top candidates\n\n")
+        f.write("Ordered by evidence axes, then by the number of distinct assays "
+                "measuring the shared route, then by shared target genes.\n\n")
+        f.write("| A | B | Type | Axes | Assays | Active records | Shared genes | "
+                "Best-measured shared target |\n")
+        f.write("|---|---|---|---|---|---|---|---|\n")
         for r in top:
             f.write(f"| {r['compound_a']} | {r['compound_b']} | {r['pair_type']} | "
-                    f"{r['evidence_axes_supported']} | {r['shared_cyp_isoforms'] or '-'} | "
-                    f"{r['ctd_shared_gene_count']} |\n")
+                    f"{r['evidence_axes_supported']} | {r['shared_cyp_distinct_assays']} | "
+                    f"{r['shared_cyp_active_records']} | {r['ctd_shared_gene_count']} | "
+                    f"{r['best_documented_shared_target'] or '-'} |\n")
         f.write("\n## Caveats that must reach the report\n\n")
         f.write("- PXR activation records exist against human PXR for all three activators "
                 "(permethrin 4 records, piperonyl butoxide 2, deltamethrin 1), plus a human "

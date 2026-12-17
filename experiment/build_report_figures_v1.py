@@ -31,7 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -194,10 +194,18 @@ def fig_db_coverage():
         s.set_visible(False)
     ax.set_title("Which database holds evidence for which differentially expressed gene",
                  loc="left", pad=10)
-    caption(fig, y=-0.26, text="Cell shows the count of records that database holds for that gene; "
-                 "shading is scaled within each row, grey means no record. "
-                 "Gene names in orange are Y-linked and are reported separately "
-                 "because they track sex, not exposure.")
+    caption(fig, y=-0.26, text=
+            "Cell shows the count of records that database holds for that gene; shading is "
+            "scaled within each row, grey means no record. Gene names in orange are "
+            "Y-linked and are reported separately because they track sex, not exposure. "
+            "This figure asks one question of every database \\u2014 what does it hold about "
+            "this gene \\u2014 so a database that contributes at another level has an empty "
+            "row here and is not thereby unused. AOP-Wiki names eight of this project's "
+            "compounds as stressors but carries no gene field, so its contribution is to "
+            "the compound side of the argument. CPIC and PubChem are absent from this "
+            "figure for the same reason: CPIC covers the clearance enzymes rather than "
+            "these 24 genes, and PubChem covers compounds. Their evidence is in the "
+            "mechanism and variability figures.")
     save(fig, "fig_01_db_coverage.png")
 
 
@@ -626,90 +634,77 @@ def fig_literature_support():
 
 # ---------------------------------------------------------------- figure 7
 def fig_combination_axes():
+    """Candidate pairs, ranked by how much measurement supports the route
+    they share.
+
+    This figure was a matrix of the five evidence axes. Once PubChem supplied
+    measured activity for all five compounds every pair met every axis, so the
+    matrix encoded nothing: ten identical rows. The question the brief asks is
+    which combination the project ends up with, which is a question about
+    magnitude, so the form is a ranked bar of the evidence behind each pair,
+    with the axis count kept as an annotation because it is now a constant.
+    """
     cand = read("combination_candidates_v1.csv")
     if not cand:
         skipped.append(("fig_07_combination_axes.png", "combination_candidates_v1.csv"))
         return
-    axes_cols = [("axis_A_shared_pxr", "shared PXR activation"),
-                 ("axis_B_shared_cyp", "shared CYP isoform\n(assay or literature)"),
-                 ("axis_C_ctd_shared_genes", "shared target genes (CTD)"),
-                 ("axis_D_shared_psychiatric_gene", "shared gene with psychiatric link"),
-                 ("axis_E_literature", "published interaction evidence")]
-    # The pyrethroid-pyrethroid and pyrethroid-synergist pairs answer the
-    # "which combinations" question and differ from each other. The
-    # pyrethroid-drug pairs all score the same two axes and would fill the
-    # chart with near-identical rows, so their count goes in the caption and
-    # their detail stays in the CSV.
     top = [r for r in cand
            if r["pair_type"] in ("pyrethroid_pyrethroid", "pyrethroid_synergist")]
     drug_pairs = [r for r in cand if r["pair_type"] == "pyrethroid_cns_drug"
                   and inum(r["evidence_axes_supported"]) >= 2]
+    top.sort(key=lambda r: inum(r["shared_cyp_distinct_assays"]))
 
-    # Axis B is the only one whose support can be an article count rather than
-    # a measured record, so it is the only one drawn in two tones. A lighter
-    # fill and a different word keep the distinction readable in greyscale and
-    # under colour-vision deficiency. The other four axes carry no word,
-    # because calling them "assay" would misdescribe them.
-    def level(r, col):
-        if r[col] != "yes":
-            return 0.0
-        if col == "axis_B_shared_cyp" and "literature" in (
-                r.get("shared_cyp_evidence_kind") or ""):
-            return 0.5
-        return 1.0
-
-    mat = np.array([[level(r, c) for c, _ in axes_cols] for r in top])
     labels = [f"{r['compound_a']} + {r['compound_b']}" for r in top]
+    vals = [inum(r["shared_cyp_distinct_assays"]) for r in top]
+    # Two kinds of pair, so two colours, assigned by what the pair is and not
+    # by its rank. A synergist pair is the case the report argues for.
+    is_syn = [r["pair_type"] == "pyrethroid_synergist" for r in top]
+    colours = [SERIES[1] if syn else SERIES[0] for syn in is_syn]
 
-    fig, ax = plt.subplots(figsize=(7.9, 0.30 * len(top) + 2.9))
-    cmap = LinearSegmentedColormap.from_list(
-        "ax", [EMPTY_FILL, BLUE_STEPS[2], SERIES[0]])
-    ax.imshow(mat, cmap=cmap, vmin=0, vmax=1, aspect="auto")
-    for i, r in enumerate(top):
-        for j, (c, _) in enumerate(axes_cols):
-            if c != "axis_B_shared_cyp":
-                continue
-            v = level(r, c)
-            if v == 1.0:
-                ax.text(j, i, "assay", ha="center", va="center", fontsize=5.6,
-                        color="#ffffff")
-            elif v == 0.5:
-                ax.text(j, i, "literature", ha="center", va="center",
-                        fontsize=5.6, color=TEXT_PRIMARY)
-    ax.set_xticks(range(len(axes_cols)))
-    ax.set_xticklabels([lbl for _, lbl in axes_cols], rotation=28, ha="right")
-    ax.set_yticks(range(len(top)))
+    fig, ax = plt.subplots(figsize=(7.8, 0.34 * len(top) + 2.9))
+    y = np.arange(len(top))
+    ax.barh(y, vals, height=0.62, color=colours, zorder=3)
+    ax.set_yticks(y)
     ax.set_yticklabels(labels)
-    ax.set_xticks(np.arange(-0.5, len(axes_cols), 1), minor=True)
-    ax.set_yticks(np.arange(-0.5, len(top), 1), minor=True)
-    ax.grid(which="minor", color=SURFACE, linewidth=1.6)
-    ax.tick_params(which="minor", length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
+    ax.set_xlabel("distinct assays measuring a CYP isoform both partners act on")
+    ax.set_xlim(0, max(vals) * 1.34 if vals else 1)
+    ax.grid(axis="x", zorder=0)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+
     for i, r in enumerate(top):
-        ax.text(len(axes_cols) - 0.35, i,
-                f"  {r['evidence_axes_supported']}/5"
-                f"   {r['ctd_shared_gene_count']} "
-                f"{'gene' if inum(r['ctd_shared_gene_count']) == 1 else 'genes'}",
-                va="center", fontsize=6.2, color=TEXT_PRIMARY)
-    ax.set_title("Candidate combinations and the independent evidence behind each",
+        kind = ("literature" if "literature" in
+                (r.get("shared_cyp_evidence_kind") or "") else "assay")
+        ax.text(vals[i] + max(vals) * 0.02, i,
+                f"{vals[i]}   {r['ctd_shared_gene_count']} shared "
+                f"{'gene' if inum(r['ctd_shared_gene_count']) == 1 else 'genes'}"
+                f"   CYP link: {kind}",
+                va="center", fontsize=6.3, color=TEXT_PRIMARY)
+
+    handles = [Patch(facecolor=SERIES[1], label="pyrethroid + synergist (piperonyl butoxide)"),
+               Patch(facecolor=SERIES[0], label="pyrethroid + pyrethroid")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.16),
+              ncol=2, frameon=False, fontsize=7)
+
+    ax.set_title("Candidate combinations, ranked by the measurement behind the shared route",
                  loc="left", pad=10)
+    lit_cells = sum(1 for r in top
+                    if "literature" in (r.get("shared_cyp_evidence_kind") or ""))
     caption(fig, y=-0.055, text=
-            "A filled cell means at least one database supports that kind of evidence for "
-            "the pair. The second column is the only one whose support can be a count of "
-            "publications rather than a measured record: a cell marked \u2018literature\u2019 rests "
-            "on at least three indexed Europe PMC articles for the compound\u2013enzyme claim, "
-            "and a cell marked \u2018assay\u2019 would rest on a measured one. Every such cell here "
-            "is literature, because among these five compounds only piperonyl butoxide has "
-            "a CYP assay record. The figures on the right are how many independent kinds of "
-            "evidence exist and how many CTD target genes the pair shares. Neither is an "
-            "effect size: they say how many databases point at the same mechanism, not that "
-            "synergy has been measured. CTD coverage is uneven, so a pair involving the "
-            "under-studied prallethrin can reach a high axis count on one shared gene. "
-            f"A further {len(drug_pairs)} pyrethroid\u2013drug pairs each reach two axes, a "
-            "shared CYP isoform and the published-interaction claim; they are left out here "
-            "because their rows are identical, and are listed in "
-            "combination_candidates_v1.csv.")
+            "Every pair shown meets all five evidence axes \u2014 shared PXR activation, a "
+            "shared CYP isoform, shared CTD target genes, a shared gene with a psychiatric "
+            "association, and a published interaction claim \u2014 so the axis count no longer "
+            "separates them and the bar shows the measurement instead: how many distinct "
+            "PubChem or ChEMBL assays scored either partner Active against a CYP isoform "
+            "the other also acts on. The bar counts assays, not effect size, and a longer "
+            "bar means the shared route has been measured more often, not that synergy has "
+            f"been measured. For {lit_cells} of the {len(top)} pairs the CYP link rests on "
+            "indexed articles rather than an assay record, which is marked on the row. "
+            "Shared CTD genes are reported beside each bar because CTD coverage is uneven: "
+            "prallethrin has 15 curated genes against deltamethrin's 9,330, so a low count "
+            "there reflects attention rather than biology. "
+            f"A further {len(drug_pairs)} pyrethroid\u2013drug pairs each reach two axes and "
+            "are listed in combination_candidates_v1.csv.")
     save(fig, "fig_07_combination_axes.png")
 
 

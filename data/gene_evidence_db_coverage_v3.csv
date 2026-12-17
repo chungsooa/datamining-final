@@ -38,7 +38,7 @@ SLC12A5,GWAS Catalog,yes,65
 SLC12A5,UniProt,yes,1178
 SLC12A5,Europe PMC,yes,3; 250
 SLC12A5,AOP-Wiki,no,0
-SLC12A5,Reactome,no,0
+SLC12A5,Reactome,yes,1
 FOSB,GEO (GSE251778),yes,both
 FOSB,CTD,yes,1; 7
 FOSB,STRING,yes,3
@@ -48,7 +48,7 @@ FOSB,GWAS Catalog,yes,6
 FOSB,UniProt,yes,364
 FOSB,Europe PMC,yes,5; 1444
 FOSB,AOP-Wiki,no,0
-FOSB,Reactome,no,0
+FOSB,Reactome,yes,10
 ID1,GEO (GSE251778),yes,both
 ID1,CTD,yes,1; 2
 ID1,STRING,no,0
@@ -58,7 +58,7 @@ ID1,GWAS Catalog,yes,14
 ID1,UniProt,yes,300
 ID1,Europe PMC,yes,11; 688
 ID1,AOP-Wiki,no,0
-ID1,Reactome,no,0
+ID1,Reactome,yes,11
 KCNJ1,GEO (GSE251778),yes,both
 KCNJ1,CTD,yes,1; 2
 KCNJ1,STRING,no,0
@@ -68,7 +68,7 @@ KCNJ1,GWAS Catalog,yes,37
 KCNJ1,UniProt,yes,176
 KCNJ1,Europe PMC,yes,2; 101
 KCNJ1,AOP-Wiki,no,0
-KCNJ1,Reactome,no,0
+KCNJ1,Reactome,yes,1
 NR4A2,GEO (GSE251778),yes,both
 NR4A2,CTD,yes,3; 4
 NR4A2,STRING,yes,1
@@ -98,7 +98,7 @@ SCN3B,GWAS Catalog,yes,11
 SCN3B,UniProt,yes,353
 SCN3B,Europe PMC,yes,5; 156
 SCN3B,AOP-Wiki,no,0
-SCN3B,Reactome,no,0
+SCN3B,Reactome,yes,2
 SEMA6B,GEO (GSE251778),yes,group_only
 SEMA6B,CTD,yes,2; 2
 SEMA6B,STRING,no,0
@@ -128,7 +128,7 @@ FOSL1,GWAS Catalog,yes,45
 FOSL1,UniProt,yes,325
 FOSL1,Europe PMC,yes,3; 247
 FOSL1,AOP-Wiki,no,0
-FOSL1,Reactome,no,0
+FOSL1,Reactome,yes,10
 EGR3,GEO (GSE251778),yes,both
 EGR3,CTD,yes,1; 2
 EGR3,STRING,yes,1
@@ -138,7 +138,7 @@ EGR3,GWAS Catalog,yes,45
 EGR3,UniProt,yes,364
 EGR3,Europe PMC,yes,5; 384
 EGR3,AOP-Wiki,no,0
-EGR3,Reactome,no,0
+EGR3,Reactome,yes,10
 DDN,GEO (GSE251778),yes,group_only
 DDN,CTD,yes,1; 1
 DDN,STRING,no,0
@@ -168,7 +168,7 @@ RPL3L,GWAS Catalog,yes,28
 RPL3L,UniProt,yes,618
 RPL3L,Europe PMC,yes,0; 27
 RPL3L,AOP-Wiki,no,0
-RPL3L,Reactome,no,0
+RPL3L,Reactome,yes,31
 KDM5D,GEO (GSE251778),yes,platform_only
 KDM5D,CTD,no,0; 0
 KDM5D,STRING,yes,6
@@ -178,7 +178,7 @@ KDM5D,GWAS Catalog,yes,1
 KDM5D,UniProt,yes,409
 KDM5D,Europe PMC,yes,3; 148
 KDM5D,AOP-Wiki,no,0
-KDM5D,Reactome,no,0
+KDM5D,Reactome,yes,1
 DDX3Y,GEO (GSE251778),yes,platform_only
 DDX3Y,CTD,yes,1; 1
 DDX3Y,STRING,yes,6
@@ -218,7 +218,7 @@ RPS4Y1,GWAS Catalog,no,0
 RPS4Y1,UniProt,yes,48
 RPS4Y1,Europe PMC,yes,0; 82
 RPS4Y1,AOP-Wiki,no,0
-RPS4Y1,Reactome,no,0
+RPS4Y1,Reactome,yes,40
 UTY,GEO (GSE251778),yes,platform_only
 UTY,CTD,no,0; 0
 UTY,STRING,yes,6
@@ -228,7 +228,7 @@ UTY,GWAS Catalog,yes,1
 UTY,UniProt,yes,426
 UTY,Europe PMC,yes,2; 177
 UTY,AOP-Wiki,no,0
-UTY,Reactome,no,0
+UTY,Reactome,yes,1
 EIF1AY,GEO (GSE251778),yes,platform_only
 EIF1AY,CTD,yes,0; 1
 EIF1AY,STRING,yes,6
@@ -238,4 +238,4 @@ EIF1AY,GWAS Catalog,yes,2
 EIF1AY,UniProt,yes,24
 EIF1AY,Europe PMC,yes,0; 60
 EIF1AY,AOP-Wiki,no,0
-EIF1AY,Reactome,no,0
+EIF1AY,Reactome,yes,12

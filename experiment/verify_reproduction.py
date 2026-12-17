@@ -62,6 +62,10 @@ LOGS = [
     (HERE, "europepmc_log_v1.md"),
     (HERE, "gene_evidence_v3_log.md"),
     (HERE, "ctd_pair_shared_genes_log_v3.md"),
+    (HERE, "cpic_log_v1.md"),
+    (HERE, "pubchem_bioassay_log_v1.md"),
+    (HERE, "reactome_log_v1.md"),
+    (HERE, "aopwiki_log_v1.md"),
     (HERE, "combination_candidates_log_v1.md"),
     (HERE, "report_figures_log_v1.md"),
 ]

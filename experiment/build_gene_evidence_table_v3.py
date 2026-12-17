@@ -76,7 +76,12 @@ def main():
     up_freq = read("uniprot_variant_frequencies_v1.csv")
     epmc = read("europepmc_claim_hits_v1.csv")
     aop = read("aopwiki_geo_gene_overlap_v1.csv")          # Codex task 3
-    reac = read("reactome_enrichment_geo_17_nonY_v1.csv")  # Codex task 4
+    # Both gene sets are read. The 24-gene run is the one that can support a
+    # row for a Y-linked gene; the 17-gene run exists to show how much of the
+    # enrichment the Y-linked module was carrying, and its pathways are a
+    # subset of the question, not a different database.
+    reac = (read("reactome_enrichment_geo_24_all_v1.csv")
+            + read("reactome_enrichment_geo_17_nonY_v1.csv"))
 
     # ---- per-gene aggregation ------------------------------------------
     ot_total, ot_psy_n, ot_psy_best = defaultdict(int), defaultdict(int), {}

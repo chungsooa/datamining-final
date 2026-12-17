@@ -45,6 +45,10 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `europepmc_log_v1.md` | 0 | 0 |
 | `gene_evidence_v3_log.md` | 0 | 0 |
 | `ctd_pair_shared_genes_log_v3.md` | 0 | 0 |
+| `cpic_log_v1.md` | 0 | 0 |
+| `pubchem_bioassay_log_v1.md` | 0 | 0 |
+| `reactome_log_v1.md` | 0 | 0 |
+| `aopwiki_log_v1.md` | 0 | 0 |
 | `combination_candidates_log_v1.md` | 0 | 0 |
 | `report_figures_log_v1.md` | 0 | 0 |
 

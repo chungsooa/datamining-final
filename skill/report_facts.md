@@ -38,6 +38,9 @@ Generated 2026-12-17 by `skill/build_report_facts.py`.
 | `n_kegg_gene_pathway_links` | 44 | `data/kegg_gene_pathways_v1.csv` |  |
 | `n_europepmc_claims` | 122 | `data/europepmc_claim_hits_v1.csv` |  |
 | `n_europepmc_articles` | 940 | `data/europepmc_articles_v1.csv` |  |
+| `n_aop_gene_overlap_rows` | 1 | `data/aopwiki_geo_gene_overlap_v1.csv` |  |
+| `n_cpic_gene_drug_pairs` | 218 | `data/cpic_gene_drug_pairs_v1.csv` |  |
+| `n_reactome_pathways_fdr005` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` |  |
 
 ## Database coverage of the differentially expressed genes
 
@@ -52,7 +55,7 @@ Generated 2026-12-17 by `skill/build_report_facts.py`.
 | UniProt | 24 | 24 |
 | Europe PMC | 24 | 24 |
 | AOP-Wiki | 0 | 24 |
-| Reactome | 0 | 24 |
+| Reactome | 12 | 24 |
 
 Source: `data/gene_evidence_db_coverage_v3.csv`.
 
@@ -127,22 +130,24 @@ Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification as ChEMBL reco
 
 Source: `data/uniprot_variants_v1.csv`, `data/uniprot_variant_frequencies_v1.csv`.
 
+CPIC allele-frequency rows available: 2,876 (`data/cpic_allele_frequency_v1.csv`).
+
 ## Candidate combinations
 
 Pairs evaluated: 58. Pairs supported by three or more independent evidence axes: 10.
 
 | A | B | type | axes | shared CYP | shared genes (CTD) |
 |---|---|---|---|---|---|
+| bifenthrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | ABCB1; CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 2 |
+| prallethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
+| permethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 7 |
+| deltamethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 5 |
+| bifenthrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
+| permethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
+| deltamethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 1 |
+| permethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 4 |
+| deltamethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 3 |
 | permethrin | deltamethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 14 |
-| deltamethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP3A4 | 5 |
-| permethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP3A4 | 7 |
-| bifenthrin | prallethrin | pyrethroid_pyrethroid | 4/5 | CYP2B6 | 1 |
-| deltamethrin | bifenthrin | pyrethroid_pyrethroid | 4/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 3 |
-| deltamethrin | prallethrin | pyrethroid_pyrethroid | 4/5 | CYP2B6 | 1 |
-| permethrin | bifenthrin | pyrethroid_pyrethroid | 4/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 4 |
-| permethrin | prallethrin | pyrethroid_pyrethroid | 4/5 | CYP2B6 | 1 |
-| bifenthrin | piperonyl butoxide | pyrethroid_synergist | 4/5 | CYP3A4 | 2 |
-| prallethrin | piperonyl butoxide | pyrethroid_synergist | 3/5 | - | 1 |
 
 Source: `data/combination_candidates_v1.csv`. The axis count says how many independent kinds of evidence exist, not how large the effect is.
 
@@ -174,12 +179,3 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 7. Association scores, hit counts and record counts are evidence of attention, not of causation.
 8. In the combination table, the shared-CYP axis counts a link that rests either on an assay record or on at least three indexed Europe PMC articles for that compound-enzyme claim. Among the five study compounds only piperonyl butoxide has CYP assay records, so every pyrethroid-CYP link is from literature. Report such a link as reported in the literature, never as measured in this project, and never give an article count as if it were a kinetic value. The `shared_cyp_evidence_kind` column marks each link.
 9. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, prallethrin 15). A pair can reach a high axis count on a single shared gene. Always report the shared-gene count beside the axis count, and say that a low count for prallethrin reflects how little has been published on it rather than an absence of mechanism.
-
-## Data not available at generation time
-
-These files were missing when this fact sheet was generated, so any section depending on them must say so rather than fill the gap:
-
-- `aopwiki_geo_gene_overlap_v1.csv`
-- `cpic_allele_frequency_v1.csv`
-- `cpic_gene_drug_pairs_v1.csv`
-- `reactome_enrichment_geo_17_nonY_v1.csv`

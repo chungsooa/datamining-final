@@ -1,0 +1,175 @@
+﻿pathway_stid,pathway_name,gene_set,top_level_pathway,fdr
+R-HSA-9031628,NGF-stimulated transcription,geo_24_all,Signal Transduction,5.2806883508171865e-06
+R-HSA-198725,Nuclear Events (kinase and transcription factor activation),geo_24_all,Signal Transduction,1.51431024038029e-05
+R-HSA-187037,Signaling by NTRK1 (TRKA),geo_24_all,Signal Transduction,0.00016957817857865543
+R-HSA-166520,Signaling by NTRKs,geo_24_all,Signal Transduction,0.00025868258479588846
+R-HSA-72689,Formation of a pool of free 40S subunits,geo_24_all,Metabolism of proteins,0.0007477881127543329
+R-HSA-72706,GTP hydrolysis and joining of the 60S ribosomal subunit,geo_24_all,Metabolism of proteins,0.0008929508918743556
+R-HSA-156827,L13a-mediated translational silencing of Ceruloplasmin expression,geo_24_all,Metabolism of proteins,0.0008929508918743556
+R-HSA-72613,Eukaryotic Translation Initiation,geo_24_all,Metabolism of proteins,0.0009294937257935398
+R-HSA-72737,Cap-dependent Translation Initiation,geo_24_all,Metabolism of proteins,0.0009294937257935398
+R-HSA-72695,"Formation of the ternary complex, and subsequently, the 43S complex",geo_24_all,Metabolism of proteins,0.0012369642787287694
+R-HSA-72649,Translation initiation complex formation,geo_24_all,Metabolism of proteins,0.0016655999115123832
+R-HSA-72702,Ribosomal scanning and start codon recognition,geo_24_all,Metabolism of proteins,0.0016655999115123832
+R-HSA-72662,"Activation of the mRNA upon binding of the cap-binding complex and eIFs, and subsequent binding to 43S",geo_24_all,Metabolism of proteins,0.0018224841714175044
+R-HSA-9684482,IFIT antiviral response,geo_24_all,Immune System,0.004006024676004305
+R-HSA-156902,Peptide chain elongation,geo_24_all,Metabolism of proteins,0.004006024676004305
+R-HSA-9954714,PELO:HBS1L and ABCE1 dissociate a ribosome on a non-stop mRNA,geo_24_all,Metabolism of proteins,0.004006024676004305
+R-HSA-975956,Nonsense Mediated Decay (NMD) independent of the Exon Junction Complex (EJC),geo_24_all,Metabolism of RNA,0.004006024676004305
+R-HSA-156842,Eukaryotic Translation Elongation,geo_24_all,Metabolism of proteins,0.004006024676004305
+R-HSA-9954716,ZNF598 and the Ribosome-associated Quality Trigger (RQT) complex dissociate a ribosome stalled on a no-go mRNA,geo_24_all,Metabolism of proteins,0.004006024676004305
+R-HSA-72764,Eukaryotic Translation Termination,geo_24_all,Metabolism of proteins,0.004006024676004305
+R-HSA-2408557,Selenocysteine synthesis,geo_24_all,Metabolism,0.004693077325110817
+R-HSA-192823,Viral mRNA Translation,geo_24_all,Disease,0.004937656352087538
+R-HSA-9633012,Response of EIF2AK4 (GCN2) to amino acid deficiency,geo_24_all,Cellular responses to stimuli,0.005025457728239591
+R-HSA-927802,Nonsense-Mediated Decay (NMD),geo_24_all,Metabolism of RNA,0.005025457728239591
+R-HSA-975957,Nonsense Mediated Decay (NMD) enhanced by the Exon Junction Complex (EJC),geo_24_all,Metabolism of RNA,0.005025457728239591
+R-HSA-3214842,HDMs demethylate histones,geo_24_all,Chromatin organization,0.0053077937781647044
+R-HSA-9735869,SARS-CoV-1 modulates host translation machinery,geo_24_all,Disease,0.00918644889318232
+R-HSA-9948299,Ribosome-associated quality control,geo_24_all,Metabolism of proteins,0.009213085222019246
+R-HSA-9986646,Cotranslational targeting of proteins to the endoplasmic reticulum,geo_24_all,Protein localization,0.009213085222019246
+R-HSA-9010553,Regulation of expression of SLITs and ROBOs,geo_24_all,Developmental Biology,0.009213085222019246
+R-HSA-168273,Influenza Viral RNA Transcription and Replication,geo_24_all,Disease,0.009676169970358361
+R-HSA-9711097,Cellular response to starvation,geo_24_all,Cellular responses to stimuli,0.010153369442813642
+R-HSA-2408522,Selenoamino acid metabolism,geo_24_all,Metabolism,0.011150666270913212
+R-HSA-6791226,Major pathway of rRNA processing in the nucleolus and cytosol,geo_24_all,Metabolism of RNA,0.012387672630778224
+R-HSA-9006934,Signaling by Receptor Tyrosine Kinases,geo_24_all,Signal Transduction,0.01240434610329788
+R-HSA-168255,Influenza Infection,geo_24_all,Disease,0.012887437997282092
+R-HSA-9754678,SARS-CoV-2 modulates host translation machinery,geo_24_all,Disease,0.012887437997282092
+R-HSA-8868773,rRNA processing in the nucleus and cytosol,geo_24_all,Metabolism of RNA,0.012887437997282092
+R-HSA-72766,Translation,geo_24_all,Metabolism of proteins,0.012887437997282092
+R-HSA-376176,Signaling by ROBO receptors,geo_24_all,Developmental Biology,0.012887437997282092
+R-HSA-1296067,Potassium transport channels,geo_24_all,Neuronal System,0.013717871267429294
+R-HSA-9856649,Transcriptional and post-translational regulation of MITF-M expression and activity,geo_24_all,Developmental Biology,0.016380279747898907
+R-HSA-72312,rRNA processing,geo_24_all,Metabolism of RNA,0.01821428034385897
+R-HSA-1169410,Antimicrobial mechanism of IFN-stimulated genes,geo_24_all,Immune System,0.026093531172336704
+R-HSA-422475,Axon guidance,geo_24_all,Developmental Biology,0.030552731242408093
+R-HSA-426117,Cation-coupled Chloride cotransporters,geo_24_all,Transport of small molecules,0.03412469924020245
+R-HSA-9692914,SARS-CoV-1-host interactions,geo_24_all,Disease,0.03507128213812383
+R-HSA-9675108,Nervous system development,geo_24_all,Developmental Biology,0.03769933689326299
+R-HSA-9609507,Protein localization,geo_24_all,Protein localization,0.038017208870940955
+R-HSA-383280,Nuclear Receptor transcription pathway,adme_panel,Gene expression (Transcription),4.529709940470639e-14
+R-HSA-211981,Xenobiotics,adme_panel,Metabolism,9.131861933298069e-11
+R-HSA-211945,Phase I - Functionalization of compounds,adme_panel,Metabolism,9.195783023940862e-10
+R-HSA-9749641,Aspirin ADME,adme_panel,Drug ADME,8.001761919729233e-09
+R-HSA-211897,Cytochrome P450 - arranged by substrate type,adme_panel,Metabolism,3.086037314581347e-08
+R-HSA-211859,Biological oxidations,adme_panel,Metabolism,8.360598791057328e-08
+R-HSA-9748784,Drug ADME,adme_panel,Drug ADME,9.179211613030702e-08
+R-HSA-9027307,Biosynthesis of maresin-like SPMs,adme_panel,Metabolism,9.781064491676261e-08
+R-HSA-9018682,Biosynthesis of maresins,adme_panel,Metabolism,2.9445247295978305e-07
+R-HSA-211999,CYP2E1 reactions,adme_panel,Metabolism,3.369342399528463e-07
+R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),adme_panel,Metabolism,9.710334571533252e-06
+R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),adme_panel,Metabolism,1.4731505410203738e-05
+R-HSA-9018677,Biosynthesis of DHA-derived SPMs,adme_panel,Metabolism,1.4905244134610918e-05
+R-HSA-5423646,Aflatoxin activation and detoxification,adme_panel,Metabolism,9.836589913769789e-05
+R-HSA-9018678,Biosynthesis of specialized proresolving mediators (SPMs),adme_panel,Metabolism,0.00015028010281425974
+R-HSA-212436,Generic Transcription Pathway,adme_panel,Gene expression (Transcription),0.0002213398020810553
+R-HSA-73857,RNA Polymerase II Transcription,adme_panel,Gene expression (Transcription),0.00036515929471547803
+R-HSA-9754706,Atorvastatin ADME,adme_panel,Drug ADME,0.0006244686258980447
+R-HSA-74160,Gene expression (Transcription),adme_panel,Gene expression (Transcription),0.0006942566037642095
+R-HSA-9757110,Prednisone ADME,adme_panel,Drug ADME,0.0017851839259206415
+R-HSA-211935,Fatty acids,adme_panel,Metabolism,0.0021091935018004992
+R-HSA-2142753,Arachidonate metabolism,adme_panel,Metabolism,0.002502323499714132
+R-HSA-2161517,Abacavir transmembrane transport,adme_panel,Drug ADME,0.020443456248566916
+R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2,adme_panel,Metabolism,0.020443456248566916
+R-HSA-8978868,Fatty acid metabolism,adme_panel,Metabolism,0.020443456248566916
+R-HSA-5661231,Metallothioneins bind metals,adme_panel,Cellular responses to stimuli,0.020443456248566916
+R-HSA-877300,Interferon gamma signaling,adme_panel,Immune System,0.021655977852881758
+R-HSA-9018681,Biosynthesis of protectins,adme_panel,Metabolism,0.022970721562073693
+R-HSA-5578768,Physiological factors,adme_panel,Muscle contraction,0.022970721562073693
+R-HSA-5660526,Response to metal ions,adme_panel,Cellular responses to stimuli,0.026749979118382394
+R-HSA-211958,Miscellaneous substrates,adme_panel,Metabolism,0.0342667678933426
+R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,adme_panel,Metabolism of proteins,0.0342667678933426
+R-HSA-1430728,Metabolism,adme_panel,Metabolism,0.035629348027984564
+R-HSA-556833,Metabolism of lipids,adme_panel,Metabolism,0.037796058707592395
+R-HSA-2161522,Abacavir ADME,adme_panel,Drug ADME,0.04048849070014382
+R-HSA-9725370,Signaling by ALK fusions and activated point mutants,string_neighbour,Disease,0.0001097402682659343
+R-HSA-9700206,Signaling by ALK in cancer,string_neighbour,Disease,0.0001097402682659343
+R-HSA-9725371,Nuclear events stimulated by ALK signaling in cancer,string_neighbour,Disease,0.00044926109160903227
+R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,string_neighbour,Immune System,0.0005104784738079182
+R-HSA-9909649,Regulation of PD-L1(CD274) transcription,string_neighbour,Immune System,0.0005104784738079182
+R-HSA-1280215,Cytokine Signaling in Immune system,string_neighbour,Immune System,0.0005104784738079182
+R-HSA-450341,Activation of the AP-1 family of transcription factors,string_neighbour,Immune System,0.0005104784738079182
+R-HSA-8939211,ESR-mediated signaling,string_neighbour,Signal Transduction,0.0005817877869311872
+R-HSA-449147,Signaling by Interleukins,string_neighbour,Immune System,0.00148181418961979
+R-HSA-9634638,Estrogen-dependent nuclear events downstream of ESR-membrane signaling,string_neighbour,Signal Transduction,0.0019065664085551326
+R-HSA-9006931,Signaling by Nuclear Receptors,string_neighbour,Signal Transduction,0.0019065664085551326
+R-HSA-9018519,Estrogen-dependent gene expression,string_neighbour,Signal Transduction,0.0019065664085551326
+R-HSA-6807070,PTEN Regulation,string_neighbour,Signal Transduction,0.0019065664085551326
+R-HSA-445095,Interaction between L1 and Ankyrins,string_neighbour,Developmental Biology,0.0019065664085551326
+R-HSA-450282,MAPK targets/ Nuclear events mediated by MAP kinases,string_neighbour,Immune System,0.0019065664085551326
+R-HSA-162582,Signal Transduction,string_neighbour,Signal Transduction,0.0019159631310250447
+R-HSA-5576892,Phase 0 - rapid depolarisation,string_neighbour,Muscle contraction,0.0022438290399748873
+R-HSA-9768919,NPAS4 regulates expression of target genes,string_neighbour,Gene expression (Transcription),0.002607936733420413
+R-HSA-9909648,Regulation of PD-L1(CD274) expression,string_neighbour,Immune System,0.002646585888161024
+R-HSA-2173796,SMAD2/SMAD3:SMAD4 heterotrimer regulates transcription,string_neighbour,Gene expression (Transcription),0.0029987585696309438
+R-HSA-389948,Co-inhibition by PD-1,string_neighbour,Immune System,0.0035976250115180575
+R-HSA-5663202,Diseases of signal transduction by growth factor receptors and second messengers,string_neighbour,Disease,0.0035976250115180575
+R-HSA-9634815,Transcriptional Regulation by NPAS4,string_neighbour,Gene expression (Transcription),0.003809041369956301
+R-HSA-2173793,Transcriptional activity of SMAD2/SMAD3:SMAD4 heterotrimer,string_neighbour,Gene expression (Transcription),0.003809041369956301
+R-HSA-8943724,Regulation of PTEN gene transcription,string_neighbour,Signal Transduction,0.003809041369956301
+R-HSA-450294,MAP kinase activation,string_neighbour,Immune System,0.003809041369956301
+R-HSA-388841,Regulation of T cell activation by CD28 family,string_neighbour,Immune System,0.003809041369956301
+R-HSA-448424,Interleukin-17 signaling,string_neighbour,Immune System,0.004627456379825645
+R-HSA-9976102,Differentiation of naive CD4+ T cells to T helper 2 cells (Th2 cells),string_neighbour,Developmental Biology,0.005103373198167782
+R-HSA-168256,Immune System,string_neighbour,Immune System,0.005409849991848681
+R-HSA-5660724,Defective transport of neurotransmitters by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),string_neighbour,Disease,0.005522824189060804
+R-HSA-5619081,Defective neurotransmitter clearance by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),string_neighbour,Disease,0.005522824189060804
+R-HSA-1257604,PIP3 activates AKT signaling,string_neighbour,Signal Transduction,0.005541449543729815
+R-HSA-6796648,TP53 Regulates Transcription of DNA Repair Genes,string_neighbour,Gene expression (Transcription),0.005601484037768056
+R-HSA-2559582,Senescence-Associated Secretory Phenotype (SASP),string_neighbour,Cellular responses to stimuli,0.0061216412807880705
+R-HSA-9945266,Differentiation of T cells,string_neighbour,Developmental Biology,0.006432224848496371
+R-HSA-9006925,Intracellular signaling by second messengers,string_neighbour,Signal Transduction,0.006432224848496371
+R-HSA-170834,Signaling by TGF-beta Receptor Complex,string_neighbour,Signal Transduction,0.006432224848496371
+R-HSA-975871,MyD88 cascade initiated on plasma membrane,string_neighbour,Immune System,0.006432224848496371
+R-HSA-168142,Toll Like Receptor 10 (TLR10) Cascade,string_neighbour,Immune System,0.006432224848496371
+R-HSA-168176,Toll Like Receptor 5 (TLR5) Cascade,string_neighbour,Immune System,0.006432224848496371
+R-HSA-9009391,Extra-nuclear estrogen signaling,string_neighbour,Signal Transduction,0.006432224848496371
+R-HSA-2559580,Oxidative Stress Induced Senescence,string_neighbour,Cellular responses to stimuli,0.006432224848496371
+R-HSA-168164,Toll Like Receptor 3 (TLR3) Cascade,string_neighbour,Immune System,0.006432224848496371
+R-HSA-975138,TRAF6 mediated induction of NFkB and MAP kinases upon TLR7/8 or 9 activation,string_neighbour,Immune System,0.006432224848496371
+R-HSA-975155,MyD88 dependent cascade initiated on endosome,string_neighbour,Immune System,0.006432224848496371
+R-HSA-937061,TRIF (TICAM1)-mediated TLR4 signaling ,string_neighbour,Immune System,0.006432224848496371
+R-HSA-166166,MyD88-independent TLR4 cascade ,string_neighbour,Immune System,0.006432224848496371
+R-HSA-168181,Toll Like Receptor 7/8 (TLR7/8) Cascade,string_neighbour,Immune System,0.006432224848496371
+R-HSA-168138,Toll Like Receptor 9 (TLR9) Cascade,string_neighbour,Immune System,0.006432224848496371
+R-HSA-909733,Interferon alpha/beta signaling,string_neighbour,Immune System,0.006432224848496371
+R-HSA-373760,L1CAM interactions,string_neighbour,Developmental Biology,0.006432224848496371
+R-HSA-111463,SMAC (DIABLO) binds to IAPs ,string_neighbour,Programmed Cell Death,0.006432224848496371
+R-HSA-111464,SMAC(DIABLO)-mediated dissociation of IAP:caspase complexes ,string_neighbour,Programmed Cell Death,0.006432224848496371
+R-HSA-2871796,FCERI mediated MAPK activation,string_neighbour,Immune System,0.006533342456342961
+R-HSA-166058,MyD88:MAL(TIRAP) cascade initiated on plasma membrane,string_neighbour,Immune System,0.006533342456342961
+R-HSA-168188,Toll Like Receptor TLR6:TLR2 Cascade,string_neighbour,Immune System,0.006533342456342961
+R-HSA-168179,Toll Like Receptor TLR1:TLR2 Cascade,string_neighbour,Immune System,0.006820530804875324
+R-HSA-181438,Toll Like Receptor 2 (TLR2) Cascade,string_neighbour,Immune System,0.006820530804875324
+R-HSA-9717207,"Sensory perception of sweet, bitter, and umami (glutamate) taste",string_neighbour,Sensory Perception,0.006917527726237327
+R-HSA-111469,"SMAC, XIAP-regulated apoptotic response",string_neighbour,Programmed Cell Death,0.0073479554522730695
+R-HSA-111459,Activation of caspases through apoptosome-mediated cleavage,string_neighbour,Programmed Cell Death,0.0073479554522730695
+R-HSA-9717189,Sensory perception of taste,string_neighbour,Sensory Perception,0.007922074045808136
+R-HSA-5576891,Cardiac conduction,string_neighbour,Muscle contraction,0.007922074045808136
+R-HSA-8948747,Regulation of PTEN localization,string_neighbour,Signal Transduction,0.009177053968349336
+R-HSA-166016,Toll Like Receptor 4 (TLR4) Cascade,string_neighbour,Immune System,0.010000951895831722
+R-HSA-9006936,Signaling by TGFB family members,string_neighbour,Signal Transduction,0.011426163806714351
+R-HSA-9627069,Regulation of the apoptosome activity,string_neighbour,Programmed Cell Death,0.011914804446722438
+R-HSA-111458,Formation of apoptosome,string_neighbour,Programmed Cell Death,0.011914804446722438
+R-HSA-111461,Cytochrome c-mediated apoptotic response,string_neighbour,Programmed Cell Death,0.013736047227743242
+R-HSA-2559583,Cellular Senescence,string_neighbour,Cellular responses to stimuli,0.014257842884634164
+R-HSA-168898,Toll-like Receptor Cascades,string_neighbour,Immune System,0.015636167164120973
+R-HSA-379401,Dopamine clearance from the synaptic cleft,string_neighbour,Neuronal System,0.017369137258739786
+R-HSA-9673324,WNT5:FZD7-mediated leishmania damping,string_neighbour,Disease,0.018275456012990077
+R-HSA-9664420,Killing mechanisms,string_neighbour,Disease,0.018275456012990077
+R-HSA-2454202,Fc epsilon receptor (FCERI) signaling,string_neighbour,Immune System,0.01871039915918149
+R-HSA-397014,Muscle contraction,string_neighbour,Muscle contraction,0.018862749614948493
+R-HSA-209905,Catecholamine biosynthesis,string_neighbour,Metabolism,0.020085753388585204
+R-HSA-111471,Apoptotic factor-mediated response,string_neighbour,Programmed Cell Death,0.020989733257030463
+R-HSA-5357786,TNFR1-induced proapoptotic signaling,string_neighbour,Signal Transduction,0.02369700505788397
+R-HSA-8862803,Deregulated CDK5 triggers multiple neurodegenerative pathways in Alzheimer's disease models,string_neighbour,Disease,0.02729583245480738
+R-HSA-8863678,Neurodegenerative Diseases,string_neighbour,Disease,0.02729583245480738
+R-HSA-5357956,TNFR1-induced NF-kappa-B signaling pathway,string_neighbour,Signal Transduction,0.029986823461058854
+R-HSA-9734009,Defective Intrinsic Pathway for Apoptosis,string_neighbour,Disease,0.029986823461058854
+R-HSA-112311,Neurotransmitter clearance,string_neighbour,Neuronal System,0.03267086485435389
+R-HSA-5675482,Regulation of necroptotic cell death,string_neighbour,Programmed Cell Death,0.03534797330349804
+R-HSA-5213460,RIPK1-mediated regulated necrosis,string_neighbour,Programmed Cell Death,0.04068145786006039
+R-HSA-3769402,Deactivation of the beta-catenin transactivating complex,string_neighbour,Signal Transduction,0.04156769159244689
+R-HSA-442660,SLC-mediated transport of neurotransmitters,string_neighbour,Transport of small molecules,0.04422181014018922
+R-HSA-5357905,Regulation of TNFR1 signaling,string_neighbour,Signal Transduction,0.048630102215439064

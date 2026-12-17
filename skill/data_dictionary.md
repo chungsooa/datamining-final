@@ -10,6 +10,12 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | file | rows | description | columns |
 |---|---|---|---|
 | `data/GSE251778_sample_columns.csv` | 169 | _(undescribed; inspect before using)_ | column_order, sample_column_name, group_in_count_file, platform_in_count_file, GEO_GSM_mapping_status |
+| `data/aopwiki_aops_v1.csv` | 598 | _(undescribed; inspect before using)_ | aop_id, title, short_name, oecd_status_id, saaop_status_id, abstract |
+| `data/aopwiki_geo_gene_overlap_v1.csv` | 1 | Overlap between those genes and the 24 differentially expressed genes. | gene_symbol, symbol, in_gse251778_set, event_id, aop_title, event_title, biological_organization, match_method |
+| `data/aopwiki_key_events_v1.csv` | 155 | _(undescribed; inspect before using)_ | event_id, title, short_name, biological_organization, matched_terms, description |
+| `data/aopwiki_neurotox_aops_v1.csv` | 189 | AOP-Wiki adverse outcome pathways matching neurotoxicity terms. | aop_id, title, short_name, oecd_status_id, saaop_status_id, abstract, matched_terms, matched_term_count |
+| `data/aopwiki_pyrethroid_match_v1.csv` | 8 | _(undescribed; inspect before using)_ | stressor_id, name, description, matched_compound, match_method |
+| `data/aopwiki_stressors_v1.csv` | 884 | _(undescribed; inspect before using)_ | stressor_id, name, description |
 | `data/chembl_cns_drug_cyp_v1.csv` | 69 | The further subset for WHO ATC class N drugs. This is the drug-interaction panel used in the report. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
 | `data/chembl_compound_map_v1.csv` | 13 | The five chemicals looked up in ChEMBL, with whether the preferred name matched exactly. Prallethrin was not found. | kegg_compound_id, name, cas, chembl_id, chembl_pref_name, inchikey, max_phase, match_rank, found |
 | `data/chembl_cyp_metabolism_v1.csv` | 636 | The subset of that table where the enzyme is a cytochrome P450 or a carboxylesterase, with drug name, ATC codes and a psychotropic flag. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
@@ -17,7 +23,12 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/chembl_metabolism_v1.csv` | 2147 | ChEMBL's full curated drug-metabolism table: substrate, metabolite, enzyme, references. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
 | `data/chembl_pyrethroid_activities_v1.csv` | 495 | Every ChEMBL activity record for the matched compounds: target, assay description, measurement type, value and units. This is the assay evidence. | compound_name, molecule_chembl_id, assay_chembl_id, assay_description, assay_type, target_chembl_id, target_pref_name, target_organism, standard_type, standard_relation ... |
 | `data/combination_candidates_v1.csv` | 58 | Candidate chemical pairs with the five independent evidence axes and the rationale text for each. | compound_a, compound_b, pair_type, axis_A_shared_pxr, axis_B_shared_cyp, shared_cyp_isoforms, shared_cyp_evidence_kind, compound_a_cyp, compound_a_cyp_assay, compound_b_cyp ... |
-| `data/compound_enzyme_links_v1.csv` | 106 | Compound to receptor or enzyme links assembled from the assay and metabolism tables, with the source and measurement behind each one. | compound, partner_type, partner, evidence_source, measure, relation, value, units, assay, organism_note |
+| `data/compound_enzyme_links_v1.csv` | 274 | Compound to receptor or enzyme links assembled from the assay and metabolism tables, with the source and measurement behind each one. | compound, partner_type, partner, evidence_source, measure, relation, value, units, assay, organism_note |
+| `data/cpic_allele_frequency_v1.csv` | 2876 | CPIC allele frequencies by biogeographical group. | gene, allele_name, population_group, ethnicity, frequency, frequency_unweighted_mean, frequency_min, frequency_max, subject_count, pmid |
+| `data/cpic_diplotype_phenotype_v1.csv` | 21549 | _(undescribed; inspect before using)_ | gene, diplotype, generesult, activity_score, function_allele_1, function_allele_2, lookupkey, description |
+| `data/cpic_gene_drug_pairs_v1.csv` | 218 | CPIC gene-drug pairs with CPIC level and guideline. Collected separately because the host is unreachable from the analysis machine. | gene, drug, drug_id, atc_codes, cpic_level, pgx_on_fda_label, clinpgx_level, guideline_id, guideline_name, guideline_url ... |
+| `data/cpic_phenotype_recommendation_v1.csv` | 1691 | CPIC prescribing recommendations by metaboliser phenotype. | gene, drug, phenotypes, allele_status, activity_score, implications, drug_recommendation, classification, population, comments ... |
+| `data/cpic_psychotropic_pairs_v1.csv` | 116 | _(undescribed; inspect before using)_ | gene, drug, drug_id, atc_codes, cpic_level, pgx_on_fda_label, clinpgx_level, guideline_id, guideline_name, guideline_url ... |
 | `data/ctd_chemical_first_v4.csv` | 14234 | CTD interactions retrieved chemical-first for the five chemicals. Larger and less specific than the gene-first table. | chemical_name, cas_rn, gene_symbol, gene_id, organism, interaction_text, interaction_actions, pmids |
 | `data/ctd_gene_chemical_v4.csv` | 4121 | CTD chemical-gene interactions retrieved gene-first for the 24 genes. | query_symbol, query_geneid, ctd_gene_symbol, chemical_name, chemical_id, cas_rn, interaction_text, interaction_actions, organism, pmids ... |
 | `data/ctd_incb_hits_v4.csv` | 102 | The subset of CTD records linking an INCB controlled substance to one of the 24 genes. | query_symbol, query_geneid, ctd_gene_symbol, chemical_name, chemical_id, cas_rn, interaction_text, interaction_actions, organism, pmids ... |
@@ -42,6 +53,16 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/kegg_gene_pathways_v1.csv` | 44 | KEGG pathways for the 24 genes. | symbol, entrez, pathway_id, pathway_name |
 | `data/opentargets_gene_disease_v1.csv` | 18376 | Open Targets gene-disease associations with overall scores, for the 24 genes plus the ADME panel and STRING neighbours. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
 | `data/opentargets_psychiatric_v1.csv` | 1410 | The subset whose disease name matches a neurological or psychiatric term. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
+| `data/pubchem_activity_summary_v1.csv` | 46 | _(undescribed; inspect before using)_ | compound_name, target_gene_symbol, records, active_records, inactive_records, records_with_a_value, min_activity_um, median_activity_um, max_activity_um, activity_names ... |
+| `data/pubchem_assaysummary_v1.csv` | 9735 | PubChem BioAssay summaries for the five chemicals. | compound_name, cid, aid, sid, activity_outcome, target_accession, target_geneid, activity_value_um, activity_name, assay_name ... |
+| `data/pubchem_cid_map_v1.csv` | 5 | _(undescribed; inspect before using)_ | compound_name, cid, resolved_by, candidate_count, note |
+| `data/pubchem_cyp_assays_v1.csv` | 292 | The CYP-related subset of those assays. | compound_name, target_gene_symbol, target_geneid, activity_outcome, activity_name, activity_value, activity_units, assay_name, assay_type, aid ... |
+| `data/pubchem_human_targets_v1.csv` | 5578 | _(undescribed; inspect before using)_ | compound_name, cid, aid, sid, activity_outcome, target_accession, target_geneid, activity_value_um, activity_name, assay_name ... |
+| `data/reactome_enrichment_adme_panel_v1.csv` | 51 | The same for the drug-metabolism panel. | gene_set, pathway_stid, pathway_name, entities_found, entities_total, entities_ratio, p_value, fdr, significant_fdr_0_05, reactions_found ... |
+| `data/reactome_enrichment_geo_17_nonY_v1.csv` | 101 | Reactome over-representation result for the 17 non-Y genes, with FDR. | gene_set, pathway_stid, pathway_name, entities_found, entities_total, entities_ratio, p_value, fdr, significant_fdr_0_05, reactions_found ... |
+| `data/reactome_enrichment_geo_24_all_v1.csv` | 119 | The same for all 24 genes, so the effect of the Y-linked genes can be seen. | gene_set, pathway_stid, pathway_name, entities_found, entities_total, entities_ratio, p_value, fdr, significant_fdr_0_05, reactions_found ... |
+| `data/reactome_enrichment_string_neighbour_v1.csv` | 146 | _(undescribed; inspect before using)_ | gene_set, pathway_stid, pathway_name, entities_found, entities_total, entities_ratio, p_value, fdr, significant_fdr_0_05, reactions_found ... |
+| `data/reactome_pathway_hierarchy_v1.csv` | 174 | _(undescribed; inspect before using)_ | pathway_stid, pathway_name, gene_set, top_level_pathway, fdr |
 | `data/string_ids_v1.csv` | 24 | STRING protein identifiers for the 24 genes. | query_symbol, string_id, preferred_name, query_match, preferred_name_differs |
 | `data/string_network_full_v1.tsv` | 25 | STRING functional interactions among the 24 genes at confidence 0.700 and above. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
 | `data/string_network_physical_v1.tsv` | 1 | The physical-interaction subset of the same network. | stringId_A, stringId_B, preferredName_A, preferredName_B, ncbiTaxonId, score, nscore, fscore, pscore, ascore ... |
@@ -112,15 +133,5 @@ Every table the report can draw on. Row counts are what is committed in this rep
 These tables are described above but are not in the repository yet:
 
 - `aopwiki_event_gene_map_v1.csv`
-- `aopwiki_geo_gene_overlap_v1.csv`
-- `aopwiki_neurotox_aops_v1.csv`
-- `cpic_allele_frequency_v1.csv`
-- `cpic_gene_drug_pairs_v1.csv`
-- `cpic_phenotype_recommendation_v1.csv`
 - `id_crosswalk_v1.csv`
 - `pharmgkb_clinical_annotations_v1.csv`
-- `pubchem_assaysummary_v1.csv`
-- `pubchem_cyp_assays_v1.csv`
-- `reactome_enrichment_adme_panel_v1.csv`
-- `reactome_enrichment_geo_17_nonY_v1.csv`
-- `reactome_enrichment_geo_24_all_v1.csv`
