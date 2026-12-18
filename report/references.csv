@@ -1,0 +1,49 @@
+group,title,journal,year,pmid,doi,cited_by_count,open_access,source
+gene_psychiatric,From inflammation to sickness and depression: when the immune system subjugates the brain,Nat Rev Neurosci,2008,18073775,10.1038/nrn2297,5605,N,Europe PMC
+gene_psychiatric,Neurocircuitry of addiction,Neuropsychopharmacology,2010,19710631,10.1038/npp.2009.110,4040,N,Europe PMC
+gene_psychiatric,"Glutamate receptor ion channels: structure, regulation, and function",Pharmacol Rev,2010,20716669,10.1124/pr.109.002451,2899,N,Europe PMC
+gene_psychiatric,Guidelines for the use and interpretation of assays for monitoring autophagy (4th edition)<sup>1</sup>,Autophagy,2021,33634751,10.1080/15548627.2020.1797280,2655,N,Europe PMC
+gene_psychiatric,The molecular neurobiology of depression,Nature,2008,18923511,10.1038/nature07455,2162,N,Europe PMC
+gene_psychiatric,Spatio-temporal transcriptome of the human brain,Nature,2011,22031440,10.1038/nature10523,1851,Y,Europe PMC
+gene_pyrethroid,A Common Feature of Pesticides: Oxidative Stress-The Role of Oxidative Stress in Pesticide-Induced Toxicity,Oxid Med Cell Longev,2022,35096268,10.1155/2022/5563759,338,Y,Europe PMC
+gene_pyrethroid,DNA sensing via the cGAS/STING pathway activates the immunoproteasome and adaptive T-cell immunity,EMBO J,2023,36912165,10.15252/embj.2022110597,68,Y,Europe PMC
+gene_pyrethroid,Parvalbumin interneuron alterations in stress-related mood disorders: A systematic review,Neurobiol Stress,2021,34557569,10.1016/j.ynstr.2021.100380,64,Y,Europe PMC
+gene_pyrethroid,The impact of early life permethrin exposure on development of neurodegeneration in adulthood,Exp Gerontol,2012,22056222,10.1016/j.exger.2011.10.006,58,N,Europe PMC
+gene_pyrethroid,Pyrethroid exposure and neurotoxicity: a mechanistic approach,Arh Hig Rada Toksikol,2019,31246571,10.2478/aiht-2019-70-3263,57,N,Europe PMC
+gene_pyrethroid,"A Constitutive Intrinsic Inflammatory Signaling Circuit Composed of miR-196b, Meis2, PPP3CC, and p65 Drives Prostate Cancer Castration Resistance",Mol Cell,2017,28041912,10.1016/j.molcel.2016.11.034,57,N,Europe PMC
+mixture_toxicity,EDC-2: The Endocrine Society's Second Scientific Statement on Endocrine-Disrupting Chemicals,Endocr Rev,2015,26544531,10.1210/er.2015-1010,1574,N,Europe PMC
+mixture_toxicity,"Systemic insecticides (neonicotinoids and fipronil): trends, uses, mode of action and metabolites",Environ Sci Pollut Res Int,2015,25233913,10.1007/s11356-014-3470-y,1136,Y,Europe PMC
+mixture_toxicity,High levels of miticides and agrochemicals in North American apiaries: implications for honey bee health,PLoS One,2010,20333298,10.1371/journal.pone.0009754,868,Y,Europe PMC
+mixture_toxicity,Chemical Pesticides and Human Health: The Urgent Need for a New Concept in Agriculture,Front Public Health,2016,27486573,10.3389/fpubh.2016.00148,622,Y,Europe PMC
+mixture_toxicity,Quantifying synergy: a systematic review of mixture toxicity studies within environmental toxicology,PLoS One,2014,24794244,10.1371/journal.pone.0096580,587,Y,Europe PMC
+mixture_toxicity,Pesticide residues and bees--a risk assessment,PLoS One,2014,24718419,10.1371/journal.pone.0094482,538,Y,Europe PMC
+molecular_initiating_event,Ferroptosis as a p53-mediated activity during tumour suppression,Nature,2015,25799988,10.1038/nature14344,3067,N,Europe PMC
+molecular_initiating_event,Insights into social insects from the genome of the honeybee Apis mellifera,Nature,2006,17073008,10.1038/nature05260,1298,N,Europe PMC
+molecular_initiating_event,"Loss-of-function mutations in the cardiac calcium channel underlie a new clinical entity characterized by ST-segment elevation, short QT intervals, and sudden cardiac death",Circulation,2007,17224476,10.1161/circulationaha.106.668392,617,N,Europe PMC
+molecular_initiating_event,An international compendium of mutations in the SCN5A-encoded cardiac sodium channel in patients referred for Brugada syndrome genetic testing,Heart Rhythm,2010,20129283,10.1016/j.hrthm.2009.09.069,575,N,Europe PMC
+molecular_initiating_event,Improved reference genome of Aedes aegypti informs arbovirus vector control,Nature,2018,30429615,10.1038/s41586-018-0692-z,532,Y,Europe PMC
+molecular_initiating_event,SMN deficiency causes tissue-specific perturbations in the repertoire of snRNAs and widespread defects in splicing,Cell,2008,18485868,10.1016/j.cell.2008.03.031,530,N,Europe PMC
+pharmacogenomic_variability,DrugBank 5.0: a major update to the DrugBank database for 2018,Nucleic Acids Res,2018,29126136,10.1093/nar/gkx1037,6089,Y,Europe PMC
+pharmacogenomic_variability,Endocrine-disrupting chemicals: an Endocrine Society scientific statement,Endocr Rev,2009,19502515,10.1210/er.2009-0002,2921,N,Europe PMC
+pharmacogenomic_variability,Membrane transporters in drug development,Nat Rev Drug Discov,2010,20190787,10.1038/nrd3028,2501,N,Europe PMC
+pharmacogenomic_variability,"Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program",Nature,2021,33568819,10.1038/s41586-021-03205-y,2375,Y,Europe PMC
+pharmacogenomic_variability,The JAK/STAT signaling pathway: from bench to clinic,Signal Transduct Target Ther,2021,34824210,10.1038/s41392-021-00791-1,2254,Y,Europe PMC
+pharmacogenomic_variability,A map of recent positive selection in the human genome,PLoS Biol,2006,16494531,10.1371/journal.pbio.0040072,2227,Y,Europe PMC
+pyrethroid_CYP_metabolism,"Past, present, and future of Parkinson's disease: A special essay on the 200th Anniversary of the Shaking Palsy",Mov Disord,2017,28887905,10.1002/mds.27115,648,N,Europe PMC
+pyrethroid_CYP_metabolism,Olfaction in Parkinson's disease and related disorders,Neurobiol Dis,2012,22192366,10.1016/j.nbd.2011.10.026,343,N,Europe PMC
+pyrethroid_CYP_metabolism,Multidimensional in vivo hazard assessment using zebrafish,Toxicol Sci,2014,24136191,10.1093/toxsci/kft235,270,N,Europe PMC
+pyrethroid_CYP_metabolism,CYP9Q-mediated detoxification of acaricides in the honey bee (Apis mellifera),Proc Natl Acad Sci U S A,2011,21775671,10.1073/pnas.1109535108,224,N,Europe PMC
+pyrethroid_CYP_metabolism,Genetic predictors of the maximum doses patients receive during clinical use of the anti-epileptic drugs carbamazepine and phenytoin,Proc Natl Acad Sci U S A,2005,15805193,10.1073/pnas.0407346102,219,N,Europe PMC
+pyrethroid_CYP_metabolism,"Two duplicated P450 genes are associated with pyrethroid resistance in Anopheles funestus, a major malaria vector",Genome Res,2009,19196725,10.1101/gr.087916.108,211,N,Europe PMC
+pyrethroid_outcome,Hormones and endocrine-disrupting chemicals: low-dose effects and nonmonotonic dose responses,Endocr Rev,2012,22419778,10.1210/er.2011-1050,2255,N,Europe PMC
+pyrethroid_outcome,Critical periods of vulnerability for the developing nervous system: evidence from humans and animal models,Environ Health Perspect,2000,10852851,10.1289/ehp.00108s3511,1944,Y,Europe PMC
+pyrethroid_outcome,"Sexually Transmitted Infections Treatment Guidelines, 2021",MMWR Recomm Rep,2021,34292926,10.15585/mmwr.rr7004a1,1936,Y,Europe PMC
+pyrethroid_outcome,"Sexually transmitted diseases treatment guidelines, 2015",MMWR Recomm Rep,2015,26042815,10.1016/j.annemergmed.2011.04.006,1476,N,Europe PMC
+pyrethroid_outcome,Neurobehavioural effects of developmental toxicity,Lancet Neurol,2014,24556010,10.1016/s1474-4422(13)70278-3,1249,N,Europe PMC
+pyrethroid_outcome,"Rotenone, paraquat, and Parkinson's disease",Environ Health Perspect,2011,21269927,10.1289/ehp.1002839,1061,Y,Europe PMC
+pyrethroid_synergist,"Recent advances in 2D and 3D in vitro systems using primary hepatocytes, alternative hepatocyte sources and non-parenchymal liver cells and their use in investigating mechanisms of hepatotoxicity, cell signaling and ADME",Arch Toxicol,2013,23974980,10.1007/s00204-013-1078-5,1002,Y,Europe PMC
+pyrethroid_synergist,"Phthalates, alkylphenols, pesticides, polybrominated diphenyl ethers, and other endocrine-disrupting compounds in indoor air and dust",Environ Sci Technol,2003,14594359,10.1021/es0264596,630,N,Europe PMC
+pyrethroid_synergist,Pathophysiology of cisplatin-induced acute kidney injury,Biomed Res Int,2014,25165721,10.1155/2014/967826,569,Y,Europe PMC
+pyrethroid_synergist,Effects of neonicotinoids and fipronil on non-target invertebrates,Environ Sci Pollut Res Int,2015,25223353,10.1007/s11356-014-3471-x,533,Y,Europe PMC
+pyrethroid_synergist,The importance of vector control for the control and elimination of vector-borne diseases,PLoS Negl Trop Dis,2020,31945061,10.1371/journal.pntd.0007831,532,Y,Europe PMC
+pyrethroid_synergist,Mechanisms of evolved herbicide resistance,J Biol Chem,2020,32430396,10.1074/jbc.rev120.013572,413,N,Europe PMC
