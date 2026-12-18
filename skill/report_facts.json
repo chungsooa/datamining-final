@@ -325,6 +325,7 @@
  "substrate_lit::substrate::permethrin::CYP3A4::24548679": "10.1016/j.toxlet.2014.02.005",
  "substrate_lit::substrate::pyrethroid::human_microsomes::18948380": "10.1124/dmd.108.022343",
  "substrate_lit::induction::pyrethroid::CYP3A4::19249324": "10.1016/j.taap.2009.02.012",
+ "substrate_lit::clearance_route::permethrin::CES::29537356": "10.1080/00498254.2018.1451011",
  "n_psychotropic_drugs_sharing_cyp": 12,
  "variants::CYP3A4::total": 528,
  "variants::CYP3A4::clinical": 34,

@@ -79,6 +79,16 @@ REQUIRED = [
     (r"19249324",
      "R3: the paper reporting that pyrethroids themselves induce CYP3A4 is "
      "counter-evidence and must be cited beside the supporting papers"),
+    (r"29537356",
+     "R3: the paper reporting that human clearance of these pyrethroids runs "
+     "mainly through carboxylesterases must be cited where the combination "
+     "is proposed"),
+    (r"carboxylesterase|\bCES\b",
+     "R3: CYP3A4 is not the only human clearance route and the report must "
+     "say so in the section that proposes the combination"),
+    (r"cis-|trans-|isomer",
+     "R3: the clearance route depends on the permethrin isomer, and this "
+     "project's extracts do not distinguish them"),
     (r"propose|proposed|rationale",
      "R3: the combination must be proposed explicitly, on a mechanistic "
      "rationale rather than on an ordering"),

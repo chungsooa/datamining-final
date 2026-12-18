@@ -549,6 +549,24 @@ def main():
                  "clearance on CYP2C19, with CYP2B6 also ahead of CYP3A4 (PMID "
                  "29779438). The shared route the combination argues for is real but "
                  "secondary, and saying so is part of the argument, not a hedge.")
+    lines.append("17. **Both sides of the proposed pair have induction records on CYP3A4, "
+                 "not only the synergist.** Permethrin is Active in 1 and Inactive in 3 "
+                 "hepatocyte gene-expression records; piperonyl butoxide is Active in 4. "
+                 "Yang 2009 (PMID 19249324) reports that every pyrethroid tested except "
+                 "tetramethrin significantly induced CYP3A4 in primary human hepatocytes, "
+                 "with the size of the induction inversely correlated with the compound's "
+                 "hydrolysis rate and positively correlated with PXR activation. Writing "
+                 "that only the synergist induces the enzyme is wrong.")
+    lines.append("18. **In humans the main clearance route may not be a CYP at all.** "
+                 "Hedges 2019 (PMID 29537356) reports that in human liver deltamethrin "
+                 "and trans-permethrin are metabolised mainly by carboxylesterase "
+                 "enzymes, and only cis-permethrin by both CYP and CES. Inhibiting "
+                 "CYP3A4 leaves that route open, which limits how much a synergist can "
+                 "do through the shared CYP route. The route also depends on the isomer, "
+                 "and this project's CTD and PubChem extracts do not distinguish cis- "
+                 "from trans-permethrin, so no measured record here can be assigned to "
+                 "one isomer. Both sentences belong in the section that proposes the "
+                 "combination.")
 
     # --------------------------------------------------- not collected
     if absent:
