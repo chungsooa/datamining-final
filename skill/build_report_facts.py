@@ -100,6 +100,7 @@ def main():
     meth = read(DATA, "method_comparison_v1.csv")
     pc_cyp = read(DATA, "pubchem_cyp_assays_v1.csv")
     pc_roles = read(DATA, "pubchem_role_summary_v1.csv")
+    sub_lit = read(DATA, "substrate_literature_v1.csv")
 
     lines.append("# Report facts")
     lines.append("")
@@ -303,6 +304,30 @@ def main():
                      "any of the five compounds. Whether a pyrethroid is cleared by "
                      "CYP3A4 is therefore supported by **indexed literature only** and "
                      "must be written as such.")
+
+    if sub_lit:
+        section("Literature behind the substrate leg of the combination")
+        lines.append("Substrate status is not measured anywhere in this project, so this "
+                     "leg rests on published work. These papers were read, not counted. "
+                     "**Do not write how many articles a search returns as if it were "
+                     "the strength of the claim** - that is a measure of how much has "
+                     "been published (SKILL.md section 5.1.1). Cite these by author, "
+                     "year, journal and PMID or DOI.")
+        lines.append("")
+        for r in sub_lit:
+            lines.append(f"**{r['first_author']} et al., {r['year']}, "
+                         f"{r['journal']}. PMID {r['pmid']}, DOI {r['doi']}**")
+            lines.append("")
+            lines.append(f"- Measured: {r['what_the_paper_measured']}.")
+            lines.append(f"- Supports: {r['what_it_supports']}.")
+            lines.append(f"- Caveat that must travel with it: {r['caveat']}.")
+            lines.append("")
+            facts[f"substrate_lit::{r['claim_id']}::{r['pmid']}"] = r["doi"]
+        lines.append("Source: `data/substrate_literature_v1.csv`; the queries that found "
+                     "them and the self-checks are in "
+                     "`experiment/substrate_literature_log_v1.md`. One of the four is "
+                     "counter-evidence and must be cited beside the other three.")
+        lines.append("")
 
     # --------------------------------------------------- the drug panel
     if cns:
@@ -510,6 +535,20 @@ def main():
                  "literature. An Inactive record on an inhibition assay is not evidence "
                  "against substrate status; a substrate is expected to be Inactive "
                  "there.")
+    lines.append("15. **Piperonyl butoxide has induction records on the same enzyme it "
+                 "inhibits.** On CYP3A4 it is Active in 7 inhibition records (0.045-3 "
+                 "uM) and Active in 4 hepatocyte gene-expression records (2.09-3.66 "
+                 "uM). Inhibition lowers enzyme activity and induction raises it, the "
+                 "concentration ranges overlap, and nothing in this project says which "
+                 "dominates. The published work points the same way: pyrethroids "
+                 "themselves induce CYP3A4 in primary human hepatocytes (PMID "
+                 "19249324). This must be written beside the inhibition evidence, in "
+                 "the same section, not deferred to Limitations.")
+    lines.append("16. **CYP3A4 is not permethrin's main clearance route.** The paper "
+                 "that measures individual human enzymes puts the highest intrinsic "
+                 "clearance on CYP2C19, with CYP2B6 also ahead of CYP3A4 (PMID "
+                 "29779438). The shared route the combination argues for is real but "
+                 "secondary, and saying so is part of the argument, not a hedge.")
 
     # --------------------------------------------------- not collected
     if absent:

@@ -70,6 +70,15 @@ REQUIRED = [
                  "measured inhibitor (SKILL.md 5.1 rule 0.1)"),
     (r"substrate", "R3: the other role is substrate, and the report must say "
                    "that substrate status was not measured here"),
+    (r"29779438|24548679",
+     "R3: the substrate leg must be cited by PMID, from papers that were "
+     "read, not by how many articles a search returns (SKILL.md 5.1.1)"),
+    (r"induc",
+     "R3: piperonyl butoxide has induction records on the enzyme it "
+     "inhibits; that counter-evidence belongs in the same section"),
+    (r"19249324",
+     "R3: the paper reporting that pyrethroids themselves induce CYP3A4 is "
+     "counter-evidence and must be cited beside the supporting papers"),
     (r"propose|proposed|rationale",
      "R3: the combination must be proposed explicitly, on a mechanistic "
      "rationale rather than on an ordering"),

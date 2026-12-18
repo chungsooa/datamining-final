@@ -18,6 +18,7 @@ DATA = os.path.join(HERE, "..", "data")
 EXP = os.path.join(HERE, "..", "experiment")
 
 DESCRIPTIONS = {
+    "substrate_literature_v1.csv": "The four papers read for the substrate leg of the combination, with what each measured, what it supports and the caveat that travels with it. Assembled by reading abstracts, not by counting search hits; one of the four is counter-evidence.",
     "pubchem_assay_roles_v1.csv": "Every PubChem record with what its assay actually measured: inhibition, induction by gene expression, receptor agonism, binding. An Active record means something different in each, so the endpoint must be read with the count.",
     "pubchem_role_summary_v1.csv": "The same records counted per compound, enzyme and endpoint. This is the table the combination argument is built on; the undifferentiated summary beside it must not be used for that.",
     # --- the three-method comparison (used by report section R3)
@@ -117,6 +118,7 @@ LOGS = {
     "attempt_log.md": "Every attempt, what went wrong, what it taught, and whether the fix is done or still pending.",
     "reproduction_check.md": "The result of rebuilding every output from the committed data and comparing bytes.",
     "assay_roles_log_v1.md": "How each PubChem assay was classified by endpoint, and why substrate status is not measured anywhere in this project.",
+    "substrate_literature_log_v1.md": "The Europe PMC queries behind the substrate papers, why a citation-ranked pool was not used, and the caveats each paper carries.",
     "chembl_log_v1.md": "ChEMBL collection log, including the INCB match rate and why it is low.",
     "gwas_catalog_log_v1.md": "GWAS Catalog collection log, including why the trait-side pass was dropped.",
     "uniprot_variation_log_v1.md": "UniProt collection log with self-checks.",

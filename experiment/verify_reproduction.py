@@ -82,6 +82,7 @@ LOGS = [
     (HERE, "report_figures_log_v1.md"),
     (HERE, "method_notes_v1.md"),
     (HERE, "assay_roles_log_v1.md"),
+    (HERE, "substrate_literature_log_v1.md"),
 ]
 
 

@@ -62,6 +62,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `report_figures_log_v1.md` | 0 | 0 |
 | `method_notes_v1.md` | 0 | 0 |
 | `assay_roles_log_v1.md` | 0 | 2 |
+| `substrate_literature_log_v1.md` | 0 | 0 |
 
 ## Verdict
 

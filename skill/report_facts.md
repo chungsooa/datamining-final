@@ -185,6 +185,37 @@ Source: `data/pubchem_role_summary_v1.csv`, written by `experiment/classify_assa
 
 **No assay in this project tests substrate status.** The only screen whose title mentions substrates reports one activity outcome and cannot be split into inhibition and substrate turnover. ChEMBL's curated metabolism tables hold no record for any of the five compounds. Whether a pyrethroid is cleared by CYP3A4 is therefore supported by **indexed literature only** and must be written as such.
 
+## Literature behind the substrate leg of the combination
+
+Substrate status is not measured anywhere in this project, so this leg rests on published work. These papers were read, not counted. **Do not write how many articles a search returns as if it were the strength of the claim** - that is a measure of how much has been published (SKILL.md section 5.1.1). Cite these by author, year, journal and PMID or DOI.
+
+**Hedges L et al., 2019, Xenobiotica. PMID 29779438, DOI 10.1080/00498254.2018.1474283**
+
+- Measured: Metabolism of deltamethrin and cis- and trans-permethrin by individually expressed human CYP and carboxylesterase enzymes, reported as apparent intrinsic clearance per enzyme.
+- Supports: Human CYP3A4 is one of the enzymes that metabolises permethrin and deltamethrin, so the pyrethroid is on the substrate side of this enzyme.
+- Caveat that must travel with it: CYP3A4 is a minor contributor in this paper. The highest intrinsic clearance was CYP2C19, and CYP2B6 and CYP2C19 carried most of the metabolism. A shared route through CYP3A4 is therefore not the main clearance route for permethrin.
+
+**Lavado R et al., 2014, Toxicology Letters. PMID 24548679, DOI 10.1016/j.toxlet.2014.02.005**
+
+- Measured: Biotransformation of the four permethrin enantiomers in human liver microsomes and with recombinant CYP3A4 and CYP2C19, with ketoconazole used as a CYP inhibitor.
+- Supports: Recombinant human CYP3A4 catalyses permethrin biotransformation, and inhibiting CYP slows it - the step the synergist mechanism depends on.
+- Caveat that must travel with it: The metabolites measured are oestrogenic, and the paper notes that ester cleavage detoxifies the acute neurological effect. Slower metabolism is therefore not a simple increase in one kind of harm.
+
+**Scollon EJ et al., 2009, Drug Metabolism and Disposition. PMID 18948380, DOI 10.1124/dmd.108.022343**
+
+- Measured: Intrinsic clearance of seven pyrethroids including bifenthrin and cis- and trans-permethrin in rat and human hepatic microsomes, separating oxidative from hydrolytic metabolism.
+- Supports: Permethrin and bifenthrin are cleared oxidatively - that is, by CYP enzymes - in human hepatic microsomes.
+- Caveat that must travel with it: Microsomes do not say which isoform. The paper also reports clearance 5 to 15 times faster in rat than in human for most pyrethroids, so rodent data must not be read as human.
+
+**Yang D et al., 2009, Toxicology and Applied Pharmacology. PMID 19249324, DOI 10.1016/j.taap.2009.02.012**
+
+- Measured: Hydrolysis of 11 pyrethroids in pooled human liver microsomes and CYP3A4 expression in primary human hepatocytes and three cell lines, with evidence for PXR involvement.
+- Supports: Counter-evidence to the synergist argument: all pyrethroids except tetramethrin significantly induced CYP3A4 in primary human hepatocytes, which raises enzyme activity while the synergist lowers it.
+- Caveat that must travel with it: Induction and inhibition act in opposite directions on the same enzyme. This paper is evidence that the pyrethroid itself induces, so the net direction in a mixture cannot be read off either record alone.
+
+Source: `data/substrate_literature_v1.csv`; the queries that found them and the self-checks are in `experiment/substrate_literature_log_v1.md`. One of the four is counter-evidence and must be cited beside the other three.
+
+
 ## Nervous-system drugs that share a metabolising enzyme
 
 | drug (ATC class N03/N05/N06/N07) | metabolising enzymes on record |
@@ -301,3 +332,5 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 12. Reactome pathways nest inside one another, so method 3 counts each pair's shared pathways after collapsing every significant Reactome pathway to its top-level pathway. Across the five compounds this takes the pathway nodes from 153 to 35 and leaves six of the ten pairs at the same position, which must be reported as a tie rather than ordered. KEGG pathways are not collapsed because the KEGG extract carries no parent-child relation; say so as a limitation.
 13. A PubChem **Active** record is Active against the question its own assay asked, and the questions differ: 126 of the 292 records come from inhibition assays, 88 from hepatocyte gene-expression assays that measure induction, 62 from receptor agonism assays. Never add them. The synergist argument needs two **different** roles - one compound inhibits the enzyme, the other is cleared by it - so a count that pools inhibition and induction cannot support it.
 14. **Substrate status is not measured in this project.** No assay collected here tests it, and ChEMBL's curated metabolism tables hold no record for any of the five compounds. That a pyrethroid is cleared by CYP3A4 rests on indexed literature alone and must be written as literature. An Inactive record on an inhibition assay is not evidence against substrate status; a substrate is expected to be Inactive there.
+15. **Piperonyl butoxide has induction records on the same enzyme it inhibits.** On CYP3A4 it is Active in 7 inhibition records (0.045-3 uM) and Active in 4 hepatocyte gene-expression records (2.09-3.66 uM). Inhibition lowers enzyme activity and induction raises it, the concentration ranges overlap, and nothing in this project says which dominates. The published work points the same way: pyrethroids themselves induce CYP3A4 in primary human hepatocytes (PMID 19249324). This must be written beside the inhibition evidence, in the same section, not deferred to Limitations.
+16. **CYP3A4 is not permethrin's main clearance route.** The paper that measures individual human enzymes puts the highest intrinsic clearance on CYP2C19, with CYP2B6 also ahead of CYP3A4 (PMID 29779438). The shared route the combination argues for is real but secondary, and saying so is part of the argument, not a hedge.
