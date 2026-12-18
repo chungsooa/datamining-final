@@ -25,9 +25,20 @@ The gene column is what every ranking and Jaccard value here is computed from. W
 
 ## Do the three methods agree?
 
-- pairs in the top three by **all three** methods: bifenthrin + deltamethrin, deltamethrin + permethrin
-- pairs in the top three by **only one** method: bifenthrin + prallethrin
-- **methods 1 and 2 are not ranked.** Gene nodes come only from ['CTD']. A single-database ranking cannot be told apart from that database's coverage, so the rank column is NA.
+- pairs appearing in the **top three positions under all three** methods: bifenthrin + deltamethrin, deltamethrin + permethrin
+- pairs in the top three positions under **only one** method: bifenthrin + prallethrin
+- *Position* means where a pair sits when the ten pairs are ordered by that method's value. It is not a rank this project endorses: see below.
+
+### None of the three methods is ranked
+
+Every chemical reaches its nodes through one database:
+
+```
+method 1, 2   chemical -> CTD -> gene
+method 3      chemical -> CTD -> gene -> KEGG/Reactome -> pathway
+```
+
+['KEGG', 'Reactome'] supply the pathway *names*, but the only thing joining a chemical to anything is CTD. So method 3 is no more independent of that coverage than methods 1 and 2. All three rank columns are NA; the position columns are reported so the instability can be seen, and the report must describe them as positions, never as ranks.
 
 ## Attempt table
 
@@ -35,12 +46,12 @@ The gene column is what every ranking and Jaccard value here is computed from. W
 |---|---|---|---|
 | 1. shared gene count | counted, not ranked | that a larger intersection means a closer relationship | a heavily studied chemical has more genes, so the count partly measures research attention |
 | 2. Jaccard similarity | counted, not ranked | that dividing by the union removes the size advantage | a chemical with very few genes can score high on one or two shared genes |
-| 3. shared pathway count | ranked | that pathway membership carries the comparison upward | pathways nest inside one another, so several shared pathways can be one fact counted repeatedly; membership is not mechanism |
+| 3. shared pathway count | counted, not ranked | that pathway membership carries the comparison upward | pathways nest inside one another, so several shared pathways can be one fact counted repeatedly; membership is not mechanism |
 
 ## Rules applied
 
 - Genes joined on Entrez id. CTD's export is mostly mouse and rat, and symbol joining would have merged them with human genes.
 - Missing values are written NA and never as 0.
-- A ranking is withheld where the nodes come from one database.
+- A ranking is withheld where the chemical reaches its nodes through one database, which is the case for all three methods here.
 - Shared genes whose support on both sides rests on a single PubMed id are counted in `shared_genes_resting_on_one_pmid`, because one paper cited twice is one observation.
 - Ties are reported as ties. Where every pair ties, that is the result.

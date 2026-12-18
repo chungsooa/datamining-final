@@ -5,9 +5,10 @@ means the two methods agree about where that pair sits; a line that crosses
 others means the answer depends on the method.
 
 The figure deliberately plots *position under each method*, not a ranking this
-project endorses. Methods 1 and 2 draw their nodes from CTD alone, so their
-order cannot be separated from CTD's coverage and `method_comparison_v1.csv`
-leaves their rank column as NA. The instability this figure shows is the
+project endorses. All three methods reach their nodes through CTD - method 3
+only borrows the pathway *names* from KEGG and Reactome - so no method's order
+can be separated from CTD's coverage, and every rank column in
+`method_comparison_v1.csv` is NA. The instability this figure shows is the
 evidence for that refusal, not a contradiction of it.
 
 Input (../data): method_comparison_v1.csv
@@ -16,9 +17,9 @@ Notes (cwd): figure_notes_v1.md
 """
 
 import csv
+import io
 import os
 import sys
-from datetime import date
 
 import matplotlib
 matplotlib.use("Agg")
@@ -27,6 +28,41 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 OUT = "fig_08_method_comparison_v1.png"
+
+# The date the extracts were pulled, as a constant rather than date.today():
+# a figure carrying today's date changes its bytes daily and the reproduction
+# check would read that as a silent change.
+RETRIEVED = "2026-12-17"
+
+
+def write_note(name, lines):
+    """Put this figure's note in figure_notes_v1.md, replacing any earlier one.
+
+    Appending would duplicate the block every time this script runs. Blocks
+    written by build_report_figures_v1.py are left in place.
+    """
+    path = os.path.join(HERE, "figure_notes_v1.md")
+    order, blocks = [], {}
+    if os.path.exists(path):
+        cur = None
+        for line in io.open(path, encoding="utf-8"):
+            if line.startswith("## "):
+                cur = line[3:].strip()
+                if cur not in blocks:
+                    order.append(cur)
+                blocks[cur] = []
+            elif cur is not None:
+                blocks[cur].append(line)
+    if name not in blocks:
+        order.append(name)
+    blocks[name] = [l + "\n" for l in lines]
+    with io.open(path, "w", encoding="utf-8") as f:
+        f.write("# Figure notes v1\n\n")
+        f.write("One entry per figure: what comparison it shows, and what it "
+                "cannot be used to say.\n")
+        for k in order:
+            f.write(f"\n## {k}\n\n")
+            f.write("".join(blocks[k]).strip() + "\n")
 
 SURFACE = "#ffffff"
 TEXT_PRIMARY = "#191919"
@@ -141,11 +177,14 @@ def main():
                  loc="left", pad=12, fontsize=11, fontweight="bold",
                  color=TEXT_PRIMARY)
 
-    note = ("Position, not an endorsed ranking. Methods 1 and 2 draw their nodes from CTD "
-            "alone, so method_comparison_v1.csv leaves their rank column NA; the crossing "
-            "lines here are why. Human (Homo sapiens) CTD records only, joined on Entrez "
-            "gene id. Sources: CTD chemical-gene records, KEGG pathways, Reactome "
-            f"over-representation (FDR < 0.05). Retrieved {date.today().isoformat()}.")
+    note = ("Position, not a rank. In all three methods the chemical reaches its nodes "
+            "through CTD alone - method 3 adds KEGG and Reactome only to name the "
+            "pathways a CTD gene belongs to - so no ordering here can be separated from "
+            "CTD's coverage. method_comparison_v1.csv leaves all three rank columns NA "
+            "and reports positions instead; the crossing lines are why. Human (Homo "
+            "sapiens) records only, genes joined on Entrez id. Sources: CTD chemical-gene "
+            "records, KEGG pathways, Reactome over-representation (FDR < 0.05). "
+            f"Retrieved {RETRIEVED}.")
     fig.text(0.02, -0.02, note, ha="left", va="top", fontsize=6.8,
              color=TEXT_SECONDARY, wrap=True)
     fig.savefig(OUT, dpi=200, bbox_inches="tight", facecolor=SURFACE)
@@ -154,18 +193,20 @@ def main():
     print(f"  largest change in position across methods {max(movement)}")
     print(f"wrote {OUT}")
 
-    with open("figure_notes_v1.md", "a", encoding="utf-8") as f:
-        f.write(f"\n## {OUT}\n\n")
-        f.write(f"- generated {date.today().isoformat()}; {n} pairs plotted\n")
-        f.write("- **Shows:** whether the ten chemical pairs keep the same "
-                "position when the question is answered by shared gene count, "
-                "by Jaccard similarity and by shared pathway count.\n")
-        f.write("- **Cannot show:** which method is right, or that any pair "
-                "interacts. Position is relative to the other nine pairs and "
-                "carries no effect size. The largest change in position across "
-                f"methods is {max(movement)} places, which means the answer is "
-                "method-dependent and must not be reported as a single "
-                "ranking.\n")
+    write_note(OUT, [
+        f"- {n} pairs plotted; retrieved {RETRIEVED}",
+        "- **Shows:** whether the ten chemical pairs keep the same position "
+        "when the question is answered by shared gene count, by Jaccard "
+        "similarity and by shared pathway count.",
+        "- **Is not:** a ranking. All three methods route the chemical-to-node "
+        "link through CTD, so every rank column in method_comparison_v1.csv "
+        "is NA and the axis is labelled position, not rank.",
+        "- **Cannot show:** which method is right, or that any pair interacts. "
+        "Position is relative to the other nine pairs and carries no effect "
+        f"size. The largest change in position across methods is "
+        f"{max(movement)} places, which means the answer is method-dependent "
+        "and must not be reported as a single ranking.",
+    ])
     return 0
 
 

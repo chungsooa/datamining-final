@@ -44,11 +44,18 @@ BUDGET = {
 
 BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
           "confirm", "establishes", "clearly shows", "safe", "dangerous",
-          "causes", "caused by"]
+          "causes", "caused by",
+          # ranking language: all three methods route through CTD, so no
+          # ordering is endorsed (SKILL.md 5.2 rule 3)
+          "rank", "ranks", "ranked", "ranking", "top-ranked",
+          "highest-ranked", "best candidate"]
 
 # Claims the brief requires. Each is a pattern that must appear somewhere.
 REQUIRED = [
     (r"method", "R3: the three-method comparison must be described"),
+    (r"position", "R3: results must be described as positions, not ranks"),
+    (r"decamethrin", "R1: say that decamethrin was merged into deltamethrin"),
+    (r"cypermethrin", "R1: say why cypermethrin is not a study compound"),
     (r"additive|synergis|antagonis",
      "R3: must say that additive/synergistic/antagonistic was not classified"),
     (r"piperonyl butoxide", "R3: piperonyl butoxide and its counter-example"),

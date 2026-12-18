@@ -27,13 +27,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 SKILL = os.path.join(HERE, "..", "skill")
 
+# (folder, script, extra arguments). The two method-comparison scripts refuse
+# to overwrite their own output unless asked, which is what makes them safe to
+# run by hand; here the overwrite is the point of the check.
 BUILD_STEPS = [
-    (HERE, "build_gene_evidence_table_v3.py"),
-    (HERE, "build_ctd_pair_shared_genes_v3.py"),
-    (HERE, "build_combination_candidates_v1.py"),
-    (HERE, "build_report_figures_v1.py"),
-    (SKILL, "build_report_facts.py"),
-    (SKILL, "build_data_dictionary.py"),
+    (HERE, "build_gene_evidence_table_v3.py", []),
+    (HERE, "build_ctd_pair_shared_genes_v3.py", []),
+    (HERE, "build_shared_nodes_v1.py", ["--overwrite"]),
+    (HERE, "build_combination_candidates_v1.py", []),
+    (HERE, "build_report_figures_v1.py", []),
+    (HERE, "build_method_comparison_figure_v1.py", ["--overwrite"]),
+    (SKILL, "build_report_facts.py", []),
+    (SKILL, "build_data_dictionary.py", []),
 ]
 
 # outputs whose bytes should not change when rebuilt from the same inputs
@@ -43,6 +48,9 @@ TRACKED = [
     (DATA, "ctd_pair_shared_genes_v3.csv"),
     (DATA, "ctd_pair_shared_genes_long_v3.csv"),
     (DATA, "combination_candidates_v1.csv"),
+    (DATA, "chemical_node_sets_v1.csv"),
+    (DATA, "pair_shared_nodes_v1.csv"),
+    (DATA, "method_comparison_v1.csv"),
     (DATA, "compound_enzyme_links_v1.csv"),
     (HERE, "fig_01_db_coverage.png"),
     (HERE, "fig_02_psychiatric_landscape.png"),
@@ -51,6 +59,7 @@ TRACKED = [
     (HERE, "fig_05_integration_map.png"),
     (HERE, "fig_06_literature_support.png"),
     (HERE, "fig_07_combination_axes.png"),
+    (HERE, "fig_08_method_comparison_v1.png"),
     (SKILL, "report_facts.md"),
 ]
 
@@ -68,6 +77,7 @@ LOGS = [
     (HERE, "aopwiki_log_v1.md"),
     (HERE, "combination_candidates_log_v1.md"),
     (HERE, "report_figures_log_v1.md"),
+    (HERE, "method_notes_v1.md"),
 ]
 
 
@@ -98,13 +108,13 @@ def main():
         lines.append("## Build steps\n")
         lines.append("| step | result |")
         lines.append("|---|---|")
-        for folder, script in BUILD_STEPS:
+        for folder, script, extra in BUILD_STEPS:
             path = os.path.join(folder, script)
             if not os.path.exists(path):
                 lines.append(f"| `{script}` | MISSING |")
                 problems.append(f"{script} is missing")
                 continue
-            r = subprocess.run([sys.executable, "-I", script], cwd=folder,
+            r = subprocess.run([sys.executable, "-I", script] + extra, cwd=folder,
                                capture_output=True, text=True)
             ok = r.returncode == 0
             lines.append(f"| `{script}` | {'ok' if ok else 'FAILED'} |")

@@ -20,6 +20,7 @@ Log: report_figures_log_v1.md
 """
 
 import csv
+import io
 import os
 import re
 import textwrap
@@ -120,11 +121,160 @@ def inum(x, d=0):
         return d
 
 
+# The date the underlying extracts were pulled. It is a constant, not
+# date.today(), because a figure that carries today's date changes its bytes
+# every day and the reproduction check would read that as a silent change.
+RETRIEVED = "2026-12-17"
+
+# Which databases each figure is drawn from. Printed under the figure so that
+# the report never has to assert a provenance the figure itself does not carry.
+SOURCES = {
+    "fig_01_db_coverage.png":
+        "GEO GSE251778, CTD, STRING v12.5, KEGG, Open Targets, GWAS Catalog, "
+        "UniProt, Europe PMC, AOP-Wiki, Reactome.",
+    "fig_02_psychiatric_landscape.png":
+        "Open Targets Platform, GWAS Catalog.",
+    "fig_03_variability.png":
+        "UniProt Proteins API (natural variants and population frequencies).",
+    "fig_04_mechanism_chain.png":
+        "ChEMBL curated activities and metabolism records; drug class from WHO "
+        "ATC class N.",
+    "fig_05_integration_map.png":
+        "ChEMBL, CTD, STRING v12.5, KEGG, Open Targets, GWAS Catalog, UniProt, "
+        "Europe PMC.",
+    "fig_06_literature_support.png":
+        "Europe PMC search index.",
+    "fig_07_combination_axes.png":
+        "PubChem BioAssay, CTD, ChEMBL.",
+}
+
+# Set by caption() so that save() can place the source line underneath it.
+_caption_box = None
+
+# What each figure may and may not be used to say. The "cannot show" line is
+# the one that matters: it is there so that a sentence in the report cannot
+# quietly claim more than the figure measured.
+NOTES = {
+    "fig_01_db_coverage.png": [
+        "- **Shows:** which of the ten databases holds a record for each of the "
+        "24 differentially expressed genes, and how many records.",
+        "- **Cannot show:** that a gene matters. A record count is a measure of "
+        "how much a database has been curated for that gene, not of effect "
+        "size or of exposure. A grey cell means no record, which is not "
+        "evidence of no relationship, and an empty row means the database "
+        "contributes at the compound level rather than the gene level.",
+    ],
+    "fig_02_psychiatric_landscape.png": [
+        "- **Shows:** for each gene, the Open Targets association score with "
+        "psychiatric and neurological disease, beside the number of GWAS "
+        "Catalog associations reported for the same gene.",
+        "- **Cannot show:** causation, or that exposure to any of the five "
+        "compounds moves these diseases. Open Targets scores aggregate "
+        "published evidence of many kinds, so a high score can rest on the "
+        "same literature twice; genes with no record are drawn grey as NA, "
+        "not as zero.",
+    ],
+    "fig_03_variability.png": [
+        "- **Shows:** how many natural variants UniProt annotates for each "
+        "clearance protein, how many carry a clinical significance, and how "
+        "the reported allele frequencies are distributed.",
+        "- **Cannot show:** any individual's risk, or how a frequency "
+        "translates into a dose. The frequencies come from the cohorts "
+        "UniProt cites, which are not a sample of this project's population, "
+        "and a variant with no reported frequency is NA, never zero.",
+    ],
+    "fig_04_mechanism_chain.png": [
+        "- **Shows:** the measured activity records behind each link of the "
+        "proposed chain - compound on PXR (NR1I2), PBO on CYP3A4, and the "
+        "ATC class N drugs that ChEMBL records as cleared by the same enzyme.",
+        "- **Is not:** a prediction of the mixture's net direction. PXR "
+        "activation raises CYP3A4 and PBO inhibits it, and nothing here "
+        "measures the two together.",
+        "- **Cannot show:** neurotoxicity. Every value in this figure is a "
+        "metabolism (PK) measurement. qHTS potency and IC50 are kept in "
+        "separate panels because they are not the same quantity and must not "
+        "be compared along one axis.",
+    ],
+    "fig_05_integration_map.png": [
+        "- **Shows:** how the databases were joined - which identifier carried "
+        "each join, and how many rows passed through it.",
+        "- **Cannot show:** that the joined rows agree with each other, or "
+        "that any link is causal. A row count is the size of this project's "
+        "extract, not the size of the database. Every arrow drawn here is a "
+        "join a database records; no relation proposed by this analysis is "
+        "drawn in this figure, which is why no dotted edge appears.",
+    ],
+    "fig_06_literature_support.png": [
+        "- **Shows:** how many Europe PMC records each claim of the chain "
+        "returns, grouped by claim.",
+        "- **Cannot show:** that a claim is true, or how strong it is. A hit "
+        "count measures how much has been published on a phrase, and a bar at "
+        "zero means the search returned nothing rather than that the claim was "
+        "tested and refuted. The same article can be counted under two claims.",
+    ],
+    "fig_07_combination_axes.png": [
+        "- **Shows:** how many distinct PubChem assays measured the clearance "
+        "route each pair shares, with the pairs in alphabetical order.",
+        "- **Is not:** a ranking. The count comes from PubChem alone, so it "
+        "cannot be separated from PubChem's coverage; attempt_log.md records "
+        "the earlier ranked version as withdrawn.",
+        "- **Cannot show:** that any pair interacts, or whether a joint effect "
+        "would be additive, synergistic or antagonistic. No mixture of these "
+        "compounds was measured in any database used here.",
+    ],
+}
+
+
+
+def write_note(name, lines):
+    """Put this figure's note in figure_notes_v1.md, replacing any earlier one.
+
+    Appending would duplicate every block each time the script runs, and
+    verify_reproduction.py runs it again on every check. Blocks written by the
+    method-comparison script are left in place.
+    """
+    path = os.path.join(HERE, "figure_notes_v1.md")
+    order, blocks = [], {}
+    if os.path.exists(path):
+        cur = None
+        for line in io.open(path, encoding="utf-8"):
+            if line.startswith("## "):
+                cur = line[3:].strip()
+                if cur not in blocks:
+                    order.append(cur)
+                blocks[cur] = []
+            elif cur is not None:
+                blocks[cur].append(line)
+    if name not in blocks:
+        order.append(name)
+    blocks[name] = [l + "\n" for l in lines]
+    with io.open(path, "w", encoding="utf-8") as f:
+        f.write("# Figure notes v1\n\n")
+        f.write("One entry per figure: what comparison it shows, and what it "
+                "cannot be used to say.\n")
+        for k in order:
+            f.write(f"\n## {k}\n\n")
+            f.write("".join(blocks[k]).strip() + "\n")
+
+
 def save(fig, name):
+    """Write the figure, add its source line, and record its note."""
+    global _caption_box
+    src = SOURCES.get(name)
+    if src:
+        y, nlines = _caption_box if _caption_box else (-0.015, 0)
+        # one 6.8 pt line, 1.45 line spacing, expressed as a figure fraction
+        lh = (6.8 * 1.45 / 72) / fig.get_size_inches()[1]
+        fig.text(0.02, y - (nlines + 0.7) * lh,
+                 f"Source: {src} Retrieved {RETRIEVED}.", ha="left", va="top",
+                 fontsize=6.4, style="italic", color=TEXT_SECONDARY)
+    _caption_box = None
     path = os.path.join(HERE, name)
     fig.savefig(path, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
     built.append(name)
+    if name in NOTES:
+        write_note(name, NOTES[name])
     print(f"wrote {name}")
 
 
@@ -134,9 +284,12 @@ def caption(fig, text, y=-0.015):
     The text is wrapped here rather than with matplotlib's `wrap=True`, which
     wraps at the figure edge and leaves no right margin.
     """
+    global _caption_box
     # ~15 characters per inch at 6.8 pt, less a margin on each side
     width = max(60, int(fig.get_size_inches()[0] * 15) - 4)
-    fig.text(0.02, y, "\n".join(textwrap.wrap(text, width)), ha="left",
+    wrapped = textwrap.wrap(text, width)
+    _caption_box = (y, len(wrapped))
+    fig.text(0.02, y, "\n".join(wrapped), ha="left",
              va="top", fontsize=6.8, color=TEXT_SECONDARY)
 
 
@@ -194,12 +347,12 @@ def fig_db_coverage():
         s.set_visible(False)
     ax.set_title("Which database holds evidence for which differentially expressed gene",
                  loc="left", pad=10)
-    caption(fig, y=-0.26, text=
+    caption(fig, y=-0.17, text=
             "Cell shows the count of records that database holds for that gene; shading is "
             "scaled within each row, grey means no record. Gene names in orange are "
             "Y-linked and are reported separately because they track sex, not exposure. "
-            "This figure asks one question of every database \\u2014 what does it hold about "
-            "this gene \\u2014 so a database that contributes at another level has an empty "
+            "This figure asks one question of every database \u2014 what does it hold about "
+            "this gene \u2014 so a database that contributes at another level has an empty "
             "row here and is not thereby unused. AOP-Wiki names eight of this project's "
             "compounds as stressors but carries no gene field, so its contribution is to "
             "the compound side of the argument. CPIC and PubChem are absent from this "
@@ -343,7 +496,7 @@ def fig_variability():
                 va="center", fontsize=6.2, color=TEXT_SECONDARY)
     ax.set_title("Where those variants sit in the population", loc="left", pad=8)
 
-    caption(fig, "Left: every natural variant UniProt annotates for the protein, with the "
+    caption(fig, y=-0.13, text="Left: every natural variant UniProt annotates for the protein, with the "
                  "subset carrying a clinical significance. Right: the reported allele "
                  "frequencies of those variants, pooled across 1000 Genomes, ExAC, TOPMed "
                  "and gnomAD as UniProt cites them; n is the number of variants with a "
@@ -472,7 +625,7 @@ def fig_mechanism_chain():
     ax.grid(axis="x")
     ax.set_title("3. Psychotropic drugs on the same route", loc="left", pad=8)
 
-    caption(fig, y=-0.09, text=
+    caption(fig, y=-0.20, text=
             "Each panel is one measured step of the proposed mechanism, on its own axis "
             "because the measures differ. Panels 1 and 2 plot every ChEMBL activity record "
             "as a point rather than an average, so repeat measurements and the spread "
@@ -634,15 +787,18 @@ def fig_literature_support():
 
 # ---------------------------------------------------------------- figure 7
 def fig_combination_axes():
-    """Candidate pairs, ranked by how much measurement supports the route
-    they share.
+    """How much measurement exists for each pair's shared clearance route.
 
-    This figure was a matrix of the five evidence axes. Once PubChem supplied
-    measured activity for all five compounds every pair met every axis, so the
-    matrix encoded nothing: ten identical rows. The question the brief asks is
-    which combination the project ends up with, which is a question about
-    magnitude, so the form is a ranked bar of the evidence behind each pair,
-    with the axis count kept as an annotation because it is now a constant.
+    This figure has been wrong twice. It began as a matrix of five evidence
+    axes, which went blank once PubChem gave every pair all five. It then
+    became a bar ranked by the number of distinct assays, which contradicted
+    the project's own rule: that count comes from PubChem alone, so it cannot
+    be separated from PubChem's coverage, and attempt_log.md records the
+    ranking as withdrawn.
+
+    It now reports assay *coverage* and nothing else. Pairs are in
+    alphabetical order so that no reading order implies a rank, and the bar
+    length is what was measured, not how likely an interaction is.
     """
     cand = read("combination_candidates_v1.csv")
     if not cand:
@@ -652,22 +808,22 @@ def fig_combination_axes():
            if r["pair_type"] in ("pyrethroid_pyrethroid", "pyrethroid_synergist")]
     drug_pairs = [r for r in cand if r["pair_type"] == "pyrethroid_cns_drug"
                   and inum(r["evidence_axes_supported"]) >= 2]
-    top.sort(key=lambda r: inum(r["shared_cyp_distinct_assays"]))
+    # alphabetical, reversed so the first pair sits at the top of the axis
+    top.sort(key=lambda r: (r["compound_a"], r["compound_b"]), reverse=True)
 
     labels = [f"{r['compound_a']} + {r['compound_b']}" for r in top]
     vals = [inum(r["shared_cyp_distinct_assays"]) for r in top]
-    # Two kinds of pair, so two colours, assigned by what the pair is and not
-    # by its rank. A synergist pair is the case the report argues for.
     is_syn = [r["pair_type"] == "pyrethroid_synergist" for r in top]
     colours = [SERIES[1] if syn else SERIES[0] for syn in is_syn]
 
-    fig, ax = plt.subplots(figsize=(7.8, 0.34 * len(top) + 2.9))
+    fig, ax = plt.subplots(figsize=(7.8, 0.34 * len(top) + 3.1))
     y = np.arange(len(top))
     ax.barh(y, vals, height=0.62, color=colours, zorder=3)
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
-    ax.set_xlabel("distinct assays measuring a CYP isoform both partners act on")
-    ax.set_xlim(0, max(vals) * 1.34 if vals else 1)
+    ax.set_xlabel("distinct PubChem or ChEMBL assays measuring a CYP isoform "
+                  "both partners act on")
+    ax.set_xlim(0, max(vals) * 1.30 if vals else 1)
     ax.grid(axis="x", zorder=0)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
@@ -676,35 +832,34 @@ def fig_combination_axes():
         kind = ("literature" if "literature" in
                 (r.get("shared_cyp_evidence_kind") or "") else "assay")
         ax.text(vals[i] + max(vals) * 0.02, i,
-                f"{vals[i]}   {r['ctd_shared_gene_count']} shared "
-                f"{'gene' if inum(r['ctd_shared_gene_count']) == 1 else 'genes'}"
-                f"   CYP link: {kind}",
-                va="center", fontsize=6.3, color=TEXT_PRIMARY)
+                f"{vals[i]}   CYP link: {kind}",
+                va="center", fontsize=6.4, color=TEXT_PRIMARY)
 
     handles = [Patch(facecolor=SERIES[1], label="pyrethroid + synergist (piperonyl butoxide)"),
                Patch(facecolor=SERIES[0], label="pyrethroid + pyrethroid")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.16),
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.15),
               ncol=2, frameon=False, fontsize=7)
 
-    ax.set_title("Candidate combinations, ranked by the measurement behind the shared route",
+    ax.set_title("Assay coverage of each pair's shared clearance route",
                  loc="left", pad=10)
     lit_cells = sum(1 for r in top
                     if "literature" in (r.get("shared_cyp_evidence_kind") or ""))
     caption(fig, y=-0.055, text=
-            "Every pair shown meets all five evidence axes \u2014 shared PXR activation, a "
-            "shared CYP isoform, shared CTD target genes, a shared gene with a psychiatric "
-            "association, and a published interaction claim \u2014 so the axis count no longer "
-            "separates them and the bar shows the measurement instead: how many distinct "
-            "PubChem or ChEMBL assays scored either partner Active against a CYP isoform "
-            "the other also acts on. The bar counts assays, not effect size, and a longer "
-            "bar means the shared route has been measured more often, not that synergy has "
-            f"been measured. For {lit_cells} of the {len(top)} pairs the CYP link rests on "
-            "indexed articles rather than an assay record, which is marked on the row. "
-            "Shared CTD genes are reported beside each bar because CTD coverage is uneven: "
-            "prallethrin has 15 curated genes against deltamethrin's 9,330, so a low count "
-            "there reflects attention rather than biology. "
-            f"A further {len(drug_pairs)} pyrethroid\u2013drug pairs each reach two axes and "
-            "are listed in combination_candidates_v1.csv.")
+            "Pairs are in alphabetical order. This is a measure of coverage, not a "
+            "ranking: the bar counts how many distinct assays happen to have measured a "
+            "CYP isoform both partners act on, and that count comes from PubChem and "
+            "ChEMBL alone, so it cannot be separated from what those two have tested. An "
+            "earlier version of this figure ordered the pairs by this count; that "
+            "ordering was withdrawn and is recorded in attempt_log.md. A longer bar means "
+            "more has been measured, never that an interaction is more likely. Every pair "
+            "shown meets all five evidence axes - shared PXR activation, a shared CYP "
+            "isoform, shared CTD target genes, a shared gene with a psychiatric "
+            f"association, and a published interaction claim. For {lit_cells} of the "
+            f"{len(top)} pairs the CYP link rests on indexed articles rather than an assay "
+            "record, which is marked on the row. For the question of which pair is most "
+            "likely to interact, see the three-method comparison, where the answer is "
+            f"method-dependent. A further {len(drug_pairs)} pyrethroid\u2013drug pairs each "
+            "reach two axes and are listed in combination_candidates_v1.csv.")
     save(fig, "fig_07_combination_axes.png")
 
 

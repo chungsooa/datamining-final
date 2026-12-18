@@ -69,6 +69,30 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
 | R4 | DB 밖 문헌·공신력 있는 기관 자료 | `report/references.md` 에서 **실제로 쓴 것만** 인용한다. 저널·연도·DOI/PMID 필수. 블로그, 출처 없는 자료, 위키 금지 |
 | R5 | 영문 | 보고서 본문·표·그림 라벨 전부 영문. 한글 금지(폰트 깨짐) |
 
+### 3.0 분석 대상 물질 — R1 에 반드시 쓸 것
+
+분석 대상은 **5종**입니다.
+
+| 물질 | 비고 |
+|---|---|
+| permethrin | |
+| deltamethrin | CTD 는 `decamethrin` 이라는 이름으로 수록 |
+| bifenthrin | |
+| prallethrin | CTD 는 `d,d-t80-prallethrin` 으로 수록 |
+| piperonyl butoxide | 살충제가 아니라 공력제(synergist) |
+
+R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 넘어가지 않습니다.
+
+- **decamethrin 은 빠진 것이 아니라 deltamethrin 과 같은 물질로 합쳤습니다.**
+  CTD 의 수록명이 `decamethrin` 이고, MeSH C017180 의 equivalent terms 와 PubChem
+  CID 40585 로 같은 물질임을 확인했습니다. canonical CAS 는 52918-63-5 입니다.
+  (`experiment/search_log.md` 2026-11-09)
+- **cypermethrin 은 분석 대상이 아닙니다.** 상태를 구분해서 씁니다 — Enrichr 계열
+  (LINCS, DrugMatrix, TG-GATEs)에서는 **조회했고 0건(no_entry)** 이고
+  (`enrichr_targeted_coverage_v1.csv`), CTD·KEGG·PubChem·ChEMBL 에서는
+  **조회하지 않았습니다(NA)**. AOP-Wiki stressor 목록에는 이름이 있습니다.
+  "없다"가 아니라 "조회하지 않았다"로 씁니다.
+
 ### 3.1 어느 그림을 어디에 쓰는가
 
 보고서가 쓸 그림은 아래 8장입니다. 전부 `experiment/` 에 있고
@@ -82,7 +106,7 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
 | `fig_05_integration_map.png` | §3 (R2) | DB 간 연결 지도. 실선/점선 구분 |
 | `fig_06_literature_support.png` | §3 (R2) | 주장별 색인 논문 수 |
 | `fig_04_mechanism_chain.png` | §4 (R3) | 측정값으로 본 기전 사슬 |
-| `fig_07_combination_axes.png` | §4 (R3) | 조합 후보와 공유 경로의 측정량 |
+| `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
@@ -100,6 +124,13 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
 - 캡션은 `Figure N.` 으로 시작하고 영문 한 문장입니다.
 - 그림마다 **바로 아래에 해석 1–2문장**을 둡니다. 그림이 이미 말하는 것을
   다시 쓰지 않고, 그림이 **말할 수 없는 것**을 한 문장 덧붙입니다.
+- 그 "말할 수 없는 것" 문장은 지어내지 말고
+  `experiment/figure_notes_v1.md` 의 해당 그림 항목에서 가져옵니다. 그림마다
+  **Shows** 한 줄과 **Cannot show** 한 줄이 있고, 일부 그림에는 **Is not** 한
+  줄이 더 있습니다. 이 파일이 그림 해석의 유일한 출처입니다.
+- 출처와 수집일(`Source: … Retrieved 2026-12-17.`)은 이미 그림 안에 영문으로
+  들어 있습니다. 캡션에서 **다시 쓰지 않습니다**. 그림 안의 날짜는
+  `date.today()` 가 아니라 고정 상수라서, 다시 돌려도 파일이 바뀌지 않습니다.
 - 그림 파일 자체를 새로 만들거나 편집하지 않습니다.
 
 ### 3.2 절마다 어느 파일을 근거로 쓰는가
@@ -154,9 +185,13 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
 **이 절의 규칙은 어기면 결론이 틀립니다.**
 
 1. 조합을 **하나 제시하되 "1위"로 단정하지 않습니다.** 세 방법(공통 유전자 수 /
-   자카드 유사도 / 공통 경로 수) 비교에서 **순위가 최대 6계단 바뀌었고, 10쌍 중
-   세 방법 모두 상위 3위에 든 쌍은 2개뿐**이라는 사실을 같은 절에 씁니다.
-   `fig_08_method_comparison_v1.png` 과 `method_comparison_v1.csv` 가 근거입니다.
+   자카드 유사도 / 공통 경로 수) 비교에서 **세 방법 사이에서 위치가 최대 6계단
+   달라졌고, 세 방법 모두에서 상위 세 위치에 나타난 쌍은 10쌍 중 2개**라는 사실을
+   같은 절에 씁니다. `fig_08_method_comparison_v1.png` 과
+   `method_comparison_v1.csv` 가 근거입니다.
+   **"rank", "순위", "1위", "상위 N위" 를 쓰지 않습니다.** 순위를 철회해 놓고
+   상위 몇 위를 세면 그 자체로 모순입니다. 영문 보고서에서는 *position*,
+   *appears in the top three positions* 로 씁니다.
 2. **상가(additive)/상승(synergistic)/길항(antagonistic) 분류는 하지 않습니다.**
    혼합물을 함께 측정한 관측치가 이 프로젝트에 없기 때문입니다. 그렇게 쓰고,
    분류하지 않은 이유를 밝힙니다.
@@ -185,9 +220,22 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
 1. 공통 노드가 많을수록 상호작용 가능성이 높다고 **읽되**, 그것은 가설이지
    측정이 아닙니다.
 2. **동점이면 순위를 만들지 않습니다.** 동점이라고 씁니다.
-3. **노드가 한 DB 에서만 나왔으면 순위를 만들지 않습니다.** 그 순위는 DB 의
-   커버리지와 구분할 수 없습니다. "구분할 수 없다"고 쓰고 값은 NA 로 둡니다.
-   (현재 방법 1·2 가 여기 해당합니다 — 노드가 CTD 한 곳에서만 나옵니다.)
+3. **물질이 노드에 닿는 경로가 한 DB 를 거치면 순위를 만들지 않습니다.** 그 순위는
+   그 DB 의 커버리지와 구분할 수 없습니다. "구분할 수 없다"고 쓰고 rank 는 NA 로
+   둡니다.
+
+   **세 방법 모두 여기 해당합니다.** 판단 기준은 노드 *이름* 의 출처가 아니라
+   **물질 → 노드 연결** 의 출처입니다.
+
+   ```
+   방법 1, 2   물질 → CTD → 유전자
+   방법 3      물질 → CTD → 유전자 → KEGG/Reactome → 경로
+   ```
+
+   KEGG 와 Reactome 은 경로의 **이름**만 줍니다. 물질을 무언가에 연결하는 것은
+   CTD 하나뿐이므로, 방법 3 도 방법 1·2 와 똑같이 CTD 커버리지에 묶여 있습니다.
+   `method_comparison_v1.csv` 의 rank 칼럼 **세 개 모두 NA** 이고, position
+   칼럼만 보고합니다. 보고서는 position 으로만 기술합니다.
 4. 그림에서 **실선 = DB 가 기록한 관계, 점선 = 분석자가 제안한 연결**. 범례에
    반드시 구분합니다.
 5. **같은 PMID 를 인용한 DB 두 곳은 독립 근거 두 건이 아닙니다.** 중복을 표시하고,
@@ -268,6 +316,9 @@ G3 를 어기는 가장 흔한 방법은 두 수치를 더하거나 비율로 �
   *reported* (DB·논문이 보고한 것), *consistent with* (어긋나지 않는다).
 - **금지어**: proves, demonstrates, confirms, establishes, clearly shows,
   significant (통계적 유의가 아닌 뜻으로), safe, dangerous, causes.
+- **순위 표현 금지**: rank, ranked, ranking, top-ranked, highest-ranked,
+  "the best candidate", "1st". 대신 *position*, *appears in the top three
+  positions* 를 씁니다. 이유는 §5.2 규칙 3 입니다.
 - 같은 사실을 두 번 쓰지 않습니다. 요약에 쓴 수치를 본문에서 반복하지 않습니다.
 
 ---

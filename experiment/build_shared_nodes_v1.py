@@ -254,11 +254,24 @@ def main():
     r3, t3 = rank_of(m3, keys)
 
     # Rule: if a method's nodes come from a single database, it cannot be
-    # ranked against coverage, so the ranking is withheld rather than shown.
+    # ranked against that database's coverage, so the ranking is withheld.
+    #
+    # What matters is the provenance of the *chemical to node* link, not of
+    # the node's label. All three methods reach their nodes the same way:
+    #
+    #   method 1, 2   chemical -> CTD -> gene
+    #   method 3      chemical -> CTD -> gene -> KEGG/Reactome -> pathway
+    #
+    # KEGG and Reactome supply the pathway names, but the only thing joining a
+    # chemical to anything is CTD. So method 3 is no more independent of CTD's
+    # coverage than methods 1 and 2, and none of the three may be ranked.
+    # An earlier version of this script checked where the pathway annotation
+    # came from and wrongly concluded that method 3 was rankable.
     gene_sources = {"CTD"}
-    path_sources = {s for p in path_source for s in path_source[p]}
-    m1_rankable = len(gene_sources) > 1
-    m3_rankable = len(path_sources) > 1
+    path_label_sources = {s for p in path_source for s in path_source[p]}
+    chemical_link_sources = {"CTD"}
+    m1_rankable = len(chemical_link_sources) > 1
+    m3_rankable = len(chemical_link_sources) > 1
 
     comp_rows = []
     for r in pair_rows:
@@ -266,20 +279,24 @@ def main():
         comp_rows.append({
             "chemical_a": k[0], "chemical_b": k[1],
             "m1_shared_genes": m1[k],
+            "m1_position": r1[k],
             "m1_rank": r1[k] if m1_rankable else NA,
             "m1_tied": "yes" if k in t1 else "no",
             "m2_jaccard": round(m2[k], 5) if m2[k] is not None else NA,
+            "m2_position": r2[k],
             "m2_rank": r2[k] if m1_rankable else NA,
             "m2_tied": "yes" if k in t2 else "no",
             "m3_shared_pathways": m3[k],
+            "m3_position": r3[k],
             "m3_rank": r3[k] if m3_rankable else NA,
             "m3_tied": "yes" if k in t3 else "no",
-            "methods_placing_pair_in_top_3": sum(
+            "methods_placing_pair_in_top_3_positions": sum(
                 1 for rk, ok in ((r1[k], m1_rankable), (r2[k], m1_rankable),
                                  (r3[k], m3_rankable)) if ok and rk <= 3),
         })
-    comp_rows.sort(key=lambda r: (r["m1_rank"] if r["m1_rank"] != NA else 99,
-                                  r["chemical_a"]))
+    # Sorted by position under method 1 so the file is readable. The order of
+    # rows is not a ranking; the rank columns are NA.
+    comp_rows.sort(key=lambda r: (r["m1_position"], r["chemical_a"]))
 
     # ---- validation counts, printed before anything is written ------------
     na_cells = sum(1 for r in node_rows for v in r.values() if v == NA)
@@ -296,10 +313,10 @@ def main():
     print(f"  CTD rows read             {len(ctd)}")
     print(f"  CTD rows used ({PRIMARY_SPECIES}) "
           f"{sum(1 for r in ctd if r.get('organism') == PRIMARY_SPECIES)}")
-    print(f"  gene node databases       {sorted(gene_sources)}"
-          f"  rankable={m1_rankable}")
-    print(f"  pathway node databases    {sorted(path_sources)}"
-          f"  rankable={m3_rankable}")
+    print(f"  gene node databases       {sorted(gene_sources)}")
+    print(f"  pathway label databases   {sorted(path_label_sources)}")
+    print(f"  chemical->node databases  {sorted(chemical_link_sources)}"
+          f"  rankable={m1_rankable} (all three methods)")
 
     write("chemical_node_sets_v1.csv", node_rows,
           ["chemical", "node_type", "node_id"])
@@ -354,21 +371,26 @@ def main():
                 "with mouse Abcb1b (18669), and that is what the species "
                 "filter and the id join together prevent.\n")
         f.write("\n## Do the three methods agree?\n\n")
-        f.write(f"- pairs in the top three by **all three** methods: "
+        f.write(f"- pairs appearing in the **top three positions under all "
+                f"three** methods: "
                 f"{', '.join(' + '.join(k) for k in sorted(all_three)) or 'none'}\n")
-        f.write(f"- pairs in the top three by **only one** method: "
+        f.write(f"- pairs in the top three positions under **only one** "
+                f"method: "
                 f"{', '.join(' + '.join(k) for k in sorted(only_one)) or 'none'}\n")
-        if not m3_rankable:
-            f.write(f"- **method 3 is not ranked.** Its pathway nodes come "
-                    f"from {sorted(path_sources) or 'no database'}, so a "
-                    f"ranking would describe that source's coverage rather "
-                    f"than the chemicals. The counts are reported; the rank "
-                    f"column is {NA}.\n")
-        if not m1_rankable:
-            f.write(f"- **methods 1 and 2 are not ranked.** Gene nodes come "
-                    f"only from {sorted(gene_sources)}. A single-database "
-                    f"ranking cannot be told apart from that database's "
-                    f"coverage, so the rank column is {NA}.\n")
+        f.write("- *Position* means where a pair sits when the ten pairs are "
+                "ordered by that method's value. It is not a rank this "
+                "project endorses: see below.\n")
+        f.write(f"\n### None of the three methods is ranked\n\n")
+        f.write(f"Every chemical reaches its nodes through one database:\n\n")
+        f.write("```\nmethod 1, 2   chemical -> CTD -> gene\n"
+                "method 3      chemical -> CTD -> gene -> KEGG/Reactome -> pathway\n```\n\n")
+        f.write(f"{sorted(path_label_sources)} supply the pathway *names*, but "
+                f"the only thing joining a chemical to anything is "
+                f"{sorted(chemical_link_sources)[0]}. So method 3 is no more "
+                f"independent of that coverage than methods 1 and 2. All three "
+                f"rank columns are {NA}; the position columns are reported so "
+                f"the instability can be seen, and the report must describe "
+                f"them as positions, never as ranks.\n")
         f.write("\n## Attempt table\n\n")
         f.write("| Method | Result | What it assumes | Limitation |\n|---|---|---|---|\n")
         f.write(f"| 1. shared gene count | "
@@ -392,8 +414,9 @@ def main():
                 "rat, and symbol joining would have merged them with human "
                 "genes.\n")
         f.write("- Missing values are written NA and never as 0.\n")
-        f.write("- A ranking is withheld where the nodes come from one "
-                "database.\n")
+        f.write("- A ranking is withheld where the chemical reaches its nodes "
+                "through one database, which is the case for all three "
+                "methods here.\n")
         f.write("- Shared genes whose support on both sides rests on a single "
                 "PubMed id are counted in "
                 "`shared_genes_resting_on_one_pmid`, because one paper cited "

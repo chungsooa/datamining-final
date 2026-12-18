@@ -52,7 +52,7 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/kegg_compound_ids_v2.csv` | 5 | The five chemicals with KEGG compound id, CAS number and a check that the CAS matched the expected value. | compound_id, kegg_names, cas_kegg, pubchem_sid, chebi, cas_expected, cas_match |
 | `data/kegg_gene_entry_pathways_v1.csv` | 9 | _(undescribed; inspect before using)_ | symbol, entrez, pathway_id, pathway_name |
 | `data/kegg_gene_pathways_v1.csv` | 44 | KEGG pathways for the 24 genes. | symbol, entrez, pathway_id, pathway_name |
-| `data/method_comparison_v1.csv` | 10 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, m1_shared_genes, m1_rank, m1_tied, m2_jaccard, m2_rank, m2_tied, m3_shared_pathways, m3_rank ... |
+| `data/method_comparison_v1.csv` | 10 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, m1_shared_genes, m1_position, m1_rank, m1_tied, m2_jaccard, m2_position, m2_rank, m2_tied ... |
 | `data/opentargets_gene_disease_v1.csv` | 18376 | Open Targets gene-disease associations with overall scores, for the 24 genes plus the ADME panel and STRING neighbours. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
 | `data/opentargets_psychiatric_v1.csv` | 1410 | The subset whose disease name matches a neurological or psychiatric term. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
 | `data/pair_shared_nodes_v1.csv` | 10 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, shared_genes, shared_pathways, shared_total, node_sources, genes_a, genes_b, ctd_records_a, ctd_records_b ... |
