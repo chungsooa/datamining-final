@@ -1,6 +1,6 @@
 # Data dictionary
 
-Generated 2026-12-17 by `skill/build_data_dictionary.py`.
+Generated 2026-12-18 by `skill/build_data_dictionary.py`.
 
 Every table the report can draw on. Row counts are what is committed in this repository. A file listed as *not collected* means the step that produces it has not been run; say so in the report rather than working around it.
 
@@ -22,6 +22,7 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/chembl_incb_metabolism_link_v1.csv` | 382 | The attempted match between INCB substances and ChEMBL metabolism records. Mostly unmatched, and kept as the record of that check. | incb_ids_code, incb_schedule, incb_drug_name, incb_other_name, incb_cas, incb_cid, incb_inchikey, incb_list, match_method, enzyme_name ... |
 | `data/chembl_metabolism_v1.csv` | 2147 | ChEMBL's full curated drug-metabolism table: substrate, metabolite, enzyme, references. | met_id, drug_chembl_id, substrate_chembl_id, substrate_name, metabolite_chembl_id, metabolite_name, enzyme_name, target_chembl_id, met_conversion, met_comment ... |
 | `data/chembl_pyrethroid_activities_v1.csv` | 495 | Every ChEMBL activity record for the matched compounds: target, assay description, measurement type, value and units. This is the assay evidence. | compound_name, molecule_chembl_id, assay_chembl_id, assay_description, assay_type, target_chembl_id, target_pref_name, target_organism, standard_type, standard_relation ... |
+| `data/chemical_node_sets_v1.csv` | 669 | _(undescribed; inspect before using)_ | chemical, node_type, node_id, node_label, node_sources, species, supporting_pmids, pmid_count |
 | `data/combination_candidates_v1.csv` | 58 | Candidate chemical pairs with the five independent evidence axes and the rationale text for each. | compound_a, compound_b, pair_type, axis_A_shared_pxr, axis_B_shared_cyp, shared_cyp_isoforms, shared_cyp_evidence_kind, compound_a_cyp, compound_a_cyp_assay, compound_b_cyp ... |
 | `data/compound_enzyme_links_v1.csv` | 274 | Compound to receptor or enzyme links assembled from the assay and metabolism tables, with the source and measurement behind each one. | compound, partner_type, partner, evidence_source, measure, relation, value, units, assay, organism_note |
 | `data/cpic_allele_frequency_v1.csv` | 2876 | CPIC allele frequencies by biogeographical group. | gene, allele_name, population_group, ethnicity, frequency, frequency_unweighted_mean, frequency_min, frequency_max, subject_count, pmid |
@@ -51,8 +52,10 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/kegg_compound_ids_v2.csv` | 5 | The five chemicals with KEGG compound id, CAS number and a check that the CAS matched the expected value. | compound_id, kegg_names, cas_kegg, pubchem_sid, chebi, cas_expected, cas_match |
 | `data/kegg_gene_entry_pathways_v1.csv` | 9 | _(undescribed; inspect before using)_ | symbol, entrez, pathway_id, pathway_name |
 | `data/kegg_gene_pathways_v1.csv` | 44 | KEGG pathways for the 24 genes. | symbol, entrez, pathway_id, pathway_name |
+| `data/method_comparison_v1.csv` | 10 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, m1_shared_genes, m1_rank, m1_tied, m2_jaccard, m2_rank, m2_tied, m3_shared_pathways, m3_rank ... |
 | `data/opentargets_gene_disease_v1.csv` | 18376 | Open Targets gene-disease associations with overall scores, for the 24 genes plus the ADME panel and STRING neighbours. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
 | `data/opentargets_psychiatric_v1.csv` | 1410 | The subset whose disease name matches a neurological or psychiatric term. | query_symbol, gene_group, target_id, disease_id, disease_name, association_score_overall |
+| `data/pair_shared_nodes_v1.csv` | 10 | _(undescribed; inspect before using)_ | chemical_a, chemical_b, shared_genes, shared_pathways, shared_total, node_sources, genes_a, genes_b, ctd_records_a, ctd_records_b ... |
 | `data/pubchem_activity_summary_v1.csv` | 46 | _(undescribed; inspect before using)_ | compound_name, target_gene_symbol, records, active_records, inactive_records, records_with_a_value, min_activity_um, median_activity_um, max_activity_um, activity_names ... |
 | `data/pubchem_assaysummary_v1.csv` | 9735 | PubChem BioAssay summaries for the five chemicals. | compound_name, cid, aid, sid, activity_outcome, target_accession, target_geneid, activity_value_um, activity_name, assay_name ... |
 | `data/pubchem_cid_map_v1.csv` | 5 | _(undescribed; inspect before using)_ | compound_name, cid, resolved_by, candidate_count, note |

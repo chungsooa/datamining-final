@@ -121,8 +121,16 @@ def main():
                                   r["gene_id"].strip())
 
     # ---- gene nodes, joined on Entrez and kept per species ----------------
+    # Two different counts, kept apart on purpose:
+    #   genes[c]    distinct Entrez gene ids  -> the node set
+    #   records[c]  CTD rows                  -> how much evidence there is
+    # One gene can carry several CTD rows (different interaction types or
+    # different papers), so the two numbers are not interchangeable and the
+    # report must say which one it means.
     genes = defaultdict(set)              # chemical -> {entrez} (primary species)
+    records = defaultdict(int)            # chemical -> CTD rows (primary species)
     genes_other = defaultdict(set)        # chemical -> {entrez} (other species)
+    records_other = defaultdict(int)
     gene_label = {}
     pmids = defaultdict(lambda: defaultdict(set))   # chemical -> entrez -> pmids
     species_seen = defaultdict(set)
@@ -136,12 +144,14 @@ def main():
         species_seen[chem].add(org)
         if org == PRIMARY_SPECIES:
             genes[chem].add(eid)
+            records[chem] += 1
             gene_label[eid] = (r.get("gene_symbol") or "").strip()
             for p in (r.get("pmids") or "").split("|"):
                 if p.strip():
                     pmids[chem][eid].add(p.strip())
         else:
             genes_other[chem].add(eid)
+            records_other[chem] += 1
 
     chemicals = sorted(genes)
 
@@ -228,6 +238,7 @@ def main():
             "node_sources": "; ".join(sorted(
                 {"CTD"} | {s for p in sp for s in path_source[p]})) or NA,
             "genes_a": len(ga), "genes_b": len(gb),
+            "ctd_records_a": records[a], "ctd_records_b": records[b],
             "jaccard_genes": round(jac, 5) if jac is not None else NA,
             "shared_genes_resting_on_one_pmid": shared_one_pmid,
             "shared_gene_symbols": "; ".join(
@@ -275,8 +286,10 @@ def main():
     print("validation")
     print(f"  chemicals                 {len(chemicals)}")
     print(f"  pairs                     {len(pair_rows)}")
-    print(f"  gene nodes ({PRIMARY_SPECIES})  "
+    print(f"  gene nodes = distinct Entrez ids ({PRIMARY_SPECIES})  "
           f"{sum(len(genes[c]) for c in chemicals)}")
+    print(f"  CTD records behind them ({PRIMARY_SPECIES})          "
+          f"{sum(records[c] for c in chemicals)}")
     print(f"  pathway nodes             {sum(len(paths[c]) for c in chemicals)}")
     print(f"  node rows                 {len(node_rows)}")
     print(f"  NA cells in node table    {na_cells}")
@@ -310,12 +323,36 @@ def main():
                 f"human rows, because the Entrez id differs between species "
                 f"and joining by symbol would merge them.\n")
         f.write(f"- genes are joined on Entrez id, never on symbol.\n\n")
+        f.write("## Definitions used throughout\n\n")
+        f.write("Two counts are easy to confuse, so the report uses one of "
+                "them and names it every time.\n\n")
+        f.write("- **gene** = one distinct Entrez gene id. This is the node "
+                "set, and every count in this project called a gene count "
+                "means this.\n")
+        f.write("- **CTD record** = one row of CTD's chemical-gene export. A "
+                "single gene can carry several rows, because CTD records each "
+                "interaction type and each supporting paper separately. Row "
+                "counts measure how much has been written, not how many genes "
+                "there are, and must never be reported as a gene count.\n\n")
         f.write("## Chemicals and node counts\n\n")
-        f.write("| Chemical | Human genes (CTD) | Pathways | Other-species genes |\n")
-        f.write("|---|---|---|---|\n")
+        f.write("| Chemical | Human genes (distinct Entrez ids) | "
+                "CTD records behind them | Records per gene | Pathways | "
+                "Other-species genes | Other-species records |\n")
+        f.write("|---|---|---|---|---|---|---|\n")
         for c in chemicals:
-            f.write(f"| {c} | {len(genes[c])} | {len(paths[c])} | "
-                    f"{len(genes_other[c]) or NA} |\n")
+            per = records[c] / len(genes[c]) if genes[c] else None
+            f.write(f"| {c} | {len(genes[c])} | {records[c]} | "
+                    f"{f'{per:.2f}' if per else NA} | {len(paths[c])} | "
+                    f"{len(genes_other[c]) or NA} | "
+                    f"{records_other[c] or NA} |\n")
+        f.write("\nThe gene column is what every ranking and Jaccard value "
+                "here is computed from. Within the human subset the distinct "
+                "symbol count happens to equal the distinct Entrez count for "
+                "all five chemicals, so joining on Entrez changes no number in "
+                "this table. It matters because CTD's full export is "
+                "cross-species: joining on symbol merges human ABCB1 (5243) "
+                "with mouse Abcb1b (18669), and that is what the species "
+                "filter and the id join together prevent.\n")
         f.write("\n## Do the three methods agree?\n\n")
         f.write(f"- pairs in the top three by **all three** methods: "
                 f"{', '.join(' + '.join(k) for k in sorted(all_three)) or 'none'}\n")

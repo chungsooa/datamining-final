@@ -1,18 +1,27 @@
 # Method comparison notes v1
 
-- date: 2026-12-17
+- date: 2026-12-18
 - species: Homo sapiens only. CTD rows for other species are counted per chemical but never pooled with human rows, because the Entrez id differs between species and joining by symbol would merge them.
 - genes are joined on Entrez id, never on symbol.
 
+## Definitions used throughout
+
+Two counts are easy to confuse, so the report uses one of them and names it every time.
+
+- **gene** = one distinct Entrez gene id. This is the node set, and every count in this project called a gene count means this.
+- **CTD record** = one row of CTD's chemical-gene export. A single gene can carry several rows, because CTD records each interaction type and each supporting paper separately. Row counts measure how much has been written, not how many genes there are, and must never be reported as a gene count.
+
 ## Chemicals and node counts
 
-| Chemical | Human genes (CTD) | Pathways | Other-species genes |
-|---|---|---|---|
-| bifenthrin | 51 | 21 | 178 |
-| deltamethrin | 62 | 65 | 9309 |
-| permethrin | 385 | 46 | 1934 |
-| piperonyl butoxide | 12 | 17 | 464 |
-| prallethrin | 6 | 4 | 13 |
+| Chemical | Human genes (distinct Entrez ids) | CTD records behind them | Records per gene | Pathways | Other-species genes | Other-species records |
+|---|---|---|---|---|---|---|
+| bifenthrin | 51 | 79 | 1.55 | 21 | 178 | 320 |
+| deltamethrin | 62 | 140 | 2.26 | 65 | 9309 | 10387 |
+| permethrin | 385 | 450 | 1.17 | 46 | 1934 | 2256 |
+| piperonyl butoxide | 12 | 16 | 1.33 | 17 | 464 | 559 |
+| prallethrin | 6 | 7 | 1.17 | 4 | 13 | 20 |
+
+The gene column is what every ranking and Jaccard value here is computed from. Within the human subset the distinct symbol count happens to equal the distinct Entrez count for all five chemicals, so joining on Entrez changes no number in this table. It matters because CTD's full export is cross-species: joining on symbol merges human ABCB1 (5243) with mouse Abcb1b (18669), and that is what the species filter and the id join together prevent.
 
 ## Do the three methods agree?
 

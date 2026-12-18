@@ -1,6 +1,6 @@
 # Combination candidates log v1
 
-- date: 2026-12-17
+- date: 2026-12-18
 - pairs evaluated: 58
 - compounds activating PXR in a ChEMBL assay: bifenthrin, deltamethrin, permethrin, piperonyl butoxide, prallethrin
 - compounds with a CYP/esterase/transporter assay link: bifenthrin, deltamethrin, permethrin, piperonyl butoxide, prallethrin

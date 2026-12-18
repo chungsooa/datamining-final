@@ -1,6 +1,6 @@
 # Report facts
 
-Generated 2026-12-17 by `skill/build_report_facts.py`.
+Generated 2026-12-18 by `skill/build_report_facts.py`.
 
 **Every number in the report must come from this file.** If a number you want is not here, either it was not measured or the collection step that would produce it has not been run. Do not compute, estimate or round a value that is not listed. Do not carry a number from your own knowledge.
 
@@ -178,4 +178,6 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 6. The INCB controlled-substance lists and ChEMBL's curated metabolism table barely overlap, so the drug panel comes from the WHO ATC class N set instead. The attempted INCB match and its low rate are reported.
 7. Association scores, hit counts and record counts are evidence of attention, not of causation.
 8. In the combination table, the shared-CYP axis counts a link that rests either on an assay record or on at least three indexed Europe PMC articles for that compound-enzyme claim. Among the five study compounds only piperonyl butoxide has CYP assay records, so every pyrethroid-CYP link is from literature. Report such a link as reported in the literature, never as measured in this project, and never give an article count as if it were a kinetic value. The `shared_cyp_evidence_kind` column marks each link.
-9. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, prallethrin 15). A pair can reach a high axis count on a single shared gene. Always report the shared-gene count beside the axis count, and say that a low count for prallethrin reflects how little has been published on it rather than an absence of mechanism.
+9. Two CTD counts must never be swapped. A **gene** is one distinct Entrez gene id; a **record** is one row of CTD's chemical-gene export, and one gene can carry several rows because CTD lists each interaction type and each supporting paper separately. For human records the two differ: permethrin has 385 genes behind 450 records, deltamethrin 62 behind 140, bifenthrin 51 behind 79, piperonyl butoxide 12 behind 16, prallethrin 6 behind 7. Every count this report calls a gene count means distinct Entrez ids. A record count measures how much has been written, not how many genes exist, and must be named as a record count wherever it appears.
+10. CTD's export is cross-species. Of 14,234 rows only 692 are Homo sapiens; the rest are mostly mouse and rat. Every human claim uses the human subset, and a count that pools species is not a human result. Joining genes by symbol rather than by Entrez id merges human ABCB1 (5243) with mouse Abcb1b (18669), so genes are joined on identifier everywhere.
+11. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, prallethrin 15). A pair can reach a high axis count on a single shared gene. Always report the shared-gene count beside the axis count, and say that a low count for prallethrin reflects how little has been published on it rather than an absence of mechanism.
