@@ -50,27 +50,11 @@ bifenthrin,gene,8856,NR1I2,CTD,Homo sapiens,19249324; 29554630; 33049310,3
 bifenthrin,gene,948,CD36,CTD,Homo sapiens,29554630,1
 bifenthrin,gene,9536,PTGES,CTD,Homo sapiens,32061760,1
 bifenthrin,gene,9971,NR1H4,CTD,Homo sapiens,25257666,1
-bifenthrin,pathway,R-HSA-1430728,Metabolism,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-211859,Biological oxidations,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-211897,Cytochrome P450 - arranged by substrate type,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-211945,Phase I - Functionalization of compounds,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-211981,Xenobiotics,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-212436,Generic Transcription Pathway,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-383280,Nuclear Receptor transcription pathway,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-5423646,Aflatoxin activation and detoxification,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-556833,Metabolism of lipids,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-5578768,Physiological factors,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-73857,RNA Polymerase II Transcription,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-74160,Gene expression (Transcription),Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9018677,Biosynthesis of DHA-derived SPMs,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9018678,Biosynthesis of specialized proresolving mediators (SPMs),Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9018682,Biosynthesis of maresins,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9027307,Biosynthesis of maresin-like SPMs,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9748784,Drug ADME,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9749641,Aspirin ADME,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9754706,Atorvastatin ADME,Reactome,Homo sapiens,NA,NA
-bifenthrin,pathway,R-HSA-9757110,Prednisone ADME,Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
 deltamethrin,gene,1066,CES1,CTD,Homo sapiens,18983829; 19249324,2
 deltamethrin,gene,1244,ABCC2,CTD,Homo sapiens,32800223,1
 deltamethrin,gene,1543,CYP1A1,CTD,Homo sapiens,19326768,1
@@ -133,71 +117,20 @@ deltamethrin,gene,8856,NR1I2,CTD,Homo sapiens,19249324; 21115097,2
 deltamethrin,gene,9429,ABCG2,CTD,Homo sapiens,32800223,1
 deltamethrin,gene,9961,MVP,CTD,Homo sapiens,32800223,1
 deltamethrin,gene,9971,NR1H4,CTD,Homo sapiens,25257666,1
-deltamethrin,pathway,R-HSA-111458,Formation of apoptosome,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111459,Activation of caspases through apoptosome-mediated cleavage,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111461,Cytochrome c-mediated apoptotic response,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111463,SMAC (DIABLO) binds to IAPs ,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111464,SMAC(DIABLO)-mediated dissociation of IAP:caspase complexes ,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111469,"SMAC, XIAP-regulated apoptotic response",Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-111471,Apoptotic factor-mediated response,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-112311,Neurotransmitter clearance,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-1257604,PIP3 activates AKT signaling,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-1430728,Metabolism,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-162582,Signal Transduction,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-209905,Catecholamine biosynthesis,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211859,Biological oxidations,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211897,Cytochrome P450 - arranged by substrate type,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211935,Fatty acids,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211945,Phase I - Functionalization of compounds,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211958,Miscellaneous substrates,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211981,Xenobiotics,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-211999,CYP2E1 reactions,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-212436,Generic Transcription Pathway,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2142753,Arachidonate metabolism,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2161517,Abacavir transmembrane transport,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-2161522,Abacavir ADME,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-373760,L1CAM interactions,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-3769402,Deactivation of the beta-catenin transactivating complex,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-379401,Dopamine clearance from the synaptic cleft,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-383280,Nuclear Receptor transcription pathway,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-397014,Muscle contraction,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-442660,SLC-mediated transport of neurotransmitters,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-445095,Interaction between L1 and Ankyrins,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5213460,RIPK1-mediated regulated necrosis,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5357786,TNFR1-induced proapoptotic signaling,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5357905,Regulation of TNFR1 signaling,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5357956,TNFR1-induced NF-kappa-B signaling pathway,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5423646,Aflatoxin activation and detoxification,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-556833,Metabolism of lipids,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5576891,Cardiac conduction,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5576892,Phase 0 - rapid depolarisation,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5578768,Physiological factors,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5619081,Defective neurotransmitter clearance by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5660526,Response to metal ions,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5660724,Defective transport of neurotransmitters by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5661231,Metallothioneins bind metals,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-5675482,Regulation of necroptotic cell death,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-6807070,PTEN Regulation,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-73857,RNA Polymerase II Transcription,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-74160,Gene expression (Transcription),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-877300,Interferon gamma signaling,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-8948747,Regulation of PTEN localization,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-8978868,Fatty acid metabolism,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9006925,Intracellular signaling by second messengers,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9018677,Biosynthesis of DHA-derived SPMs,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9018678,Biosynthesis of specialized proresolving mediators (SPMs),Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9018682,Biosynthesis of maresins,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9027307,Biosynthesis of maresin-like SPMs,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9627069,Regulation of the apoptosome activity,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9717189,Sensory perception of taste,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9717207,"Sensory perception of sweet, bitter, and umami (glutamate) taste",Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9748784,Drug ADME,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9749641,Aspirin ADME,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9754706,Atorvastatin ADME,Reactome,Homo sapiens,NA,NA
-deltamethrin,pathway,R-HSA-9757110,Prednisone ADME,Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Cellular responses to stimuli,Cellular responses to stimuli (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Developmental Biology,Developmental Biology (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Disease,Disease (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Immune System,Immune System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Neuronal System,Neuronal System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Programmed Cell Death,Programmed Cell Death (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Sensory Perception,Sensory Perception (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Signal Transduction,Signal Transduction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Transport of small molecules,Transport of small molecules (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
 permethrin,gene,100127206,MINAR2,CTD,Homo sapiens,37047231,1
 permethrin,gene,100128164,FHL1P1,CTD,Homo sapiens,37047231,1
 permethrin,gene,100128264,HTR5A-AS1,CTD,Homo sapiens,37047231,1
@@ -583,50 +516,18 @@ permethrin,gene,9890,PLPPR4,CTD,Homo sapiens,37047231,1
 permethrin,gene,9953,HS3ST3B1,CTD,Homo sapiens,37047231,1
 permethrin,gene,9970,NR1I3,CTD,Homo sapiens,21924250; 26187274; 28927721; 31312845,4
 permethrin,gene,9971,NR1H4,CTD,Homo sapiens,30738135,1
-permethrin,pathway,R-HSA-112311,Neurotransmitter clearance,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-1430728,Metabolism,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211859,Biological oxidations,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211897,Cytochrome P450 - arranged by substrate type,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211935,Fatty acids,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211945,Phase I - Functionalization of compounds,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211981,Xenobiotics,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-211999,CYP2E1 reactions,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-212436,Generic Transcription Pathway,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-2142753,Arachidonate metabolism,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-373760,L1CAM interactions,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-379401,Dopamine clearance from the synaptic cleft,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-383280,Nuclear Receptor transcription pathway,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-397014,Muscle contraction,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-442660,SLC-mediated transport of neurotransmitters,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-445095,Interaction between L1 and Ankyrins,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5423646,Aflatoxin activation and detoxification,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-556833,Metabolism of lipids,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5576891,Cardiac conduction,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5576892,Phase 0 - rapid depolarisation,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5578768,Physiological factors,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5619081,Defective neurotransmitter clearance by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5660526,Response to metal ions,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5660724,Defective transport of neurotransmitters by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-5661231,Metallothioneins bind metals,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-73857,RNA Polymerase II Transcription,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-74160,Gene expression (Transcription),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-877300,Interferon gamma signaling,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-8978868,Fatty acid metabolism,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9018677,Biosynthesis of DHA-derived SPMs,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9018678,Biosynthesis of specialized proresolving mediators (SPMs),Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9018681,Biosynthesis of protectins,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9018682,Biosynthesis of maresins,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9027307,Biosynthesis of maresin-like SPMs,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9717189,Sensory perception of taste,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9717207,"Sensory perception of sweet, bitter, and umami (glutamate) taste",Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9748784,Drug ADME,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9749641,Aspirin ADME,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9754706,Atorvastatin ADME,Reactome,Homo sapiens,NA,NA
-permethrin,pathway,R-HSA-9757110,Prednisone ADME,Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Cellular responses to stimuli,Cellular responses to stimuli (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Developmental Biology,Developmental Biology (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Disease,Disease (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Immune System,Immune System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Neuronal System,Neuronal System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Sensory Perception,Sensory Perception (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Transport of small molecules,Transport of small molecules (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
 permethrin,pathway,hsa04925,Aldosterone synthesis and secretion - Homo sapiens (human),KEGG,Homo sapiens,NA,NA
 permethrin,pathway,hsa04928,"Parathyroid hormone synthesis, secretion and action - Homo sapiens (human)",KEGG,Homo sapiens,NA,NA
 piperonyl butoxide,gene,1543,CYP1A1,CTD,Homo sapiens,21784029,1
@@ -641,30 +542,11 @@ piperonyl butoxide,gene,4048,LTA4H,CTD,Homo sapiens,2827578,1
 piperonyl butoxide,gene,6469,SHH,CTD,Homo sapiens,31642701,1
 piperonyl butoxide,gene,7128,TNFAIP3,CTD,Homo sapiens,21873647,1
 piperonyl butoxide,gene,7163,TPD52,CTD,Homo sapiens,21873647,1
-piperonyl butoxide,pathway,R-HSA-1430728,Metabolism,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-211859,Biological oxidations,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-211897,Cytochrome P450 - arranged by substrate type,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-211945,Phase I - Functionalization of compounds,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-211981,Xenobiotics,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-2142753,Arachidonate metabolism,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-5423646,Aflatoxin activation and detoxification,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-556833,Metabolism of lipids,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-8978868,Fatty acid metabolism,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-9018677,Biosynthesis of DHA-derived SPMs,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-9018678,Biosynthesis of specialized proresolving mediators (SPMs),Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-9018681,Biosynthesis of protectins,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-9018682,Biosynthesis of maresins,Reactome,Homo sapiens,NA,NA
-piperonyl butoxide,pathway,R-HSA-9027307,Biosynthesis of maresin-like SPMs,Reactome,Homo sapiens,NA,NA
+piperonyl butoxide,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
 prallethrin,gene,2099,ESR1,CTD,Homo sapiens,33049310,1
 prallethrin,gene,2100,ESR2,CTD,Homo sapiens,33049310,1
 prallethrin,gene,367,AR,CTD,Homo sapiens,33049310,1
 prallethrin,gene,5468,PPARG,CTD,Homo sapiens,32473317; 33049310,2
 prallethrin,gene,7494,XBP1,CTD,Homo sapiens,20143881,1
 prallethrin,gene,8856,NR1I2,CTD,Homo sapiens,33049310,1
-prallethrin,pathway,R-HSA-212436,Generic Transcription Pathway,Reactome,Homo sapiens,NA,NA
-prallethrin,pathway,R-HSA-383280,Nuclear Receptor transcription pathway,Reactome,Homo sapiens,NA,NA
-prallethrin,pathway,R-HSA-73857,RNA Polymerase II Transcription,Reactome,Homo sapiens,NA,NA
-prallethrin,pathway,R-HSA-74160,Gene expression (Transcription),Reactome,Homo sapiens,NA,NA
+prallethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA

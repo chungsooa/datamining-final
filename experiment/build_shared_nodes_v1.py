@@ -104,6 +104,7 @@ def main():
     reactome = []
     for s in ("geo_24_all", "geo_17_nonY", "adme_panel", "string_neighbour"):
         reactome += read(f"reactome_enrichment_{s}_v1.csv")
+    hierarchy = read("reactome_pathway_hierarchy_v1.csv")
 
     # ---- symbol -> Entrez crosswalk, built only from files that carry both --
     sym2entrez = {}
@@ -164,28 +165,55 @@ def main():
         if e and p:
             kegg_by_entrez[e].add(p)
             kegg_name[p] = r.get("pathway_name", "")
-    reac_by_entrez = defaultdict(set)
+    # Reactome pathways nest: "NGF-stimulated transcription" sits inside
+    # "Nuclear Events", which sits inside "Signal Transduction". Counting all
+    # three as three shared pathways counts one fact three times, which
+    # attempt_log.md row 18 records as a defect. Each significant pathway is
+    # therefore collapsed to its top-level pathway before anything is counted.
+    # The nested count is kept beside it so the change is visible rather than
+    # silent.
+    reac_top = {(r.get("pathway_stid") or "").strip():
+                (r.get("top_level_pathway") or "").strip()
+                for r in hierarchy}
+    reac_by_entrez = defaultdict(set)       # top-level, used for the methods
+    reac_nested_by_entrez = defaultdict(set)  # every significant pathway
     reac_name = {}
+    reac_unmapped = set()
     for r in reactome:
         sid = (r.get("pathway_stid") or "").strip()
         if not sid or r.get("significant_fdr_0_05") != "yes":
             continue
-        reac_name[sid] = r.get("pathway_name", "")
+        top = reac_top.get(sid)
+        if top:
+            node = "REACTOME-TOP::" + top
+            reac_name[node] = top + " (Reactome top-level pathway)"
+        else:
+            # not in the hierarchy export: kept as itself rather than dropped,
+            # and reported, so an incomplete hierarchy cannot pass unnoticed
+            node = sid
+            reac_name[node] = r.get("pathway_name", "")
+            reac_unmapped.add(sid)
+        reac_name.setdefault(sid, r.get("pathway_name", ""))
         for sym in (r.get("found_gene_symbols") or "").split(";"):
             e = sym2entrez.get(sym.strip().upper())
             if e:
-                reac_by_entrez[e].add(sid)
+                reac_by_entrez[e].add(node)
+                reac_nested_by_entrez[e].add(sid)
 
     paths = defaultdict(set)
+    paths_nested = defaultdict(set)
     path_source = defaultdict(set)
     for chem in chemicals:
         for e in genes[chem]:
             for p in kegg_by_entrez.get(e, ()):
                 paths[chem].add(p)
+                paths_nested[chem].add(p)
                 path_source[p].add("KEGG")
             for p in reac_by_entrez.get(e, ()):
                 paths[chem].add(p)
                 path_source[p].add("Reactome")
+            for p in reac_nested_by_entrez.get(e, ()):
+                paths_nested[chem].add(p)
 
     # ---- node table -------------------------------------------------------
     node_rows = []
@@ -208,11 +236,12 @@ def main():
             })
 
     # ---- pairs ------------------------------------------------------------
-    pair_rows, m1, m2, m3 = [], {}, {}, {}
+    pair_rows, m1, m2, m3, m3_nested = [], {}, {}, {}, {}
     for a, b in combinations(chemicals, 2):
         ga, gb = genes[a], genes[b]
         pa, pb = paths[a], paths[b]
         sg, sp = ga & gb, pa & pb
+        sp_nested = paths_nested[a] & paths_nested[b]
         union_g = ga | gb
         jac = (len(sg) / len(union_g)) if union_g else None
 
@@ -230,10 +259,12 @@ def main():
         m1[key] = len(sg)
         m2[key] = jac
         m3[key] = len(sp)
+        m3_nested[key] = len(sp_nested)
         pair_rows.append({
             "chemical_a": a, "chemical_b": b,
             "shared_genes": len(sg),
             "shared_pathways": len(sp),
+            "shared_pathways_nested": len(sp_nested),
             "shared_total": len(sg) + len(sp),
             "node_sources": "; ".join(sorted(
                 {"CTD"} | {s for p in sp for s in path_source[p]})) or NA,
@@ -287,6 +318,7 @@ def main():
             "m2_rank": r2[k] if m1_rankable else NA,
             "m2_tied": "yes" if k in t2 else "no",
             "m3_shared_pathways": m3[k],
+            "m3_shared_pathways_nested": m3_nested[k],
             "m3_position": r3[k],
             "m3_rank": r3[k] if m3_rankable else NA,
             "m3_tied": "yes" if k in t3 else "no",
@@ -307,7 +339,12 @@ def main():
           f"{sum(len(genes[c]) for c in chemicals)}")
     print(f"  CTD records behind them ({PRIMARY_SPECIES})          "
           f"{sum(records[c] for c in chemicals)}")
-    print(f"  pathway nodes             {sum(len(paths[c]) for c in chemicals)}")
+    print(f"  pathway nodes (Reactome collapsed to top level)  "
+          f"{sum(len(paths[c]) for c in chemicals)}")
+    print(f"  pathway nodes if nesting were kept               "
+          f"{sum(len(paths_nested[c]) for c in chemicals)}")
+    print(f"  Reactome pathways with no top-level parent       "
+          f"{len(reac_unmapped)}")
     print(f"  node rows                 {len(node_rows)}")
     print(f"  NA cells in node table    {na_cells}")
     print(f"  CTD rows read             {len(ctd)}")
@@ -353,16 +390,18 @@ def main():
                 "there are, and must never be reported as a gene count.\n\n")
         f.write("## Chemicals and node counts\n\n")
         f.write("| Chemical | Human genes (distinct Entrez ids) | "
-                "CTD records behind them | Records per gene | Pathways | "
+                "CTD records behind them | Records per gene | "
+                "Pathways (top level) | Pathways if nesting kept | "
                 "Other-species genes | Other-species records |\n")
-        f.write("|---|---|---|---|---|---|---|\n")
+        f.write("|---|---|---|---|---|---|---|---|\n")
         for c in chemicals:
             per = records[c] / len(genes[c]) if genes[c] else None
             f.write(f"| {c} | {len(genes[c])} | {records[c]} | "
                     f"{f'{per:.2f}' if per else NA} | {len(paths[c])} | "
+                    f"{len(paths_nested[c])} | "
                     f"{len(genes_other[c]) or NA} | "
                     f"{records_other[c] or NA} |\n")
-        f.write("\nThe gene column is what every ranking and Jaccard value "
+        f.write("\nThe gene column is what every position and Jaccard value "
                 "here is computed from. Within the human subset the distinct "
                 "symbol count happens to equal the distinct Entrez count for "
                 "all five chemicals, so joining on Entrez changes no number in "
@@ -406,14 +445,28 @@ def main():
         f.write(f"| 3. shared pathway count | "
                 f"{'ranked' if m3_rankable else 'counted, not ranked'} | "
                 f"that pathway membership carries the comparison upward | "
-                f"pathways nest inside one another, so several shared "
-                f"pathways can be one fact counted repeatedly; membership is "
-                f"not mechanism |\n")
+                f"Reactome pathways nest, so they are collapsed to their "
+                f"top-level pathway before counting; that leaves many ties, "
+                f"and pathway membership is still not mechanism |\n")
         f.write("\n## Rules applied\n\n")
         f.write("- Genes joined on Entrez id. CTD's export is mostly mouse and "
                 "rat, and symbol joining would have merged them with human "
                 "genes.\n")
         f.write("- Missing values are written NA and never as 0.\n")
+        f.write(f"- Reactome pathways are collapsed to their top-level "
+                f"pathway before anything is counted, because a pathway and "
+                f"the pathway containing it are not two independent facts. "
+                f"Across the five chemicals this takes the pathway nodes from "
+                f"{sum(len(paths_nested[c]) for c in chemicals)} to "
+                f"{sum(len(paths[c]) for c in chemicals)}; the uncollapsed "
+                f"count is kept as `m3_shared_pathways_nested` so the change "
+                f"is visible. {len(reac_unmapped)} significant Reactome "
+                f"pathways had no top-level parent in the hierarchy export "
+                f"and were left as themselves.\n")
+        f.write("- KEGG pathways are not collapsed: the KEGG extract used "
+                "here carries no parent-child relation, so there is nothing "
+                "to collapse them with. This is a limitation, not a "
+                "decision.\n")
         f.write("- A ranking is withheld where the chemical reaches its nodes "
                 "through one database, which is the case for all three "
                 "methods here.\n")

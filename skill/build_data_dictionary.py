@@ -18,6 +18,26 @@ DATA = os.path.join(HERE, "..", "data")
 EXP = os.path.join(HERE, "..", "experiment")
 
 DESCRIPTIONS = {
+    # --- the three-method comparison (used by report section R3)
+    "chemical_node_sets_v1.csv": "One row per chemical and node. Gene nodes are distinct human Entrez ids from CTD; pathway nodes are KEGG pathways plus Reactome pathways collapsed to their top level. Carries the PMIDs behind each gene so a single-paper link can be seen.",
+    "pair_shared_nodes_v1.csv": "One row per chemical pair: shared genes, shared pathways, Jaccard similarity, and how many shared genes rest on a single PubMed id. `shared_pathways_nested` is the count before nested Reactome pathways were collapsed and is kept only to show the correction.",
+    "method_comparison_v1.csv": "The same question - which pair is most likely to interact - answered by shared gene count, Jaccard similarity and shared pathway count. Every rank column is NA because all three methods reach their nodes through CTD; the position columns are what the report may cite.",
+    "reactome_pathway_hierarchy_v1.csv": "Each significant Reactome pathway with the top-level pathway that contains it. Used to stop a pathway and the pathway containing it being counted as two independent facts.",
+    "ctd_pair_shared_genes_v3.csv": "Shared CTD target genes for all ten chemical pairs, restricted to the 45-gene research panel. Supersedes the v2 table, which held only four pairs.",
+    "ctd_pair_shared_genes_long_v3.csv": "The same shared genes, one row per pair and gene, with the interaction records behind each.",
+    # --- PubChem and CPIC
+    "pubchem_cid_map_v1.csv": "The five chemicals resolved to PubChem compound ids by name, with the name PubChem matched recorded.",
+    "pubchem_human_targets_v1.csv": "PubChem BioAssay records for the five chemicals against human gene targets, with the activity outcome kept as PubChem reports it.",
+    "pubchem_activity_summary_v1.csv": "Per compound and gene: how many assays were Active, how many Inactive. An Inactive record is evidence that the compound was tested and did not act, not a missing value.",
+    "cpic_diplotype_phenotype_v1.csv": "CPIC diplotype to metabolic phenotype assignments for the clearance genes.",
+    "cpic_psychotropic_pairs_v1.csv": "CPIC gene-drug pairs restricted to WHO ATC class N (nervous system) drugs.",
+    # --- AOP-Wiki
+    "aopwiki_aops_v1.csv": "Every adverse outcome pathway in AOP-Wiki, with the ones touching the nervous system marked.",
+    "aopwiki_key_events_v1.csv": "Key events of those pathways with their level of biological organisation.",
+    "aopwiki_stressors_v1.csv": "AOP-Wiki stressors; eight of this project's compounds appear here.",
+    "aopwiki_pyrethroid_match_v1.csv": "Which of the five compounds AOP-Wiki lists as a stressor. Gene mapping is by text match, not curated annotation, so it is near zero and must be reported as a limitation.",
+    "reactome_enrichment_string_neighbour_v1.csv": "Reactome over-representation for the STRING neighbours of the seed genes.",
+    "GSE251778_sample_columns.csv": "The sample columns of the GEO series, used to check group sizes before any differential expression number is quoted.",
     # --- source lists and identifiers
     "union_gene_ids_v1.csv": "The differentially expressed genes from GSE251778 with fold change, adjusted p and which model found them. The starting point of everything else.",
     "gene_ids_v3.csv": "Gene symbol to Ensembl and Entrez identifier mapping, with the failures recorded rather than dropped.",
@@ -83,12 +103,17 @@ FIGURES = {
     "fig_04_mechanism_chain.png": "The three measured steps of the proposed mechanism, each on its own axis.",
     "fig_05_integration_map.png": "How the databases were joined and on which identifier.",
     "fig_06_literature_support.png": "Europe PMC article counts for every claim the report makes, grouped by kind of claim.",
-    "fig_07_combination_axes.png": "Candidate chemical pairs by the independent evidence axes that support each.",
+    "fig_07_combination_axes.png": "How many distinct assays measured the clearance route each pair shares. Alphabetical order; it is coverage, not a ranking.",
+    "fig_08_method_comparison_v1.png": "The ten pairs under three methods, showing that the position of a pair depends on the method. The evidence for reporting no ranking.",
 }
 
 LOGS = {
     "search_log.md": "Dated running log of every lookup, including the ones that failed and how they were resolved. The deltamethrin CAS discrepancy is recorded here.",
     "figure_notes_v5.md": "Validation results for the earlier STRING and KEGG figures.",
+    "figure_notes_v1.md": "One entry per report figure: what it shows and, more importantly, what it cannot be used to say. The source of the sentence under each figure.",
+    "method_notes_v1.md": "The three-method comparison: definitions, what each method assumes, its limitation, and why no method is ranked.",
+    "attempt_log.md": "Every attempt, what went wrong, what it taught, and whether the fix is done or still pending.",
+    "reproduction_check.md": "The result of rebuilding every output from the committed data and comparing bytes.",
     "chembl_log_v1.md": "ChEMBL collection log, including the INCB match rate and why it is low.",
     "gwas_catalog_log_v1.md": "GWAS Catalog collection log, including why the trait-side pass was dropped.",
     "uniprot_variation_log_v1.md": "UniProt collection log with self-checks.",

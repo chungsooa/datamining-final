@@ -94,6 +94,7 @@ def main():
     cpic_pairs = read(DATA, "cpic_gene_drug_pairs_v1.csv")
     cpic_freq = read(DATA, "cpic_allele_frequency_v1.csv")
     reactome = read(DATA, "reactome_enrichment_geo_17_nonY_v1.csv")
+    meth = read(DATA, "method_comparison_v1.csv")
 
     lines.append("# Report facts")
     lines.append("")
@@ -285,6 +286,53 @@ def main():
         facts["n_candidate_pairs"] = len(cand)
         facts["n_candidate_pairs_3plus_axes"] = len(top)
 
+    # --------------------------------------------------- method comparison
+    if meth:
+        section("The same question under three methods")
+        lines.append("Ten chemical pairs, one question - which pair is most "
+                     "likely to interact - answered three ways. Every rank "
+                     "column is NA: all three methods reach their nodes "
+                     "through CTD, so no ordering can be separated from CTD's "
+                     "coverage. The numbers below are positions, never ranks.")
+        lines.append("")
+        lines.append("| A | B | shared genes | position | Jaccard | position | "
+                     "shared pathways (top level) | before collapsing | position |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+        moves = []
+        in_top3 = []
+        for r in meth:
+            pos = [inum(r["m1_position"]), inum(r["m2_position"]),
+                   inum(r["m3_position"])]
+            moves.append(max(pos) - min(pos))
+            if all(p <= 3 for p in pos):
+                in_top3.append(f"{r['chemical_a']} + {r['chemical_b']}")
+            lines.append(f"| {r['chemical_a']} | {r['chemical_b']} | "
+                         f"{r['m1_shared_genes']} | {r['m1_position']} | "
+                         f"{r['m2_jaccard']} | {r['m2_position']} | "
+                         f"{r['m3_shared_pathways']} | "
+                         f"{r['m3_shared_pathways_nested']} | "
+                         f"{r['m3_position']} |")
+        lines.append("")
+        table_head()
+        fact("max_position_change_across_methods", max(moves),
+             "data/method_comparison_v1.csv",
+             "the largest number of places a pair moves between the three "
+             "methods; this is the evidence that the answer is "
+             "method-dependent")
+        fact("n_pairs_in_top_three_positions_under_all_methods", len(in_top3),
+             "data/method_comparison_v1.csv",
+             "pairs: " + ("; ".join(in_top3) if in_top3 else "none"))
+        lines.append("")
+        lines.append("Source: `data/method_comparison_v1.csv`, written by "
+                     "`experiment/build_shared_nodes_v1.py`; the limitations "
+                     "of each method are in `experiment/method_notes_v1.md`. "
+                     "The 'before collapsing' column is what method 3 would "
+                     "have counted if nested Reactome pathways had each been "
+                     "counted as a separate shared pathway; it is shown so "
+                     "the correction is visible, and must not be reported as "
+                     "a result.")
+        lines.append("")
+
     # --------------------------------------------------- literature
     if epmc_hits:
         section("Literature support")
@@ -361,6 +409,13 @@ def main():
                  "gene. Always report the shared-gene count beside the axis count, and say "
                  "that a low count for prallethrin reflects how little has been published "
                  "on it rather than an absence of mechanism.")
+    lines.append("12. Reactome pathways nest inside one another, so method 3 counts each "
+                 "pair's shared pathways after collapsing every significant Reactome "
+                 "pathway to its top-level pathway. Across the five compounds this takes "
+                 "the pathway nodes from 153 to 35 and leaves six of the ten pairs at the "
+                 "same position, which must be reported as a tie rather than ordered. KEGG "
+                 "pathways are not collapsed because the KEGG extract carries no "
+                 "parent-child relation; say so as a limitation.")
 
     # --------------------------------------------------- not collected
     if absent:

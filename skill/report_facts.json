@@ -75,6 +75,8 @@
  "variants::NR1I2::clinical": 70,
  "n_candidate_pairs": 58,
  "n_candidate_pairs_3plus_axes": 10,
+ "max_position_change_across_methods": 5,
+ "n_pairs_in_top_three_positions_under_all_methods": 2,
  "epmc::metabolism::permethrin::CYP3A4": 115,
  "epmc::metabolism::permethrin::CYP2B6": 35,
  "epmc::metabolism::permethrin::CYP2C9": 45,

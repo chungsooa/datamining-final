@@ -151,6 +151,31 @@ Pairs evaluated: 58. Pairs supported by three or more independent evidence axes:
 
 Source: `data/combination_candidates_v1.csv`. The axis count says how many independent kinds of evidence exist, not how large the effect is.
 
+## The same question under three methods
+
+Ten chemical pairs, one question - which pair is most likely to interact - answered three ways. Every rank column is NA: all three methods reach their nodes through CTD, so no ordering can be separated from CTD's coverage. The numbers below are positions, never ranks.
+
+| A | B | shared genes | position | Jaccard | position | shared pathways (top level) | before collapsing | position |
+|---|---|---|---|---|---|---|---|---|
+| deltamethrin | permethrin | 22 | 1 | 0.05176 | 3 | 12 | 42 | 1 |
+| bifenthrin | permethrin | 17 | 2 | 0.04057 | 5 | 5 | 21 | 2 |
+| bifenthrin | deltamethrin | 7 | 3 | 0.06604 | 2 | 5 | 21 | 2 |
+| permethrin | prallethrin | 5 | 4 | 0.01295 | 7 | 1 | 4 | 4 |
+| bifenthrin | prallethrin | 4 | 5 | 0.07547 | 1 | 1 | 4 | 4 |
+| deltamethrin | prallethrin | 3 | 6 | 0.04615 | 4 | 1 | 4 | 4 |
+| permethrin | piperonyl butoxide | 2 | 7 | 0.00506 | 8 | 1 | 17 | 4 |
+| deltamethrin | piperonyl butoxide | 1 | 8 | 0.0137 | 6 | 1 | 15 | 4 |
+| bifenthrin | piperonyl butoxide | 0 | 9 | 0.0 | 9 | 1 | 11 | 4 |
+| piperonyl butoxide | prallethrin | 0 | 9 | 0.0 | 9 | 0 | 0 | 10 |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `max_position_change_across_methods` | 5 | `data/method_comparison_v1.csv` | the largest number of places a pair moves between the three methods; this is the evidence that the answer is method-dependent |
+| `n_pairs_in_top_three_positions_under_all_methods` | 2 | `data/method_comparison_v1.csv` | pairs: deltamethrin + permethrin; bifenthrin + deltamethrin |
+
+Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nodes_v1.py`; the limitations of each method are in `experiment/method_notes_v1.md`. The 'before collapsing' column is what method 3 would have counted if nested Reactome pathways had each been counted as a separate shared pathway; it is shown so the correction is visible, and must not be reported as a result.
+
+
 ## Literature support
 
 | claim group | claims | claims with at least one paper | total hits |
@@ -181,3 +206,4 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 9. Two CTD counts must never be swapped. A **gene** is one distinct Entrez gene id; a **record** is one row of CTD's chemical-gene export, and one gene can carry several rows because CTD lists each interaction type and each supporting paper separately. For human records the two differ: permethrin has 385 genes behind 450 records, deltamethrin 62 behind 140, bifenthrin 51 behind 79, piperonyl butoxide 12 behind 16, prallethrin 6 behind 7. Every count this report calls a gene count means distinct Entrez ids. A record count measures how much has been written, not how many genes exist, and must be named as a record count wherever it appears.
 10. CTD's export is cross-species. Of 14,234 rows only 692 are Homo sapiens; the rest are mostly mouse and rat. Every human claim uses the human subset, and a count that pools species is not a human result. Joining genes by symbol rather than by Entrez id merges human ABCB1 (5243) with mouse Abcb1b (18669), so genes are joined on identifier everywhere.
 11. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, prallethrin 15). A pair can reach a high axis count on a single shared gene. Always report the shared-gene count beside the axis count, and say that a low count for prallethrin reflects how little has been published on it rather than an absence of mechanism.
+12. Reactome pathways nest inside one another, so method 3 counts each pair's shared pathways after collapsing every significant Reactome pathway to its top-level pathway. Across the five compounds this takes the pathway nodes from 153 to 35 and leaves six of the ten pairs at the same position, which must be reported as a tie rather than ordered. KEGG pathways are not collapsed because the KEGG extract carries no parent-child relation; say so as a limitation.

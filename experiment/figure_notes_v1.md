@@ -44,4 +44,4 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - 10 pairs plotted; retrieved 2026-12-17
 - **Shows:** whether the ten chemical pairs keep the same position when the question is answered by shared gene count, by Jaccard similarity and by shared pathway count.
 - **Is not:** a ranking. All three methods route the chemical-to-node link through CTD, so every rank column in method_comparison_v1.csv is NA and the axis is labelled position, not rank.
-- **Cannot show:** which method is right, or that any pair interacts. Position is relative to the other nine pairs and carries no effect size. The largest change in position across methods is 6 places, which means the answer is method-dependent and must not be reported as a single ranking.
+- **Cannot show:** which method is right, or that any pair interacts. Position is relative to the other nine pairs and carries no effect size. The largest change in position across methods is 5 places, which means the answer is method-dependent and must not be reported as a single ranking.
