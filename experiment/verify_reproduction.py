@@ -33,6 +33,7 @@ SKILL = os.path.join(HERE, "..", "skill")
 BUILD_STEPS = [
     (HERE, "build_gene_evidence_table_v3.py", []),
     (HERE, "build_ctd_pair_shared_genes_v3.py", []),
+    (HERE, "classify_assay_roles_v1.py", ["--overwrite"]),
     (HERE, "build_shared_nodes_v1.py", ["--overwrite"]),
     (HERE, "build_combination_candidates_v1.py", []),
     (HERE, "build_report_figures_v1.py", []),
@@ -48,6 +49,8 @@ TRACKED = [
     (DATA, "ctd_pair_shared_genes_v3.csv"),
     (DATA, "ctd_pair_shared_genes_long_v3.csv"),
     (DATA, "combination_candidates_v1.csv"),
+    (DATA, "pubchem_assay_roles_v1.csv"),
+    (DATA, "pubchem_role_summary_v1.csv"),
     (DATA, "chemical_node_sets_v1.csv"),
     (DATA, "pair_shared_nodes_v1.csv"),
     (DATA, "method_comparison_v1.csv"),
@@ -78,6 +81,7 @@ LOGS = [
     (HERE, "combination_candidates_log_v1.md"),
     (HERE, "report_figures_log_v1.md"),
     (HERE, "method_notes_v1.md"),
+    (HERE, "assay_roles_log_v1.md"),
 ]
 
 

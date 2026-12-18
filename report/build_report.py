@@ -64,8 +64,12 @@ REQUIRED = [
     # R3 must actually propose a combination. Withdrawing the ranking changed
     # how the combination is chosen, not whether one is given; a report that
     # only says no ordering is possible leaves a required item empty.
-    (r"bifenthrin", "R3: the proposed combination is bifenthrin + piperonyl "
+    (r"permethrin", "R3: the proposed combination is permethrin + piperonyl "
                     "butoxide and must be named (SKILL.md 5.1 rule 0.1)"),
+    (r"inhibit", "R3: the roles must be separated - piperonyl butoxide is the "
+                 "measured inhibitor (SKILL.md 5.1 rule 0.1)"),
+    (r"substrate", "R3: the other role is substrate, and the report must say "
+                   "that substrate status was not measured here"),
     (r"propose|proposed|rationale",
      "R3: the combination must be proposed explicitly, on a mechanistic "
      "rationale rather than on an ordering"),

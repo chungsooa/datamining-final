@@ -18,6 +18,8 @@ DATA = os.path.join(HERE, "..", "data")
 EXP = os.path.join(HERE, "..", "experiment")
 
 DESCRIPTIONS = {
+    "pubchem_assay_roles_v1.csv": "Every PubChem record with what its assay actually measured: inhibition, induction by gene expression, receptor agonism, binding. An Active record means something different in each, so the endpoint must be read with the count.",
+    "pubchem_role_summary_v1.csv": "The same records counted per compound, enzyme and endpoint. This is the table the combination argument is built on; the undifferentiated summary beside it must not be used for that.",
     # --- the three-method comparison (used by report section R3)
     "chemical_node_sets_v1.csv": "One row per chemical and node. Gene nodes are distinct human Entrez ids from CTD; pathway nodes are KEGG pathways plus Reactome pathways collapsed to their top level. Carries the PMIDs behind each gene so a single-paper link can be seen.",
     "pair_shared_nodes_v1.csv": "One row per chemical pair: shared genes, shared pathways, Jaccard similarity, and how many shared genes rest on a single PubMed id. `shared_pathways_nested` is the count before nested Reactome pathways were collapsed and is kept only to show the correction.",
@@ -114,6 +116,7 @@ LOGS = {
     "method_notes_v1.md": "The three-method comparison: definitions, what each method assumes, its limitation, and why no method is ranked.",
     "attempt_log.md": "Every attempt, what went wrong, what it taught, and whether the fix is done or still pending.",
     "reproduction_check.md": "The result of rebuilding every output from the committed data and comparing bytes.",
+    "assay_roles_log_v1.md": "How each PubChem assay was classified by endpoint, and why substrate status is not measured anywhere in this project.",
     "chembl_log_v1.md": "ChEMBL collection log, including the INCB match rate and why it is low.",
     "gwas_catalog_log_v1.md": "GWAS Catalog collection log, including why the trait-side pass was dropped.",
     "uniprot_variation_log_v1.md": "UniProt collection log with self-checks.",

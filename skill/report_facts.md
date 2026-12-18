@@ -96,58 +96,94 @@ Source: `data/chembl_pyrethroid_activities_v1.csv`.
 
 Source: `data/chembl_pyrethroid_activities_v1.csv`.
 
-### PubChem BioAssay records on the clearance enzymes
+### PubChem BioAssay records, split by what the assay measured
 
-| compound | enzyme | Active | Inactive | lowest active value (uM) | highest active value (uM) | readouts behind that range |
-|---|---|---|---|---|---|---|
-| bifenthrin | ABCB1 | 2 | 2 | 28.2629 | 29.8674 | AC50 |
-| bifenthrin | CYP1A2 | 3 | 4 | 32.1881 | 76.2718 | AC50 |
-| bifenthrin | CYP2B6 | 4 | 0 | 3.38842 | 12.5551 | AC50 |
-| bifenthrin | CYP2C9 | 6 | 3 | 6.61883 | 19.565 | AC50, Potency |
-| bifenthrin | CYP2D6 | 2 | 2 | 23.6736 | 23.7854 | AC50 |
-| bifenthrin | CYP2E1 | 1 | 0 | 48.1851 | 48.1851 | AC50 |
-| bifenthrin | CYP3A4 | 5 | 2 | 3.43845 | 56.9277 | AC50 |
-| bifenthrin | CYP3A5 | 0 | 1 | NA | NA | NA |
-| bifenthrin | NR1I2 | 6 | 2 | 2.00056 | 26.6686 | AC50, Potency |
-| bifenthrin | NR1I3 | 1 | 5 | 11.4168 | 11.4168 | AC50 |
-| deltamethrin | CYP1A2 | 1 | 5 | 33.5759 | 33.5759 | AC50 |
-| deltamethrin | CYP2C9 | 6 | 0 | 1.8559 | 4.2229 | AC50, Potency |
-| deltamethrin | CYP2D6 | 3 | 4 | 0.000147129 | 59.4224 | AC50 |
-| deltamethrin | CYP3A4 | 0 | 4 | NA | NA | NA |
-| deltamethrin | NR1I2 | 7 | 0 | 0.166413 | 11.2202 | AC50, Potency |
-| deltamethrin | NR1I3 | 2 | 4 | 0.583853 | 39.3218 | AC50 |
-| permethrin | ABCB1 | 0 | 5 | NA | NA | NA |
-| permethrin | CYP1A2 | 4 | 2 | 9.51234 | 33.4685 | AC50 |
-| permethrin | CYP2B6 | 4 | 0 | 0.0830293 | 11.9758 | AC50 |
-| permethrin | CYP2C9 | 6 | 4 | 8.78436 | 15.7868 | AC50, Potency |
-| permethrin | CYP2D6 | 2 | 0 | 29.493 | 30.3158 | AC50 |
-| permethrin | CYP2E1 | 1 | 0 | 26.1976 | 26.1976 | AC50 |
-| permethrin | CYP3A4 | 1 | 8 | 22.5783 | 22.5783 | AC50 |
-| permethrin | CYP3A5 | 0 | 1 | NA | NA | NA |
-| permethrin | NR1I2 | 7 | 1 | 1.72933 | 24.1634 | AC50, Potency |
-| permethrin | NR1I3 | 2 | 3 | 4.89958 | 5.73172 | AC50 |
-| piperonyl butoxide | ABCB1 | 1 | 1 | 4.00542 | 4.00542 | AC50 |
-| piperonyl butoxide | CYP1A2 | 11 | 0 | 0.3209 | 16.5073 | AC50, Potency |
-| piperonyl butoxide | CYP2B6 | 5 | 0 | 0.830413 | 10 | AC50 |
-| piperonyl butoxide | CYP2C9 | 10 | 1 | 0.123 | 4.31042 | AC50, Potency |
-| piperonyl butoxide | CYP2D6 | 9 | 0 | 0.6404 | 9.4304 | AC50, Potency |
-| piperonyl butoxide | CYP2E1 | 1 | 0 | 13.9706 | 13.9706 | AC50 |
-| piperonyl butoxide | CYP3A4 | 14 | 2 | 0.0453 | 3.65734 | AC50, IC50, Potency |
-| piperonyl butoxide | CYP3A5 | 0 | 1 | NA | NA | NA |
-| piperonyl butoxide | NR1I2 | 7 | 1 | 2.21002 | 44.6684 | AC50, Potency |
-| piperonyl butoxide | NR1I3 | 3 | 2 | 8.0825 | 19.0311 | AC50 |
-| prallethrin | ABCB1 | 0 | 4 | NA | NA | NA |
-| prallethrin | CYP1A2 | 5 | 2 | 20 | 25.0203 | AC50, Potency |
-| prallethrin | CYP2B6 | 4 | 0 | 1.0831 | 12.1434 | AC50 |
-| prallethrin | CYP2C9 | 4 | 3 | 7.22736 | 12.5552 | AC50, Potency |
-| prallethrin | CYP2D6 | 3 | 0 | 39.6546 | 48.2837 | AC50, Potency |
-| prallethrin | CYP2E1 | 1 | 0 | 73.2502 | 73.2502 | AC50 |
-| prallethrin | CYP3A4 | 6 | 1 | 2.84101 | 14.0582 | AC50, Potency |
-| prallethrin | CYP3A5 | 0 | 1 | NA | NA | NA |
-| prallethrin | NR1I2 | 6 | 0 | 0.320371 | 15.4663 | AC50, Potency |
-| prallethrin | NR1I3 | 2 | 2 | 4.27062 | 57.1262 | AC50 |
+A record is **Active** against the question its own assay asked. An antagonist or inhibition assay scores Active when the compound **inhibited** the enzyme; a hepatocyte gene-expression assay scores Active when the compound changed how much enzyme the cell **made**. These are different claims and may not be added together. Pooling them is the mistake recorded as row 21 of `experiment/attempt_log.md`.
 
-Source: `data/pubchem_cyp_assays_v1.csv`. An **Inactive** row means the compound was tested on that enzyme and did not act; it is evidence against a link, not a missing value, and must never be written as NA. The two value columns bracket the Active records and are **not one quantity**: the readouts behind them differ (Potency, AC50, IC50), so the range may be quoted as a range of measured values and never averaged or called a single potency.
+| compound | enzyme | what the assay measured | Active | Inactive | lowest active (uM) | highest active (uM) | readouts |
+|---|---|---|---|---|---|---|---|
+| bifenthrin | ABCB1 | enzyme induction gene expression | 2 | 2 | 28.2629 | 29.8674 | AC50 |
+| bifenthrin | CYP1A2 | enzyme induction gene expression | 2 | 1 | 32.1881 | 76.2718 | AC50 |
+| bifenthrin | CYP1A2 | enzyme or receptor inhibition | 1 | 3 | 56.3879 | 56.3879 | AC50 |
+| bifenthrin | CYP2B6 | enzyme induction gene expression | 4 | 0 | 3.38842 | 12.5551 | AC50 |
+| bifenthrin | CYP2C9 | enzyme induction gene expression | 0 | 3 | NA | NA | NA |
+| bifenthrin | CYP2C9 | enzyme or receptor inhibition | 6 | 0 | 6.61883 | 19.565 | AC50; Potency |
+| bifenthrin | CYP2D6 | enzyme or receptor inhibition | 2 | 2 | 23.6736 | 23.7854 | AC50 |
+| bifenthrin | CYP2E1 | enzyme induction gene expression | 1 | 0 | 48.1851 | 48.1851 | AC50 |
+| bifenthrin | CYP3A4 | enzyme induction gene expression | 4 | 0 | 3.43845 | 11.32 | AC50 |
+| bifenthrin | CYP3A4 | enzyme or receptor inhibition | 1 | 2 | 56.9277 | 56.9277 | AC50 |
+| bifenthrin | CYP3A5 | enzyme induction gene expression | 0 | 1 | NA | NA | NA |
+| bifenthrin | NR1I2 | receptor agonism | 6 | 2 | 2.00056 | 26.6686 | AC50; Potency |
+| bifenthrin | NR1I3 | enzyme or receptor inhibition | 0 | 2 | NA | NA | NA |
+| bifenthrin | NR1I3 | receptor agonism | 1 | 3 | 11.4168 | 11.4168 | AC50 |
+| deltamethrin | CYP1A2 | enzyme or receptor inhibition | 1 | 5 | 33.5759 | 33.5759 | AC50 |
+| deltamethrin | CYP2C9 | enzyme or receptor inhibition | 6 | 0 | 1.8559 | 4.2229 | AC50; Potency |
+| deltamethrin | CYP2D6 | enzyme activity inhibition | 1 | 0 | 2.27358 | 2.27358 | AC50 |
+| deltamethrin | CYP2D6 | enzyme or receptor inhibition | 2 | 4 | 0.000147129 | 59.4224 | AC50 |
+| deltamethrin | CYP3A4 | enzyme or receptor inhibition | 0 | 4 | NA | NA | NA |
+| deltamethrin | NR1I2 | receptor agonism | 7 | 0 | 0.166413 | 11.2202 | AC50; Potency |
+| deltamethrin | NR1I2 | receptor binding | 0 | 0 | NA | NA | NA |
+| deltamethrin | NR1I3 | enzyme or receptor inhibition | 0 | 2 | NA | NA | NA |
+| deltamethrin | NR1I3 | receptor agonism | 2 | 2 | 0.583853 | 39.3218 | AC50 |
+| permethrin | ABCB1 | enzyme induction gene expression | 0 | 3 | NA | NA | NA |
+| permethrin | ABCB1 | transporter cell viability | 0 | 2 | NA | NA | NA |
+| permethrin | CYP1A2 | enzyme induction gene expression | 2 | 2 | 9.51234 | 10.9707 | AC50 |
+| permethrin | CYP1A2 | enzyme or receptor inhibition | 2 | 0 | 31.4367 | 33.4685 | AC50 |
+| permethrin | CYP2B6 | enzyme induction gene expression | 4 | 0 | 0.0830293 | 11.9758 | AC50 |
+| permethrin | CYP2C9 | enzyme induction gene expression | 0 | 4 | NA | NA | NA |
+| permethrin | CYP2C9 | enzyme or receptor inhibition | 6 | 0 | 8.78436 | 15.7868 | AC50; Potency |
+| permethrin | CYP2D6 | enzyme or receptor inhibition | 2 | 0 | 29.493 | 30.3158 | AC50 |
+| permethrin | CYP2E1 | enzyme induction gene expression | 1 | 0 | 26.1976 | 26.1976 | AC50 |
+| permethrin | CYP3A4 | enzyme induction gene expression | 1 | 3 | 22.5783 | 22.5783 | AC50 |
+| permethrin | CYP3A4 | enzyme induction via pxr | 0 | 1 | NA | NA | NA |
+| permethrin | CYP3A4 | enzyme or receptor inhibition | 0 | 4 | NA | NA | NA |
+| permethrin | CYP3A5 | enzyme induction gene expression | 0 | 1 | NA | NA | NA |
+| permethrin | NR1I2 | receptor agonism | 7 | 1 | 1.72933 | 24.1634 | AC50; Potency |
+| permethrin | NR1I2 | receptor binding | 0 | 0 | NA | NA | NA |
+| permethrin | NR1I3 | enzyme or receptor inhibition | 0 | 1 | NA | NA | NA |
+| permethrin | NR1I3 | receptor agonism | 2 | 2 | 4.89958 | 5.73172 | AC50 |
+| piperonyl butoxide | ABCB1 | enzyme induction gene expression | 1 | 1 | 4.00542 | 4.00542 | AC50 |
+| piperonyl butoxide | CYP1A2 | enzyme activity inhibition | 1 | 0 | 1.53298 | 1.53298 | AC50 |
+| piperonyl butoxide | CYP1A2 | enzyme induction gene expression | 4 | 0 | 0.857565 | 16.5073 | AC50 |
+| piperonyl butoxide | CYP1A2 | enzyme or receptor inhibition | 6 | 0 | 0.3209 | 0.914753 | AC50; Potency |
+| piperonyl butoxide | CYP2B6 | enzyme activity inhibition | 1 | 0 | 10 | 10 | AC50 |
+| piperonyl butoxide | CYP2B6 | enzyme induction gene expression | 4 | 0 | 0.830413 | 2.28277 | AC50 |
+| piperonyl butoxide | CYP2C9 | enzyme activity inhibition | 1 | 0 | 4.31042 | 4.31042 | AC50 |
+| piperonyl butoxide | CYP2C9 | enzyme induction gene expression | 1 | 1 | 3.39489 | 3.39489 | AC50 |
+| piperonyl butoxide | CYP2C9 | enzyme or receptor inhibition | 8 | 0 | 0.123 | 0.68151 | AC50; Potency |
+| piperonyl butoxide | CYP2D6 | enzyme activity inhibition | 1 | 0 | 3.87126 | 3.87126 | AC50 |
+| piperonyl butoxide | CYP2D6 | enzyme or receptor inhibition | 8 | 0 | 0.6404 | 9.4304 | AC50; Potency |
+| piperonyl butoxide | CYP2E1 | enzyme induction gene expression | 1 | 0 | 13.9706 | 13.9706 | AC50 |
+| piperonyl butoxide | CYP3A4 | enzyme activation | 0 | 1 | NA | NA | NA |
+| piperonyl butoxide | CYP3A4 | enzyme activity inhibition | 1 | 0 | 0.849647 | 0.849647 | AC50 |
+| piperonyl butoxide | CYP3A4 | enzyme induction gene expression | 4 | 0 | 2.08588 | 3.65734 | AC50 |
+| piperonyl butoxide | CYP3A4 | enzyme induction via pxr | 0 | 1 | NA | NA | NA |
+| piperonyl butoxide | CYP3A4 | enzyme inhibition or substrate turnover | 1 | 0 | 0.5012 | 0.5012 | Potency |
+| piperonyl butoxide | CYP3A4 | enzyme or receptor inhibition | 7 | 0 | 0.0453 | 3 | AC50; IC50; Potency |
+| piperonyl butoxide | CYP3A4 | unclassified | 1 | 0 | 3 | 3 | IC50 |
+| piperonyl butoxide | CYP3A5 | enzyme induction gene expression | 0 | 1 | NA | NA | NA |
+| piperonyl butoxide | NR1I2 | receptor agonism | 7 | 1 | 2.21002 | 44.6684 | AC50; Potency |
+| piperonyl butoxide | NR1I3 | enzyme or receptor inhibition | 0 | 1 | NA | NA | NA |
+| piperonyl butoxide | NR1I3 | receptor agonism | 3 | 1 | 8.0825 | 19.0311 | AC50 |
+| prallethrin | ABCB1 | enzyme induction gene expression | 0 | 4 | NA | NA | NA |
+| prallethrin | CYP1A2 | enzyme induction gene expression | 2 | 2 | 20 | 20 | AC50 |
+| prallethrin | CYP1A2 | enzyme or receptor inhibition | 3 | 0 | 24.3081 | 25.0203 | AC50; Potency |
+| prallethrin | CYP2B6 | enzyme induction gene expression | 4 | 0 | 1.0831 | 12.1434 | AC50 |
+| prallethrin | CYP2C9 | enzyme activity inhibition | 1 | 0 | 7.22736 | 7.22736 | AC50 |
+| prallethrin | CYP2C9 | enzyme induction gene expression | 0 | 3 | NA | NA | NA |
+| prallethrin | CYP2C9 | enzyme or receptor inhibition | 3 | 0 | 12.5399 | 12.5552 | AC50; Potency |
+| prallethrin | CYP2D6 | enzyme or receptor inhibition | 3 | 0 | 39.6546 | 48.2837 | AC50; Potency |
+| prallethrin | CYP2E1 | enzyme induction gene expression | 1 | 0 | 73.2502 | 73.2502 | AC50 |
+| prallethrin | CYP3A4 | enzyme induction gene expression | 3 | 1 | 2.84101 | 14.0582 | AC50 |
+| prallethrin | CYP3A4 | enzyme or receptor inhibition | 3 | 0 | 7.59824 | 8.8776 | AC50; Potency |
+| prallethrin | CYP3A5 | enzyme induction gene expression | 0 | 1 | NA | NA | NA |
+| prallethrin | NR1I2 | receptor agonism | 6 | 0 | 0.320371 | 15.4663 | AC50; Potency |
+| prallethrin | NR1I3 | enzyme or receptor inhibition | 0 | 1 | NA | NA | NA |
+| prallethrin | NR1I3 | receptor agonism | 2 | 1 | 4.27062 | 57.1262 | AC50 |
+
+Source: `data/pubchem_role_summary_v1.csv`, written by `experiment/classify_assay_roles_v1.py` from `data/pubchem_cyp_assays_v1.csv`. An **Inactive** row on an inhibition assay means the compound did **not inhibit** that enzyme. It does not mean the enzyme does not act on the compound: a substrate is expected to be Inactive on an inhibition screen. The two value columns bracket the Active records of that one endpoint and are not a single quantity, because the readouts behind them (Potency, AC50, IC50) differ.
+
+**No assay in this project tests substrate status.** The only screen whose title mentions substrates reports one activity outcome and cannot be split into inhibition and substrate turnover. ChEMBL's curated metabolism tables hold no record for any of the five compounds. Whether a pyrethroid is cleared by CYP3A4 is therefore supported by **indexed literature only** and must be written as such.
 
 ## Nervous-system drugs that share a metabolising enzyme
 
@@ -263,3 +299,5 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 10. CTD's export is cross-species. Of 14,234 rows only 692 are Homo sapiens; the rest are mostly mouse and rat. Every human claim uses the human subset, and a count that pools species is not a human result. Joining genes by symbol rather than by Entrez id merges human ABCB1 (5243) with mouse Abcb1b (18669), so genes are joined on identifier everywhere.
 11. CTD coverage per compound is very uneven (deltamethrin 9,330 genes, prallethrin 15). A pair can reach a high axis count on a single shared gene. Always report the shared-gene count beside the axis count, and say that a low count for prallethrin reflects how little has been published on it rather than an absence of mechanism.
 12. Reactome pathways nest inside one another, so method 3 counts each pair's shared pathways after collapsing every significant Reactome pathway to its top-level pathway. Across the five compounds this takes the pathway nodes from 153 to 35 and leaves six of the ten pairs at the same position, which must be reported as a tie rather than ordered. KEGG pathways are not collapsed because the KEGG extract carries no parent-child relation; say so as a limitation.
+13. A PubChem **Active** record is Active against the question its own assay asked, and the questions differ: 126 of the 292 records come from inhibition assays, 88 from hepatocyte gene-expression assays that measure induction, 62 from receptor agonism assays. Never add them. The synergist argument needs two **different** roles - one compound inhibits the enzyme, the other is cleared by it - so a count that pools inhibition and induction cannot support it.
+14. **Substrate status is not measured in this project.** No assay collected here tests it, and ChEMBL's curated metabolism tables hold no record for any of the five compounds. That a pyrethroid is cleared by CYP3A4 rests on indexed literature alone and must be written as literature. An Inactive record on an inhibition assay is not evidence against substrate status; a substrate is expected to be Inactive there.

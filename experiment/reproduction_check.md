@@ -10,6 +10,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 |---|---|
 | `build_gene_evidence_table_v3.py` | ok |
 | `build_ctd_pair_shared_genes_v3.py` | ok |
+| `classify_assay_roles_v1.py` | ok |
 | `build_shared_nodes_v1.py` | ok |
 | `build_combination_candidates_v1.py` | ok |
 | `build_report_figures_v1.py` | ok |
@@ -26,6 +27,8 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `ctd_pair_shared_genes_v3.csv` | identical |
 | `ctd_pair_shared_genes_long_v3.csv` | identical |
 | `combination_candidates_v1.csv` | identical |
+| `pubchem_assay_roles_v1.csv` | identical |
+| `pubchem_role_summary_v1.csv` | identical |
 | `chemical_node_sets_v1.csv` | identical |
 | `pair_shared_nodes_v1.csv` | identical |
 | `method_comparison_v1.csv` | identical |
@@ -58,6 +61,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `combination_candidates_log_v1.md` | 0 | 0 |
 | `report_figures_log_v1.md` | 0 | 0 |
 | `method_notes_v1.md` | 0 | 0 |
+| `assay_roles_log_v1.md` | 0 | 2 |
 
 ## Verdict
 

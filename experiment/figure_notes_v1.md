@@ -37,7 +37,7 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 
 - **Shows:** how many distinct PubChem assays measured the clearance route each pair shares, with the pairs in alphabetical order.
 - **Is not:** a ranking. The count comes from PubChem alone, so it cannot be separated from PubChem's coverage; attempt_log.md records the earlier ranked version as withdrawn.
-- **Cannot show:** that any pair interacts, or whether a joint effect would be additive, synergistic or antagonistic. No mixture of these compounds was measured in any database used here.
+- **Cannot show:** that any pair interacts, that the two compounds stand in the inhibitor-and-substrate relation the synergist mechanism needs, or whether a joint effect would be additive, synergistic or antagonistic. The bar pools inhibition records with gene-expression records, which are different claims; the split is in pubchem_role_summary_v1.csv. No mixture of these compounds was measured in any database used here.
 
 ## fig_08_method_comparison_v1.png
 

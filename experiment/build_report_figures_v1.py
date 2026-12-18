@@ -218,9 +218,13 @@ NOTES = {
         "- **Is not:** a ranking. The count comes from PubChem alone, so it "
         "cannot be separated from PubChem's coverage; attempt_log.md records "
         "the earlier ranked version as withdrawn.",
-        "- **Cannot show:** that any pair interacts, or whether a joint effect "
-        "would be additive, synergistic or antagonistic. No mixture of these "
-        "compounds was measured in any database used here.",
+        "- **Cannot show:** that any pair interacts, that the two compounds "
+        "stand in the inhibitor-and-substrate relation the synergist "
+        "mechanism needs, or whether a joint effect would be additive, "
+        "synergistic or antagonistic. The bar pools inhibition records with "
+        "gene-expression records, which are different claims; the split is "
+        "in pubchem_role_summary_v1.csv. No mixture of these compounds was "
+        "measured in any database used here.",
     ],
 }
 
@@ -821,8 +825,8 @@ def fig_combination_axes():
     ax.barh(y, vals, height=0.62, color=colours, zorder=3)
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
-    ax.set_xlabel("distinct PubChem or ChEMBL assays measuring a CYP isoform "
-                  "both partners act on")
+    ax.set_xlabel("distinct assays on a CYP isoform both partners have a "
+                  "record on (endpoints pooled)")
     ax.set_xlim(0, max(vals) * 1.30 if vals else 1)
     ax.grid(axis="x", zorder=0)
     for sp in ("top", "right", "left"):
@@ -846,20 +850,22 @@ def fig_combination_axes():
                     if "literature" in (r.get("shared_cyp_evidence_kind") or ""))
     caption(fig, y=-0.055, text=
             "Pairs are in alphabetical order. This is a measure of coverage, not a "
-            "ranking: the bar counts how many distinct assays happen to have measured a "
-            "CYP isoform both partners act on, and that count comes from PubChem and "
-            "ChEMBL alone, so it cannot be separated from what those two have tested. An "
-            "earlier version of this figure ordered the pairs by this count; that "
-            "ordering was withdrawn and is recorded in attempt_log.md. A longer bar means "
-            "more has been measured, never that an interaction is more likely. Every pair "
-            "shown meets all five evidence axes - shared PXR activation, a shared CYP "
-            "isoform, shared CTD target genes, a shared gene with a psychiatric "
-            f"association, and a published interaction claim. For {lit_cells} of the "
-            f"{len(top)} pairs the CYP link rests on indexed articles rather than an assay "
-            "record, which is marked on the row. For the question of which pair is most "
-            "likely to interact, see the three-method comparison, where the answer is "
-            f"method-dependent. A further {len(drug_pairs)} pyrethroid\u2013drug pairs each "
-            "reach two axes and are listed in combination_candidates_v1.csv.")
+            "ranking: the bar counts how many distinct assays happen to have measured "
+            "a CYP isoform both partners have a record on, and that count comes from "
+            "PubChem and ChEMBL alone, so it cannot be separated from what those two "
+            "have tested. An earlier version of this figure ordered the pairs by this "
+            "count; that ordering was withdrawn and is recorded in attempt_log.md. A "
+            "longer bar means more has been measured, never that an interaction is "
+            "more likely. The bar also pools endpoints: an inhibition record and a "
+            "gene-expression record both count here, although they are different "
+            "claims, so this figure cannot show that two compounds stand in the "
+            "inhibitor-and-substrate relation the combination argument needs. For "
+            "that split see pubchem_role_summary_v1.csv. For 5 of the 10 pairs the "
+            "CYP link rests on indexed articles rather than an assay record, which is "
+            "marked on the row. For the question of which pair is most likely to "
+            f"interact, see the three-method comparison, where the answer is "
+            f"method-dependent. A further {len(drug_pairs)} pyrethroid\u2013drug pairs "
+            "each reach two axes and are listed in combination_candidates_v1.csv.")
     save(fig, "fig_07_combination_axes.png")
 
 

@@ -99,6 +99,7 @@ def main():
     reactome = read(DATA, "reactome_enrichment_geo_17_nonY_v1.csv")
     meth = read(DATA, "method_comparison_v1.csv")
     pc_cyp = read(DATA, "pubchem_cyp_assays_v1.csv")
+    pc_roles = read(DATA, "pubchem_role_summary_v1.csv")
 
     lines.append("# Report facts")
     lines.append("")
@@ -256,50 +257,52 @@ def main():
     if ic50:
         facts["pbo::cyp3a4_ic50_uM"] = min(ic50)
 
-    if pc_cyp:
+    if pc_roles:
         lines.append("")
-        lines.append("### PubChem BioAssay records on the clearance enzymes")
+        lines.append("### PubChem BioAssay records, split by what the assay measured")
         lines.append("")
-        lines.append("| compound | enzyme | Active | Inactive | lowest active value (uM) "
-                     "| highest active value (uM) | readouts behind that range |")
-        lines.append("|---|---|---|---|---|---|---|")
-        buck = defaultdict(lambda: {"Active": 0, "Inactive": 0,
-                                    "vals": [], "names": set()})
-        for r in pc_cyp:
-            c = (r.get("compound_name") or "").strip()
-            iso = (r.get("target_gene_symbol") or "").strip()
-            out = (r.get("activity_outcome") or "").strip().title()
-            if not c or not iso:
-                continue
-            b = buck[(c, iso)]
-            if out in b:
-                b[out] += 1
-            if out == "Active" and r.get("activity_value"):
-                b["vals"].append(fnum(r["activity_value"], -1))
-                b["names"].add((r.get("activity_name") or "?").strip())
-        for (c, iso) in sorted(buck):
-            b = buck[(c, iso)]
-            if not b["Active"] and not b["Inactive"]:
-                continue
-            vals = [v for v in b["vals"] if v >= 0]
-            lo = f"{min(vals):g}" if vals else NA_TEXT
-            hi = f"{max(vals):g}" if vals else NA_TEXT
-            lines.append(f"| {c} | {iso} | {b['Active']} | {b['Inactive']} | "
-                         f"{lo} | {hi} | "
-                         f"{', '.join(sorted(b['names'])) or NA_TEXT} |")
-            facts[f"pubchem_active::{c}::{iso}"] = b["Active"]
-            facts[f"pubchem_inactive::{c}::{iso}"] = b["Inactive"]
-            if vals:
-                facts[f"pubchem_active_min_uM::{c}::{iso}"] = round(min(vals), 4)
-                facts[f"pubchem_active_max_uM::{c}::{iso}"] = round(max(vals), 4)
+        lines.append("A record is **Active** against the question its own assay asked. "
+                     "An antagonist or inhibition assay scores Active when the compound "
+                     "**inhibited** the enzyme; a hepatocyte gene-expression assay scores "
+                     "Active when the compound changed how much enzyme the cell "
+                     "**made**. These are different claims and may not be added together. "
+                     "Pooling them is the mistake recorded as row 21 of "
+                     "`experiment/attempt_log.md`.")
         lines.append("")
-        lines.append("Source: `data/pubchem_cyp_assays_v1.csv`. An **Inactive** row means "
-                     "the compound was tested on that enzyme and did not act; it is "
-                     "evidence against a link, not a missing value, and must never be "
-                     "written as NA. The two value columns bracket the Active records and "
-                     "are **not one quantity**: the readouts behind them differ (Potency, "
-                     "AC50, IC50), so the range may be quoted as a range of measured "
-                     "values and never averaged or called a single potency.")
+        lines.append("| compound | enzyme | what the assay measured | Active | Inactive | "
+                     "lowest active (uM) | highest active (uM) | readouts |")
+        lines.append("|---|---|---|---|---|---|---|---|")
+        for r in pc_roles:
+            c = r["compound_name"]
+            g = r["target_gene_symbol"]
+            e = r["assay_endpoint"]
+            lines.append(f"| {c} | {g} | {e.replace('_', ' ')} | "
+                         f"{r['active_records']} | {r['inactive_records']} | "
+                         f"{r['min_active_value']} | {r['max_active_value']} | "
+                         f"{r['readouts_behind_the_range']} |")
+            facts[f"pubchem_active::{c}::{g}::{e}"] = inum(r["active_records"])
+            facts[f"pubchem_inactive::{c}::{g}::{e}"] = inum(r["inactive_records"])
+            if r["min_active_value"] != "NA":
+                facts[f"pubchem_active_min_uM::{c}::{g}::{e}"] = r["min_active_value"]
+                facts[f"pubchem_active_max_uM::{c}::{g}::{e}"] = r["max_active_value"]
+        lines.append("")
+        lines.append("Source: `data/pubchem_role_summary_v1.csv`, written by "
+                     "`experiment/classify_assay_roles_v1.py` from "
+                     "`data/pubchem_cyp_assays_v1.csv`. An **Inactive** row on an "
+                     "inhibition assay means the compound did **not inhibit** that "
+                     "enzyme. It does not mean the enzyme does not act on the compound: "
+                     "a substrate is expected to be Inactive on an inhibition screen. "
+                     "The two value columns bracket the Active records of that one "
+                     "endpoint and are not a single quantity, because the readouts "
+                     "behind them (Potency, AC50, IC50) differ.")
+        lines.append("")
+        lines.append("**No assay in this project tests substrate status.** The only "
+                     "screen whose title mentions substrates reports one activity "
+                     "outcome and cannot be split into inhibition and substrate "
+                     "turnover. ChEMBL's curated metabolism tables hold no record for "
+                     "any of the five compounds. Whether a pyrethroid is cleared by "
+                     "CYP3A4 is therefore supported by **indexed literature only** and "
+                     "must be written as such.")
 
     # --------------------------------------------------- the drug panel
     if cns:
@@ -493,6 +496,20 @@ def main():
                  "same position, which must be reported as a tie rather than ordered. KEGG "
                  "pathways are not collapsed because the KEGG extract carries no "
                  "parent-child relation; say so as a limitation.")
+    lines.append("13. A PubChem **Active** record is Active against the question its own "
+                 "assay asked, and the questions differ: 126 of the 292 records come "
+                 "from inhibition assays, 88 from hepatocyte gene-expression assays "
+                 "that measure induction, 62 from receptor agonism assays. Never add "
+                 "them. The synergist argument needs two **different** roles - one "
+                 "compound inhibits the enzyme, the other is cleared by it - so a count "
+                 "that pools inhibition and induction cannot support it.")
+    lines.append("14. **Substrate status is not measured in this project.** No assay "
+                 "collected here tests it, and ChEMBL's curated metabolism tables hold "
+                 "no record for any of the five compounds. That a pyrethroid is cleared "
+                 "by CYP3A4 rests on indexed literature alone and must be written as "
+                 "literature. An Inactive record on an inhibition assay is not evidence "
+                 "against substrate status; a substrate is expected to be Inactive "
+                 "there.")
 
     # --------------------------------------------------- not collected
     if absent:
