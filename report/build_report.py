@@ -61,6 +61,21 @@ REQUIRED = [
     (r"piperonyl butoxide", "R3: piperonyl butoxide and its counter-example"),
     (r"Entrez", "R2: the join identifier must be named"),
     (r"doi|DOI|PMID", "R4: external literature needs DOI or PMID"),
+    # R3 must actually propose a combination. Withdrawing the ranking changed
+    # how the combination is chosen, not whether one is given; a report that
+    # only says no ordering is possible leaves a required item empty.
+    (r"bifenthrin", "R3: the proposed combination is bifenthrin + piperonyl "
+                    "butoxide and must be named (SKILL.md 5.1 rule 0.1)"),
+    (r"propose|proposed|rationale",
+     "R3: the combination must be proposed explicitly, on a mechanistic "
+     "rationale rather than on an ordering"),
+    (r"[Ii]nactive",
+     "R3: the Inactive records are counter-evidence and must be reported "
+     "beside the Active ones (SKILL.md 5.1 rule 3)"),
+    (r"52918-63-5", "R1: the canonical CAS behind the decamethrin merge"),
+    (r"stereochem",
+     "R1: the merge is a curation decision; the stereochemistry difference "
+     "between the two CAS records must be stated"),
 ]
 
 
@@ -139,6 +154,20 @@ def check(text, strict):
                 continue
             # years and figure numbers are not claims
             if re.fullmatch(r"(19|20)\d\d", tok) or tok in {"0", "1", "2"}:
+                continue
+            # neither is an identifier: a PMID, a DOI, a CAS number, a
+            # database accession or anything inside a URL points at a record,
+            # it does not assert a quantity
+            before = text[max(0, m.start() - 40):m.start()]
+            after = text[m.end():m.end() + 2]
+            if re.search(r"(pmid|pmcid|pmc|doi|cas|cid|sid|aid|r-hsa-|hsa|"
+                         r"gse|chembl|efo|mondo|ensg|rs)[\s:.\-/]*$",
+                         before, re.IGNORECASE):
+                continue
+            if re.search(r"https?://\S*$|\]\(\S*$", before):
+                continue
+            # part of a hyphenated identifier such as 52918-63-5
+            if before.endswith("-") or after.startswith("-"):
                 continue
             unknown.append((text[:m.start()].count("\n") + 1, tok))
         for line, tok in unknown[:40]:

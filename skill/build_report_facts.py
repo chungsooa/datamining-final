@@ -55,6 +55,9 @@ def inum(x, d=0):
         return d
 
 
+NA_TEXT = "NA"
+
+
 def main():
     facts = {}
     lines = []
@@ -95,6 +98,7 @@ def main():
     cpic_freq = read(DATA, "cpic_allele_frequency_v1.csv")
     reactome = read(DATA, "reactome_enrichment_geo_17_nonY_v1.csv")
     meth = read(DATA, "method_comparison_v1.csv")
+    pc_cyp = read(DATA, "pubchem_cyp_assays_v1.csv")
 
     lines.append("# Report facts")
     lines.append("")
@@ -119,6 +123,19 @@ def main():
          "permethrin, deltamethrin, bifenthrin, prallethrin")
     fact("synergist", "piperonyl butoxide", "data/kegg_compound_ids_v2.csv",
          "a synergist, not an insecticide")
+    fact("deltamethrin_cas_canonical", "52918-63-5",
+         "data/kegg_compound_ids_v2.csv",
+         "the CAS this project treats as deltamethrin; PubChem CID 40585, "
+         "InChIKey OWZREIFADZCYQD-NSHGMRRFSA-N, stereochemistry specified")
+    fact("deltamethrin_cas_alternate", "52820-00-5",
+         "experiment/search_log.md",
+         "the CAS CTD carries under the name decamethrin; PubChem CID 2982, "
+         "InChIKey OWZREIFADZCYQD-UHFFFAOYSA-N, stereochemistry NOT "
+         "specified. The two records were merged because CTD, MeSH C017180 "
+         "and PubChem treat them as the same entry, which is a statement "
+         "about database curation and not a statement that the two are "
+         "chemically identical. This project did not check whether the "
+         "stereoisomers differ in activity")
 
     # --------------------------------------------------- database counts
     section("Database contents retrieved")
@@ -153,10 +170,25 @@ def main():
         fact("n_aop_gene_overlap_rows", len(aop), "data/aopwiki_geo_gene_overlap_v1.csv", "")
     if cpic_pairs:
         fact("n_cpic_gene_drug_pairs", len(cpic_pairs), "data/cpic_gene_drug_pairs_v1.csv", "")
+    # Two Reactome numbers that are easy to confuse, so both are named and
+    # both carry a note. These are the sex-confound check, a different
+    # analysis from method 3's shared-pathway count further down.
+    reactome_all = read(DATA, "reactome_enrichment_geo_24_all_v1.csv")
+    if reactome_all:
+        sig_all = sum(1 for r in reactome_all
+                      if fnum(r.get("entities_fdr"), 1) < 0.05)
+        fact("n_reactome_significant_all_24_genes", sig_all,
+             "data/reactome_enrichment_geo_24_all_v1.csv",
+             "sex-confound check, not method 3: pathways at FDR < 0.05 when "
+             "all 24 differentially expressed genes are submitted")
     if reactome:
         sig = sum(1 for r in reactome if fnum(r.get("entities_fdr"), 1) < 0.05)
-        fact("n_reactome_pathways_fdr005", sig,
-             "data/reactome_enrichment_geo_17_nonY_v1.csv", "")
+        fact("n_reactome_significant_17_non_y_genes", sig,
+             "data/reactome_enrichment_geo_17_nonY_v1.csv",
+             "the same check with the 7 Y-linked genes removed. The drop from "
+             "the line above is the evidence that the enrichment was carried "
+             "by sex-linked genes. Neither number is a shared-pathway count "
+             "and neither may be used in the three-method comparison")
 
     # --------------------------------------------------- coverage
     if cov:
@@ -223,6 +255,51 @@ def main():
     ic50 = [v for c, iso, m, v in cyp_rows if m == "IC50"]
     if ic50:
         facts["pbo::cyp3a4_ic50_uM"] = min(ic50)
+
+    if pc_cyp:
+        lines.append("")
+        lines.append("### PubChem BioAssay records on the clearance enzymes")
+        lines.append("")
+        lines.append("| compound | enzyme | Active | Inactive | lowest active value (uM) "
+                     "| highest active value (uM) | readouts behind that range |")
+        lines.append("|---|---|---|---|---|---|---|")
+        buck = defaultdict(lambda: {"Active": 0, "Inactive": 0,
+                                    "vals": [], "names": set()})
+        for r in pc_cyp:
+            c = (r.get("compound_name") or "").strip()
+            iso = (r.get("target_gene_symbol") or "").strip()
+            out = (r.get("activity_outcome") or "").strip().title()
+            if not c or not iso:
+                continue
+            b = buck[(c, iso)]
+            if out in b:
+                b[out] += 1
+            if out == "Active" and r.get("activity_value"):
+                b["vals"].append(fnum(r["activity_value"], -1))
+                b["names"].add((r.get("activity_name") or "?").strip())
+        for (c, iso) in sorted(buck):
+            b = buck[(c, iso)]
+            if not b["Active"] and not b["Inactive"]:
+                continue
+            vals = [v for v in b["vals"] if v >= 0]
+            lo = f"{min(vals):g}" if vals else NA_TEXT
+            hi = f"{max(vals):g}" if vals else NA_TEXT
+            lines.append(f"| {c} | {iso} | {b['Active']} | {b['Inactive']} | "
+                         f"{lo} | {hi} | "
+                         f"{', '.join(sorted(b['names'])) or NA_TEXT} |")
+            facts[f"pubchem_active::{c}::{iso}"] = b["Active"]
+            facts[f"pubchem_inactive::{c}::{iso}"] = b["Inactive"]
+            if vals:
+                facts[f"pubchem_active_min_uM::{c}::{iso}"] = round(min(vals), 4)
+                facts[f"pubchem_active_max_uM::{c}::{iso}"] = round(max(vals), 4)
+        lines.append("")
+        lines.append("Source: `data/pubchem_cyp_assays_v1.csv`. An **Inactive** row means "
+                     "the compound was tested on that enzyme and did not act; it is "
+                     "evidence against a link, not a missing value, and must never be "
+                     "written as NA. The two value columns bracket the Active records and "
+                     "are **not one quantity**: the readouts behind them differ (Potency, "
+                     "AC50, IC50), so the range may be quoted as a range of measured "
+                     "values and never averaged or called a single potency.")
 
     # --------------------------------------------------- the drug panel
     if cns:

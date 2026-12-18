@@ -14,6 +14,8 @@ Generated 2026-12-18 by `skill/build_report_facts.py`.
 | `n_non_y_genes` | 17 | `data/union_gene_ids_v1.csv` |  |
 | `n_pyrethroids` | 4 | `data/kegg_compound_ids_v2.csv` | permethrin, deltamethrin, bifenthrin, prallethrin |
 | `synergist` | piperonyl butoxide | `data/kegg_compound_ids_v2.csv` | a synergist, not an insecticide |
+| `deltamethrin_cas_canonical` | 52918-63-5 | `data/kegg_compound_ids_v2.csv` | the CAS this project treats as deltamethrin; PubChem CID 40585, InChIKey OWZREIFADZCYQD-NSHGMRRFSA-N, stereochemistry specified |
+| `deltamethrin_cas_alternate` | 52820-00-5 | `experiment/search_log.md` | the CAS CTD carries under the name decamethrin; PubChem CID 2982, InChIKey OWZREIFADZCYQD-UHFFFAOYSA-N, stereochemistry NOT specified. The two records were merged because CTD, MeSH C017180 and PubChem treat them as the same entry, which is a statement about database curation and not a statement that the two are chemically identical. This project did not check whether the stereoisomers differ in activity |
 
 ## Database contents retrieved
 
@@ -40,7 +42,8 @@ Generated 2026-12-18 by `skill/build_report_facts.py`.
 | `n_europepmc_articles` | 940 | `data/europepmc_articles_v1.csv` |  |
 | `n_aop_gene_overlap_rows` | 1 | `data/aopwiki_geo_gene_overlap_v1.csv` |  |
 | `n_cpic_gene_drug_pairs` | 218 | `data/cpic_gene_drug_pairs_v1.csv` |  |
-| `n_reactome_pathways_fdr005` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` |  |
+| `n_reactome_significant_all_24_genes` | 49 | `data/reactome_enrichment_geo_24_all_v1.csv` | sex-confound check, not method 3: pathways at FDR < 0.05 when all 24 differentially expressed genes are submitted |
+| `n_reactome_significant_17_non_y_genes` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` | the same check with the 7 Y-linked genes removed. The drop from the line above is the evidence that the enrichment was carried by sex-linked genes. Neither number is a shared-pathway count and neither may be used in the three-method comparison |
 
 ## Database coverage of the differentially expressed genes
 
@@ -92,6 +95,59 @@ Source: `data/chembl_pyrethroid_activities_v1.csv`.
 | Piperonyl butoxide | CYP3A4 | Potency | 0.5012 |
 
 Source: `data/chembl_pyrethroid_activities_v1.csv`.
+
+### PubChem BioAssay records on the clearance enzymes
+
+| compound | enzyme | Active | Inactive | lowest active value (uM) | highest active value (uM) | readouts behind that range |
+|---|---|---|---|---|---|---|
+| bifenthrin | ABCB1 | 2 | 2 | 28.2629 | 29.8674 | AC50 |
+| bifenthrin | CYP1A2 | 3 | 4 | 32.1881 | 76.2718 | AC50 |
+| bifenthrin | CYP2B6 | 4 | 0 | 3.38842 | 12.5551 | AC50 |
+| bifenthrin | CYP2C9 | 6 | 3 | 6.61883 | 19.565 | AC50, Potency |
+| bifenthrin | CYP2D6 | 2 | 2 | 23.6736 | 23.7854 | AC50 |
+| bifenthrin | CYP2E1 | 1 | 0 | 48.1851 | 48.1851 | AC50 |
+| bifenthrin | CYP3A4 | 5 | 2 | 3.43845 | 56.9277 | AC50 |
+| bifenthrin | CYP3A5 | 0 | 1 | NA | NA | NA |
+| bifenthrin | NR1I2 | 6 | 2 | 2.00056 | 26.6686 | AC50, Potency |
+| bifenthrin | NR1I3 | 1 | 5 | 11.4168 | 11.4168 | AC50 |
+| deltamethrin | CYP1A2 | 1 | 5 | 33.5759 | 33.5759 | AC50 |
+| deltamethrin | CYP2C9 | 6 | 0 | 1.8559 | 4.2229 | AC50, Potency |
+| deltamethrin | CYP2D6 | 3 | 4 | 0.000147129 | 59.4224 | AC50 |
+| deltamethrin | CYP3A4 | 0 | 4 | NA | NA | NA |
+| deltamethrin | NR1I2 | 7 | 0 | 0.166413 | 11.2202 | AC50, Potency |
+| deltamethrin | NR1I3 | 2 | 4 | 0.583853 | 39.3218 | AC50 |
+| permethrin | ABCB1 | 0 | 5 | NA | NA | NA |
+| permethrin | CYP1A2 | 4 | 2 | 9.51234 | 33.4685 | AC50 |
+| permethrin | CYP2B6 | 4 | 0 | 0.0830293 | 11.9758 | AC50 |
+| permethrin | CYP2C9 | 6 | 4 | 8.78436 | 15.7868 | AC50, Potency |
+| permethrin | CYP2D6 | 2 | 0 | 29.493 | 30.3158 | AC50 |
+| permethrin | CYP2E1 | 1 | 0 | 26.1976 | 26.1976 | AC50 |
+| permethrin | CYP3A4 | 1 | 8 | 22.5783 | 22.5783 | AC50 |
+| permethrin | CYP3A5 | 0 | 1 | NA | NA | NA |
+| permethrin | NR1I2 | 7 | 1 | 1.72933 | 24.1634 | AC50, Potency |
+| permethrin | NR1I3 | 2 | 3 | 4.89958 | 5.73172 | AC50 |
+| piperonyl butoxide | ABCB1 | 1 | 1 | 4.00542 | 4.00542 | AC50 |
+| piperonyl butoxide | CYP1A2 | 11 | 0 | 0.3209 | 16.5073 | AC50, Potency |
+| piperonyl butoxide | CYP2B6 | 5 | 0 | 0.830413 | 10 | AC50 |
+| piperonyl butoxide | CYP2C9 | 10 | 1 | 0.123 | 4.31042 | AC50, Potency |
+| piperonyl butoxide | CYP2D6 | 9 | 0 | 0.6404 | 9.4304 | AC50, Potency |
+| piperonyl butoxide | CYP2E1 | 1 | 0 | 13.9706 | 13.9706 | AC50 |
+| piperonyl butoxide | CYP3A4 | 14 | 2 | 0.0453 | 3.65734 | AC50, IC50, Potency |
+| piperonyl butoxide | CYP3A5 | 0 | 1 | NA | NA | NA |
+| piperonyl butoxide | NR1I2 | 7 | 1 | 2.21002 | 44.6684 | AC50, Potency |
+| piperonyl butoxide | NR1I3 | 3 | 2 | 8.0825 | 19.0311 | AC50 |
+| prallethrin | ABCB1 | 0 | 4 | NA | NA | NA |
+| prallethrin | CYP1A2 | 5 | 2 | 20 | 25.0203 | AC50, Potency |
+| prallethrin | CYP2B6 | 4 | 0 | 1.0831 | 12.1434 | AC50 |
+| prallethrin | CYP2C9 | 4 | 3 | 7.22736 | 12.5552 | AC50, Potency |
+| prallethrin | CYP2D6 | 3 | 0 | 39.6546 | 48.2837 | AC50, Potency |
+| prallethrin | CYP2E1 | 1 | 0 | 73.2502 | 73.2502 | AC50 |
+| prallethrin | CYP3A4 | 6 | 1 | 2.84101 | 14.0582 | AC50, Potency |
+| prallethrin | CYP3A5 | 0 | 1 | NA | NA | NA |
+| prallethrin | NR1I2 | 6 | 0 | 0.320371 | 15.4663 | AC50, Potency |
+| prallethrin | NR1I3 | 2 | 2 | 4.27062 | 57.1262 | AC50 |
+
+Source: `data/pubchem_cyp_assays_v1.csv`. An **Inactive** row means the compound was tested on that enzyme and did not act; it is evidence against a link, not a missing value, and must never be written as NA. The two value columns bracket the Active records and are **not one quantity**: the readouts behind them differ (Potency, AC50, IC50), so the range may be quoted as a range of measured values and never averaged or called a single potency.
 
 ## Nervous-system drugs that share a metabolising enzyme
 
