@@ -208,8 +208,8 @@ Next comes the combination, and there is exactly one (`SKILL.md` 5.1 rules
 step in a procedure - a sentence like "Then the combination, exactly one" or
 "The four rationale points are given in order" is an instruction to the writer
 and has no place in the report; `report/build_report.py` refuses those
-phrasings. Write the four rationale points in the order
-given there, on the separation of roles, and do not name a second candidate pair
+phrasings. Write the rationale points in the order
+given there, all of them, on the separation of roles, and do not name a second candidate pair
 anywhere in this paragraph. Where the shared enzyme is named, use the sentence
 `SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
 
@@ -270,9 +270,12 @@ alphabetically; the order carries no ranking.* Put **only** the proposed pair's
 row in bold, and say in the caption that the bold marks the pair the section
 proposes on mechanistic grounds, not a first place.
 
-Five counter-examples follow in the same section, from `SKILL.md` 5.1. Give
-them as findings, not as a numbered announcement:
-substrate status not measured; two shared human CTD genes; no method's top three
+The counter-examples follow in the same section, from `SKILL.md` 5.1, all of
+them. Do not state how many there are - the list changes, and a count written
+out as a word goes stale without anyone noticing. Give them as findings, not as
+a numbered announcement:
+substrate status not measured; two shared human CTD genes, fewer than any
+pyrethroid-pyrethroid pair; no method's top three
 positions; induction records on **both** sides; carboxylesterase may be the main
 human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
