@@ -1,0 +1,49 @@
+enzyme,pdb,ligand,pubchem_cid,role,control_for,heavy_atoms,rotatable_bonds,seed,exhaustiveness,box_edge_a,best_affinity_kcal_per_mol,worst_reported_mode_kcal_per_mol,modes_returned,seconds,engine
+CYP3A4,3NXU,permethrin,40326,study compound,NA,26,6,1,16,24,-9.593,-9.158,9,14.7,AutoDock Vina v1.2.5
+CYP3A4,3NXU,permethrin,40326,study compound,NA,26,6,2,16,24,-8.657,-8.185,9,16.0,AutoDock Vina v1.2.5
+CYP3A4,3NXU,permethrin,40326,study compound,NA,26,6,3,16,24,-8.995,-8.453,9,14.8,AutoDock Vina v1.2.5
+CYP3A4,3NXU,deltamethrin,40585,study compound,NA,28,6,1,16,24,-8.994,-8.323,9,17.5,AutoDock Vina v1.2.5
+CYP3A4,3NXU,deltamethrin,40585,study compound,NA,28,6,2,16,24,-9.021,-8.251,9,17.3,AutoDock Vina v1.2.5
+CYP3A4,3NXU,deltamethrin,40585,study compound,NA,28,6,3,16,24,-9.07,-8.335,9,16.9,AutoDock Vina v1.2.5
+CYP3A4,3NXU,bifenthrin,6442842,study compound,NA,29,5,1,16,24,-10.18,-9.249,9,17.4,AutoDock Vina v1.2.5
+CYP3A4,3NXU,bifenthrin,6442842,study compound,NA,29,5,2,16,24,-10.01,-8.957,9,18.0,AutoDock Vina v1.2.5
+CYP3A4,3NXU,bifenthrin,6442842,study compound,NA,29,5,3,16,24,-10.17,-9.161,9,16.5,AutoDock Vina v1.2.5
+CYP3A4,3NXU,piperonyl butoxide,5794,study compound,NA,24,13,1,16,24,-7.121,-6.356,9,19.6,AutoDock Vina v1.2.5
+CYP3A4,3NXU,piperonyl butoxide,5794,study compound,NA,24,13,2,16,24,-7.036,-6.411,9,19.1,AutoDock Vina v1.2.5
+CYP3A4,3NXU,piperonyl butoxide,5794,study compound,NA,24,13,3,16,24,-6.939,-6.53,9,21.7,AutoDock Vina v1.2.5
+CYP3A4,3NXU,prallethrin,9839306,study compound,NA,22,4,1,16,24,-8.189,-7.669,9,8.7,AutoDock Vina v1.2.5
+CYP3A4,3NXU,prallethrin,9839306,study compound,NA,22,4,2,16,24,-8.173,-7.405,9,8.6,AutoDock Vina v1.2.5
+CYP3A4,3NXU,prallethrin,9839306,study compound,NA,22,4,3,16,24,-8.193,-7.43,9,8.8,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ketoconazole,47576,positive control,CYP3A4,36,7,1,16,24,-10.51,-9.758,9,27.7,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ketoconazole,47576,positive control,CYP3A4,36,7,2,16,24,-10.38,-9.698,9,28.2,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ketoconazole,47576,positive control,CYP3A4,36,7,3,16,24,-10.47,-9.784,9,28.5,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ticlopidine,5472,positive control,CYP2C19,17,2,1,16,24,-7.938,-7.346,9,3.9,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ticlopidine,5472,positive control,CYP2C19,17,2,2,16,24,-7.916,-7.169,9,3.9,AutoDock Vina v1.2.5
+CYP3A4,3NXU,ticlopidine,5472,positive control,CYP2C19,17,2,3,16,24,-7.923,-7.18,9,3.9,AutoDock Vina v1.2.5
+CYP3A4,3NXU,D-glucose,5793,negative control,both,12,6,1,16,24,-5.276,-4.799,9,4.5,AutoDock Vina v1.2.5
+CYP3A4,3NXU,D-glucose,5793,negative control,both,12,6,2,16,24,-5.282,-4.777,9,4.4,AutoDock Vina v1.2.5
+CYP3A4,3NXU,D-glucose,5793,negative control,both,12,6,3,16,24,-5.273,-4.738,9,4.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,permethrin,40326,study compound,NA,26,6,1,16,22,-10.11,-9.495,9,14.6,AutoDock Vina v1.2.5
+CYP2C19,4GQS,permethrin,40326,study compound,NA,26,6,2,16,22,-10.14,-9.306,9,15.8,AutoDock Vina v1.2.5
+CYP2C19,4GQS,permethrin,40326,study compound,NA,26,6,3,16,22,-10.12,-9.303,9,14.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,deltamethrin,40585,study compound,NA,28,6,1,16,22,-9.811,-8.487,9,21.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,deltamethrin,40585,study compound,NA,28,6,2,16,22,-9.818,-8.528,9,19.6,AutoDock Vina v1.2.5
+CYP2C19,4GQS,deltamethrin,40585,study compound,NA,28,6,3,16,22,-9.88,-8.62,8,18.2,AutoDock Vina v1.2.5
+CYP2C19,4GQS,bifenthrin,6442842,study compound,NA,29,5,1,16,22,-10.31,-9.714,9,18.0,AutoDock Vina v1.2.5
+CYP2C19,4GQS,bifenthrin,6442842,study compound,NA,29,5,2,16,22,-10.33,-9.699,9,18.7,AutoDock Vina v1.2.5
+CYP2C19,4GQS,bifenthrin,6442842,study compound,NA,29,5,3,16,22,-10.33,-9.668,9,16.7,AutoDock Vina v1.2.5
+CYP2C19,4GQS,piperonyl butoxide,5794,study compound,NA,24,13,1,16,22,-6.984,-6.449,9,22.6,AutoDock Vina v1.2.5
+CYP2C19,4GQS,piperonyl butoxide,5794,study compound,NA,24,13,2,16,22,-6.931,-6.198,9,20.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,piperonyl butoxide,5794,study compound,NA,24,13,3,16,22,-6.877,-6.354,9,23.8,AutoDock Vina v1.2.5
+CYP2C19,4GQS,prallethrin,9839306,study compound,NA,22,4,1,16,22,-8.665,-7.562,9,11.4,AutoDock Vina v1.2.5
+CYP2C19,4GQS,prallethrin,9839306,study compound,NA,22,4,2,16,22,-8.663,-7.688,9,9.1,AutoDock Vina v1.2.5
+CYP2C19,4GQS,prallethrin,9839306,study compound,NA,22,4,3,16,22,-8.691,-7.623,9,8.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ketoconazole,47576,positive control,CYP3A4,36,7,1,16,22,-10.15,-8.045,9,32.6,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ketoconazole,47576,positive control,CYP3A4,36,7,2,16,22,-10.18,-7.972,9,28.7,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ketoconazole,47576,positive control,CYP3A4,36,7,3,16,22,-10.16,-7.97,9,26.1,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ticlopidine,5472,positive control,CYP2C19,17,2,1,16,22,-7.84,-6.873,9,3.8,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ticlopidine,5472,positive control,CYP2C19,17,2,2,16,22,-7.844,-7.009,9,3.5,AutoDock Vina v1.2.5
+CYP2C19,4GQS,ticlopidine,5472,positive control,CYP2C19,17,2,3,16,22,-7.871,-6.948,9,4.0,AutoDock Vina v1.2.5
+CYP2C19,4GQS,D-glucose,5793,negative control,both,12,6,1,16,22,-5.184,-4.598,9,4.2,AutoDock Vina v1.2.5
+CYP2C19,4GQS,D-glucose,5793,negative control,both,12,6,2,16,22,-5.513,-4.464,9,4.3,AutoDock Vina v1.2.5
+CYP2C19,4GQS,D-glucose,5793,negative control,both,12,6,3,16,22,-5.225,-4.502,9,4.3,AutoDock Vina v1.2.5

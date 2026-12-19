@@ -1,0 +1,1152 @@
+MODEL 1
+REMARK VINA RESULT:   -11.336      0.000      0.000
+REMARK INTER + INTRA:         -27.089
+REMARK INTER:                 -22.934
+REMARK INTRA:                  -4.155
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      39.180 -15.404  29.314  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      38.602 -14.640  30.229  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      37.176 -14.302  29.923  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      36.695 -13.125  29.369  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      37.371 -12.154  29.130  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      36.506 -14.991  30.140  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      35.280 -13.178  29.459  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      34.789 -14.206  30.101  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      33.782 -14.917  29.228  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      33.155 -16.126  29.681  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      33.485 -14.402  27.995  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      32.162 -16.811  28.803  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.038 -14.475  31.015  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      33.530 -16.760  31.059  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      34.342 -18.029  30.865  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      35.556 -18.052  30.292  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      35.893 -19.816  30.405  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      34.396 -20.292  31.173  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      33.827 -19.180  31.287  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      33.714 -21.672  31.637  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      34.700 -22.754  31.953  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      32.715 -21.510  32.765  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      34.517 -11.894  30.234  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      33.254 -11.153  29.636  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      34.646 -11.763  31.827  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      39.343 -14.683  31.718  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      38.599 -13.812  32.591  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      38.617 -12.362  32.470  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      37.855 -11.554  33.511  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      37.126 -12.230  34.631  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      37.099 -13.717  34.750  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      37.833 -14.524  33.734  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.450 -15.795  28.010  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      37.084 -16.404  28.455  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      36.414 -15.704  28.489  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.280 -16.987  27.601  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.398 -19.078  26.481  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.455 -19.628  27.799  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      38.822 -17.760  26.285  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      38.837 -17.339  25.395  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.729 -19.744  25.565  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.560 -18.966  25.145  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.834 -18.781  26.727  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.593 -19.246  25.892  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      35.257 -20.894  25.841  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.062 -20.911  26.898  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      33.992 -19.653  27.274  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      40.814 -16.771  27.926  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.367 -18.044  28.390  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      40.856 -18.531  29.766  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.338 -19.826  30.325  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.312 -20.611  29.535  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.799 -20.108  28.189  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      42.324 -18.830  27.627  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:   -10.976      1.852      3.454
+REMARK INTER + INTRA:         -26.359
+REMARK INTER:                 -21.518
+REMARK INTRA:                  -4.841
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      39.432 -15.704  29.219  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      38.959 -14.744  30.000  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      37.588 -14.276  29.622  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      37.266 -13.223  28.777  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      38.070 -12.469  28.286  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      36.832 -14.768  30.017  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      35.866 -13.026  28.885  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.235 -13.844  29.687  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      34.150 -14.567  28.924  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      33.363 -15.580  29.568  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      33.936 -14.255  27.609  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      32.295 -16.280  28.797  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.437 -13.970  30.642  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      33.636 -15.991  31.050  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      32.951 -15.034  32.010  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      31.803 -15.317  32.646  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      31.605 -13.790  33.576  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      33.042 -12.976  32.998  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      33.517 -13.852  32.237  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      33.721 -11.533  33.199  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      33.170 -10.476  32.293  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      33.726 -11.056  34.638  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      35.348 -11.527  29.450  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      36.287 -10.535  30.247  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      34.122 -10.802  28.712  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      39.691 -14.658  31.491  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      38.793 -13.951  32.368  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      38.584 -12.513  32.300  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      37.674 -11.878  33.342  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      37.028 -12.705  34.410  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      37.233 -14.183  34.474  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      38.115 -14.821  33.456  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.655 -16.189  27.975  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      37.335 -16.821  28.519  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      36.831 -16.149  29.004  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.508 -17.372  27.587  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.409 -19.375  26.499  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.219 -19.814  27.846  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      39.075 -18.167  26.276  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      39.264 -17.830  25.370  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.743 -19.996  25.550  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.638 -19.152  25.090  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.917 -18.757  26.640  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.652 -19.322  25.846  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      35.219 -20.947  25.904  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.020 -20.822  26.950  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.023 -19.538  27.237  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      41.034 -17.127  27.925  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.609 -18.392  28.388  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      41.075 -18.911  29.743  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.577 -20.200  30.298  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.592 -20.949  29.525  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      43.101 -20.414  28.199  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      42.607 -19.142  27.640  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:   -10.812      2.260      5.508
+REMARK INTER + INTRA:         -26.027
+REMARK INTER:                 -21.643
+REMARK INTRA:                  -4.384
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      36.673 -18.035  29.945  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      35.474 -17.959  30.502  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      35.196 -16.646  31.165  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      34.488 -16.435  32.340  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      33.913 -17.297  32.956  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      35.555 -15.845  30.719  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      34.308 -15.033  32.462  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.089 -14.291  31.720  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      35.778 -13.258  32.582  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      36.749 -12.369  32.011  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      35.475 -13.191  33.915  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      37.415 -11.356  32.880  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.211 -14.391  30.749  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      37.151 -12.475  30.505  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      35.992 -12.073  29.608  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      35.591 -10.803  29.441  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      34.236 -11.080  28.290  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      34.364 -12.822  28.192  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      35.341 -13.028  28.951  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      33.559 -14.008  27.464  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      33.938 -15.375  27.941  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      32.054 -13.828  27.489  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      32.789 -14.423  32.074  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      31.822 -15.114  31.031  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      32.028 -13.499  33.142  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      34.373 -19.049  29.897  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      34.351 -20.176  30.794  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      35.242 -21.318  30.655  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      35.056 -22.483  31.617  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      33.982 -22.460  32.660  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      33.075 -21.284  32.809  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      33.249 -20.132  31.881  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      37.703 -16.892  30.086  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      37.083 -15.667  29.344  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      36.835 -15.927  28.443  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      38.775 -17.397  29.151  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.459 -18.537  26.913  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.780 -19.724  27.642  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      38.462 -17.314  27.591  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      38.282 -16.460  27.135  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.945 -18.673  25.711  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.599 -18.096  25.682  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.769 -19.224  26.629  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.765 -18.988  25.964  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      36.213 -20.460  25.282  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      35.017 -21.346  25.857  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.340 -20.480  26.578  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      40.225 -17.096  29.708  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.105 -18.198  29.316  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      41.137 -19.403  30.284  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.982 -20.589  29.971  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.783 -20.571  28.727  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.736 -19.374  27.796  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      41.898 -18.198  28.096  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:   -10.803      2.549      6.217
+REMARK INTER + INTRA:         -26.009
+REMARK INTER:                 -22.111
+REMARK INTRA:                  -3.899
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      36.132 -17.808  30.077  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      35.102 -17.880  30.906  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      34.988 -16.711  31.834  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      34.247 -15.554  31.636  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      33.648 -15.290  30.623  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      35.493 -16.770  32.677  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      34.607 -14.656  32.673  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.392 -13.669  32.326  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      36.829 -14.037  32.614  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      37.893 -13.147  32.249  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      37.104 -15.237  33.213  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      39.304 -13.530  32.544  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.093 -12.816  31.936  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      37.600 -11.803  31.508  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      37.256 -10.704  32.500  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      37.406  -9.397  32.238  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      36.819  -8.723  33.799  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      36.470 -10.241  34.593  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      36.778 -11.055  33.690  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      35.956 -10.703  36.045  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      34.646 -10.096  36.442  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      35.929 -12.207  36.232  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      33.353 -13.840  33.444  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      33.279 -12.262  33.538  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      31.927 -14.560  33.579  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      33.891 -18.902  30.399  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      34.055 -20.144  31.110  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      35.023 -21.159  30.723  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      35.033 -22.464  31.507  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      34.069 -22.700  32.627  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      33.082 -21.655  33.031  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      33.065 -20.368  32.280  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      37.162 -16.660  30.166  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      36.543 -15.470  29.368  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      37.220 -15.079  28.794  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      38.235 -17.208  29.257  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      37.898 -18.559  27.144  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.255 -19.666  27.973  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      37.889 -17.278  27.703  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      37.683 -16.474  27.173  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.362 -18.817  25.971  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      35.975 -18.347  25.947  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.307 -19.573  27.057  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.220 -19.283  26.300  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      35.674 -20.726  25.563  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.587 -21.676  26.243  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      33.940 -20.850  27.036  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      39.682 -16.803  29.752  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      40.605 -17.884  29.400  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      40.638 -19.079  30.381  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.527 -20.243  30.109  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.368 -20.214  28.892  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.318 -19.028  27.948  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      41.439 -17.873  28.207  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:   -10.696      1.408      2.025
+REMARK INTER + INTRA:         -25.794
+REMARK INTER:                 -21.310
+REMARK INTRA:                  -4.484
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      39.204 -15.189  29.924  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      38.782 -14.195  30.691  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      37.500 -13.575  30.229  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      37.311 -12.274  29.784  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      38.160 -11.418  29.792  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      36.704 -14.155  30.241  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      35.910 -12.086  29.655  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.251 -13.075  29.109  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      34.091 -12.532  28.308  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      33.256 -13.418  27.548  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      33.854 -11.183  28.305  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      32.115 -12.860  26.766  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.477 -14.029  29.205  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      33.551 -14.951  27.492  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      33.230 -15.611  28.823  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      32.464 -15.041  29.766  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      32.518 -16.345  31.004  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      33.548 -17.456  30.130  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      33.732 -16.818  29.067  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      34.224 -18.886  30.418  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      35.718 -18.841  30.503  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      33.639 -19.607  31.616  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      35.040 -11.837  31.073  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      34.601 -13.014  32.035  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      35.139 -10.412  31.804  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      39.410 -14.209  32.231  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      38.538 -13.412  33.056  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      38.564 -11.958  33.065  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      37.651 -11.238  34.047  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      36.768 -12.004  34.984  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      36.734 -13.496  34.968  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      37.616 -14.215  34.006  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.471 -15.570  28.619  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      37.118 -16.208  29.063  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      37.090 -17.136  28.781  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.317 -16.741  28.183  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.469 -18.633  26.732  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.280 -19.305  27.979  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      39.014 -17.346  26.741  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      39.198 -16.847  25.912  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.904 -19.149  25.663  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.612 -18.501  25.426  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.756 -19.208  26.680  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.701 -19.215  25.908  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      35.881 -20.817  25.426  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.645 -21.431  26.226  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.162 -20.384  26.858  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      40.800 -16.623  28.722  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.370 -17.969  28.794  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      41.004 -18.783  30.057  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.513 -20.173  30.222  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.373 -20.736  29.158  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.720 -19.915  27.930  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      42.217 -18.540  27.757  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:   -10.671      2.005      5.026
+REMARK INTER + INTRA:         -25.742
+REMARK INTER:                 -21.566
+REMARK INTRA:                  -4.176
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      37.184 -17.224  29.437  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      36.157 -16.934  30.221  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      36.347 -15.694  31.037  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      35.670 -15.341  32.195  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      34.751 -15.964  32.667  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      37.028 -15.059  30.716  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      36.036 -14.003  32.492  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.397 -13.077  31.824  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      36.330 -12.438  30.822  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      35.844 -11.441  29.912  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      37.641 -12.832  30.784  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      36.783 -10.822  28.932  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      34.452 -12.834  31.955  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      34.338 -11.026  29.902  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      33.560 -11.846  28.887  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      33.328 -11.441  27.628  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      32.396 -12.862  27.037  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      32.419 -13.790  28.518  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      33.084 -13.030  29.261  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      31.804 -15.187  29.025  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      32.164 -16.354  28.159  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      32.097 -15.489  30.481  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      35.823 -13.488  34.080  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      37.028 -13.141  35.044  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      34.448 -12.767  34.483  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      34.723 -17.635  29.751  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      34.615 -18.894  30.442  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      35.414 -20.060  30.098  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      35.140 -21.354  30.851  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      34.073 -21.428  31.899  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      33.260 -20.229  32.259  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      33.522 -18.951  31.538  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.486 -16.394  29.473  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      38.155 -15.052  28.748  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      38.980 -14.605  28.502  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.311 -17.169  28.474  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.549 -18.558  26.500  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.925 -19.663  27.324  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      38.736 -17.262  26.990  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      38.527 -16.462  26.456  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.827 -18.806  25.429  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.514 -18.170  25.561  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.708 -19.206  26.649  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.680 -19.029  25.931  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      36.077 -20.548  25.325  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.893 -21.376  26.001  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.258 -20.456  26.694  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      40.861 -16.997  28.738  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.445 -18.326  28.921  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      42.353 -18.820  27.771  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      43.016 -20.151  27.863  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.773 -20.974  29.068  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      41.875 -20.467  30.181  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      41.218 -19.149  30.100  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:   -10.612      1.959      2.777
+REMARK INTER + INTRA:         -25.623
+REMARK INTER:                 -21.390
+REMARK INTRA:                  -4.233
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      39.225 -15.495  30.010  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      38.937 -14.380  30.663  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      37.759 -13.640  30.110  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      36.438 -13.738  30.526  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      36.038 -14.518  31.355  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      37.941 -13.016  29.371  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      35.659 -13.018  29.585  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      34.622 -13.651  29.101  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      35.004 -14.344  27.815  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      34.055 -15.173  27.127  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      36.271 -14.186  27.321  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      34.454 -15.847  25.858  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      33.728 -13.672  29.512  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      32.626 -15.414  27.710  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      32.706 -15.927  29.138  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      33.135 -17.157  29.460  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      32.969 -17.060  31.249  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      32.346 -15.428  31.338  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      32.335 -15.115  30.124  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      31.828 -14.443  32.498  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      31.856 -15.054  33.865  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      32.514 -13.091  32.501  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      34.965 -11.578  30.112  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      35.806 -10.394  30.739  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      33.571 -11.110  29.474  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      39.542 -14.323  32.212  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      38.665 -13.479  32.982  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      38.623 -12.033  32.834  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      37.714 -11.250  33.771  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      36.904 -11.946  34.821  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      36.939 -13.431  34.967  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      37.817 -14.213  34.051  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.459 -15.903  28.732  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      37.180 -16.650  29.223  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      36.548 -16.008  29.582  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.367 -16.999  28.228  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.646 -18.842  26.651  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.507 -19.609  27.850  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      39.102 -17.525  26.748  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      39.249 -16.960  25.955  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      38.115 -19.323  25.549  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.727 -18.868  25.431  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      35.623 -20.941  25.403  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.960 -19.814  25.728  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      34.900 -19.360  26.953  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.067 -20.718  27.043  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.617 -21.455  26.103  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      40.839 -16.839  28.785  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.464 -18.162  28.815  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      41.164 -19.013  30.072  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.731 -20.384  30.197  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.584 -20.894  29.101  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.865 -20.037  27.880  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      42.304 -18.680  27.746  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:   -10.509      2.393      5.895
+REMARK INTER + INTRA:         -25.416
+REMARK INTER:                 -22.138
+REMARK INTRA:                  -3.278
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      37.579 -16.385  26.724  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      36.478 -15.849  27.226  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      36.728 -14.885  28.344  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      36.421 -15.061  29.686  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      35.817 -16.006  30.132  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      37.157 -14.033  28.100  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      36.648 -13.815  30.324  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      35.828 -13.516  31.298  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      34.850 -12.462  30.833  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      33.795 -12.019  31.699  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      34.973 -11.946  29.571  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      32.842 -10.976  31.220  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      35.845 -13.916  32.197  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      33.603 -12.643  33.119  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      34.714 -12.200  34.056  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      35.371 -13.038  34.873  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      36.497 -11.864  35.642  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      35.949 -10.431  34.804  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      35.057 -10.916  34.068  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      36.293  -8.860  34.838  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      35.385  -8.063  35.722  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      37.746  -8.562  35.152  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      38.146 -13.597  31.060  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      38.364 -12.656  32.313  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      39.253 -14.749  30.920  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      35.165 -15.908  26.206  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      33.988 -15.707  27.010  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      33.316 -16.787  27.717  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      32.031 -16.455  28.461  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      31.469 -15.067  28.453  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      32.163 -13.957  27.736  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      33.428 -14.263  27.010  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      38.968 -16.101  27.338  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      39.674 -15.115  26.354  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      39.005 -14.644  25.834  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      39.636 -17.430  27.085  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      38.644 -19.618  26.288  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      38.869 -20.038  27.635  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      39.028 -18.326  25.916  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      38.929 -17.993  24.995  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      37.875 -20.368  25.530  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      36.569 -19.726  25.365  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      34.950 -21.354  25.861  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      35.702 -20.399  25.971  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      35.320 -19.689  27.448  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      34.200 -20.727  27.912  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      34.142 -21.560  26.896  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      41.198 -17.353  27.323  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      41.584 -18.466  28.193  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      40.876 -18.514  29.567  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      41.178 -19.616  30.523  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      42.167 -20.641  30.123  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      42.850 -20.568  28.769  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      42.554 -19.483  27.816  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:   -10.462      2.153      6.413
+REMARK INTER + INTRA:         -25.320
+REMARK INTER:                 -21.891
+REMARK INTRA:                  -3.429
+REMARK UNBOUND:                -4.155
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/3NXU_reference_ligand.pdb
+REMARK  23 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  C6_6
+REMARK    2  A    between atoms: C6_6  and  O7_7
+REMARK    3  A    between atoms: O7_7  and  C10_8
+REMARK    4  A    between atoms: N11_10  and  C12_11
+REMARK    5  A    between atoms: C12_11  and  C13_12
+REMARK    6  A    between atoms: C12_11  and  C26_15
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: C13_12  and  O41_22
+REMARK    9  A    between atoms: C15_14  and  C44_23
+REMARK   10  A    between atoms: C15_14  and  N58_30
+REMARK   11  A    between atoms: C26_15  and  C28_16
+REMARK   12  A    between atoms: C44_23  and  C45_24
+REMARK   13  A    between atoms: N20_31  and  C19_32
+REMARK   14  A    between atoms: C19_32  and  C18_33
+REMARK   15  A    between atoms: C19_32  and  C62_35
+REMARK   16  A    between atoms: C62_35  and  C64_36
+REMARK   17  A    between atoms: C62_35  and  C68_37
+REMARK   18  A    between atoms: N74_39  and  C75_40
+REMARK   19  A    between atoms: N74_39  and  C95_50
+REMARK   20  A    between atoms: C75_40  and  C77_42
+REMARK   21  A    between atoms: C82_45  and  C85_47
+REMARK   22  A    between atoms: C85_47  and  C86_48
+REMARK   23  A    between atoms: C85_47  and  C90_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C14 RIT A 600      36.719 -18.501  29.812  0.00  0.00    +0.000 C 
+ATOM      2  C15 RIT A 600      37.818 -17.800  29.579  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  N58 RIT A 600      37.572 -16.500  28.879  0.00  0.00    +0.000 N 
+ATOM      4  C18 RIT A 600      37.463 -15.244  29.459  0.00  0.00    +0.000 C 
+ATOM      5  O61 RIT A 600      37.467 -15.037  30.647  0.00  0.00    +0.000 OA
+ATOM      6  H   RIT A 600      37.477 -16.541  27.899  0.00  0.00    +0.000 HD
+BRANCH   4   7
+ATOM      7  C19 RIT A 600      37.027 -14.359  28.439  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  N20 RIT A 600      36.359 -13.310  28.843  0.00  0.00    +0.000 N 
+ATOM      9  C21 RIT A 600      34.953 -13.361  28.295  0.00  0.00    +0.000 C 
+ATOM     10  N74 RIT A 600      33.995 -12.356  28.659  0.00  0.00    +0.000 N 
+ATOM     11  O76 RIT A 600      34.598 -14.386  27.458  0.00  0.00    +0.000 OA
+ATOM     12  C95 RIT A 600      32.612 -12.426  28.104  0.00  0.00    +0.000 C 
+ATOM     13  H   RIT A 600      36.719 -12.595  29.417  0.00  0.00    +0.000 HD
+BRANCH  10  14
+ATOM     14  C75 RIT A 600      34.366 -11.217  29.661  0.00  0.00    +0.000 C 
+BRANCH  14  15
+ATOM     15  C77 RIT A 600      34.330 -11.725  31.092  0.00  0.00    +0.000 A 
+ATOM     16  C80 RIT A 600      33.205 -11.812  31.819  0.00  0.00    +0.000 A 
+ATOM     17  S81 RIT A 600      33.898 -12.472  33.342  0.00  0.00    +0.000 S 
+ATOM     18  C82 RIT A 600      35.570 -12.533  32.832  0.00  0.00    +0.000 A 
+ATOM     19  N83 RIT A 600      35.472 -12.108  31.656  0.00  0.00    +0.000 NA
+BRANCH  18  20
+ATOM     20  C85 RIT A 600      36.977 -12.927  33.502  0.00  0.00    +0.000 C 
+ATOM     21  C86 RIT A 600      38.155 -12.249  32.874  0.00  0.00    +0.000 C 
+ATOM     22  C90 RIT A 600      37.003 -12.759  35.008  0.00  0.00    +0.000 C 
+ENDBRANCH  18  20
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7   8
+BRANCH   7  23
+ATOM     23  C62 RIT A 600      38.218 -13.658  27.479  0.00  0.00    +0.000 C 
+ATOM     24  C64 RIT A 600      38.966 -14.438  26.323  0.00  0.00    +0.000 C 
+ATOM     25  C68 RIT A 600      38.221 -12.065  27.287  0.00  0.00    +0.000 C 
+ENDBRANCH   7  23
+ENDBRANCH   4   7
+ENDBRANCH   2   3
+BRANCH   2  26
+ATOM     26  C44 RIT A 600      39.103 -18.205  30.555  0.00  0.00    +0.000 C 
+BRANCH  26  27
+ATOM     27  C45 RIT A 600      40.244 -18.406  29.700  0.00  0.00    +0.000 A 
+ATOM     28  C48 RIT A 600      40.747 -17.385  28.795  0.00  0.00    +0.000 A 
+ATOM     29  C49 RIT A 600      41.907 -17.756  27.881  0.00  0.00    +0.000 A 
+ATOM     30  C50 RIT A 600      42.498 -19.131  27.904  0.00  0.00    +0.000 A 
+ATOM     31  C51 RIT A 600      41.989 -20.177  28.840  0.00  0.00    +0.000 A 
+ATOM     32  C52 RIT A 600      40.859 -19.827  29.747  0.00  0.00    +0.000 A 
+ENDBRANCH  26  27
+ENDBRANCH   2  26
+BRANCH   1  33
+ATOM     33  C13 RIT A 600      35.340 -18.036  29.293  0.00  0.00    +0.000 C 
+BRANCH  33  34
+ATOM     34  O41 RIT A 600      34.839 -16.968  30.316  0.00  0.00    +0.000 OA
+ATOM     35  H   RIT A 600      35.529 -16.807  30.979  0.00  0.00    +0.000 HD
+ENDBRANCH  33  34
+BRANCH  33  36
+ATOM     36  C12 RIT A 600      34.523 -19.267  29.601  0.00  0.00    +0.000 C 
+BRANCH  36  39
+ATOM     37  C10 RIT A 600      34.612 -20.818  27.604  0.00  0.00    +0.000 C 
+ATOM     38  O24 RIT A 600      33.793 -19.825  26.984  0.00  0.00    +0.000 OA
+ATOM     39  N11 RIT A 600      35.004 -20.631  28.933  0.00  0.00    +0.000 N 
+ATOM     40  H   RIT A 600      35.540 -21.296  29.422  0.00  0.00    +0.000 HD
+BRANCH  37  41
+ATOM     41  O7  RIT A 600      35.157 -21.733  26.833  0.00  0.00    +0.000 OA
+BRANCH  41  42
+ATOM     42  C6  RIT A 600      35.772 -21.094  25.667  0.00  0.00    +0.000 C 
+BRANCH  42  44
+ATOM     43  C1  RIT A 600      38.011 -21.341  26.334  0.00  0.00    +0.000 A 
+ATOM     44  C2  RIT A 600      36.974 -20.845  25.924  0.00  0.00    +0.000 A 
+ATOM     45  S3  RIT A 600      37.289 -19.200  25.767  0.00  0.00    +0.000 S 
+ATOM     46  C4  RIT A 600      38.825 -19.224  26.198  0.00  0.00    +0.000 A 
+ATOM     47  N5  RIT A 600      39.025 -20.493  26.478  0.00  0.00    +0.000 NA
+ENDBRANCH  42  44
+ENDBRANCH  41  42
+ENDBRANCH  37  41
+ENDBRANCH  36  39
+BRANCH  36  48
+ATOM     48  C26 RIT A 600      33.959 -19.238  31.079  0.00  0.00    +0.000 C 
+BRANCH  48  49
+ATOM     49  C28 RIT A 600      33.996 -20.602  31.610  0.00  0.00    +0.000 A 
+ATOM     50  C31 RIT A 600      32.783 -21.014  32.476  0.00  0.00    +0.000 A 
+ATOM     51  C32 RIT A 600      32.708 -22.387  33.049  0.00  0.00    +0.000 A 
+ATOM     52  C33 RIT A 600      33.818 -23.325  32.772  0.00  0.00    +0.000 A 
+ATOM     53  C34 RIT A 600      34.998 -22.894  31.921  0.00  0.00    +0.000 A 
+ATOM     54  C35 RIT A 600      35.079 -21.538  31.346  0.00  0.00    +0.000 A 
+ENDBRANCH  48  49
+ENDBRANCH  36  48
+ENDBRANCH  33  36
+ENDBRANCH   1  33
+TORSDOF 18
+ENDMDL

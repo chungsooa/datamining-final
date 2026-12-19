@@ -1,0 +1,899 @@
+"""Turn the written report into the file the brief asks for, and refuse to do
+it while the report breaks the rules in skill/evidence-report/SKILL.md.
+
+The brief wants a docx or pdf of at most 20 pages. The model writes Markdown,
+so this script does two jobs:
+
+  --check    count words per section against the budget in SKILL.md §6 and
+             run the mechanical checks that do not need judgement
+  (default)  run the checks, then convert report.md to report.docx and
+             report.pdf with the figures embedded
+
+The checks are deliberately mechanical. They cannot tell whether a sentence
+is true; they can tell whether a banned word was used, whether a section ran
+over budget, and whether a number appears that is not in report_facts.md.
+
+Usage:
+    python3 report/build_report.py --check
+    python3 report/build_report.py
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SKILL = os.path.join(ROOT, "skill")
+SRC = os.path.join(HERE, "report.md")
+
+# SKILL.md section 6. Keys are matched against the heading text, lowercased.
+BUDGET = {
+    # Cut on 2026-12-19 from a 4,250-word target to 2,980. The course marks a
+    # shorter report higher at equal content, and the stand-in measured 19
+    # pages against a cap of 20 with no room for the three databases still to
+    # be added. Nothing was dropped to make room: the sections whose content
+    # a table or a figure already carries were cut, and the counter-examples,
+    # the absences and the limits were not touched.
+    "abstract": (100, 160),
+    "summary": (115, 180),
+    # Table 1 already gives every database, what was taken from it and the
+    # file. The prose here says how the extracts were chosen, not what is in
+    # them, so it does not need to walk the table.
+    "databases": (240, 360),
+    "link": (270, 400),
+    # Section 4 was one section carrying the mechanism, the assay roles, two
+    # docking figures, the three-method comparison, the sensitivity test, the
+    # combination and the counter-examples. It ran over budget in every draft
+    # (2,091 / 1,424 / 1,990 words against 1,400), so it was split in two
+    # rather than squeezed a fourth time.
+    "mechanism": (350, 500),
+    # Not cut. This section carries the required content (3) and every
+    # counter-example to it.
+    "combination": (450, 700),
+    # The figure and the table carry the numbers in both of these.
+    "psychiatric": (215, 320),
+    "variation": (215, 320),
+    # Table 6 carries the attempts; the prose names the lesson of each.
+    "attempt": (240, 360),
+    # Limitations is 150 words of prose, not 600. The caveats go in a table,
+    # which this script does not count, because 18 caveats written out as
+    # sentences overran the old cap in every draft (SKILL.md section 6).
+    "limitation": (100, 150),
+    # The reference list is not prose, but it is text on the page and it has
+    # to be checked like everything else: a section with no budget entry is a
+    # section the checker never looks at (attempt_log.md row 33). 18 to 20
+    # full citations run to about 400 words.
+    "reference": (250, 600),
+}
+
+BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
+          "confirm", "establishes", "clearly shows", "safe", "dangerous",
+          "causes", "caused by",
+          # ranking language: all three methods route through CTD, so no
+          # ordering is endorsed (SKILL.md 5.2 rule 3)
+          "rank", "ranks", "ranked", "ranking", "top-ranked",
+          "highest-ranked", "best candidate",
+          # effect-size language: no database here holds an observation of the
+          # two compounds measured together, so no combined effect can be
+          # sized or classified (SKILL.md 5.1 rules 0.3 and 2). A negated use
+          # is allowed and is in fact required, and NEGATED below lets it by.
+          "greater than additive", "more than additive", "supra-additive",
+          "sub-additive", "synergistic", "synergism", "synergise",
+          "synergize", "potentiate", "potentiates", "potentiation",
+          "enhances the effect of"]
+
+# The section headings the report must carry, in this order and spelled this
+# way. Without them the word budget below matches nothing and a report can run
+# to any length unchecked, which is what happened to the first draft.
+HEADINGS = [
+    "## Abstract",
+    "## 1. Summary",
+    "## 2. Databases and what was extracted",
+    "## 3. How the data were linked",
+    "## 4. Mechanism and measurements",
+    "## 5. The proposed combination and its limits",
+    "## 6. Psychiatric association",
+    "## 7. Interindividual variation",
+    "## 8. Attempts and corrections",
+    "## 9. Limitations",
+    "## 10. References",
+]
+
+# Claims the brief requires. Each is a pattern that must appear somewhere.
+REQUIRED = [
+    (r"method", "R3: the three-method comparison must be described"),
+    (r"position", "R3: results must be described as positions, not ranks"),
+    (r"decamethrin", "R1: say that decamethrin was merged into deltamethrin"),
+    (r"cypermethrin", "R1: say why cypermethrin is not a study compound"),
+    (r"additive|synergis|antagonis",
+     "R3: must say that additive/synergistic/antagonistic was not classified"),
+    (r"piperonyl butoxide", "R3: piperonyl butoxide and its counter-example"),
+    (r"Entrez", "R2: the join identifier must be named"),
+    (r"doi|DOI|PMID", "R4: external literature needs DOI or PMID"),
+    # R3 must actually propose a combination. Withdrawing the ranking changed
+    # how the combination is chosen, not whether one is given; a report that
+    # only says no ordering is possible leaves a required item empty.
+    (r"permethrin", "R3: the proposed combination is permethrin + piperonyl "
+                    "butoxide and must be named (SKILL.md 5.1 rule 0.1)"),
+    (r"inhibit", "R3: the roles must be separated - piperonyl butoxide is the "
+                 "measured inhibitor (SKILL.md 5.1 rule 0.1)"),
+    (r"substrate", "R3: the other role is substrate, and the report must say "
+                   "that substrate status was not measured here"),
+    (r"29779438|24548679",
+     "R3: the substrate leg must be cited by PMID, from papers that were "
+     "read, not by how many articles a search returns (SKILL.md 5.1.1)"),
+    (r"induc",
+     "R3: piperonyl butoxide has induction records on the enzyme it "
+     "inhibits; that counter-evidence belongs in the same section"),
+    (r"19249324",
+     "R3: the paper reporting that pyrethroids themselves induce CYP3A4 is "
+     "counter-evidence and must be cited beside the supporting papers"),
+    (r"29537356",
+     "R3: the paper reporting that human clearance of these pyrethroids runs "
+     "mainly through carboxylesterases must be cited where the combination "
+     "is proposed"),
+    (r"carboxylesterase|\bCES\b",
+     "R3: CYP3A4 is not the only human clearance route and the report must "
+     "say so in the section that proposes the combination"),
+    (r"cis-|trans-|isomer",
+     "R3: the clearance route depends on the permethrin isomer, and this "
+     "project's extracts do not distinguish them"),
+    (r"propose|proposed|rationale",
+     "R3: the combination must be proposed explicitly, on a mechanistic "
+     "rationale rather than on an ordering"),
+    (r"[Ii]nactive",
+     "R3: the Inactive records are counter-evidence and must be reported "
+     "beside the Active ones (SKILL.md 5.1 rule 3)"),
+    (r"fig_16_gene_set_overlap_v1",
+     "R3: the gene-set overlap figure carries the shared-gene counts, so the "
+     "prose does not have to. It goes first in section 5, before the method "
+     "comparison (SKILL.md section 3.1, Figure 10)"),
+    (r"fig_08_method_comparison_v1",
+     "R3: the three-method comparison figure is missing. It is half of the "
+     "required content and belongs in section 5, right after the combination "
+     "is proposed (SKILL.md section 3.1)"),
+    (r"five places|5 places",
+     "R3: say that a pair's position changes by up to five places between the "
+     "three methods (SKILL.md 5.1 rule 1)"),
+    (r"six of the ten|6 of the 10|six of ten",
+     "R3: say that six of the ten pairs tie under method 3, and write a tie "
+     "as a tie (SKILL.md 5.1 rule 1)"),
+    (r"fig_10_docking_two_enzymes_v1",
+     "R3: the docking figure is missing. It is the only calculation this "
+     "project ran itself and belongs in section 4 (SKILL.md 5.1.2)"),
+    (r"fig_09_ctd_sensitivity_v1",
+     "section 5: the sensitivity test that removes CTD has a figure and it "
+     "belongs with the combination's limits (SKILL.md section 3.1, Figure 12)"),
+    (r"fig_11_docking_score_vs_size_v1",
+     "R3: the score-versus-size figure is the evidence that a docking score "
+     "may not be used as an ordering, and it belongs right after the docking "
+     "passage (SKILL.md section 3.1, Figure 9)"),
+    (r"fig_12_assay_roles_v1",
+     "R3: the assay-role figure has to come before any compound is called an "
+     "inhibitor, because the same label Active means a different claim on an "
+     "inhibition, a gene-expression and a receptor assay (SKILL.md 5.1)"),
+    (r"fig_13_cpic_populations_v1",
+     "section 7: the CPIC population figure is the extra-credit evidence for "
+     "interindividual variation (SKILL.md section 3.1, Figure 15)"),
+    (r"alphabetical",
+     "Table 2 is sorted alphabetically and its caption has to say so, "
+     "because a table sorted by assay coverage reads as a ranking and every "
+     "ranking in this report was withdrawn (SKILL.md section 3.1.1)"),
+    (r"fig_15_pxr_cyp_measurements_v1",
+     "R3: the PXR and CYP3A4 concentrations belong in a figure, not in a "
+     "sentence. Insert it where the mechanism is described and write 'the "
+     "values are in Figure N' (SKILL.md 5.1.3)"),
+    (r"fig_14_y_confound_v1",
+     "section 2: the Y-linked confound check has a figure, and the reason the "
+     "seven Y genes are set aside has to be shown, not asserted"),
+    (r"49|forty-nine",
+     "section 2: give both Reactome counts, 49 significant pathways on all 24 "
+     "genes and 5 on the 17 that are not Y-linked"),
+    (r"CYP2C19",
+     "R3: the second docking target has to be named, with the reason it was "
+     "added (SKILL.md 5.1.2 rule 6)"),
+    (r"predicted",
+     "R3: a docking score is predicted, not measured, and the report must "
+     "use that verb for it (SKILL.md 5.1.2 rule 0)"),
+    (r"re-dock|redock|RMSD",
+     "R3: the re-docking check is what says how far the docking can be "
+     "trusted, and it must be reported beside the scores"),
+    (r"ketoconazole|ticlopidine",
+     "R3: the positive controls and their measured evidence belong beside "
+     "the compounds (SKILL.md 5.1.2 rule 3)"),
+    (r"not .{0,40}compar|cannot .{0,40}compar|separately",
+     "R3: the report must say that the two enzymes' scores are not "
+     "comparable with each other (SKILL.md 5.1.2 rule 1)"),
+    (r"52918-63-5", "R1: the canonical CAS behind the decamethrin merge"),
+    (r"stereochem",
+     "R1: the merge is a curation decision; the stereochemistry difference "
+     "between the two CAS records must be stated"),
+]
+
+
+def sections(text):
+    """Split on level-1 and level-2 headings, returning (heading, body)."""
+    parts, cur, buf = [], "(before first heading)", []
+    for line in text.splitlines():
+        if re.match(r"^#{1,2}\s+\S", line):
+            parts.append((cur, "\n".join(buf)))
+            cur, buf = line.lstrip("# ").strip(), []
+        else:
+            buf.append(line)
+    parts.append((cur, "\n".join(buf)))
+    return [p for p in parts if p[1].strip() or p[0] != "(before first heading)"]
+
+
+WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
+
+
+def is_table_line(st):
+    """True for a row of a table in any of the shapes pandoc accepts.
+
+    The budget counts prose, so a caveats table is not a 700-word section.
+    Only pipe tables were recognised at first, which made a section look
+    enormous when the table came back in another shape (attempt_log.md
+    row 42).
+    """
+    if st.startswith("|") or st.endswith("|"):
+        return True
+    if re.match(r"^[+|][-=+|: ]+[+|]$", st):      # grid table rule
+        return True
+    if re.match(r"^[-=]{3,}(\s+[-=]{3,})+$", st):  # simple table rule
+        return True
+    if st.count(" | ") >= 2:                      # a row that lost its edges
+        return True
+    if st.startswith("<t") or st.startswith("</t"):
+        return True
+    return False
+
+
+def words(body):
+    """(prose words, all words, table rows) for one section.
+
+    Both counts are returned and both are printed, so that a section which
+    looks over budget can be told apart from a section whose table was
+    counted as prose.
+    """
+    prose, allw, rows = [], [], 0
+    for line in body.splitlines():
+        st = line.strip()
+        allw += WORD.findall(st)
+        if is_table_line(st):
+            rows += 1
+            continue
+        if st.startswith("!["):
+            continue
+        prose += WORD.findall(st)
+    return len(prose), len(allw), rows
+
+
+def facts_numbers():
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        raw = re.findall(r"\d[\d,.]*", f.read())
+        # a number written 18,376 in the report is 18376 in report_facts, so
+        # both sides are compared without thousands separators
+        return {t for t in raw} | {t.replace(",", "") for t in raw}
+
+
+def facts_value(key):
+    """One named value out of report_facts.md, or None when it is not there."""
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        m = re.search(r"\|\s*`" + re.escape(key) + r"`\s*\|\s*([\d,]+)\s*\|",
+                      f.read())
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def table_rows(text, label):
+    """Data rows of the table whose caption names `label`, or None.
+
+    A caption may sit above or below its table, so the search runs both ways
+    from the caption line and takes whichever block it finds first.
+    """
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if label.lower() not in line.lower():
+            continue
+        for rng in (range(i + 1, min(i + 60, len(lines))),
+                    range(i - 1, max(i - 60, -1), -1)):
+            rows, seen = 0, False
+            for j in rng:
+                st = lines[j].strip()
+                if st.startswith("|"):
+                    seen = True
+                    if re.match(r"^\|[\s:+-]+\|$", st.replace("|", "|")):
+                        continue
+                    if set(st) <= set("|-: "):
+                        continue
+                    rows += 1
+                elif seen:
+                    break
+            if seen and rows >= 2:
+                return rows - 1          # the header row is not a data row
+    return None
+
+
+def facts_citations():
+    """{PMID: the one reference string report_facts.md allows}, or None.
+
+    The report may not paraphrase a citation: Solar invented two journal names
+    and reworded five titles in an earlier run, and a reader cannot tell an
+    invented journal from a real one. The table in report_facts.md is fetched
+    from Europe PMC, so it is the only legal wording.
+    """
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    start = text.find("## Full citations")
+    if start < 0:
+        return None
+    block = text[start:]
+    end = block.find("\n## ", 4)
+    if end > 0:
+        block = block[:end]
+    out = {}
+    for m in re.finditer(r"^\|\s*(\d{7,8})\s*\|\s*(.+?)\s*\|\s*$",
+                         block, re.MULTILINE):
+        out[m.group(1)] = m.group(2)
+    return out or None
+
+
+def flat(s):
+    """Lower case, no markdown emphasis, single spaces - for comparing text."""
+    s = re.sub(r"[*_`]", "", s)
+    s = s.replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+# Counted quantities are written as digits, so that the number-tracing check
+# can see them. "eleven public databases" and "seven of eight build steps" both
+# got through an earlier run because a word is not a digit.
+NUMBER_WORDS = ("three", "four", "five", "six", "seven", "eight", "nine",
+                "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+                "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "thirty", "forty", "fifty", "sixty", "seventy", "eighty",
+                "ninety", "hundred", "thousand")
+WORD_NUM = re.compile(r"(?<![\w-])(" + "|".join(NUMBER_WORDS) + r")(?![\w-])",
+                      re.IGNORECASE)
+
+
+def check(text, strict):
+    problems, notes = [], []
+
+    lines = text.splitlines()
+    secs = sections(text)
+    # A check that silently skips what it cannot match reports "no problem"
+    # for a section it never looked at. That is how the first draft's section
+    # 8 passed at six times its cap (attempt_log.md rows 3 and 33), so the
+    # count of what was actually checked is printed beside the result.
+    checked = 0
+    for head, body in secs:
+        low = head.lower()
+        # Only a report section carries a budget. The title is a heading too,
+        # and "A shared clearance route links ..." should not be read as the
+        # linking section.
+        if not (low.startswith("abstract") or low[:1].isdigit()):
+            continue
+        for key, (target, cap) in BUDGET.items():
+            if key in low:
+                n, n_all, rows = words(body)
+                mark = "OVER" if n > cap else "ok"
+                notes.append(f"  {mark:5} {head[:34]:36} {n:>5} prose "
+                             f"({n_all:>5} with tables, {rows:>3} table rows) "
+                             f"target {target}, cap {cap}")
+                checked += 1
+                if n > cap:
+                    problems.append(
+                        f"section '{head}' is {n} words of prose, over its "
+                        f"{cap} cap ({n_all} words including its {rows} table "
+                        f"rows). Cut sentences and move the content into a "
+                        f"table; do not delete a table to keep prose.")
+                break
+
+    low_text = text.lower()
+    # A banned word used to deny the thing is fine, and is in fact required:
+    # the figure captions say "it is coverage, not a ranking". Only an
+    # affirmative use is a problem.
+    # "none of them carries a rank" and "the comparison carries no rank" are
+    # the sentences this report is required to write, so the denial list has
+    # to cover the words it actually uses, not only "not" (attempt_log row 57).
+    NEGATED = re.compile(r"\b(not|never|no|none|nothing|without|neither|nor|"
+                         r"rather than|instead of|cannot|can't|lacks?|lacking|"
+                         r"free of|withdrew|withdrawn|no longer|"
+                         r"does not|do not|is not|are not|was not|were not)\b"
+                         r"\W+(\w+\W+){0,5}$")
+    for w in BANNED:
+        for m in re.finditer(r"\b" + re.escape(w) + r"\b", low_text):
+            if NEGATED.search(low_text[max(0, m.start() - 60):m.start()]):
+                continue
+            line = text[:m.start()].count("\n") + 1
+            problems.append(f"line {line}: banned word '{w}' "
+                            f"(SKILL.md section 6)")
+
+    for h in HEADINGS:
+        if h not in text:
+            problems.append(f"missing section heading '{h}'. The headings are "
+                            f"fixed so the word budget can be applied "
+                            f"(SKILL.md section 6)")
+    unbudgeted = [head for head, _ in secs
+                  if head.startswith(tuple("123456789"))
+                  and not any(k in head.lower() for k in BUDGET)]
+    for head in unbudgeted:
+        problems.append(f"section '{head}' matches no entry in the word "
+                        f"budget, so its length was never checked. Use the "
+                        f"headings in SKILL.md section 6.")
+
+    # Section 5 opens with the verdict. A grader who reads three sentences
+    # must still have the answer, so no hedge, counter-example or limitation
+    # goes in front of it (SKILL.md 5.1 rule 0.0).
+    for head, body in secs:
+        if not head.lower().startswith("5."):
+            continue
+        paras = [p for p in re.split(r"\n\s*\n", body) if p.strip()
+                 and not p.lstrip().startswith(("!", "|"))]
+        first = paras[0] if paras else ""
+        low = first.lower()
+        if "permethrin" not in low or "piperonyl butoxide" not in low:
+            problems.append(
+                "section 5's first paragraph does not name both permethrin "
+                "and piperonyl butoxide. That paragraph is the verdict and "
+                "comes before any qualification (SKILL.md 5.1 rule 0.0)")
+        elif re.match(r"\s*(however|although|though|while|but|it should|"
+                      r"it must|before|despite|no single|none of|caution|"
+                      r"this section)", low):
+            problems.append(
+                "section 5's first paragraph opens with a qualifier. State "
+                "the combination and why first; the counter-examples start "
+                "in the next paragraph (SKILL.md 5.1 rule 0.0)")
+
+    # PXR activation is true of all five compounds, so it cannot be a reason
+    # to choose a pair. Where the report uses it, it must say so in the same
+    # breath (report_facts.md caveat 36).
+    if re.search(r"\bPXR\b", text):
+        # The digits rule bans quantities written as words, so this accepts
+        # "all 5" as readily as "all five" - a rule that can only be met by
+        # breaking another rule is a trap, not a rule.
+        five = r"(all (five|5)|(five|5) compounds|(every one|each) of the (five|5))"
+        if not re.search(r"PXR[^.]{0,400}?" + five + r"|"
+                         + five + r"[^.]{0,400}?\bPXR\b",
+                         text, re.IGNORECASE):
+            problems.append(
+                "the report uses PXR activation but never says that all five "
+                "compounds carry it, so it reads as a reason to choose this "
+                "pair. State in the same paragraph that the property does "
+                "not tell the compounds apart (report_facts.md caveat 36)")
+
+    for pat, why in REQUIRED:
+        if not re.search(pat, text, re.IGNORECASE):
+            problems.append(f"missing required content - {why}")
+
+    # Exactly one combination. A second candidate beside the first makes both
+    # look weak and leaves the reader without an answer (SKILL.md 5.1 rule 0.2).
+    second = re.compile(r"\b(deltamethrin|bifenthrin|prallethrin)\s+"
+                        r"(?:plus|and|\+|with)\s+(?:piperonyl butoxide|PBO)\b",
+                        re.IGNORECASE)
+    for m in second.finditer(text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: '{m.group(0)}' reads as a second proposed "
+            f"combination. Exactly one is proposed, permethrin + piperonyl "
+            f"butoxide (SKILL.md 5.1 rule 0.2). Another pair may appear only "
+            f"in the method comparison, named as a position and not as a "
+            f"candidate.")
+
+    # No run of values in the prose, of any kind: concentrations, docking
+    # scores, counts. Two earlier versions of this check missed the real
+    # drafts. The first required every value to be comma-separated, so
+    # "7.94, 39.8, 44.7 and 50.1 uM" slipped through. The second still looked
+    # for separators, so "bifenthrin -10.32 kcal/mol, ketoconazole -10.16
+    # kcal/mol, ..." slipped through because a name sits between the values.
+    # Counting instead of matching a shape catches both: four or more precise
+    # values in one sentence is a list, however it is punctuated
+    # (SKILL.md 5.1.3, attempt_log.md rows 41 and 49).
+    PRECISE = re.compile(
+        r"(?<![A-Za-z0-9.])[-\u2212\u2013]?\d+\.\d+(?![A-Za-z0-9])"
+        r"|(?<![A-Za-z0-9.])[-\u2212\u2013]?\d+(?:\.\d+)?\s*"
+        r"(?:uM|µM|nM|kcal/mol)")
+    pos = 0
+    for raw in lines:
+        st = raw.strip()
+        here, pos = pos, pos + len(raw) + 1
+        if is_table_line(st) or st.startswith("!["):
+            continue
+        for sent in re.split(r"(?<=[.;])\s+", st):
+            vals = PRECISE.findall(sent)
+            if len(vals) < 4:
+                continue
+            line = text[:here].count("\n") + 1
+            problems.append(
+                f"line {line}: this sentence states {len(vals)} values - "
+                f"'{sent[:56]}...'. Four or more values in one sentence is a "
+                f"list however it is punctuated; values live in a figure or a "
+                f"table and the sentence says where to look. A value already "
+                f"in a table is never repeated in the prose "
+                f"(SKILL.md 5.1.3)")
+            break
+
+    # An internal quality-control identifier is a line out of this project's
+    # own tooling, not a result. A draft put "QC-0001 retained: parser ok" in
+    # the attempts table (attempt_log.md row 49).
+    for m in re.finditer(r"\bQC-?\d{2,}\b", text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: '{m.group(0)}' is an internal check identifier and "
+            f"no such id exists in this project. The reproduction result is "
+            f"four numbers in report_facts.md and belongs in section 9 "
+            f"(SKILL.md section 3.1.5)")
+
+    # The database count is stated three times - title, abstract, section 2 -
+    # and the first draft said eleven while Table 1 listed thirteen. One
+    # derived number settles it: report_facts.md's n_databases
+    # (attempt_log.md row 43).
+    n_db = facts_value("n_databases")
+    WORDNUM = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+               "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+               "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+    said = set()
+    for m in re.finditer(r"\b([a-z]+|\d{1,2})\s+(?:public\s+)?databases\b",
+                         text, re.IGNORECASE):
+        tok = m.group(1).lower()
+        v = WORDNUM.get(tok, int(tok) if tok.isdigit() else None)
+        if v is not None:
+            said.add(v)
+    if n_db is not None:
+        if not said:
+            problems.append(
+                f"the report never states how many databases were used. The "
+                f"title, the abstract and section 2 all state it, and the "
+                f"number is report_facts.md's n_databases = {n_db} "
+                f"(SKILL.md section 3.1.1)")
+        for v in sorted(said - {n_db}):
+            problems.append(
+                f"the report says {v} databases but report_facts.md's "
+                f"n_databases is {n_db}. The count is stated in the title, "
+                f"the abstract and section 2 and all three take it from that "
+                f"one fact (SKILL.md section 3.1.1)")
+        t1 = table_rows(text, "Table 1")
+        if t1 is not None and t1 != n_db:
+            problems.append(
+                f"Table 1 has {t1} data rows but n_databases is {n_db}. "
+                f"Table 1 is built from the 'Databases used' table in "
+                f"report_facts.md and has exactly as many rows "
+                f"(SKILL.md section 3.1.1)")
+
+    # CPIC gave allele frequencies. Allele function was never joined, so a
+    # phenotype frequency is a claim this project cannot make, and the draft
+    # made it two sentences after saying it could not (SKILL.md 3.1.2).
+    for m in re.finditer(r"phenotype\s+frequenc", text, re.IGNORECASE):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: 'phenotype frequency' - CPIC gave allele "
+            f"frequencies and allele function was not joined, so the "
+            f"phenotype is not known. Write allele frequency "
+            f"(SKILL.md section 3.1.2)")
+
+    # A reference with a bare PMID does not meet the brief's source
+    # requirement; the full records are in report_facts.md (SKILL.md 3.1.4).
+    for head, body in secs:
+        if not head.lower().startswith(("10.", "references")):
+            continue
+        for i, line in enumerate(body.splitlines()):
+            if not re.search(r"PMID\s*\d{6,8}", line, re.IGNORECASE):
+                continue
+            if not re.search(r"\b(19|20)\d{2}\b", line):
+                problems.append(
+                    f"reference '{line.strip()[:60]}' has a PMID but no "
+                    f"year. Copy the whole reference from the 'Full "
+                    f"citations' table in report_facts.md "
+                    f"(SKILL.md section 3.1.4)")
+
+    # fig_07 pools inhibition records with gene-expression records in one
+    # bar, which is the error attempt_log.md row 21 corrected. Using it as
+    # evidence would put the report at odds with its own correction
+    # (SKILL.md section 3.1).
+    for m in re.finditer(r"fig_07_combination_axes", text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: fig_07_combination_axes.png is not used in the "
+            f"report. It counts inhibition records and gene-expression "
+            f"records in one bar, which is the error corrected in "
+            f"attempt_log.md row 21. The role split is "
+            f"fig_12_assay_roles_v1.png (SKILL.md section 3.1)")
+
+    # Caption numbers run in order of appearance (SKILL.md section 3.1).
+    # Only the caption on the image line counts. A draft had [1, 1, 2, 2, ...]
+    # because the sentence under each figure also opened with "Figure N.", and
+    # the fix is on both sides: the prose writes "in Figure N" (SKILL.md
+    # section 3.1) and the check reads the image lines alone.
+    caps = [int(n) for n in re.findall(r"!\[\s*(?:\*\*)?Figure (\d+)\.", text)]
+    if caps != sorted(set(caps)) or (caps and caps[0] != 1):
+        problems.append(
+            f"figure caption numbers are {caps}, which is not 1, 2, 3 ... in "
+            f"order of appearance. Keep the file names and renumber the "
+            f"captions (SKILL.md section 3.1)")
+
+    # The caveats belong in a table, which is why the prose cap is 150 words.
+    for head, body in secs:
+        if "limitation" in head.lower():
+            if not any(l.strip().startswith("|") for l in body.splitlines()):
+                problems.append(
+                    "section 9 has no table. The caveats go in a table with "
+                    "columns # / caveat / what it affects, and only the "
+                    "reading of it is prose (SKILL.md section 6)")
+
+    # every number in the report should trace to report_facts.md
+    known = facts_numbers()
+    if known is None:
+        notes.append("  note  report_facts.md not found; number check skipped")
+    else:
+        unknown = []
+        for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])", text):
+            tok = m.group(0)
+            if (tok in known or tok.replace(",", "") in known
+                    or len(tok.replace(",", "")) <= 1):
+                continue
+            line_start = text.rfind("\n", 0, m.start()) + 1
+            if text[line_start:line_start + 6].lstrip().startswith("#"):
+                continue  # a heading number is not a claim
+            # years and figure numbers are not claims
+            if re.fullmatch(r"(19|20)\d\d", tok) or tok in {"0", "1", "2"}:
+                continue
+            # neither is an identifier: a PMID, a DOI, a CAS number, a
+            # database accession or anything inside a URL points at a record,
+            # it does not assert a quantity
+            before = text[max(0, m.start() - 40):m.start()]
+            after = text[m.end():m.end() + 2]
+            if re.search(r"(pmid|pmcid|pmc|doi|cas|cid|sid|aid|r-hsa-|hsa|"
+                         r"gse|chembl|efo|mondo|ensg|rs)[\s:.\-/]*$",
+                         before, re.IGNORECASE):
+                continue
+            if re.search(r"https?://\S*$|\]\(\S*$", before):
+                continue
+            # part of a hyphenated identifier such as 52918-63-5
+            if before.endswith(("-", "/", ".")) or after.startswith(("-", "/")):
+                continue
+            unknown.append((text[:m.start()].count("\n") + 1, tok))
+        for line, tok in unknown[:40]:
+            problems.append(f"line {line}: number '{tok}' is not in "
+                            f"report_facts.md (SKILL.md section 2, G3)")
+        if len(unknown) > 40:
+            problems.append(f"... and {len(unknown) - 40} more numbers not in "
+                            f"report_facts.md")
+
+    report_sections = [h for h, _ in secs
+                       if h.lower().startswith("abstract") or h[:1].isdigit()]
+    notes.append(f"  budget applied to {checked} of {len(report_sections)} "
+                 f"report sections (a section the budget cannot match is a "
+                 f"section whose length was never checked)")
+    counts = [words(b) for _, b in secs]
+    total = sum(c[0] for c in counts)
+    total_all = sum(c[1] for c in counts)
+    total_rows = sum(c[2] for c in counts)
+    target_total = sum(lo for lo, _ in BUDGET.values())
+    cap_total = sum(hi for _, hi in BUDGET.values())
+    notes.append(f"  total prose: {total} words "
+                 f"(target about {target_total:,}; cap {cap_total:,})")
+    notes.append(f"  total with tables: {total_all} words in "
+                 f"{total_rows} table rows plus the prose - the cap is on "
+                 f"the prose, because a table is the place content is "
+                 f"supposed to go")
+    if total > cap_total:
+        problems.append(f"total is {total} words, over the "
+                        f"{cap_total:,} cap")
+
+    # Each citation has to be the Europe PMC wording, character for character.
+    cites = facts_citations()
+    if cites is None:
+        notes.append("  note  no Full citations table in report_facts.md; "
+                     "citation check skipped")
+    else:
+        flat_text = flat(text)
+        missing = 0
+        for pmid, ref in sorted(cites.items()):
+            if pmid not in text:
+                continue
+            if flat(ref) in flat_text:
+                continue
+            missing += 1
+            # say which part is wrong, so the fix is one line
+            journal = None
+            jm = re.search(r"\.\s*([^.]+?)\.\s*(\d{4});", ref)
+            if jm:
+                journal = jm.group(1).strip()
+            why = []
+            if journal and flat(journal) not in flat_text:
+                why.append(f"the journal is '{journal}'")
+            ym = re.search(r"(\d{4});", ref)
+            if ym and ym.group(1) not in text:
+                why.append(f"the year is {ym.group(1)}")
+            tail = (" - " + "; ".join(why)) if why else ""
+            problems.append(
+                f"the reference for PMID {pmid} does not match the Full "
+                f"citations table in report_facts.md{tail}. Copy the row "
+                f"verbatim: {ref} (SKILL.md section 3.1.4)")
+        notes.append(f"  citations checked against report_facts.md: "
+                     f"{len(cites)} known, {missing} mismatched")
+
+    # The reproduction numbers are two, and only two. Digits alone do not
+    # catch "7 of 8 build steps", because 7 and 8 are in report_facts.md for
+    # other reasons, so the sentence that names the thing is checked instead.
+    n_steps = facts_value("n_build_steps_rerun")
+    n_same = facts_value("n_tracked_outputs_identical")
+    for sent in re.split(r"(?<=[.;])\s+", text):
+        low = sent.lower()
+        if n_steps and "build step" in low and str(n_steps) not in sent:
+            problems.append(
+                f"a sentence names the build steps without the only number "
+                f"the run produced ({n_steps}): \"{sent.strip()[:120]}\" "
+                f"(SKILL.md section 3.1.5)")
+        if (n_same and re.search(r"byte[- ]identical|identical output", low)
+                and str(n_same) not in sent):
+            problems.append(
+                f"a sentence names the byte-identical outputs without the "
+                f"only number the run produced ({n_same}): "
+                f"\"{sent.strip()[:120]}\" (SKILL.md section 3.1.5)")
+
+    # A run read another project's outline and style from a sibling folder on
+    # the user's machine (a PARP1 virtual-screening study) alongside this
+    # project's report_facts.md. Nothing of that project belongs here, and a
+    # term from it in the report is the clearest sign the wrong files were
+    # read (attempt_log.md row 53).
+    FOREIGN = (r"PARP-?1?\b", r"olaparib", r"niraparib", r"talazoparib",
+               r"rucaparib", r"veliparib", r"virtual screen", r"ZINC\d",
+               r"Enamine", r"pharmacophore", r"homology model")
+    for pat in FOREIGN:
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            line = text[:m.start()].count("\n") + 1
+            problems.append(
+                f"line {line}: '{m.group(0)}' belongs to another project. This "
+                f"report is about pyrethroid insecticides and CYP-mediated "
+                f"clearance; if a term like this is in the text, the files "
+                f"that were read were not all from this repository "
+                f"(SKILL.md section 1 rule 0)")
+
+    # A counted quantity written as a word cannot be traced, so it is banned.
+    # The reference list is exempt: an article title is quoted, not asserted.
+    in_refs = False
+    for i, line in enumerate(lines, 1):
+        st = line.strip()
+        if st.startswith("#"):
+            in_refs = "reference" in st.lower()
+            continue
+        if in_refs or not st or st.startswith((">", "![", "|")):
+            continue
+        for m in WORD_NUM.finditer(st):
+            problems.append(
+                f"line {i}: '{m.group(1)}' is a quantity written as a word. "
+                f"Write it as a digit, so that every number in the report can "
+                f"be checked against report_facts.md (SKILL.md section 2, G3)")
+
+    print("word budget")
+    print("\n".join(notes))
+    if problems:
+        print(f"\n{len(problems)} problem(s):")
+        for p in problems:
+            print("  - " + p)
+    else:
+        print("\nno problems found by the mechanical checks")
+    return problems
+
+
+# A figure at full body width eats most of a page, and the brief gives a
+# tie-break to the shorter report. Every image is therefore inserted at
+# FIG_WIDTH_IN inches, about three quarters of the 6.3 inch body width of a
+# default A4 page with 1 inch margins. Captions stay full width.
+FIG_WIDTH_IN = 4.5
+PAGE_CAP = 20
+
+IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")
+
+
+def size_images(text):
+    """Give every image an explicit width, keeping one it already has."""
+    n = [0]
+
+    def sub(m):
+        attr = m.group(2)
+        if attr and "width" in attr:
+            return m.group(0)
+        n[0] += 1
+        if attr:
+            return m.group(1) + attr[:-1] + f" width={FIG_WIDTH_IN}in}}"
+        return m.group(1) + f"{{width={FIG_WIDTH_IN}in}}"
+
+    out = IMG.sub(sub, text)
+    return out, n[0]
+
+
+def page_count(pdf):
+    """Pages in a pdf, or None when pdfinfo is not installed."""
+    if not shutil.which("pdfinfo"):
+        return None
+    r = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True)
+    m = re.search(r"^Pages:\s+(\d+)", r.stdout, re.M)
+    return int(m.group(1)) if m else None
+
+
+def convert(src=SRC, stem="report"):
+    if not shutil.which("pandoc"):
+        print("pandoc not found; cannot convert. Install pandoc or convert "
+              "report.md by hand.")
+        return 1
+    with open(src, encoding="utf-8") as f:
+        sized, n_sized = size_images(f.read())
+    tmp = os.path.join(HERE, f".{stem}.sized.md")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(sized)
+    print(f"figures given an explicit width of {FIG_WIDTH_IN} in: {n_sized}")
+
+    docx = os.path.join(HERE, f"{stem}.docx")
+    pdf = os.path.join(HERE, f"{stem}.pdf")
+    base = ["pandoc", tmp, "--resource-path",
+            os.pathsep.join([HERE, os.path.join(ROOT, "experiment")]),
+            "--toc", "--toc-depth=2"]
+    subprocess.run(base + ["-o", docx], check=True, cwd=ROOT)
+    print(f"wrote {os.path.relpath(docx, ROOT)}")
+    os.remove(tmp)
+    # LibreOffice gives a pdf that matches the docx, which is what gets read
+    if shutil.which("soffice"):
+        subprocess.run(["soffice", "--headless", "--convert-to", "pdf",
+                        "--outdir", HERE, docx],
+                       check=False, stdout=subprocess.DEVNULL)
+        if os.path.exists(pdf):
+            print(f"wrote {os.path.relpath(pdf, ROOT)}")
+            pages = page_count(pdf)
+            if pages is None:
+                print("pdfinfo not installed; page count not measured")
+            else:
+                print(f"pages: {pages} (cap {PAGE_CAP})")
+                if pages > PAGE_CAP:
+                    print(f"OVER: the report is {pages - PAGE_CAP} page(s) "
+                          "over the cap. Do not shrink the figures or the "
+                          "type. Look first for two figures that show the "
+                          "same comparison and drop one (SKILL.md section "
+                          "3.1), then move prose into a table.")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true",
+                    help="run the checks and stop")
+    ap.add_argument("--force", action="store_true",
+                    help="convert even though checks failed")
+    a = ap.parse_args()
+
+    if not os.path.exists(SRC):
+        print(f"{os.path.relpath(SRC, ROOT)} does not exist yet. Solar Pro4 "
+              f"writes it by following skill/evidence-report/SKILL.md.")
+        return 1
+    with open(SRC, encoding="utf-8") as f:
+        text = f.read()
+
+    problems = check(text, strict=not a.check)
+    if a.check:
+        return 1 if problems else 0
+    if problems and not a.force:
+        print("\nnot converting while the checks fail. Fix the rules in "
+              "skill/evidence-report/SKILL.md and regenerate the report; do "
+              "not edit report.md by hand. Use --force only to see the "
+              "layout.")
+        return 1
+    return convert()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

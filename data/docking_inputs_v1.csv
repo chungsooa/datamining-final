@@ -1,0 +1,9 @@
+ligand,pubchem_cid,molecular_formula,smiles,heavy_atoms,rotatable_bonds,role,control_for,control_evidence,control_evidence_pmid,pdbqt
+permethrin,40326,C21H20Cl2O3,CC1(C(C1C(=O)OCC2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C,26,6,study compound,NA,NA,NA,docking/permethrin.pdbqt
+deltamethrin,40585,C22H19Br2NO3,CC1([C@H]([C@H]1C(=O)O[C@H](C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Br)Br)C,28,6,study compound,NA,NA,NA,docking/deltamethrin.pdbqt
+bifenthrin,6442842,C23H22ClF3O2,CC1=C(C=CC=C1C2=CC=CC=C2)COC(=O)[C@@H]3[C@@H](C3(C)C)/C=C(/C(F)(F)F)\Cl,29,5,study compound,NA,NA,NA,docking/bifenthrin.pdbqt
+piperonyl butoxide,5794,C19H30O5,CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2,24,13,study compound,NA,NA,NA,docking/piperonyl_butoxide.pdbqt
+prallethrin,9839306,C19H24O3,CC1=C(C(=O)CC1OC(=O)C2C(C2(C)C)C=C(C)C)CC#C,22,4,study compound,NA,NA,NA,docking/prallethrin.pdbqt
+ketoconazole,47576,C26H28Cl2N4O4,CC(=O)N1CCN(CC1)C2=CC=C(C=C2)OC[C@@H]3CO[C@@](O3)(CN4C=CN=C4)C5=C(C=C(C=C5)Cl)Cl,36,7,positive control,CYP3A4,"most potent inhibitor of midazolam alpha-hydroxylation in human liver microsomes, IC50 0.12 uM",10563513,docking/ketoconazole.pdbqt
+ticlopidine,5472,C14H14ClNS,C1CN(CC2=C1SC=C2)CC3=CC=CC=C3Cl,17,2,positive control,CYP2C19,"potent inhibitor of CYP2C19 in human liver microsomes, Ki 3.7 uM; weak on CYP2C9, Ki 38.8 uM",9390115,docking/ticlopidine.pdbqt
+D-glucose,5793,C6H12O6,C([C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O)O,12,6,negative control,both,"hydrophilic sugar with no reported inhibition of either enzyme; included as a floor for the score, not as a measured non-binder",NA,docking/D_glucose.pdbqt

@@ -1,0 +1,9 @@
+﻿stressor_id,name,description,matched_compound,match_method
+762,Deltamethrin,,deltamethrin,substring on stressor name
+107,Bifenthrin,,bifenthrin,substring on stressor name
+103,Cypermethrin,,permethrin,substring on stressor name
+105,Esfenvalerate,,esfenvalerate,substring on stressor name
+109,Lambda-Cyhalothrin,,cyhalothrin,substring on stressor name
+104,Permethrin,,permethrin,substring on stressor name
+765,Piperonyl butoxide,,piperonyl butoxide,substring on stressor name
+171,Pyrethrins and Pyrethroids,,pyrethroid,substring on stressor name

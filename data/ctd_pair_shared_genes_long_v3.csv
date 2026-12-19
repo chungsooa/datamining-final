@@ -1,0 +1,40 @@
+﻿compound_a,compound_b,symbol,in_geo24,psychiatric_association,actions_a,actions_b,pmid_count_a,pmid_count_b
+permethrin,deltamethrin,CES1,no,yes,affects^hydrolysis; increases^hydrolysis,affects^hydrolysis; decreases^reaction; increases^activity; increases^metabolic processing,3,2
+permethrin,deltamethrin,CYP1A2,no,yes,increases^expression,increases^expression,1,3
+permethrin,deltamethrin,CYP2B6,no,yes,affects^activity; affects^cotreatment; increases^expression,decreases^activity; decreases^reaction; increases^activity; increases^expression; increases^hydroxylation,3,3
+permethrin,deltamethrin,CYP2C19,no,yes,increases^metabolic processing,increases^expression,1,1
+permethrin,deltamethrin,CYP3A4,no,yes,decreases^activity; decreases^reaction; increases^activity; increases^chemical synthesis; increases^expression; increases^metabolic processing,decreases^activity; decreases^reaction; increases^activity; increases^chemical synthesis; increases^expression; increases^metabolic processing,6,4
+permethrin,deltamethrin,EGR1,no,yes,affects^cotreatment; decreases^expression; increases^expression,decreases^expression; increases^expression,2,2
+permethrin,deltamethrin,FOS,no,yes,affects^cotreatment; decreases^expression; decreases^reaction; increases^expression,increases^expression,6,2
+permethrin,deltamethrin,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^binding; decreases^reaction; increases^activity,7,3
+permethrin,deltamethrin,NR1I3,no,yes,affects^binding; affects^cotreatment; decreases^activity; decreases^reaction; increases^activity; increases^expression; increases^reaction,affects^binding; decreases^activity,6,1
+permethrin,deltamethrin,NR4A2,yes,yes,affects^binding; affects^expression; decreases^expression; decreases^reaction; increases^expression,decreases^expression; increases^expression,7,2
+permethrin,deltamethrin,SCN9A,no,yes,decreases^expression,increases^expression,1,2
+permethrin,deltamethrin,SEMA6B,yes,yes,affects^cotreatment; decreases^reaction; increases^expression,increases^expression,1,1
+permethrin,deltamethrin,SLC6A3,no,yes,affects^activity; decreases^expression; decreases^reaction; increases^expression; increases^uptake,affects^activity; decreases^reaction; increases^expression; increases^uptake,4,4
+permethrin,deltamethrin,TH,no,yes,decreases^activity; decreases^expression; increases^expression,decreases^activity; decreases^expression; increases^expression,2,8
+permethrin,bifenthrin,CES2,no,yes,affects^hydrolysis; increases^hydrolysis; increases^metabolic processing,increases^metabolic processing,4,1
+permethrin,bifenthrin,CYP3A4,no,yes,decreases^activity; decreases^reaction; increases^activity; increases^chemical synthesis; increases^expression; increases^metabolic processing,increases^expression,6,1
+permethrin,bifenthrin,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^binding; increases^activity; increases^expression,7,3
+permethrin,bifenthrin,NR4A2,yes,yes,affects^binding; affects^expression; decreases^expression; decreases^reaction; increases^expression,decreases^expression,7,1
+permethrin,prallethrin,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^binding; increases^activity,7,1
+permethrin,piperonyl butoxide,CES2,no,yes,affects^hydrolysis; increases^hydrolysis; increases^metabolic processing,increases^expression,4,1
+permethrin,piperonyl butoxide,CYP1A2,no,yes,increases^expression,increases^expression; increases^reaction,1,7
+permethrin,piperonyl butoxide,FOS,no,yes,affects^cotreatment; decreases^expression; decreases^reaction; increases^expression,affects^cotreatment; increases^expression,6,1
+permethrin,piperonyl butoxide,JUN,no,yes,increases^expression,affects^cotreatment; increases^expression; increases^phosphorylation,1,2
+permethrin,piperonyl butoxide,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^response to substance; increases^expression,7,1
+permethrin,piperonyl butoxide,NR1I3,no,yes,affects^binding; affects^cotreatment; decreases^activity; decreases^reaction; increases^activity; increases^expression; increases^reaction,affects^response to substance; increases^activity; increases^expression,6,3
+permethrin,piperonyl butoxide,TH,no,yes,decreases^activity; decreases^expression; increases^expression,affects^cotreatment; affects^methylation,2,1
+deltamethrin,bifenthrin,CYP3A4,no,yes,decreases^activity; decreases^reaction; increases^activity; increases^chemical synthesis; increases^expression; increases^metabolic processing,increases^expression,4,1
+deltamethrin,bifenthrin,NR1I2,no,yes,affects^binding; decreases^reaction; increases^activity,affects^binding; increases^activity; increases^expression,3,3
+deltamethrin,bifenthrin,NR4A2,yes,yes,decreases^expression; increases^expression,decreases^expression,2,1
+deltamethrin,prallethrin,NR1I2,no,yes,affects^binding; decreases^reaction; increases^activity,affects^binding; increases^activity,3,1
+deltamethrin,piperonyl butoxide,CYP1A2,no,yes,increases^expression,increases^expression; increases^reaction,3,7
+deltamethrin,piperonyl butoxide,FOS,no,yes,increases^expression,affects^cotreatment; increases^expression,2,1
+deltamethrin,piperonyl butoxide,NR1I2,no,yes,affects^binding; decreases^reaction; increases^activity,affects^response to substance; increases^expression,3,1
+deltamethrin,piperonyl butoxide,NR1I3,no,yes,affects^binding; decreases^activity,affects^response to substance; increases^activity; increases^expression,1,3
+deltamethrin,piperonyl butoxide,TH,no,yes,decreases^activity; decreases^expression; increases^expression,affects^cotreatment; affects^methylation,8,1
+bifenthrin,prallethrin,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^binding; increases^activity,3,1
+bifenthrin,piperonyl butoxide,CES2,no,yes,increases^metabolic processing,increases^expression,1,1
+bifenthrin,piperonyl butoxide,NR1I2,no,yes,affects^binding; increases^activity; increases^expression,affects^response to substance; increases^expression,3,1
+prallethrin,piperonyl butoxide,NR1I2,no,yes,affects^binding; increases^activity,affects^response to substance; increases^expression,1,1

@@ -1,0 +1,11 @@
+chemical_a,chemical_b,shared_genes,shared_pathways,shared_pathways_nested,shared_total,node_sources,genes_a,genes_b,ctd_records_a,ctd_records_b,jaccard_genes,shared_genes_resting_on_one_pmid,shared_gene_symbols,species,other_species_genes_a,other_species_genes_b
+bifenthrin,deltamethrin,7,5,21,12,CTD; Reactome,51,62,79,140,0.06604,1,CYP3A4; MAPK1; MAPK3; NR1H4; NR1I2; PPARG; TNF,Homo sapiens,178,9309
+bifenthrin,permethrin,17,5,21,22,CTD; Reactome,51,385,79,450,0.04057,2,ALPL; CAT; CES2; CPT1A; CYP3A4; ERBB2; ESR1; ESR2; FGFR2; MAPK1; MAPK3; NR1H4; NR1I2; NR3C2; PGR; PPARG; TFF1,Homo sapiens,178,1934
+bifenthrin,piperonyl butoxide,0,1,11,1,CTD; Reactome,51,12,79,16,0.0,0,NA,Homo sapiens,178,464
+bifenthrin,prallethrin,4,1,4,5,CTD; Reactome,51,6,79,7,0.07547,1,ESR1; ESR2; NR1I2; PPARG,Homo sapiens,178,13
+deltamethrin,permethrin,22,12,42,34,CTD; Reactome,62,385,140,450,0.05176,5,ABCG2; AK1; ALDH1A1; ALDH1A2; AR; BCL2; CA3; CES1; CYP1A1; CYP2A6; CYP2B6; CYP2C19; CYP3A4; DDIT3; MAPK1; MAPK3; NANOG; NR1H4; NR1I2; PPARG; SLC6A3; TNFSF11,Homo sapiens,9309,1934
+deltamethrin,piperonyl butoxide,1,1,15,2,CTD; Reactome,62,12,140,16,0.0137,0,CYP1A1,Homo sapiens,9309,464
+deltamethrin,prallethrin,3,1,4,4,CTD; Reactome,62,6,140,7,0.04615,0,AR; NR1I2; PPARG,Homo sapiens,9309,13
+permethrin,piperonyl butoxide,2,1,17,3,CTD; Reactome,385,12,450,16,0.00506,1,CYP1A1; CYP1A2,Homo sapiens,1934,464
+permethrin,prallethrin,5,1,4,6,CTD; Reactome,385,6,450,7,0.01295,1,AR; ESR1; ESR2; NR1I2; PPARG,Homo sapiens,1934,13
+piperonyl butoxide,prallethrin,0,0,0,0,CTD,12,6,16,7,0.0,0,NA,Homo sapiens,464,13

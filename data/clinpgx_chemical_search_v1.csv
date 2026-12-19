@@ -1,0 +1,6 @@
+compound,status,hit_count,clinpgx_id,types,record_url,query_url,retrieved
+permethrin,ok,1,PA164743137,Drug,https://www.clinpgx.org/chemical/PA164743137,https://api.clinpgx.org/v1/data/chemical?name=permethrin,2026-12-19
+deltamethrin,no_entry,NA,NA,NA,NA,https://api.clinpgx.org/v1/data/chemical?name=deltamethrin,2026-12-19
+bifenthrin,no_entry,NA,NA,NA,NA,https://api.clinpgx.org/v1/data/chemical?name=bifenthrin,2026-12-19
+prallethrin,no_entry,NA,NA,NA,NA,https://api.clinpgx.org/v1/data/chemical?name=prallethrin,2026-12-19
+piperonyl butoxide,no_entry,NA,NA,NA,NA,https://api.clinpgx.org/v1/data/chemical?name=piperonyl%20butoxide,2026-12-19

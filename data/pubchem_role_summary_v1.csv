@@ -1,0 +1,79 @@
+compound_name,target_gene_symbol,assay_endpoint,active_records,inactive_records,other_outcome_records,min_active_value,max_active_value,value_units,readouts_behind_the_range,tests_substrate_status
+bifenthrin,ABCB1,enzyme_induction_gene_expression,2,2,0,28.2629,29.8674,uM,AC50,no
+bifenthrin,CYP1A2,enzyme_induction_gene_expression,2,1,1,32.1881,76.2718,uM,AC50,no
+bifenthrin,CYP1A2,enzyme_or_receptor_inhibition,1,3,2,56.3879,56.3879,uM,AC50,no
+bifenthrin,CYP2B6,enzyme_induction_gene_expression,4,0,0,3.38842,12.5551,uM,AC50,no
+bifenthrin,CYP2C9,enzyme_induction_gene_expression,0,3,1,NA,NA,NA,NA,no
+bifenthrin,CYP2C9,enzyme_or_receptor_inhibition,6,0,0,6.61883,19.565,uM,AC50; Potency,no
+bifenthrin,CYP2D6,enzyme_or_receptor_inhibition,2,2,2,23.6736,23.7854,uM,AC50,no
+bifenthrin,CYP2E1,enzyme_induction_gene_expression,1,0,0,48.1851,48.1851,uM,AC50,no
+bifenthrin,CYP3A4,enzyme_induction_gene_expression,4,0,0,3.43845,11.32,uM,AC50,no
+bifenthrin,CYP3A4,enzyme_or_receptor_inhibition,1,2,3,56.9277,56.9277,uM,AC50,no
+bifenthrin,CYP3A5,enzyme_induction_gene_expression,0,1,0,NA,NA,NA,NA,no
+bifenthrin,NR1I2,receptor_agonism,6,2,0,2.00056,26.6686,uM,AC50; Potency,no
+bifenthrin,NR1I3,enzyme_or_receptor_inhibition,0,2,1,NA,NA,NA,NA,no
+bifenthrin,NR1I3,receptor_agonism,1,3,0,11.4168,11.4168,uM,AC50,no
+deltamethrin,CYP1A2,enzyme_or_receptor_inhibition,1,5,0,33.5759,33.5759,uM,AC50,no
+deltamethrin,CYP2C9,enzyme_or_receptor_inhibition,6,0,0,1.8559,4.2229,uM,AC50; Potency,no
+deltamethrin,CYP2D6,enzyme_activity_inhibition,1,0,0,2.27358,2.27358,uM,AC50,no
+deltamethrin,CYP2D6,enzyme_or_receptor_inhibition,2,4,0,0.000147129,59.4224,uM,AC50,no
+deltamethrin,CYP3A4,enzyme_or_receptor_inhibition,0,4,2,NA,NA,NA,NA,no
+deltamethrin,NR1I2,receptor_agonism,7,0,0,0.166413,11.2202,uM,AC50; Potency,no
+deltamethrin,NR1I2,receptor_binding,0,0,1,NA,NA,NA,NA,no
+deltamethrin,NR1I3,enzyme_or_receptor_inhibition,0,2,0,NA,NA,NA,NA,no
+deltamethrin,NR1I3,receptor_agonism,2,2,0,0.583853,39.3218,uM,AC50,no
+permethrin,ABCB1,enzyme_induction_gene_expression,0,3,1,NA,NA,NA,NA,no
+permethrin,ABCB1,transporter_cell_viability,0,2,0,NA,NA,NA,NA,no
+permethrin,CYP1A2,enzyme_induction_gene_expression,2,2,0,9.51234,10.9707,uM,AC50,no
+permethrin,CYP1A2,enzyme_or_receptor_inhibition,2,0,4,31.4367,33.4685,uM,AC50,no
+permethrin,CYP2B6,enzyme_induction_gene_expression,4,0,0,0.0830293,11.9758,uM,AC50,no
+permethrin,CYP2C9,enzyme_induction_gene_expression,0,4,0,NA,NA,NA,NA,no
+permethrin,CYP2C9,enzyme_or_receptor_inhibition,6,0,0,8.78436,15.7868,uM,AC50; Potency,no
+permethrin,CYP2D6,enzyme_or_receptor_inhibition,2,0,4,29.493,30.3158,uM,AC50,no
+permethrin,CYP2E1,enzyme_induction_gene_expression,1,0,0,26.1976,26.1976,uM,AC50,no
+permethrin,CYP3A4,enzyme_induction_gene_expression,1,3,0,22.5783,22.5783,uM,AC50,no
+permethrin,CYP3A4,enzyme_induction_via_pxr,0,1,0,NA,NA,NA,NA,no
+permethrin,CYP3A4,enzyme_or_receptor_inhibition,0,4,2,NA,NA,NA,NA,no
+permethrin,CYP3A5,enzyme_induction_gene_expression,0,1,0,NA,NA,NA,NA,no
+permethrin,NR1I2,receptor_agonism,7,1,5,1.72933,24.1634,uM,AC50; Potency,no
+permethrin,NR1I2,receptor_binding,0,0,1,NA,NA,NA,NA,no
+permethrin,NR1I3,enzyme_or_receptor_inhibition,0,1,2,NA,NA,NA,NA,no
+permethrin,NR1I3,receptor_agonism,2,2,0,4.89958,5.73172,uM,AC50,no
+piperonyl butoxide,ABCB1,enzyme_induction_gene_expression,1,1,2,4.00542,4.00542,uM,AC50,no
+piperonyl butoxide,CYP1A2,enzyme_activity_inhibition,1,0,0,1.53298,1.53298,uM,AC50,no
+piperonyl butoxide,CYP1A2,enzyme_induction_gene_expression,4,0,0,0.857565,16.5073,uM,AC50,no
+piperonyl butoxide,CYP1A2,enzyme_or_receptor_inhibition,6,0,0,0.3209,0.914753,uM,AC50; Potency,no
+piperonyl butoxide,CYP2B6,enzyme_activity_inhibition,1,0,0,10,10,uM,AC50,no
+piperonyl butoxide,CYP2B6,enzyme_induction_gene_expression,4,0,0,0.830413,2.28277,uM,AC50,no
+piperonyl butoxide,CYP2C9,enzyme_activity_inhibition,1,0,0,4.31042,4.31042,uM,AC50,no
+piperonyl butoxide,CYP2C9,enzyme_induction_gene_expression,1,1,2,3.39489,3.39489,uM,AC50,no
+piperonyl butoxide,CYP2C9,enzyme_or_receptor_inhibition,8,0,0,0.123,0.68151,uM,AC50; Potency,no
+piperonyl butoxide,CYP2D6,enzyme_activity_inhibition,1,0,0,3.87126,3.87126,uM,AC50,no
+piperonyl butoxide,CYP2D6,enzyme_or_receptor_inhibition,8,0,0,0.6404,9.4304,uM,AC50; Potency,no
+piperonyl butoxide,CYP2E1,enzyme_induction_gene_expression,1,0,0,13.9706,13.9706,uM,AC50,no
+piperonyl butoxide,CYP3A4,enzyme_activation,0,1,0,NA,NA,NA,NA,no
+piperonyl butoxide,CYP3A4,enzyme_activity_inhibition,1,0,0,0.849647,0.849647,uM,AC50,no
+piperonyl butoxide,CYP3A4,enzyme_induction_gene_expression,4,0,0,2.08588,3.65734,uM,AC50,no
+piperonyl butoxide,CYP3A4,enzyme_induction_via_pxr,0,1,0,NA,NA,NA,NA,no
+piperonyl butoxide,CYP3A4,enzyme_inhibition_or_substrate_turnover,1,0,0,0.5012,0.5012,uM,Potency,ambiguous
+piperonyl butoxide,CYP3A4,enzyme_or_receptor_inhibition,7,0,0,0.0453,3,uM,AC50; IC50; Potency,no
+piperonyl butoxide,CYP3A4,unclassified,1,0,0,3,3,uM,IC50,NA
+piperonyl butoxide,CYP3A5,enzyme_induction_gene_expression,0,1,0,NA,NA,NA,NA,no
+piperonyl butoxide,NR1I2,receptor_agonism,7,1,1,2.21002,44.6684,uM,AC50; Potency,no
+piperonyl butoxide,NR1I3,enzyme_or_receptor_inhibition,0,1,2,NA,NA,NA,NA,no
+piperonyl butoxide,NR1I3,receptor_agonism,3,1,0,8.0825,19.0311,uM,AC50,no
+prallethrin,ABCB1,enzyme_induction_gene_expression,0,4,0,NA,NA,NA,NA,no
+prallethrin,CYP1A2,enzyme_induction_gene_expression,2,2,0,20,20,uM,AC50,no
+prallethrin,CYP1A2,enzyme_or_receptor_inhibition,3,0,0,24.3081,25.0203,uM,AC50; Potency,no
+prallethrin,CYP2B6,enzyme_induction_gene_expression,4,0,0,1.0831,12.1434,uM,AC50,no
+prallethrin,CYP2C9,enzyme_activity_inhibition,1,0,0,7.22736,7.22736,uM,AC50,no
+prallethrin,CYP2C9,enzyme_induction_gene_expression,0,3,1,NA,NA,NA,NA,no
+prallethrin,CYP2C9,enzyme_or_receptor_inhibition,3,0,0,12.5399,12.5552,uM,AC50; Potency,no
+prallethrin,CYP2D6,enzyme_or_receptor_inhibition,3,0,0,39.6546,48.2837,uM,AC50; Potency,no
+prallethrin,CYP2E1,enzyme_induction_gene_expression,1,0,0,73.2502,73.2502,uM,AC50,no
+prallethrin,CYP3A4,enzyme_induction_gene_expression,3,1,0,2.84101,14.0582,uM,AC50,no
+prallethrin,CYP3A4,enzyme_or_receptor_inhibition,3,0,0,7.59824,8.8776,uM,AC50; Potency,no
+prallethrin,CYP3A5,enzyme_induction_gene_expression,0,1,0,NA,NA,NA,NA,no
+prallethrin,NR1I2,receptor_agonism,6,0,0,0.320371,15.4663,uM,AC50; Potency,no
+prallethrin,NR1I3,enzyme_or_receptor_inhibition,0,1,1,NA,NA,NA,NA,no
+prallethrin,NR1I3,receptor_agonism,2,1,0,4.27062,57.1262,uM,AC50,no

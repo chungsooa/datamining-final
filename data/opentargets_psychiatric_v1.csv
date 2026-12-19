@@ -1,0 +1,1411 @@
+﻿query_symbol,gene_group,target_id,disease_id,disease_name,association_score_overall
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0005559,neurodegenerative disease,0.35594
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0009139,"dyssegmental dysplasia, Rolland-Desbuquois type",0.03448
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0009140,Silverman-Handmaker type dyssegmental dysplasia,0.03247
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0013563,multiple congenital anomalies-hypotonia-seizures syndrome 1,0.03173
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0100247,multiple congenital anomalies-hypotonia-seizures syndrome,0.03173
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0007443,congenital unilateral hypoplasia of depressor anguli oris,0.03111
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0018681,neurodevelopmental disorder-craniofacial dysmorphism-cardiac defect-hip dysplasia syndrome,0.03111
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0019133,visceral neuropathy-brain anomalies-facial dysmorphism-developmental delay syndrome,0.0305
+TMEM132A,GEO_24,ENSG00000006118,MONDO_0005180,Parkinson disease,0.00467
+UTS2,GEO_24,ENSG00000049247,MONDO_0004985,bipolar disorder,0.13678
+UTS2,GEO_24,ENSG00000049247,MONDO_0002491,substance abuse,0.04196
+UTS2,GEO_24,ENSG00000049247,MONDO_0007743,attention deficit-hyperactivity disorder,0.04196
+UTS2,GEO_24,ENSG00000049247,EFO_0004329,alcohol drinking,0.03209
+UTS2,GEO_24,ENSG00000049247,MONDO_0013600,insomnia,0.02584
+UTS2,GEO_24,ENSG00000049247,MONDO_0002009,major depressive disorder,0.01246
+UTS2,GEO_24,ENSG00000049247,MONDO_0007147,obstructive sleep apnea syndrome,0.00925
+UTS2,GEO_24,ENSG00000049247,MONDO_0005090,schizophrenia,0.00796
+UTS2,GEO_24,ENSG00000049247,MONDO_0008575,nicotine dependence,0.00518
+UTS2,GEO_24,ENSG00000049247,MONDO_0005371,mood disorder,0.00444
+UTS2,GEO_24,ENSG00000049247,MONDO_0011918,anxiety,0.00444
+UTS2,GEO_24,ENSG00000049247,EFO_0007876,insomnia measurement,0.00259
+UTS2,GEO_24,ENSG00000049247,MONDO_0100313,focal segmental glomerulosclerosis,0.00222
+UTS2,GEO_24,ENSG00000049247,EFO_0007006,depressive symptom measurement,0.00222
+UTS2,GEO_24,ENSG00000049247,MONDO_0002050,depressive disorder,0.00222
+UTS2,GEO_24,ENSG00000049247,MONDO_0005559,neurodegenerative disease,0.00148
+G0S2,GEO_24,ENSG00000123689,MONDO_0005559,neurodegenerative disease,0.2604
+G0S2,GEO_24,ENSG00000123689,EFO_1001248,non-alcoholic fatty liver,0.03028
+G0S2,GEO_24,ENSG00000123689,MONDO_0005027,epilepsy,0.01591
+G0S2,GEO_24,ENSG00000123689,MONDO_0005180,Parkinson disease,0.00786
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0017385,malignant migrating partial seizures of infancy,0.70437
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005579,idiopathic generalized epilepsy,0.60349
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0014718,"developmental and epileptic encephalopathy, 34",0.47401
+SLC12A5,GEO_24,ENSG00000124140,HP_0002373,Febrile seizure (within the age range of 3 months to 6 years),0.37259
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005559,neurodegenerative disease,0.35241
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0002009,major depressive disorder,0.2988
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005084,mental disorder,0.2397
+SLC12A5,GEO_24,ENSG00000124140,EFO_0007660,neuroticism measurement,0.21626
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005090,schizophrenia,0.21127
+SLC12A5,GEO_24,ENSG00000124140,EFO_0007006,depressive symptom measurement,0.19979
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005258,autism spectrum disorder,0.18506
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0004985,bipolar disorder,0.18386
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0007743,attention deficit-hyperactivity disorder,0.1838
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100620,developmental and epileptic encephalopathy,0.12261
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.10727
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0009696,juvenile myoclonic epilepsy,0.10572
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.09934
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005260,autism,0.0932
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.09283
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005027,epilepsy,0.09257
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0010826,childhood absence epilepsy,0.09172
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0007558,self-limited childhood occipital epilepsy,0.09155
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0013741,familial temporal lobe epilepsy 5,0.09104
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0019448,benign adult familial myoclonic epilepsy,0.09099
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.08861
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.08737
+SLC12A5,GEO_24,ENSG00000124140,EFO_0020000,developmental and epileptic encephalopathy 94,0.08737
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0015346,epilepsy with eyelid myoclonia,0.08565
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005371,mood disorder,0.07982
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0010898,autosomal dominant epilepsy with auditory features,0.07627
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0800496,epilepsy with auditory features,0.07627
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.07345
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.07245
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0020310,familial focal epilepsy with variable foci,0.07225
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0859263,"developmental delay, impaired speech, and behavioral abnormalities, with or without seizures",0.07116
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0015587,rolandic epilepsy-speech dyspraxia syndrome,0.07049
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005379,neurotic disorder,0.06954
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0017615,benign familial infantile epilepsy,0.06827
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0000030,familial sleep-related hypermotor epilepsy,0.06742
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100631,sleep-related hypermotor epilepsy,0.06686
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0011904,"seizures, benign familial infantile, 3",0.06457
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0013389,"developmental and epileptic encephalopathy, 12",0.06217
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0012391,neuronal ceroid lipofuscinosis 8 northern epilepsy variant,0.06109
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0011970,rolandic epilepsy-paroxysmal exercise-induced dystonia-writer's cramp syndrome,0.05867
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.05735
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.0572
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0002050,depressive disorder,0.05542
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.05524
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0014328,"developmental and epileptic encephalopathy, 19",0.05423
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0031021,developmental and epileptic encephalopathy 104,0.05416
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0014921,"developmental and epileptic encephalopathy, 43",0.05324
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0060551,"cerebellar atrophy, developmental delay, and seizures",0.05223
+SLC12A5,GEO_24,ENSG00000124140,HP_0100543,Cognitive impairment,0.0522
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0033363,"developmental and epileptic encephalopathy, 54",0.05012
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0000160,"epilepsy, familial adult myoclonic",0.04956
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0020074,progressive myoclonus epilepsy,0.04938
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.04888
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0019770,X-linked dominant intellectual disability-epilepsy syndrome,0.04842
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0032900,neurodevelopmental disorder with hypotonia and autistic features with or without hyperkinetic movements,0.04703
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0018199,new-onset refractory status epilepticus,0.04334
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0011506,familial infantile myoclonic epilepsy,0.03811
+SLC12A5,GEO_24,ENSG00000124140,EFO_0008354,cognitive function measurement,0.03655
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0044326,developmental delay and seizures with or without movement abnormalities,0.03529
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0011918,anxiety,0.03488
+SLC12A5,GEO_24,ENSG00000124140,HP_0033258,Sudden unexpected death in epilepsy,0.03164
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005115,temporal lobe epilepsy,0.03151
+SLC12A5,GEO_24,ENSG00000124140,HP_0001263,Global developmental delay,0.02215
+SLC12A5,GEO_24,ENSG00000124140,HP_0001250,Seizure,0.02151
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005134,experimental autoimmune encephalomyelitis,0.02146
+SLC12A5,GEO_24,ENSG00000124140,HP_0200134,Epileptic encephalopathy,0.02005
+SLC12A5,GEO_24,ENSG00000124140,EFO_0008526,status epilepticus,0.01969
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0020071,infantile epilepsy syndrome,0.0146
+SLC12A5,GEO_24,ENSG00000124140,HP_0001268,Mental deterioration,0.01254
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0700092,neurodevelopmental disorder,0.01175
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0015650,epilepsy syndrome,0.01016
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100574,generalized epilepsy,0.00884
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0002039,cognitive disorder,0.00793
+SLC12A5,GEO_24,ENSG00000124140,HP_0011097,Epileptic spasm,0.0074
+SLC12A5,GEO_24,ENSG00000124140,EFO_0009854,treatment resistant depression,0.0074
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100081,sleep disorder,0.00666
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0002025,psychiatric disorder,0.00645
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005302,"attention deficit hyperactivity disorder, inattentive type",0.00592
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005287,developmental disability,0.00539
+SLC12A5,GEO_24,ENSG00000124140,EFO_0007948,HIV-associated neurocognitive disorder,0.00518
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0000032,"febrile seizures, familial",0.00444
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005180,Parkinson disease,0.00371
+SLC12A5,GEO_24,ENSG00000124140,HP_0032807,Neonatal seizure,0.0037
+SLC12A5,GEO_24,ENSG00000124140,EFO_1000643,infantile epileptic encephalopathy,0.0037
+SLC12A5,GEO_24,ENSG00000124140,EFO_0004329,alcohol drinking,0.0037
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0007079,alcohol dependence,0.0037
+SLC12A5,GEO_24,ENSG00000124140,HP_0002069,Bilateral tonic-clonic seizure,0.0037
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0004938,substance dependence,0.0037
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005384,focal epilepsy,0.00368
+SLC12A5,GEO_24,ENSG00000124140,HP_0012758,Neurodevelopmental delay,0.00309
+SLC12A5,GEO_24,ENSG00000124140,EFO_0010702,opioid use disorder,0.00278
+SLC12A5,GEO_24,ENSG00000124140,HP_0001300,Parkinsonism,0.00185
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0100577,myoclonic epilepsy,0.00148
+SLC12A5,GEO_24,ENSG00000124140,MONDO_0005618,anxiety disorder,0.00148
+FOSB,GEO_24,ENSG00000125740,MONDO_0005559,neurodegenerative disease,0.22248
+FOSB,GEO_24,ENSG00000125740,EFO_1001248,non-alcoholic fatty liver,0.06537
+FOSB,GEO_24,ENSG00000125740,EFO_0004329,alcohol drinking,0.0595
+FOSB,GEO_24,ENSG00000125740,MONDO_0002009,major depressive disorder,0.04205
+FOSB,GEO_24,ENSG00000125740,MONDO_0002050,depressive disorder,0.03903
+FOSB,GEO_24,ENSG00000125740,EFO_0007006,depressive symptom measurement,0.03847
+FOSB,GEO_24,ENSG00000125740,MONDO_0005027,epilepsy,0.0226
+FOSB,GEO_24,ENSG00000125740,MONDO_0011918,anxiety,0.02252
+FOSB,GEO_24,ENSG00000125740,MONDO_0005090,schizophrenia,0.01968
+FOSB,GEO_24,ENSG00000125740,MONDO_0005180,Parkinson disease,0.01861
+FOSB,GEO_24,ENSG00000125740,MONDO_0007079,alcohol dependence,0.01751
+FOSB,GEO_24,ENSG00000125740,MONDO_0005186,cocaine dependence,0.0169
+FOSB,GEO_24,ENSG00000125740,HP_0100543,Cognitive impairment,0.00913
+FOSB,GEO_24,ENSG00000125740,MONDO_0005371,mood disorder,0.00903
+FOSB,GEO_24,ENSG00000125740,MONDO_0005115,temporal lobe epilepsy,0.00877
+FOSB,GEO_24,ENSG00000125740,MONDO_0005258,autism spectrum disorder,0.00857
+FOSB,GEO_24,ENSG00000125740,MONDO_0004985,bipolar disorder,0.00664
+FOSB,GEO_24,ENSG00000125740,EFO_0010445,cocaine use disorder,0.00592
+FOSB,GEO_24,ENSG00000125740,HP_0001300,Parkinsonism,0.00533
+FOSB,GEO_24,ENSG00000125740,MONDO_0002025,psychiatric disorder,0.00496
+FOSB,GEO_24,ENSG00000125740,EFO_0008526,status epilepticus,0.00495
+FOSB,GEO_24,ENSG00000125740,MONDO_0700092,neurodevelopmental disorder,0.00451
+FOSB,GEO_24,ENSG00000125740,MONDO_0004456,cocaine abuse,0.00376
+FOSB,GEO_24,ENSG00000125740,MONDO_0005260,autism,0.0037
+FOSB,GEO_24,ENSG00000125740,MONDO_0005287,developmental disability,0.0037
+FOSB,GEO_24,ENSG00000125740,MONDO_0004938,substance dependence,0.00275
+FOSB,GEO_24,ENSG00000125740,MONDO_0002046,alcohol abuse,0.00222
+FOSB,GEO_24,ENSG00000125740,MONDO_0007743,attention deficit-hyperactivity disorder,0.00222
+FOSB,GEO_24,ENSG00000125740,HP_0001268,Mental deterioration,0.00185
+FOSB,GEO_24,ENSG00000125740,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00148
+ID1,GEO_24,ENSG00000125968,MONDO_0014317,pancytopenia-developmental delay syndrome,0.03831
+ID1,GEO_24,ENSG00000125968,HP_0100543,Cognitive impairment,0.01369
+ID1,GEO_24,ENSG00000125968,MONDO_0005180,Parkinson disease,0.00975
+ID1,GEO_24,ENSG00000125968,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00641
+ID1,GEO_24,ENSG00000125968,MONDO_0005090,schizophrenia,0.00514
+ID1,GEO_24,ENSG00000125968,MONDO_0002050,depressive disorder,0.00442
+ID1,GEO_24,ENSG00000125968,MONDO_0005027,epilepsy,0.00442
+ID1,GEO_24,ENSG00000125968,EFO_1001248,non-alcoholic fatty liver,0.00407
+ID1,GEO_24,ENSG00000125968,HP_0012758,Neurodevelopmental delay,0.0037
+ID1,GEO_24,ENSG00000125968,EFO_0007876,insomnia measurement,0.0037
+ID1,GEO_24,ENSG00000125968,MONDO_0013600,insomnia,0.0037
+ID1,GEO_24,ENSG00000125968,MONDO_0005559,neurodegenerative disease,0.00349
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0100313,focal segmental glomerulosclerosis,0.05193
+KCNJ1,GEO_24,ENSG00000151704,EFO_0008360,environmental exposure measurement,0.04131
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0011303,focal segmental glomerulosclerosis 1,0.03927
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0014451,focal segmental glomerulosclerosis 7,0.0331
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0013191,focal segmental glomerulosclerosis 5,0.03092
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005260,autism,0.00777
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0009696,juvenile myoclonic epilepsy,0.0074
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005115,temporal lobe epilepsy,0.005
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0002009,major depressive disorder,0.00442
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005090,schizophrenia,0.0037
+KCNJ1,GEO_24,ENSG00000151704,EFO_0007006,depressive symptom measurement,0.00368
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0002050,depressive disorder,0.00368
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0007147,obstructive sleep apnea syndrome,0.00352
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005027,epilepsy,0.00294
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0700092,neurodevelopmental disorder,0.00222
+KCNJ1,GEO_24,ENSG00000151704,EFO_0008526,status epilepticus,0.00222
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0011918,anxiety,0.00222
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0002046,alcohol abuse,0.00148
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005371,mood disorder,0.00148
+KCNJ1,GEO_24,ENSG00000151704,HP_0001250,Seizure,0.00148
+KCNJ1,GEO_24,ENSG00000151704,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00148
+NR4A2,GEO_24,ENSG00000153234,MONDO_0859257,intellectual developmental disorder with language impairment and early-onset DOPA-responsive dystonia-parkinsonism,0.75814
+NR4A2,GEO_24,ENSG00000153234,MONDO_0700092,neurodevelopmental disorder,0.45681
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005180,Parkinson disease,0.44703
+NR4A2,GEO_24,ENSG00000153234,MONDO_0100038,complex neurodevelopmental disorder,0.44403
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005287,developmental disability,0.43728
+NR4A2,GEO_24,ENSG00000153234,MONDO_0008199,late-onset Parkinson disease,0.42495
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005296,sleep apnea syndrome,0.35337
+NR4A2,GEO_24,ENSG00000153234,HP_0012758,Neurodevelopmental delay,0.27302
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005258,autism spectrum disorder,0.27211
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005027,epilepsy,0.26616
+NR4A2,GEO_24,ENSG00000153234,EFO_0004337,intelligence,0.2498
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005090,schizophrenia,0.22284
+NR4A2,GEO_24,ENSG00000153234,MONDO_0002009,major depressive disorder,0.22235
+NR4A2,GEO_24,ENSG00000153234,EFO_0007660,neuroticism measurement,0.18056
+NR4A2,GEO_24,ENSG00000153234,EFO_0005670,smoking initiation,0.17442
+NR4A2,GEO_24,ENSG00000153234,MONDO_0002494,substance-related disorder,0.17167
+NR4A2,GEO_24,ENSG00000153234,MONDO_0007147,obstructive sleep apnea syndrome,0.17157
+NR4A2,GEO_24,ENSG00000153234,OBA_2040171,sleep duration trait,0.16759
+NR4A2,GEO_24,ENSG00000153234,EFO_0008354,cognitive function measurement,0.16684
+NR4A2,GEO_24,ENSG00000153234,EFO_0007006,depressive symptom measurement,0.13014
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005618,anxiety disorder,0.10652
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005134,experimental autoimmune encephalomyelitis,0.1015
+NR4A2,GEO_24,ENSG00000153234,MONDO_0004985,bipolar disorder,0.07612
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005379,neurotic disorder,0.07027
+NR4A2,GEO_24,ENSG00000153234,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.06715
+NR4A2,GEO_24,ENSG00000153234,EFO_0009863,anxiety measurement,0.06422
+NR4A2,GEO_24,ENSG00000153234,MONDO_0011506,familial infantile myoclonic epilepsy,0.06035
+NR4A2,GEO_24,ENSG00000153234,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.05857
+NR4A2,GEO_24,ENSG00000153234,MONDO_0020074,progressive myoclonus epilepsy,0.05479
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012205,autosomal dominant striatal neurodegeneration type 1,0.04659
+NR4A2,GEO_24,ENSG00000153234,MONDO_0007079,alcohol dependence,0.04563
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.04534
+NR4A2,GEO_24,ENSG00000153234,MONDO_0007743,attention deficit-hyperactivity disorder,0.04508
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012721,progressive myoclonic epilepsy type 3,0.04429
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014921,"developmental and epileptic encephalopathy, 43",0.04421
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030936,"epilepsy, progressive myoclonic, 12",0.04363
+NR4A2,GEO_24,ENSG00000153234,MONDO_0010476,neurodegeneration with brain iron accumulation 5,0.04251
+NR4A2,GEO_24,ENSG00000153234,MONDO_0958012,neurodegeneration with brain iron accumulation 9,0.04079
+NR4A2,GEO_24,ENSG00000153234,MONDO_0013674,neurodegeneration with brain iron accumulation 4,0.03896
+NR4A2,GEO_24,ENSG00000153234,MONDO_0018307,neurodegeneration with brain iron accumulation,0.03896
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014290,neurodegeneration with brain iron accumulation 6,0.03822
+NR4A2,GEO_24,ENSG00000153234,EFO_0010257,"global developmental delay, progressive ataxia, and elevated glutamine",0.03812
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.03782
+NR4A2,GEO_24,ENSG00000153234,MONDO_0018199,new-onset refractory status epilepticus,0.03744
+NR4A2,GEO_24,ENSG00000153234,MONDO_0033361,"developmental and epileptic encephalopathy, 52",0.03732
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.03712
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.03598
+NR4A2,GEO_24,ENSG00000153234,MONDO_0859225,neurodevelopmental disorder with or without variable movement or behavioral abnormalities,0.03591
+NR4A2,GEO_24,ENSG00000153234,MONDO_0017279,young-onset Parkinson disease,0.03544
+NR4A2,GEO_24,ENSG00000153234,MONDO_0009696,juvenile myoclonic epilepsy,0.03537
+NR4A2,GEO_24,ENSG00000153234,MONDO_0060761,neurodevelopmental disorder with epilepsy and hypoplasia of the corpus callosum,0.03507
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012391,neuronal ceroid lipofuscinosis 8 northern epilepsy variant,0.03479
+NR4A2,GEO_24,ENSG00000153234,MONDO_0013254,"microcephaly, seizures, and developmental delay",0.03461
+NR4A2,GEO_24,ENSG00000153234,MONDO_0033368,"developmental and epileptic encephalopathy, 59",0.03457
+NR4A2,GEO_24,ENSG00000153234,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.03434
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030037,"neurodevelopmental disorder with hypotonia and cerebellar atrophy, with or without seizures",0.03358
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014942,"developmental and epileptic encephalopathy, 45",0.03328
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014940,"neurodegeneration with ataxia, dystonia, and gaze palsy, childhood-onset",0.0332
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.03306
+NR4A2,GEO_24,ENSG00000153234,MONDO_0009319,pantothenate kinase-associated neurodegeneration,0.03284
+NR4A2,GEO_24,ENSG00000153234,EFO_0010661,neurodevelopmental disorder with non-specific brain abnormalities and with or without seizures,0.03276
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030957,developmental and epileptic encephalopathy 103,0.03276
+NR4A2,GEO_24,ENSG00000153234,MONDO_0859188,neurodevelopmental disorder with seizures and brain abnormalities,0.03254
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012400,cortical dysplasia-focal epilepsy syndrome,0.03253
+NR4A2,GEO_24,ENSG00000153234,MONDO_0024457,neurodegeneration with brain iron accumulation 2A,0.03227
+NR4A2,GEO_24,ENSG00000153234,MONDO_0012444,neurodegeneration with brain iron accumulation 2B,0.03227
+NR4A2,GEO_24,ENSG00000153234,MONDO_0957815,developmental delay with or without epilepsy,0.03224
+NR4A2,GEO_24,ENSG00000153234,MONDO_0054764,neurodegeneration with brain iron accumulation 8,0.0319
+NR4A2,GEO_24,ENSG00000153234,MONDO_0044326,developmental delay and seizures with or without movement abnormalities,0.03188
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030034,"epilepsy, progressive myoclonic, 11",0.03187
+NR4A2,GEO_24,ENSG00000153234,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.03176
+NR4A2,GEO_24,ENSG00000153234,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.03172
+NR4A2,GEO_24,ENSG00000153234,MONDO_0013680,cognitive impairment with or without cerebellar ataxia,0.0317
+NR4A2,GEO_24,ENSG00000153234,MONDO_0859152,neurodevelopmental disorder with cerebellar atrophy and motor dysfunction,0.03129
+NR4A2,GEO_24,ENSG00000153234,EFO_0010566,intellectual developmental disorder 60 with seizures,0.03121
+NR4A2,GEO_24,ENSG00000153234,MONDO_0011904,"seizures, benign familial infantile, 3",0.03101
+NR4A2,GEO_24,ENSG00000153234,MONDO_0013526,progressive myoclonic epilepsy type 6,0.03093
+NR4A2,GEO_24,ENSG00000153234,MONDO_0030676,"parkinsonism-dystonia 3, childhood-onset",0.03079
+NR4A2,GEO_24,ENSG00000153234,MONDO_0019448,benign adult familial myoclonic epilepsy,0.03078
+NR4A2,GEO_24,ENSG00000153234,MONDO_0060759,"neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",0.03069
+NR4A2,GEO_24,ENSG00000153234,MONDO_0011918,anxiety,0.02735
+NR4A2,GEO_24,ENSG00000153234,MONDO_0002025,psychiatric disorder,0.02706
+NR4A2,GEO_24,ENSG00000153234,EFO_1001248,non-alcoholic fatty liver,0.02667
+NR4A2,GEO_24,ENSG00000153234,MONDO_0002050,depressive disorder,0.02513
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005559,neurodegenerative disease,0.02411
+NR4A2,GEO_24,ENSG00000153234,HP_0001300,Parkinsonism,0.02309
+NR4A2,GEO_24,ENSG00000153234,MONDO_0005260,autism,0.01392
+NR4A2,GEO_24,ENSG00000153234,EFO_0007948,HIV-associated neurocognitive disorder,0.01295
+NR4A2,GEO_24,ENSG00000153234,HP_0200134,Epileptic encephalopathy,0.00962
+NR4A2,GEO_24,ENSG00000153234,MONDO_0008575,nicotine dependence,0.00851
+NR4A2,GEO_24,ENSG00000153234,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.00777
+NR4A2,GEO_24,ENSG00000153234,HP_0002180,Neurodegeneration,0.00777
+NR4A2,GEO_24,ENSG00000153234,HP_0100543,Cognitive impairment,0.00761
+NR4A2,GEO_24,ENSG00000153234,MONDO_0004938,substance dependence,0.00756
+NR4A2,GEO_24,ENSG00000153234,MONDO_0004456,cocaine abuse,0.00516
+NR4A2,GEO_24,ENSG00000153234,HP_0001263,Global developmental delay,0.00507
+NR4A2,GEO_24,ENSG00000153234,HP_0001268,Mental deterioration,0.00497
+SCGB3A1,GEO_24,ENSG00000161055,MONDO_0005296,sleep apnea syndrome,0.00148
+SCN3B,GEO_24,ENSG00000166257,MONDO_0008685,Wolff-Parkinson-White syndrome,0.06525
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005090,schizophrenia,0.05489
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005258,autism spectrum disorder,0.03602
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005027,epilepsy,0.02064
+SCN3B,GEO_24,ENSG00000166257,HP_0100543,Cognitive impairment,0.01036
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005260,autism,0.0074
+SCN3B,GEO_24,ENSG00000166257,HP_0012758,Neurodevelopmental delay,0.00444
+SCN3B,GEO_24,ENSG00000166257,MONDO_0700092,neurodevelopmental disorder,0.00426
+SCN3B,GEO_24,ENSG00000166257,MONDO_0100574,generalized epilepsy,0.0037
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005384,focal epilepsy,0.0037
+SCN3B,GEO_24,ENSG00000166257,MONDO_0011918,anxiety,0.0037
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005579,idiopathic generalized epilepsy,0.0037
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005180,Parkinson disease,0.00225
+SCN3B,GEO_24,ENSG00000166257,MONDO_0005559,neurodegenerative disease,0.00185
+SCN3B,GEO_24,ENSG00000166257,HP_0001250,Seizure,0.00148
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0030034,"epilepsy, progressive myoclonic, 11",0.69066
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0020074,progressive myoclonus epilepsy,0.37318
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.26642
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0700092,neurodevelopmental disorder,0.18612
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0020310,familial focal epilepsy with variable foci,0.07921
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0005027,epilepsy,0.01175
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0100577,myoclonic epilepsy,0.00814
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0005180,Parkinson disease,0.00518
+SEMA6B,GEO_24,ENSG00000167680,HP_0001263,Global developmental delay,0.00444
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0005090,schizophrenia,0.0037
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00222
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0005258,autism spectrum disorder,0.00222
+SEMA6B,GEO_24,ENSG00000167680,EFO_0008526,status epilepticus,0.00222
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0957599,"epilepsy, early-onset",0.00222
+SEMA6B,GEO_24,ENSG00000167680,MONDO_0015650,epilepsy syndrome,0.00222
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0005296,sleep apnea syndrome,0.05766
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0005027,epilepsy,0.01184
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0002009,major depressive disorder,0.01036
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0005090,schizophrenia,0.00814
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0005260,autism,0.00519
+ENTPD3,GEO_24,ENSG00000168032,MONDO_0005180,Parkinson disease,0.00488
+ENTPD3,GEO_24,ENSG00000168032,HP_0001300,Parkinsonism,0.00148
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005559,neurodegenerative disease,0.51577
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005180,Parkinson disease,0.37388
+FOSL1,GEO_24,ENSG00000175592,MONDO_0002009,major depressive disorder,0.01829
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005090,schizophrenia,0.0124
+FOSL1,GEO_24,ENSG00000175592,EFO_0008526,status epilepticus,0.00796
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005027,epilepsy,0.00442
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005260,autism,0.00423
+FOSL1,GEO_24,ENSG00000175592,EFO_1001248,non-alcoholic fatty liver,0.00417
+FOSL1,GEO_24,ENSG00000175592,MONDO_0004985,bipolar disorder,0.00296
+FOSL1,GEO_24,ENSG00000175592,MONDO_0005115,temporal lobe epilepsy,0.00222
+FOSL1,GEO_24,ENSG00000175592,EFO_0007006,depressive symptom measurement,0.00185
+FOSL1,GEO_24,ENSG00000175592,MONDO_0011918,anxiety,0.00185
+FOSL1,GEO_24,ENSG00000175592,MONDO_0002050,depressive disorder,0.00185
+EGR3,GEO_24,ENSG00000179388,MONDO_0005559,neurodegenerative disease,0.33032
+EGR3,GEO_24,ENSG00000179388,HP_0012758,Neurodevelopmental delay,0.12211
+EGR3,GEO_24,ENSG00000179388,MONDO_0005090,schizophrenia,0.10992
+EGR3,GEO_24,ENSG00000179388,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.07339
+EGR3,GEO_24,ENSG00000179388,MONDO_0020074,progressive myoclonus epilepsy,0.06844
+EGR3,GEO_24,ENSG00000179388,MONDO_0009696,juvenile myoclonic epilepsy,0.06739
+EGR3,GEO_24,ENSG00000179388,MONDO_0019448,benign adult familial myoclonic epilepsy,0.06715
+EGR3,GEO_24,ENSG00000179388,MONDO_0008199,late-onset Parkinson disease,0.06619
+EGR3,GEO_24,ENSG00000179388,MONDO_0017279,young-onset Parkinson disease,0.06503
+EGR3,GEO_24,ENSG00000179388,MONDO_0005180,Parkinson disease,0.06043
+EGR3,GEO_24,ENSG00000179388,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.05934
+EGR3,GEO_24,ENSG00000179388,MONDO_0018321,atypical juvenile parkinsonism,0.05776
+EGR3,GEO_24,ENSG00000179388,MONDO_0008045,spinal muscular atrophy-progressive myoclonic epilepsy syndrome,0.05668
+EGR3,GEO_24,ENSG00000179388,MONDO_0011506,familial infantile myoclonic epilepsy,0.0564
+EGR3,GEO_24,ENSG00000179388,MONDO_0005579,idiopathic generalized epilepsy,0.05637
+EGR3,GEO_24,ENSG00000179388,MONDO_0024457,neurodegeneration with brain iron accumulation 2A,0.05564
+EGR3,GEO_24,ENSG00000179388,MONDO_0012721,progressive myoclonic epilepsy type 3,0.05521
+EGR3,GEO_24,ENSG00000179388,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.05479
+EGR3,GEO_24,ENSG00000179388,MONDO_0013060,autosomal recessive Parkinson disease 14,0.05447
+EGR3,GEO_24,ENSG00000179388,MONDO_0010476,neurodegeneration with brain iron accumulation 5,0.05434
+EGR3,GEO_24,ENSG00000179388,MONDO_0017615,benign familial infantile epilepsy,0.05431
+EGR3,GEO_24,ENSG00000179388,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.05414
+EGR3,GEO_24,ENSG00000179388,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.05396
+EGR3,GEO_24,ENSG00000179388,MONDO_0009839,progressive supranuclear palsy-parkinsonism syndrome,0.05382
+EGR3,GEO_24,ENSG00000179388,MONDO_0009319,pantothenate kinase-associated neurodegeneration,0.05314
+EGR3,GEO_24,ENSG00000179388,EFO_0700105,myoclonic epilepsy of infancy,0.0528
+EGR3,GEO_24,ENSG00000179388,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.0528
+EGR3,GEO_24,ENSG00000179388,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.0528
+EGR3,GEO_24,ENSG00000179388,MONDO_0017809,parkinsonism due to ATP13A2 deficiency,0.05263
+EGR3,GEO_24,ENSG00000179388,MONDO_0013674,neurodegeneration with brain iron accumulation 4,0.05259
+EGR3,GEO_24,ENSG00000179388,MONDO_0044701,childhood-onset motor and cognitive regression syndrome with extrapyramidal movement disorder,0.05227
+EGR3,GEO_24,ENSG00000179388,MONDO_0010235,X-linked intellectual disability-psychosis-macroorchidism syndrome,0.05167
+EGR3,GEO_24,ENSG00000179388,MONDO_0015346,epilepsy with eyelid myoclonia,0.05099
+EGR3,GEO_24,ENSG00000179388,MONDO_0800453,juvenile absence epilepsy,0.05083
+EGR3,GEO_24,ENSG00000179388,MONDO_0009830,parkinsonian-pyramidal syndrome,0.05081
+EGR3,GEO_24,ENSG00000179388,MONDO_0012400,cortical dysplasia-focal epilepsy syndrome,0.0506
+EGR3,GEO_24,ENSG00000179388,MONDO_0958323,neurodevelopmental disorder with early-onset parkinsonism and behavioral abnormalities,0.05037
+EGR3,GEO_24,ENSG00000179388,MONDO_0012276,generalized epilepsy-paroxysmal dyskinesia syndrome,0.05019
+EGR3,GEO_24,ENSG00000179388,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.04901
+EGR3,GEO_24,ENSG00000179388,MONDO_0010826,childhood absence epilepsy,0.04804
+EGR3,GEO_24,ENSG00000179388,MONDO_0017782,developmental and speech delay due to SOX5 deficiency,0.04802
+EGR3,GEO_24,ENSG00000179388,MONDO_0013886,cerebellar dysfunction with variable cognitive and behavioral abnormalities,0.04752
+EGR3,GEO_24,ENSG00000179388,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.04746
+EGR3,GEO_24,ENSG00000179388,MONDO_0033864,infantile hypotonia-oculomotor anomalies-hyperkinetic movements-developmental delay syndrome,0.04746
+EGR3,GEO_24,ENSG00000179388,MONDO_0014512,PURA-related severe neonatal hypotonia-seizures-encephalopathy syndrome due to a point mutation,0.04712
+EGR3,GEO_24,ENSG00000179388,MONDO_0017385,malignant migrating partial seizures of infancy,0.04712
+EGR3,GEO_24,ENSG00000179388,MONDO_0010396,"developmental and epileptic encephalopathy, 2",0.04712
+EGR3,GEO_24,ENSG00000179388,MONDO_0859225,neurodevelopmental disorder with or without variable movement or behavioral abnormalities,0.04696
+EGR3,GEO_24,ENSG00000179388,MONDO_0800306,myoclonic epilepsy of Lafora 2,0.0468
+EGR3,GEO_24,ENSG00000179388,MONDO_0030453,developmental and epileptic encephalopathy 97,0.04677
+EGR3,GEO_24,ENSG00000179388,MONDO_0030034,"epilepsy, progressive myoclonic, 11",0.04629
+EGR3,GEO_24,ENSG00000179388,MONDO_0036193,parkinsonism with polyneuropathy,0.04611
+EGR3,GEO_24,ENSG00000179388,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.04597
+EGR3,GEO_24,ENSG00000179388,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.04585
+EGR3,GEO_24,ENSG00000179388,MONDO_0958199,myoclonic epilepsy of Lafora 1,0.04577
+EGR3,GEO_24,ENSG00000179388,MONDO_0060578,"neurodevelopmental disorder, mitochondrial, with abnormal movements and lactic acidosis, with or without seizures",0.04547
+EGR3,GEO_24,ENSG00000179388,EFO_0009015,AHDC1-related intellectual disability-obstructive sleep apnea-mild dysmorphism syndrome,0.04519
+EGR3,GEO_24,ENSG00000179388,MONDO_0008695,VPS13A-related neurodegenerative disease,0.04505
+EGR3,GEO_24,ENSG00000179388,MONDO_0976236,"neurodegenerative disorder, X-linked, female-restricted, with parkinsonism and cognitive impairment",0.04485
+EGR3,GEO_24,ENSG00000179388,MONDO_0060490,"neurodevelopmental disorder with microcephaly, hypotonia, and variable brain anomalies",0.04482
+EGR3,GEO_24,ENSG00000179388,MONDO_0014917,"developmental and epileptic encephalopathy, 42",0.04463
+EGR3,GEO_24,ENSG00000179388,MONDO_0030849,intellectual developmental disorder with speech delay and axonal peripheral neuropathy,0.04461
+EGR3,GEO_24,ENSG00000179388,MONDO_0957985,"neurodegeneration, childhood-onset, with cerebellar ataxia and cognitive decline",0.04459
+EGR3,GEO_24,ENSG00000179388,MONDO_0016809,spinocerebellar ataxia with epilepsy,0.04457
+EGR3,GEO_24,ENSG00000179388,EFO_0009061,TELO2-related intellectual disability-neurodevelopmental disorder,0.04441
+EGR3,GEO_24,ENSG00000179388,MONDO_0030936,"epilepsy, progressive myoclonic, 12",0.0444
+EGR3,GEO_24,ENSG00000179388,MONDO_0018126,progressive myoclonic epilepsy with dystonia,0.04439
+EGR3,GEO_24,ENSG00000179388,MONDO_0014764,spastic paraplegia-severe developmental delay-epilepsy syndrome,0.04429
+EGR3,GEO_24,ENSG00000179388,EFO_0010566,intellectual developmental disorder 60 with seizures,0.04422
+EGR3,GEO_24,ENSG00000179388,MONDO_0060551,"cerebellar atrophy, developmental delay, and seizures",0.04417
+EGR3,GEO_24,ENSG00000179388,MONDO_0001945,postencephalitic Parkinson disease,0.04367
+EGR3,GEO_24,ENSG00000179388,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.04351
+EGR3,GEO_24,ENSG00000179388,MONDO_0014209,early-onset progressive neurodegeneration-blindness-ataxia-spasticity syndrome,0.04347
+EGR3,GEO_24,ENSG00000179388,MONDO_0018307,neurodegeneration with brain iron accumulation,0.04311
+EGR3,GEO_24,ENSG00000179388,MONDO_0000030,familial sleep-related hypermotor epilepsy,0.0431
+EGR3,GEO_24,ENSG00000179388,MONDO_0100631,sleep-related hypermotor epilepsy,0.0431
+EGR3,GEO_24,ENSG00000179388,MONDO_0016305,atypical pantothenate kinase-associated neurodegeneration,0.04308
+EGR3,GEO_24,ENSG00000179388,MONDO_0030957,developmental and epileptic encephalopathy 103,0.04306
+EGR3,GEO_24,ENSG00000179388,MONDO_0060761,neurodevelopmental disorder with epilepsy and hypoplasia of the corpus callosum,0.04297
+EGR3,GEO_24,ENSG00000179388,MONDO_0011970,rolandic epilepsy-paroxysmal exercise-induced dystonia-writer's cramp syndrome,0.04292
+EGR3,GEO_24,ENSG00000179388,MONDO_0030837,"neurodevelopmental disorder with microcephaly, impaired language, epilepsy, and gait abnormalities",0.04283
+EGR3,GEO_24,ENSG00000179388,MONDO_0013526,progressive myoclonic epilepsy type 6,0.04283
+EGR3,GEO_24,ENSG00000179388,MONDO_0958324,"generalized epilepsy with febrile seizures plus, type 12",0.0428
+EGR3,GEO_24,ENSG00000179388,MONDO_0100095,"neurodegeneration, childhood-onset, stress-induced, with variable ataxia and seizures",0.04277
+EGR3,GEO_24,ENSG00000179388,MONDO_0014685,progressive myoclonic epilepsy type 9,0.04263
+EGR3,GEO_24,ENSG00000179388,MONDO_0100348,"neurodevelopmental disorder with microcephaly, impaired language, and gait abnormalities",0.04226
+EGR3,GEO_24,ENSG00000179388,MONDO_0957815,developmental delay with or without epilepsy,0.0422
+EGR3,GEO_24,ENSG00000179388,MONDO_0010709,early-onset parkinsonism-intellectual disability syndrome,0.04219
+EGR3,GEO_24,ENSG00000179388,MONDO_0012205,autosomal dominant striatal neurodegeneration type 1,0.04207
+EGR3,GEO_24,ENSG00000179388,MONDO_0054764,neurodegeneration with brain iron accumulation 8,0.04198
+EGR3,GEO_24,ENSG00000179388,MONDO_0014773,cardiac anomalies - developmental delay - facial dysmorphism syndrome,0.04189
+EGR3,GEO_24,ENSG00000179388,MONDO_0012391,neuronal ceroid lipofuscinosis 8 northern epilepsy variant,0.04181
+EGR3,GEO_24,ENSG00000179388,MONDO_0033368,"developmental and epileptic encephalopathy, 59",0.0418
+EGR3,GEO_24,ENSG00000179388,MONDO_0030037,"neurodevelopmental disorder with hypotonia and cerebellar atrophy, with or without seizures",0.04179
+EGR3,GEO_24,ENSG00000179388,MONDO_0014361,autism spectrum disorder due to AUTS2 deficiency,0.0417
+EGR3,GEO_24,ENSG00000179388,MONDO_0014289,macrocephaly-developmental delay syndrome,0.04166
+EGR3,GEO_24,ENSG00000179388,MONDO_0012444,neurodegeneration with brain iron accumulation 2B,0.04155
+EGR3,GEO_24,ENSG00000179388,MONDO_0968979,neurodevelopmental disorder with hypotonia and seizures,0.04152
+EGR3,GEO_24,ENSG00000179388,MONDO_0032900,neurodevelopmental disorder with hypotonia and autistic features with or without hyperkinetic movements,0.0415
+EGR3,GEO_24,ENSG00000179388,MONDO_0014940,"neurodegeneration with ataxia, dystonia, and gaze palsy, childhood-onset",0.04149
+EGR3,GEO_24,ENSG00000179388,MONDO_0014505,"developmental and epileptic encephalopathy, 27",0.04144
+EGR3,GEO_24,ENSG00000179388,MONDO_0010482,X-linked parkinsonism-spasticity syndrome,0.04142
+EGR3,GEO_24,ENSG00000179388,MONDO_0014742,"Parkinson disease 22, autosomal dominant",0.04128
+EGR3,GEO_24,ENSG00000179388,MONDO_0060629,"neurodevelopmental disorder with or without hyperkinetic movements and seizures, autosomal recessive",0.0412
+EGR3,GEO_24,ENSG00000179388,MONDO_0859257,intellectual developmental disorder with language impairment and early-onset DOPA-responsive dystonia-parkinsonism,0.04104
+EGR3,GEO_24,ENSG00000179388,MONDO_0859282,"neurodevelopmental disorder with microcephaly, movement abnormalities, and seizures",0.04098
+EGR3,GEO_24,ENSG00000179388,MONDO_0060759,"neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",0.04097
+EGR3,GEO_24,ENSG00000179388,MONDO_0013655,"neurodevelopmental disorder with or without hyperkinetic movements and seizures, autosomal dominant",0.04095
+EGR3,GEO_24,ENSG00000179388,EFO_0010658,"neurodevelopmental disorder with behavioral abnormalities, absent speech, and hypotonia",0.04087
+DDN,GEO_24,ENSG00000181418,EFO_0008354,cognitive function measurement,0.30849
+DDN,GEO_24,ENSG00000181418,EFO_0004337,intelligence,0.23343
+DDN,GEO_24,ENSG00000181418,EFO_0007660,neuroticism measurement,0.23073
+DDN,GEO_24,ENSG00000181418,MONDO_0005258,autism spectrum disorder,0.17172
+DDN,GEO_24,ENSG00000181418,MONDO_0007743,attention deficit-hyperactivity disorder,0.17172
+DDN,GEO_24,ENSG00000181418,MONDO_0100313,focal segmental glomerulosclerosis,0.01164
+DDN,GEO_24,ENSG00000181418,EFO_1001248,non-alcoholic fatty liver,0.0037
+DDN,GEO_24,ENSG00000181418,MONDO_0005260,autism,0.00148
+KLRF2,GEO_24,ENSG00000256797,EFO_0006527,smoking status measurement,0.1683
+KLRF2,GEO_24,ENSG00000256797,EFO_0004329,alcohol drinking,0.02844
+RPL3L,GEO_24,ENSG00000140986,MONDO_0005180,Parkinson disease,0.01776
+RPL3L,GEO_24,ENSG00000140986,MONDO_0008575,nicotine dependence,0.00518
+RPL3L,GEO_24,ENSG00000140986,HP_0001268,Mental deterioration,0.00222
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005287,developmental disability,0.0074
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005115,temporal lobe epilepsy,0.0074
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005302,"attention deficit hyperactivity disorder, inattentive type",0.0074
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005180,Parkinson disease,0.0037
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00296
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005090,schizophrenia,0.00296
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005260,autism,0.00222
+KDM5D,GEO_24,ENSG00000012817,EFO_0007876,insomnia measurement,0.00148
+KDM5D,GEO_24,ENSG00000012817,MONDO_0013600,insomnia,0.00148
+KDM5D,GEO_24,ENSG00000012817,MONDO_0005559,neurodegenerative disease,0.00148
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0005180,Parkinson disease,0.01065
+DDX3Y,GEO_24,ENSG00000067048,HP_0100543,Cognitive impairment,0.0074
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0005090,schizophrenia,0.0037
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0005027,epilepsy,0.0037
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0005287,developmental disability,0.00368
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0002009,major depressive disorder,0.00352
+DDX3Y,GEO_24,ENSG00000067048,MONDO_0005260,autism,0.00259
+ZFY,GEO_24,ENSG00000067646,MONDO_0005559,neurodegenerative disease,0.5158
+ZFY,GEO_24,ENSG00000067646,MONDO_0002009,major depressive disorder,0.00222
+ZFY,GEO_24,ENSG00000067646,MONDO_0700092,neurodevelopmental disorder,0.00148
+ZFY,GEO_24,ENSG00000067646,MONDO_0005260,autism,0.00148
+USP9Y,GEO_24,ENSG00000114374,MONDO_0005559,neurodegenerative disease,0.37002
+USP9Y,GEO_24,ENSG00000114374,MONDO_0005090,schizophrenia,0.00592
+USP9Y,GEO_24,ENSG00000114374,MONDO_0002009,major depressive disorder,0.00352
+USP9Y,GEO_24,ENSG00000114374,MONDO_0005260,autism,0.00296
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0005180,Parkinson disease,0.01138
+RPS4Y1,GEO_24,ENSG00000129824,EFO_1001248,non-alcoholic fatty liver,0.0074
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0002025,psychiatric disorder,0.0037
+RPS4Y1,GEO_24,ENSG00000129824,HP_0001263,Global developmental delay,0.0037
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0005260,autism,0.00296
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0005090,schizophrenia,0.00296
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0002009,major depressive disorder,0.00278
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0011918,anxiety,0.00222
+RPS4Y1,GEO_24,ENSG00000129824,EFO_0007006,depressive symptom measurement,0.00222
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0002050,depressive disorder,0.00222
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0007743,attention deficit-hyperactivity disorder,0.00222
+RPS4Y1,GEO_24,ENSG00000129824,MONDO_0005027,epilepsy,0.00148
+UTY,GEO_24,ENSG00000183878,MONDO_0005260,autism,0.26325
+UTY,GEO_24,ENSG00000183878,MONDO_0005180,Parkinson disease,0.00981
+UTY,GEO_24,ENSG00000183878,HP_0001263,Global developmental delay,0.00259
+UTY,GEO_24,ENSG00000183878,MONDO_0005258,autism spectrum disorder,0.00222
+EIF1AY,GEO_24,ENSG00000198692,MONDO_0005260,autism,0.23103
+EIF1AY,GEO_24,ENSG00000198692,MONDO_0005090,schizophrenia,0.00296
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005559,neurodegenerative disease,0.1994
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005090,schizophrenia,0.03868
+NR1I2,ADME_panel,ENSG00000144852,EFO_1001248,non-alcoholic fatty liver,0.03525
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005027,epilepsy,0.0237
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0021104,alcoholic fatty liver disease,0.02368
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005180,Parkinson disease,0.02368
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0002050,depressive disorder,0.01536
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0002009,major depressive disorder,0.01536
+NR1I2,ADME_panel,ENSG00000144852,EFO_0007006,depressive symptom measurement,0.01536
+NR1I2,ADME_panel,ENSG00000144852,EFO_0007876,insomnia measurement,0.01295
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0013600,insomnia,0.01295
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0011918,anxiety,0.00902
+NR1I2,ADME_panel,ENSG00000144852,HP_0100543,Cognitive impairment,0.0084
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005567,substance withdrawal syndrome,0.00777
+NR1I2,ADME_panel,ENSG00000144852,EFO_0004329,alcohol drinking,0.00333
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0007079,alcohol dependence,0.00333
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0043693,alcoholic liver disease,0.00278
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0004985,bipolar disorder,0.00222
+NR1I2,ADME_panel,ENSG00000144852,HP_0001268,Mental deterioration,0.00185
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00148
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0007743,attention deficit-hyperactivity disorder,0.00148
+NR1I2,ADME_panel,ENSG00000144852,MONDO_0005929,postpartum depression,0.00148
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0005559,neurodegenerative disease,0.27517
+NR1I3,ADME_panel,ENSG00000143257,EFO_1001248,non-alcoholic fatty liver,0.06714
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0043693,alcoholic liver disease,0.00851
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0002009,major depressive disorder,0.00534
+NR1I3,ADME_panel,ENSG00000143257,EFO_0007006,depressive symptom measurement,0.00518
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0002050,depressive disorder,0.00518
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0005027,epilepsy,0.00469
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0011918,anxiety,0.00407
+NR1I3,ADME_panel,ENSG00000143257,EFO_0004329,alcohol drinking,0.00296
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0007079,alcohol dependence,0.00296
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0021104,alcoholic fatty liver disease,0.00296
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0005180,Parkinson disease,0.00148
+NR1I3,ADME_panel,ENSG00000143257,HP_0012758,Neurodevelopmental delay,0.00148
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0005260,autism,0.00148
+NR1I3,ADME_panel,ENSG00000143257,MONDO_0013600,insomnia,0.00148
+NR1I3,ADME_panel,ENSG00000143257,EFO_0007876,insomnia measurement,0.00148
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005559,neurodegenerative disease,0.37002
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0007079,alcohol dependence,0.0391
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0006644,alcoholic liver cirrhosis,0.03821
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005186,cocaine dependence,0.037
+CYP3A4,ADME_panel,ENSG00000160868,EFO_1001248,non-alcoholic fatty liver,0.02829
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0002009,major depressive disorder,0.02673
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0002046,alcohol abuse,0.02473
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0007743,attention deficit-hyperactivity disorder,0.02144
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005027,epilepsy,0.02121
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005180,Parkinson disease,0.01811
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0002050,depressive disorder,0.01767
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0007006,depressive symptom measurement,0.01761
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005090,schizophrenia,0.01511
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0009842,respiratory depression,0.01255
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005618,anxiety disorder,0.01181
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0004985,bipolar disorder,0.00986
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0011918,anxiety,0.0096
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0010702,opioid use disorder,0.00942
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005433,alcohol withdrawal,0.00925
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0004329,alcohol drinking,0.0084
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0043693,alcoholic liver disease,0.00761
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0005260,autism,0.0074
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0009963,bipolar I disorder,0.00538
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0100081,sleep disorder,0.00525
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0002025,psychiatric disorder,0.00525
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0013600,insomnia,0.00498
+CYP3A4,ADME_panel,ENSG00000160868,EFO_0007876,insomnia measurement,0.00498
+CYP3A4,ADME_panel,ENSG00000160868,HP_0100543,Cognitive impairment,0.00479
+CYP3A4,ADME_panel,ENSG00000160868,HP_0030955,Addictive alcohol use,0.00444
+CYP3A4,ADME_panel,ENSG00000160868,MONDO_0100313,focal segmental glomerulosclerosis,0.00444
+CYP3A4,ADME_panel,ENSG00000160868,HP_0001250,Seizure,0.00442
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0014317,pancytopenia-developmental delay syndrome,0.03786
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005027,epilepsy,0.03768
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0007079,alcohol dependence,0.03765
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005186,cocaine dependence,0.037
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0006644,alcoholic liver cirrhosis,0.037
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0011918,anxiety,0.02384
+CYP3A5,ADME_panel,ENSG00000106258,EFO_0006527,smoking status measurement,0.02002
+CYP3A5,ADME_panel,ENSG00000106258,OBA_2050116,smoking behavior trait,0.02002
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0002050,depressive disorder,0.01811
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0002009,major depressive disorder,0.0179
+CYP3A5,ADME_panel,ENSG00000106258,EFO_0007006,depressive symptom measurement,0.01786
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005090,schizophrenia,0.01382
+CYP3A5,ADME_panel,ENSG00000106258,HP_0030955,Addictive alcohol use,0.01332
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0004985,bipolar disorder,0.01256
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005180,Parkinson disease,0.01036
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005371,mood disorder,0.00888
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0002025,psychiatric disorder,0.0074
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005433,alcohol withdrawal,0.0074
+CYP3A5,ADME_panel,ENSG00000106258,EFO_1001248,non-alcoholic fatty liver,0.00509
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005084,mental disorder,0.0037
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0005384,focal epilepsy,0.00296
+CYP3A5,ADME_panel,ENSG00000106258,EFO_0004329,alcohol drinking,0.00259
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0002046,alcohol abuse,0.00222
+CYP3A5,ADME_panel,ENSG00000106258,HP_0100543,Cognitive impairment,0.00222
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0008575,nicotine dependence,0.00222
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0700092,neurodevelopmental disorder,0.00222
+CYP3A5,ADME_panel,ENSG00000106258,MONDO_0043693,alcoholic liver disease,0.00222
+CYP3A5,ADME_panel,ENSG00000106258,EFO_0009842,respiratory depression,0.00148
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005180,Parkinson disease,0.10118
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0013150,"parkinsonism-dystonia, infantile",0.08465
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0008360,environmental exposure measurement,0.04923
+CYP2B6,ADME_panel,ENSG00000197408,EFO_1001248,non-alcoholic fatty liver,0.04808
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005559,neurodegenerative disease,0.03271
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0002009,major depressive disorder,0.02332
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0008575,nicotine dependence,0.02308
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0007006,depressive symptom measurement,0.02152
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0002050,depressive disorder,0.02152
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0007079,alcohol dependence,0.01779
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005027,epilepsy,0.01648
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0004329,alcohol drinking,0.01464
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0007876,insomnia measurement,0.01281
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0013600,insomnia,0.01281
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0011918,anxiety,0.01081
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0043693,alcoholic liver disease,0.00868
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005115,temporal lobe epilepsy,0.00703
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005689,cannabis dependence,0.00666
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0002025,psychiatric disorder,0.00598
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0010702,opioid use disorder,0.00524
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005371,mood disorder,0.00516
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0004938,substance dependence,0.005
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0009842,respiratory depression,0.00426
+CYP2B6,ADME_panel,ENSG00000197408,HP_0001300,Parkinsonism,0.00426
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005090,schizophrenia,0.00385
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0002491,substance abuse,0.0037
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0006644,alcoholic liver cirrhosis,0.00259
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0100081,sleep disorder,0.00259
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005433,alcohol withdrawal,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0002046,alcohol abuse,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0007743,attention deficit-hyperactivity disorder,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,HP_0001250,Seizure,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0001505,alcoholic hepatitis,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0100577,myoclonic epilepsy,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,EFO_0009854,treatment resistant depression,0.00222
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005287,developmental disability,0.00148
+CYP2B6,ADME_panel,ENSG00000197408,MONDO_0005618,anxiety disorder,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005027,epilepsy,0.06045
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0002009,major depressive disorder,0.02853
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0002050,depressive disorder,0.02127
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0011918,anxiety,0.02117
+CYP2C9,ADME_panel,ENSG00000138109,EFO_0007006,depressive symptom measurement,0.02103
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005090,schizophrenia,0.01906
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005180,Parkinson disease,0.0135
+CYP2C9,ADME_panel,ENSG00000138109,EFO_1001248,non-alcoholic fatty liver,0.01251
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0009696,juvenile myoclonic epilepsy,0.00962
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0004985,bipolar disorder,0.00777
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005567,substance withdrawal syndrome,0.0074
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0013150,"parkinsonism-dystonia, infantile",0.0074
+CYP2C9,ADME_panel,ENSG00000138109,EFO_0004329,alcohol drinking,0.00497
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0007079,alcohol dependence,0.00497
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005084,mental disorder,0.00496
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0007743,attention deficit-hyperactivity disorder,0.00296
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005371,mood disorder,0.00259
+CYP2C9,ADME_panel,ENSG00000138109,EFO_0007876,insomnia measurement,0.00222
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0700092,neurodevelopmental disorder,0.00222
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0013600,insomnia,0.00222
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0043693,alcoholic liver disease,0.00222
+CYP2C9,ADME_panel,ENSG00000138109,HP_0001250,Seizure,0.00222
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0002046,alcohol abuse,0.00185
+CYP2C9,ADME_panel,ENSG00000138109,HP_0100543,Cognitive impairment,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0005559,neurodegenerative disease,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,EFO_0008526,status epilepticus,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0015650,epilepsy syndrome,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,MONDO_0100081,sleep disorder,0.00148
+CYP2C9,ADME_panel,ENSG00000138109,EFO_0009842,respiratory depression,0.00148
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0600040,plasma clozapine-to-N-desmethylclozapine ratio measurement,0.1586
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0600042,serum clozapine-to-N-desmethylclozapine ratio measurement,0.12716
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0002009,major depressive disorder,0.09828
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0002050,depressive disorder,0.08705
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0007006,depressive symptom measurement,0.0868
+CYP2C19,ADME_panel,ENSG00000165841,EFO_1001248,non-alcoholic fatty liver,0.07856
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0004985,bipolar disorder,0.05211
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005027,epilepsy,0.04826
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005090,schizophrenia,0.04794
+CYP2C19,ADME_panel,ENSG00000165841,HP_0001250,Seizure,0.02874
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0007743,attention deficit-hyperactivity disorder,0.02787
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0011918,anxiety,0.02558
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005433,alcohol withdrawal,0.01967
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0007079,alcohol dependence,0.01926
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0004329,alcohol drinking,0.01887
+CYP2C19,ADME_panel,ENSG00000165841,HP_0100543,Cognitive impairment,0.01702
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005618,anxiety disorder,0.01559
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005084,mental disorder,0.01292
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005180,Parkinson disease,0.01144
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0009696,juvenile myoclonic epilepsy,0.00962
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005371,mood disorder,0.00942
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005258,autism spectrum disorder,0.00925
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0001942,generalized anxiety disorder,0.00747
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0008526,status epilepticus,0.0074
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0002025,psychiatric disorder,0.00704
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0013600,insomnia,0.00483
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0007876,insomnia measurement,0.00483
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0009854,treatment resistant depression,0.00444
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0009842,respiratory depression,0.0037
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0013150,"parkinsonism-dystonia, infantile",0.0037
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0043693,alcoholic liver disease,0.00278
+CYP2C19,ADME_panel,ENSG00000165841,HP_0001268,Mental deterioration,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0006644,alcoholic liver cirrhosis,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,EFO_0007634,major depressive episode,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0700092,neurodevelopmental disorder,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0005260,autism,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,MONDO_0100081,sleep disorder,0.00222
+CYP2C19,ADME_panel,ENSG00000165841,HP_0012758,Neurodevelopmental delay,0.00148
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0004337,intelligence,0.24488
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0006527,smoking status measurement,0.24394
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0008354,cognitive function measurement,0.20701
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005090,schizophrenia,0.18735
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0013600,insomnia,0.1436
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0009458,alcohol use disorder measurement,0.11338
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002494,substance-related disorder,0.11338
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005180,Parkinson disease,0.10945
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0010702,opioid use disorder,0.10057
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0005670,smoking initiation,0.09241
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005689,cannabis dependence,0.09241
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002009,major depressive disorder,0.08844
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002050,depressive disorder,0.08606
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0007006,depressive symptom measurement,0.08478
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0007743,attention deficit-hyperactivity disorder,0.04006
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002025,psychiatric disorder,0.03066
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0011918,anxiety,0.02763
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005258,autism spectrum disorder,0.02432
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005371,mood disorder,0.02427
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005027,epilepsy,0.02257
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0013150,"parkinsonism-dystonia, infantile",0.02171
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005084,mental disorder,0.01922
+CYP2D6,ADME_panel,ENSG00000100197,EFO_1001248,non-alcoholic fatty liver,0.01906
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005260,autism,0.01854
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005296,sleep apnea syndrome,0.0185
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005618,anxiety disorder,0.01783
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0009842,respiratory depression,0.01608
+CYP2D6,ADME_panel,ENSG00000100197,HP_0100543,Cognitive impairment,0.01547
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0007876,insomnia measurement,0.01517
+CYP2D6,ADME_panel,ENSG00000100197,HP_0001250,Seizure,0.0148
+CYP2D6,ADME_panel,ENSG00000100197,HP_0030955,Addictive alcohol use,0.01332
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0004985,bipolar disorder,0.0132
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0041086,mixed anxiety and depressive disorder,0.0111
+CYP2D6,ADME_panel,ENSG00000100197,HP_0001300,Parkinsonism,0.0104
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005559,neurodegenerative disease,0.00965
+CYP2D6,ADME_panel,ENSG00000100197,HP_0002069,Bilateral tonic-clonic seizure,0.00962
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002046,alcohol abuse,0.00851
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00814
+CYP2D6,ADME_panel,ENSG00000100197,HP_0001268,Mental deterioration,0.00812
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0004938,substance dependence,0.00802
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0100081,sleep disorder,0.00648
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0009854,treatment resistant depression,0.00575
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0003759,pervasive developmental disorder - not otherwise specified,0.00555
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0000594,pervasive developmental disorder,0.00555
+CYP2D6,ADME_panel,ENSG00000100197,Orphanet_168778,Rare pervasive developmental disorder,0.00555
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0005567,substance withdrawal syndrome,0.00518
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0100610,autism spectrum disorder 1,0.00444
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0043693,alcoholic liver disease,0.00444
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0007147,obstructive sleep apnea syndrome,0.00311
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0002491,substance abuse,0.00296
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0001942,generalized anxiety disorder,0.00259
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0007634,major depressive episode,0.00259
+CYP2D6,ADME_panel,ENSG00000100197,EFO_0009963,bipolar I disorder,0.00222
+CYP2D6,ADME_panel,ENSG00000100197,MONDO_0015650,epilepsy syndrome,0.00222
+CYP1A2,ADME_panel,ENSG00000140505,OBA_1000840,alcohol consumption quality,0.18861
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0600038,plasma clozapine measurement,0.1596
+CYP1A2,ADME_panel,ENSG00000140505,OBA_2050086,serum clozapine amount,0.13402
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0010093,bitter non-alcoholic beverage consumption measurement,0.12296
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0600039,plasma N-desmethylclozapine measurement,0.10737
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005180,Parkinson disease,0.09065
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0002025,psychiatric disorder,0.07713
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005090,schizophrenia,0.03135
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005084,mental disorder,0.02439
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005027,epilepsy,0.01947
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0002009,major depressive disorder,0.01897
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0007006,depressive symptom measurement,0.01701
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0002050,depressive disorder,0.01701
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0007876,insomnia measurement,0.01328
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0013600,insomnia,0.01328
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0004985,bipolar disorder,0.01107
+CYP1A2,ADME_panel,ENSG00000140505,EFO_1001248,non-alcoholic fatty liver,0.00978
+CYP1A2,ADME_panel,ENSG00000140505,EFO_0004329,alcohol drinking,0.00974
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0007079,alcohol dependence,0.00974
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005559,neurodegenerative disease,0.00821
+CYP1A2,ADME_panel,ENSG00000140505,HP_0002069,Bilateral tonic-clonic seizure,0.00796
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0011918,anxiety,0.00783
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005134,experimental autoimmune encephalomyelitis,0.0074
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005258,autism spectrum disorder,0.0074
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0007147,obstructive sleep apnea syndrome,0.00703
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005260,autism,0.00701
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0005296,sleep apnea syndrome,0.00666
+CYP1A2,ADME_panel,ENSG00000140505,HP_0100543,Cognitive impairment,0.00571
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0043693,alcoholic liver disease,0.00533
+CYP1A2,ADME_panel,ENSG00000140505,HP_0001300,Parkinsonism,0.00524
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0006644,alcoholic liver cirrhosis,0.00524
+CYP1A2,ADME_panel,ENSG00000140505,HP_0001250,Seizure,0.00444
+CYP1A2,ADME_panel,ENSG00000140505,HP_0001263,Global developmental delay,0.00296
+CYP1A2,ADME_panel,ENSG00000140505,MONDO_0007743,attention deficit-hyperactivity disorder,0.00275
+CES1,ADME_panel,ENSG00000198848,EFO_0004329,alcohol drinking,0.35828
+CES1,ADME_panel,ENSG00000198848,MONDO_0005559,neurodegenerative disease,0.20811
+CES1,ADME_panel,ENSG00000198848,EFO_1001248,non-alcoholic fatty liver,0.08386
+CES1,ADME_panel,ENSG00000198848,EFO_0009155,"growth retardation, intellectual developmental disorder, hypotonia, and hepatopathy",0.03167
+CES1,ADME_panel,ENSG00000198848,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.03099
+CES1,ADME_panel,ENSG00000198848,OBA_2040171,sleep duration trait,0.02381
+CES1,ADME_panel,ENSG00000198848,MONDO_0007743,attention deficit-hyperactivity disorder,0.02293
+CES1,ADME_panel,ENSG00000198848,MONDO_0021104,alcoholic fatty liver disease,0.01591
+CES1,ADME_panel,ENSG00000198848,MONDO_0005134,experimental autoimmune encephalomyelitis,0.01406
+CES1,ADME_panel,ENSG00000198848,MONDO_0007079,alcohol dependence,0.01184
+CES1,ADME_panel,ENSG00000198848,Orphanet_168778,Rare pervasive developmental disorder,0.0074
+CES1,ADME_panel,ENSG00000198848,MONDO_0000594,pervasive developmental disorder,0.0074
+CES1,ADME_panel,ENSG00000198848,MONDO_0005258,autism spectrum disorder,0.0074
+CES1,ADME_panel,ENSG00000198848,EFO_0003759,pervasive developmental disorder - not otherwise specified,0.0074
+CES1,ADME_panel,ENSG00000198848,MONDO_0005027,epilepsy,0.00504
+CES1,ADME_panel,ENSG00000198848,MONDO_0005090,schizophrenia,0.00407
+CES1,ADME_panel,ENSG00000198848,EFO_0007006,depressive symptom measurement,0.0037
+CES1,ADME_panel,ENSG00000198848,MONDO_0002009,major depressive disorder,0.0037
+CES1,ADME_panel,ENSG00000198848,MONDO_0002046,alcohol abuse,0.0037
+CES1,ADME_panel,ENSG00000198848,MONDO_0002050,depressive disorder,0.0037
+CES1,ADME_panel,ENSG00000198848,MONDO_0043693,alcoholic liver disease,0.00352
+CES1,ADME_panel,ENSG00000198848,MONDO_0006644,alcoholic liver cirrhosis,0.00259
+CES2,ADME_panel,ENSG00000172831,OBA_2051304,level of cocaine esterase in blood,0.32879
+CES2,ADME_panel,ENSG00000172831,MONDO_0005559,neurodegenerative disease,0.29598
+CES2,ADME_panel,ENSG00000172831,MONDO_0014317,pancytopenia-developmental delay syndrome,0.04807
+CES2,ADME_panel,ENSG00000172831,EFO_0009155,"growth retardation, intellectual developmental disorder, hypotonia, and hepatopathy",0.03184
+CES2,ADME_panel,ENSG00000172831,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.03034
+CES2,ADME_panel,ENSG00000172831,EFO_1001248,non-alcoholic fatty liver,0.02748
+CES2,ADME_panel,ENSG00000172831,MONDO_0004456,cocaine abuse,0.01054
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005027,epilepsy,0.35542
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005579,idiopathic generalized epilepsy,0.26119
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005090,schizophrenia,0.2079
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005180,Parkinson disease,0.09994
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0002009,major depressive disorder,0.06961
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0017279,young-onset Parkinson disease,0.05857
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0008199,late-onset Parkinson disease,0.05195
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0018321,atypical juvenile parkinsonism,0.04587
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.0439
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0010482,X-linked parkinsonism-spasticity syndrome,0.0436
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0010747,X-linked dystonia-parkinsonism,0.0406
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0012205,autosomal dominant striatal neurodegeneration type 1,0.03654
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0013060,autosomal recessive Parkinson disease 14,0.0359
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0030035,"leukoencephalopathy, developmental delay, and episodic neurologic regression syndrome",0.03576
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0017809,parkinsonism due to ATP13A2 deficiency,0.03515
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0014685,progressive myoclonic epilepsy type 9,0.03386
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0020074,progressive myoclonus epilepsy,0.03386
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0976236,"neurodegenerative disorder, X-linked, female-restricted, with parkinsonism and cognitive impairment",0.03305
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0014209,early-onset progressive neurodegeneration-blindness-ataxia-spasticity syndrome,0.03288
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0009839,progressive supranuclear palsy-parkinsonism syndrome,0.03278
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0008045,spinal muscular atrophy-progressive myoclonic epilepsy syndrome,0.03203
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0060491,neurodevelopmental disorder with involuntary movements,0.03147
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0002050,depressive disorder,0.03097
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0859212,"neurodevelopmental disorder, nonprogressive, with spasticity and transient opisthotonus",0.03093
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0014199,"developmental and epileptic encephalopathy, 17",0.03074
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0017636,hemiparkinsonism-hemiatrophy syndrome,0.03036
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005371,mood disorder,0.02865
+ABCB1,ADME_panel,ENSG00000085563,EFO_0007006,depressive symptom measurement,0.02534
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0005115,temporal lobe epilepsy,0.02524
+ABCB1,ADME_panel,ENSG00000085563,EFO_0003759,pervasive developmental disorder - not otherwise specified,0.0222
+ABCB1,ADME_panel,ENSG00000085563,MONDO_0000594,pervasive developmental disorder,0.0222
+ABCB1,ADME_panel,ENSG00000085563,Orphanet_168778,Rare pervasive developmental disorder,0.0222
+TH,STRING_neighbour,ENSG00000180176,MONDO_0005180,Parkinson disease,0.12548
+TH,STRING_neighbour,ENSG00000180176,MONDO_0005090,schizophrenia,0.09747
+TH,STRING_neighbour,ENSG00000180176,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.06503
+TH,STRING_neighbour,ENSG00000180176,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.06103
+TH,STRING_neighbour,ENSG00000180176,MONDO_0017279,young-onset Parkinson disease,0.06077
+TH,STRING_neighbour,ENSG00000180176,EFO_0006527,smoking status measurement,0.05776
+TH,STRING_neighbour,ENSG00000180176,MONDO_0007743,attention deficit-hyperactivity disorder,0.05706
+TH,STRING_neighbour,ENSG00000180176,MONDO_0018321,atypical juvenile parkinsonism,0.05292
+TH,STRING_neighbour,ENSG00000180176,MONDO_0008199,late-onset Parkinson disease,0.05203
+TH,STRING_neighbour,ENSG00000180176,MONDO_0020074,progressive myoclonus epilepsy,0.04956
+TH,STRING_neighbour,ENSG00000180176,MONDO_0008913,"cardiac valvular defect, developmental",0.04928
+TH,STRING_neighbour,ENSG00000180176,MONDO_0017809,parkinsonism due to ATP13A2 deficiency,0.04895
+TH,STRING_neighbour,ENSG00000180176,MONDO_0005027,epilepsy,0.04875
+TH,STRING_neighbour,ENSG00000180176,MONDO_0018307,neurodegeneration with brain iron accumulation,0.04829
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.04772
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014210,intellectual disability-hypotonia-spasticity-sleep disorder syndrome,0.04683
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014957,language delay and attention deficit-hyperactivity disorder/cognitive impairment with or without cardiac arrhythmia,0.04678
+TH,STRING_neighbour,ENSG00000180176,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.04663
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030994,neurodevelopmental disorder with or without autism or seizures,0.04648
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030881,developmental and epileptic encephalopathy 102,0.04574
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013060,autosomal recessive Parkinson disease 14,0.045
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013674,neurodegeneration with brain iron accumulation 4,0.045
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014921,"developmental and epileptic encephalopathy, 43",0.04394
+TH,STRING_neighbour,ENSG00000180176,MONDO_0009830,parkinsonian-pyramidal syndrome,0.04389
+TH,STRING_neighbour,ENSG00000180176,MONDO_0004985,bipolar disorder,0.04362
+TH,STRING_neighbour,ENSG00000180176,MONDO_0005260,autism,0.04352
+TH,STRING_neighbour,ENSG00000180176,MONDO_0009319,pantothenate kinase-associated neurodegeneration,0.04267
+TH,STRING_neighbour,ENSG00000180176,MONDO_0011506,familial infantile myoclonic epilepsy,0.0425
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013150,"parkinsonism-dystonia, infantile",0.0424
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859377,neurodevelopmental disorder with poor growth and behavioral abnormalities,0.04113
+TH,STRING_neighbour,ENSG00000180176,MONDO_0958323,neurodevelopmental disorder with early-onset parkinsonism and behavioral abnormalities,0.0397
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859293,"neurodevelopmental disorder with microcephaly, cerebral atrophy, and visual impairment",0.03936
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030936,"epilepsy, progressive myoclonic, 12",0.03933
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014290,neurodegeneration with brain iron accumulation 6,0.03925
+TH,STRING_neighbour,ENSG00000180176,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.03903
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014625,"developmental and epileptic encephalopathy, 33",0.039
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014200,aldosterone-producing adenoma with seizures and neurological abnormalities,0.03893
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030930,neurodevelopmental disorder with or without early-onset generalized epilepsy,0.03893
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859231,"macrocephaly, neurodevelopmental delay, lymphoid hyperplasia, and persistent fetal hemoglobin",0.03891
+TH,STRING_neighbour,ENSG00000180176,MONDO_0100631,sleep-related hypermotor epilepsy,0.0385
+TH,STRING_neighbour,ENSG00000180176,MONDO_0000030,familial sleep-related hypermotor epilepsy,0.0385
+TH,STRING_neighbour,ENSG00000180176,MONDO_0009839,progressive supranuclear palsy-parkinsonism syndrome,0.03848
+TH,STRING_neighbour,ENSG00000180176,MONDO_0032741,neurodevelopmental disorder with impaired speech and hyperkinetic movements,0.03839
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.03828
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.03826
+TH,STRING_neighbour,ENSG00000180176,MONDO_0016305,atypical pantothenate kinase-associated neurodegeneration,0.03798
+TH,STRING_neighbour,ENSG00000180176,EFO_0022988,Parkinson disease 6,0.03793
+TH,STRING_neighbour,ENSG00000180176,MONDO_0957815,developmental delay with or without epilepsy,0.0372
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859225,neurodevelopmental disorder with or without variable movement or behavioral abnormalities,0.03703
+TH,STRING_neighbour,ENSG00000180176,MONDO_0044326,developmental delay and seizures with or without movement abnormalities,0.03693
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014505,"developmental and epileptic encephalopathy, 27",0.03692
+TH,STRING_neighbour,ENSG00000180176,MONDO_0033368,"developmental and epileptic encephalopathy, 59",0.03651
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014940,"neurodegeneration with ataxia, dystonia, and gaze palsy, childhood-onset",0.03643
+TH,STRING_neighbour,ENSG00000180176,HP_0001300,Parkinsonism,0.03629
+TH,STRING_neighbour,ENSG00000180176,MONDO_0976236,"neurodegenerative disorder, X-linked, female-restricted, with parkinsonism and cognitive impairment",0.03624
+TH,STRING_neighbour,ENSG00000180176,MONDO_0010476,neurodegeneration with brain iron accumulation 5,0.03605
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030957,developmental and epileptic encephalopathy 103,0.03592
+TH,STRING_neighbour,ENSG00000180176,MONDO_0010747,X-linked dystonia-parkinsonism,0.0358
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.03579
+TH,STRING_neighbour,ENSG00000180176,MONDO_0033361,"developmental and epileptic encephalopathy, 52",0.03569
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859207,neurodevelopmental disorder with hypotonia and gross motor and speech delay,0.03566
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014598,"developmental and epileptic encephalopathy, 31A",0.03549
+TH,STRING_neighbour,ENSG00000180176,MONDO_0060761,neurodevelopmental disorder with epilepsy and hypoplasia of the corpus callosum,0.03545
+TH,STRING_neighbour,ENSG00000180176,MONDO_0009696,juvenile myoclonic epilepsy,0.03529
+TH,STRING_neighbour,ENSG00000180176,MONDO_0012205,autosomal dominant striatal neurodegeneration type 1,0.03512
+TH,STRING_neighbour,ENSG00000180176,EFO_0010652,intellectual developmental disorder with short stature and behavioral abnormalities,0.03486
+TH,STRING_neighbour,ENSG00000180176,MONDO_0044701,childhood-onset motor and cognitive regression syndrome with extrapyramidal movement disorder,0.03466
+TH,STRING_neighbour,ENSG00000180176,MONDO_0008695,VPS13A-related neurodegenerative disease,0.03466
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859287,"neurodevelopmental disorder with microcephaly, hypotonia, and absent language",0.03465
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013680,cognitive impairment with or without cerebellar ataxia,0.03453
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859325,developmental and epileptic encephalopathy 109,0.03449
+TH,STRING_neighbour,ENSG00000180176,MONDO_0957812,developmental and epileptic encephalopathy 112,0.03437
+TH,STRING_neighbour,ENSG00000180176,MONDO_0060759,"neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",0.0342
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859257,intellectual developmental disorder with language impairment and early-onset DOPA-responsive dystonia-parkinsonism,0.0342
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014917,"developmental and epileptic encephalopathy, 42",0.03414
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859152,neurodevelopmental disorder with cerebellar atrophy and motor dysfunction,0.03413
+TH,STRING_neighbour,ENSG00000180176,MONDO_0016809,spinocerebellar ataxia with epilepsy,0.03403
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013801,"developmental and epileptic encephalopathy, 13",0.034
+TH,STRING_neighbour,ENSG00000180176,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.03394
+TH,STRING_neighbour,ENSG00000180176,MONDO_0010709,early-onset parkinsonism-intellectual disability syndrome,0.03382
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.0338
+TH,STRING_neighbour,ENSG00000180176,MONDO_0013526,progressive myoclonic epilepsy type 6,0.03366
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.03355
+TH,STRING_neighbour,ENSG00000180176,MONDO_0060551,"cerebellar atrophy, developmental delay, and seizures",0.03354
+TH,STRING_neighbour,ENSG00000180176,MONDO_0019197,folinic acid-responsive seizures,0.03341
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030676,"parkinsonism-dystonia 3, childhood-onset",0.03341
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030051,"intellectual developmental disorder with autistic features and language delay, with or without seizures",0.03337
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859336,"muscular dystrophy, congenital, with or without seizures",0.0333
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014224,developmental delay with autism spectrum disorder and gait instability,0.03307
+TH,STRING_neighbour,ENSG00000180176,MONDO_0017615,benign familial infantile epilepsy,0.03279
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.03268
+TH,STRING_neighbour,ENSG00000180176,MONDO_0014742,"Parkinson disease 22, autosomal dominant",0.03258
+TH,STRING_neighbour,ENSG00000180176,MONDO_0024457,neurodegeneration with brain iron accumulation 2A,0.03244
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030060,neurodevelopmental disorder with language impairment and behavioral abnormalities,0.03223
+TH,STRING_neighbour,ENSG00000180176,MONDO_0017325,early-onset epileptic encephalopathy and intellectual disability due to GRIN2A mutation,0.03212
+TH,STRING_neighbour,ENSG00000180176,MONDO_0012400,cortical dysplasia-focal epilepsy syndrome,0.03211
+TH,STRING_neighbour,ENSG00000180176,MONDO_0032900,neurodevelopmental disorder with hypotonia and autistic features with or without hyperkinetic movements,0.03198
+TH,STRING_neighbour,ENSG00000180176,MONDO_0957576,"Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development",0.03184
+TH,STRING_neighbour,ENSG00000180176,MONDO_0859212,"neurodevelopmental disorder, nonprogressive, with spasticity and transient opisthotonus",0.03184
+TH,STRING_neighbour,ENSG00000180176,MONDO_0030035,"leukoencephalopathy, developmental delay, and episodic neurologic regression syndrome",0.03168
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013150,"parkinsonism-dystonia, infantile",0.79529
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0007743,attention deficit-hyperactivity disorder,0.63066
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0002009,major depressive disorder,0.62137
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0100081,sleep disorder,0.57242
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0002050,depressive disorder,0.56869
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0007147,obstructive sleep apnea syndrome,0.50953
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005371,mood disorder,0.47488
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005559,neurodegenerative disease,0.44349
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0008575,nicotine dependence,0.42642
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005090,schizophrenia,0.42474
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0004985,bipolar disorder,0.40405
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0004319,smoking cessation,0.39686
+SLC6A3,STRING_neighbour,ENSG00000142319,OBA_2040171,sleep duration trait,0.37457
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0022375,protection against nicotine dependence,0.37002
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005186,cocaine dependence,0.36447
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0004318,smoking behavior,0.35772
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0011918,anxiety,0.35519
+SLC6A3,STRING_neighbour,ENSG00000142319,HP_0100543,Cognitive impairment,0.34304
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0009963,bipolar I disorder,0.33273
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005180,Parkinson disease,0.33207
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005258,autism spectrum disorder,0.32545
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0009854,treatment resistant depression,0.28196
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0007634,major depressive episode,0.28103
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005302,"attention deficit hyperactivity disorder, inattentive type",0.27405
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0007948,HIV-associated neurocognitive disorder,0.26253
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0007585,Cannabis use,0.25902
+SLC6A3,STRING_neighbour,ENSG00000142319,HP_0002360,Sleep disturbance,0.20495
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0004321,attempted suicide,0.18501
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0007079,alcohol dependence,0.12672
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0010445,cocaine use disorder,0.11306
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013600,insomnia,0.10921
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0010702,opioid use disorder,0.10191
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0002039,cognitive disorder,0.09735
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0004456,cocaine abuse,0.09365
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0005260,autism,0.08182
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.07633
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.07055
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0019448,benign adult familial myoclonic epilepsy,0.06761
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0007006,depressive symptom measurement,0.06569
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.06356
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0020000,developmental and epileptic encephalopathy 94,0.06228
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.05875
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0015346,epilepsy with eyelid myoclonia,0.05647
+SLC6A3,STRING_neighbour,ENSG00000142319,HP_0001300,Parkinsonism,0.05487
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0004329,alcohol drinking,0.0543
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0010898,autosomal dominant epilepsy with auditory features,0.0543
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0800496,epilepsy with auditory features,0.0543
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0015587,rolandic epilepsy-speech dyspraxia syndrome,0.05021
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.04912
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0020310,familial focal epilepsy with variable foci,0.0489
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0007982,mild neurocognitive disorder,0.04792
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.04788
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.04691
+SLC6A3,STRING_neighbour,ENSG00000142319,NCIT_C95746,sleepiness,0.04625
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0007558,self-limited childhood occipital epilepsy,0.0462
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.04607
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0024457,neurodegeneration with brain iron accumulation 2A,0.04573
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0012400,cortical dysplasia-focal epilepsy syndrome,0.04525
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0001942,generalized anxiety disorder,0.04234
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.04056
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0010652,intellectual developmental disorder with short stature and behavioral abnormalities,0.04034
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0014764,spastic paraplegia-severe developmental delay-epilepsy syndrome,0.03936
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013886,cerebellar dysfunction with variable cognitive and behavioral abnormalities,0.03881
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.03759
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030063,"neurodevelopmental disorder with seizures, hypotonia, and brain imaging abnormalities",0.03731
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0010808,fatal familial insomnia,0.03726
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859314,developmental and epileptic encephalopathy 108,0.03715
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0012391,neuronal ceroid lipofuscinosis 8 northern epilepsy variant,0.03714
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859225,neurodevelopmental disorder with or without variable movement or behavioral abnormalities,0.03603
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0009696,juvenile myoclonic epilepsy,0.03577
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0060640,"neurodevelopmental disorder with microcephaly, epilepsy, and brain atrophy",0.03545
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0957815,developmental delay with or without epilepsy,0.03545
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859277,intellectual developmental disorder with muscle tone abnormalities and distal skeletal defects,0.03525
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.03509
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0976263,"neurodevelopmental disorder with thin corpus callosum, hypotonia, and absent language",0.03505
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030957,developmental and epileptic encephalopathy 103,0.03486
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013680,cognitive impairment with or without cerebellar ataxia,0.03471
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0060761,neurodevelopmental disorder with epilepsy and hypoplasia of the corpus callosum,0.03469
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0009319,pantothenate kinase-associated neurodegeneration,0.03437
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0020074,progressive myoclonus epilepsy,0.03435
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0958012,neurodegeneration with brain iron accumulation 9,0.03423
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.03391
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013254,"microcephaly, seizures, and developmental delay",0.03378
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0957997,"diabetes, deafness, developmental delay, and short stature syndrome",0.03318
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0013674,neurodegeneration with brain iron accumulation 4,0.03312
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0018307,neurodegeneration with brain iron accumulation,0.03312
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859221,Yoon-Bellen neurodevelopmental syndrome,0.0331
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0010235,X-linked intellectual disability-psychosis-macroorchidism syndrome,0.0331
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0010661,neurodevelopmental disorder with non-specific brain abnormalities and with or without seizures,0.03307
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0033368,"developmental and epileptic encephalopathy, 59",0.03307
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030051,"intellectual developmental disorder with autistic features and language delay, with or without seizures",0.03288
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0012444,neurodegeneration with brain iron accumulation 2B,0.03283
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0060642,"neurodevelopmental disorder with movement abnormalities, abnormal gait, and autistic features",0.03264
+SLC6A3,STRING_neighbour,ENSG00000142319,EFO_0010268,"brain abnormalities, neurodegeneration, and dysosteosclerosis",0.03253
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0016809,spinocerebellar ataxia with epilepsy,0.03247
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0044326,developmental delay and seizures with or without movement abnormalities,0.03242
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.03229
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0019197,folinic acid-responsive seizures,0.03226
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0034092,optic atrophy-ataxia-peripheral neuropathy-global developmental delay syndrome,0.03214
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0011506,familial infantile myoclonic epilepsy,0.03213
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0017782,developmental and speech delay due to SOX5 deficiency,0.03201
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0030047,"microcephaly, developmental delay, and brittle hair syndrome",0.032
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0060759,"neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",0.03198
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0044701,childhood-onset motor and cognitive regression syndrome with extrapyramidal movement disorder,0.03193
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_1060177,developmental and epileptic encephalopathy 119,0.03185
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0014940,"neurodegeneration with ataxia, dystonia, and gaze palsy, childhood-onset",0.03184
+SLC6A3,STRING_neighbour,ENSG00000142319,MONDO_0859519,neurodevelopmental disorder with absent speech and movement and behavioral abnormalities,0.0318
+PITX3,STRING_neighbour,ENSG00000107859,HP_0000519,Developmental cataract,0.26162
+PITX3,STRING_neighbour,ENSG00000107859,EFO_0004337,intelligence,0.14369
+PITX3,STRING_neighbour,ENSG00000107859,EFO_0005670,smoking initiation,0.10479
+PITX3,STRING_neighbour,ENSG00000107859,EFO_0006527,smoking status measurement,0.07816
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0005180,Parkinson disease,0.0704
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.06475
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0011506,familial infantile myoclonic epilepsy,0.05094
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0020074,progressive myoclonus epilepsy,0.0505
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.04585
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0012721,progressive myoclonic epilepsy type 3,0.04516
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0010808,fatal familial insomnia,0.0451
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0013680,cognitive impairment with or without cerebellar ataxia,0.04486
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0008199,late-onset Parkinson disease,0.04485
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0017279,young-onset Parkinson disease,0.04446
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0012205,autosomal dominant striatal neurodegeneration type 1,0.04435
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0024457,neurodegeneration with brain iron accumulation 2A,0.0442
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0014402,severe neurodegenerative syndrome with lipodystrophy,0.04419
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0010476,neurodegeneration with brain iron accumulation 5,0.0435
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0014751,palatal anomalies-widely spaced teeth-facial dysmorphism-developmental delay syndrome,0.0425
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0014857,"neurodevelopmental disorder with or without anomalies of the brain, eye, or heart",0.04228
+PITX3,STRING_neighbour,ENSG00000107859,MONDO_0859188,neurodevelopmental disorder with seizures and brain abnormalities,0.04209
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0005559,neurodegenerative disease,0.55911
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0013600,insomnia,0.1942
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0007743,attention deficit-hyperactivity disorder,0.09603
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0002491,substance abuse,0.08488
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0005180,Parkinson disease,0.07528
+JUN,STRING_neighbour,ENSG00000177606,EFO_1001248,non-alcoholic fatty liver,0.07424
+JUN,STRING_neighbour,ENSG00000177606,EFO_0004337,intelligence,0.06195
+JUN,STRING_neighbour,ENSG00000177606,EFO_0008354,cognitive function measurement,0.05881
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0008913,"cardiac valvular defect, developmental",0.05729
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0005258,autism spectrum disorder,0.04482
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0011918,anxiety,0.04457
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0007443,congenital unilateral hypoplasia of depressor anguli oris,0.03699
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0005090,schizophrenia,0.03463
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0030873,cardiofacioneurodevelopmental syndrome,0.03255
+JUN,STRING_neighbour,ENSG00000177606,MONDO_0002009,major depressive disorder,0.03216
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005559,neurodegenerative disease,0.45945
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005180,Parkinson disease,0.06241
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005134,experimental autoimmune encephalomyelitis,0.04798
+JUNB,STRING_neighbour,ENSG00000171223,EFO_1001248,non-alcoholic fatty liver,0.01986
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0002009,major depressive disorder,0.01343
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005027,epilepsy,0.01228
+JUNB,STRING_neighbour,ENSG00000171223,EFO_0007006,depressive symptom measurement,0.01154
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0002050,depressive disorder,0.01154
+JUNB,STRING_neighbour,ENSG00000171223,HP_0100543,Cognitive impairment,0.00777
+JUNB,STRING_neighbour,ENSG00000171223,EFO_0010445,cocaine use disorder,0.00592
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005090,schizophrenia,0.00426
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0700092,neurodevelopmental disorder,0.00407
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0002025,psychiatric disorder,0.0037
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005258,autism spectrum disorder,0.0037
+JUNB,STRING_neighbour,ENSG00000171223,EFO_0008526,status epilepticus,0.0037
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005186,cocaine dependence,0.00275
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0011918,anxiety,0.00201
+JUNB,STRING_neighbour,ENSG00000171223,HP_0001268,Mental deterioration,0.00148
+JUNB,STRING_neighbour,ENSG00000171223,MONDO_0005115,temporal lobe epilepsy,0.00148
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0005559,neurodegenerative disease,0.37166
+EGR1,STRING_neighbour,ENSG00000120738,EFO_1001248,non-alcoholic fatty liver,0.09594
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0005090,schizophrenia,0.09015
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0011918,anxiety,0.08599
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0005134,experimental autoimmune encephalomyelitis,0.08114
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0002009,major depressive disorder,0.04705
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0005180,Parkinson disease,0.04679
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0979238,developmental and epileptic encephalopathy 118,0.03786
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0032651,"fibrosis, neurodegeneration, and cerebral angiomatosis",0.03779
+EGR1,STRING_neighbour,ENSG00000120738,MONDO_0030971,immunodeficiency 78 with autoimmunity and developmental delay,0.03672
+FOS,STRING_neighbour,ENSG00000170345,EFO_0005670,smoking initiation,0.35042
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0005559,neurodegenerative disease,0.26979
+FOS,STRING_neighbour,ENSG00000170345,EFO_0004329,alcohol drinking,0.23035
+FOS,STRING_neighbour,ENSG00000170345,EFO_1001248,non-alcoholic fatty liver,0.0844
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0005090,schizophrenia,0.08376
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0005180,Parkinson disease,0.0603
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0011918,anxiety,0.04253
+FOS,STRING_neighbour,ENSG00000170345,EFO_0009015,AHDC1-related intellectual disability-obstructive sleep apnea-mild dysmorphism syndrome,0.04011
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0044319,"intellectual developmental disorder with dysmorphic facies, seizures, and distal limb anomalies",0.03998
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0005134,experimental autoimmune encephalomyelitis,0.03787
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0002009,major depressive disorder,0.03599
+FOS,STRING_neighbour,ENSG00000170345,MONDO_1060177,developmental and epileptic encephalopathy 119,0.0343
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0957588,"neurodevelopmental disorder with impaired language, behavioral abnormalities, and dysmorphic facies",0.03412
+FOS,STRING_neighbour,ENSG00000170345,MONDO_1060179,RNU5B-1 related neurodevelopmental disorder with seizures and joint laxity,0.03404
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0976231,"intellectual developmental disorder, autosomal recessive 83",0.03372
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0014773,cardiac anomalies - developmental delay - facial dysmorphism syndrome,0.03368
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0014658,severe achondroplasia-developmental delay-acanthosis nigricans syndrome,0.03355
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0030993,Tessadori-Van Haaften neurodevelopmental syndrome 3,0.0333
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0012400,cortical dysplasia-focal epilepsy syndrome,0.03307
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.03298
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0015800,osteosclerosis-developmental delay-craniosynostosis syndrome,0.03269
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0971172,"neurodevelopmental disorder with hypotonia, brain anomalies, distinctive facies, and absent language",0.03252
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859187,neurodevelopmental disorder with hypotonia and brain abnormalities,0.03233
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0957541,"neurodevelopmental disorder with hypotonia and speech delay, with or without seizures",0.0323
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0968945,"neurodevelopmental disorder with language impairment, autism, and attention deficit-hyperactivity disorder",0.03227
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859178,"developmental delay, impaired speech, and behavioral abnormalities",0.03215
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859221,Yoon-Bellen neurodevelopmental syndrome,0.03213
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0978301,"neurodevelopmental disorder with dysmorphic facies, brain anomalies, and seizures",0.03206
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0009139,"dyssegmental dysplasia, Rolland-Desbuquois type",0.03197
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0957536,"intellectual developmental disorder, autosomal dominant 73",0.03195
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859236,neurodevelopmental disorder with neuromuscular and skeletal abnormalities,0.03192
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0014213,CTCF-related neurodevelopmental disorder,0.03185
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0044312,immunoskeletal dysplasia with neurodevelopmental abnormalities,0.03173
+FOS,STRING_neighbour,ENSG00000170345,EFO_0009061,TELO2-related intellectual disability-neurodevelopmental disorder,0.03166
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0018681,neurodevelopmental disorder-craniofacial dysmorphism-cardiac defect-hip dysplasia syndrome,0.03161
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0032790,neurodevelopmental disorder with coarse facies and mild distal skeletal abnormalities,0.03161
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0032687,"intellectual developmental disorder with abnormal behavior, microcephaly, and short stature",0.03154
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0979575,"intellectual developmental disorder, autosomal dominant 76",0.0315
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0014857,"neurodevelopmental disorder with or without anomalies of the brain, eye, or heart",0.03149
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859239,Chilton-Okur-Chung neurodevelopmental syndrome,0.03141
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0018248,intellectual disability-seizures-macrocephaly-obesity syndrome,0.03116
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859199,developmental delay with or without intellectual impairment or behavioral abnormalities,0.03105
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0975837,"neurodegeneration, infantile-onset, with optic atrophy and brain abnormalities",0.03104
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0859516,"neurodevelopmental disorder with seizures, spasticity, and complete or partial agenesis of the corpus callosum",0.03082
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0958322,"intellectual developmental disorder, X-linked, syndromic 37",0.0308
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0976233,neurodevelopmental disorder with progressive spasticity and brain abnormalities,0.03078
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0979246,Nil-Deshwar neurodevelopmental syndrome,0.03062
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0010466,multiple congenital anomalies-hypotonia-seizures syndrome 2,0.03058
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0009140,Silverman-Handmaker type dyssegmental dysplasia,0.03052
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0971043,"neurodevelopmental disorder with hypotonia, feeding difficulties, facial dysmorphism, and brain abnormalities",0.03051
+FOS,STRING_neighbour,ENSG00000170345,MONDO_0060621,"neurodevelopmental disorder with microcephaly, seizures, and cortical atrophy",0.03042
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0013388,"developmental and epileptic encephalopathy, 11",0.83712
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0011904,"seizures, benign familial infantile, 3",0.82855
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0001250,Seizure,0.77012
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0004985,bipolar disorder,0.71529
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005027,epilepsy,0.69607
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.68334
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0017615,benign familial infantile epilepsy,0.67394
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100038,complex neurodevelopmental disorder,0.66744
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005384,focal epilepsy,0.66085
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0002009,major depressive disorder,0.60606
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0017385,malignant migrating partial seizures of infancy,0.60239
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_1000643,infantile epileptic encephalopathy,0.58502
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0009963,bipolar I disorder,0.5764
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0007079,alcohol dependence,0.5676
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100620,developmental and epileptic encephalopathy,0.54547
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005180,Parkinson disease,0.52629
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0002384,Focal impaired awareness seizure,0.52506
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0200134,Epileptic encephalopathy,0.50468
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005258,autism spectrum disorder,0.50143
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0002069,Bilateral tonic-clonic seizure,0.49451
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.46498
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005260,autism,0.4562
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0002373,Febrile seizure (within the age range of 3 months to 6 years),0.44295
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.43467
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005287,developmental disability,0.42201
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0007359,Focal-onset seizure,0.41661
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0007743,attention deficit-hyperactivity disorder,0.40097
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0004329,alcohol drinking,0.39924
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005090,schizophrenia,0.39166
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0005670,smoking initiation,0.38777
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0002050,depressive disorder,0.38604
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0008526,status epilepticus,0.38432
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0008575,nicotine dependence,0.37933
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0001300,Parkinsonism,0.37039
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005186,cocaine dependence,0.36095
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0016027,benign neonatal seizures,0.34261
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0020630,developmental and epileptic encephalopathy 91,0.34042
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0014903,"seizures, benign familial infantile, 5",0.34042
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0012758,Neurodevelopmental delay,0.33875
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0004337,intelligence,0.33713
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005579,idiopathic generalized epilepsy,0.33671
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0011918,anxiety,0.33422
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0006527,smoking status measurement,0.30636
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0700092,neurodevelopmental disorder,0.3003
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0001263,Global developmental delay,0.29301
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0002491,substance abuse,0.28714
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005371,mood disorder,0.27826
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0007147,obstructive sleep apnea syndrome,0.27816
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0004319,smoking cessation,0.27777
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0010826,childhood absence epilepsy,0.27752
+SCN2A,STRING_neighbour,ENSG00000136531,OBA_2050116,smoking behavior trait,0.276
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0013389,"developmental and epileptic encephalopathy, 12",0.26642
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100081,sleep disorder,0.26158
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0002197,Generalized-onset seizure,0.25994
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0032660,Convulsive status epilepticus,0.25994
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0007634,major depressive episode,0.25902
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0009964,bipolar II disorder,0.25902
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0011147,Typical absence seizure,0.25902
+SCN2A,STRING_neighbour,ENSG00000136531,OBA_1000840,alcohol consumption quality,0.24554
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0011097,Epileptic spasm,0.18696
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0030955,Addictive alcohol use,0.18501
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005929,postpartum depression,0.18501
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0009945,pyridoxine-dependent epilepsy,0.11841
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0008354,cognitive function measurement,0.10114
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0100543,Cognitive impairment,0.08693
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.08498
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0015643,photosensitive epilepsy,0.07438
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0006586,neurotic excoriation,0.074
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0001942,generalized anxiety disorder,0.074
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0007585,Cannabis use,0.074
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0015346,epilepsy with eyelid myoclonia,0.06653
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.06095
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0019448,benign adult familial myoclonic epilepsy,0.06082
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0020000,developmental and epileptic encephalopathy 94,0.05972
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0010898,autosomal dominant epilepsy with auditory features,0.05591
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0800496,epilepsy with auditory features,0.05591
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0020310,familial focal epilepsy with variable foci,0.05445
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0010445,cocaine use disorder,0.05277
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.05104
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.04968
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0000030,familial sleep-related hypermotor epilepsy,0.04718
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100631,sleep-related hypermotor epilepsy,0.04718
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0004456,cocaine abuse,0.04625
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0014328,"developmental and epileptic encephalopathy, 19",0.04475
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.04443
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0018199,new-onset refractory status epilepticus,0.04269
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0002121,Generalized non-motor (absence) seizure,0.04048
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.04038
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.03776
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0002039,cognitive disorder,0.03737
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0030473,developmental and epileptic encephalopathy 99,0.03657
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0011506,familial infantile myoclonic epilepsy,0.03606
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0859201,neurodevelopmental disorder with impaired language and ataxia and with or without seizures,0.03469
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005134,experimental autoimmune encephalomyelitis,0.03406
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0020074,progressive myoclonus epilepsy,0.03299
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0014523,juvenile-onset diabetes mellitus-central and peripheral neurodegeneration syndrome,0.0315
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0060491,neurodevelopmental disorder with involuntary movements,0.0315
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0032887,"neurodevelopmental disorder with microcephaly, cortical malformations, and spasticity",0.03095
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0859211,neurodevelopmental disorder with hyperkinetic movements and dyskinesia,0.03085
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0060640,"neurodevelopmental disorder with microcephaly, epilepsy, and brain atrophy",0.03075
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0013277,"developmental and epileptic encephalopathy, 5",0.03056
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005115,temporal lobe epilepsy,0.02563
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0009696,juvenile myoclonic epilepsy,0.0148
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0800453,juvenile absence epilepsy,0.01391
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100574,generalized epilepsy,0.01096
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0007006,depressive symptom measurement,0.01073
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0015650,epilepsy syndrome,0.01049
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0020071,infantile epilepsy syndrome,0.00897
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0957599,"epilepsy, early-onset",0.00877
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0013600,insomnia,0.00851
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100577,myoclonic epilepsy,0.00785
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0100575,genetic generalized epilepsy,0.00777
+SCN2A,STRING_neighbour,ENSG00000136531,EFO_0007876,insomnia measurement,0.00759
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005559,neurodegenerative disease,0.00701
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0005433,alcohol withdrawal,0.00504
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0033258,Sudden unexpected death in epilepsy,0.00481
+SCN2A,STRING_neighbour,ENSG00000136531,HP_0032807,Neonatal seizure,0.00481
+SCN2A,STRING_neighbour,ENSG00000136531,MONDO_0002025,psychiatric disorder,0.0048
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005027,epilepsy,0.64063
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0001250,Seizure,0.63691
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0004985,bipolar disorder,0.60319
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0002009,major depressive disorder,0.60067
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005384,focal epilepsy,0.59261
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0009963,bipolar I disorder,0.57677
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007079,alcohol dependence,0.5676
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0013470,"generalized epilepsy with febrile seizures plus, type 7",0.55323
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005180,Parkinson disease,0.52889
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0002384,Focal impaired awareness seizure,0.52506
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007295,self-limited epilepsy with centrotemporal spikes,0.51341
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0002069,Bilateral tonic-clonic seizure,0.49168
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005559,neurodegenerative disease,0.46586
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0007359,Focal-onset seizure,0.41674
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005090,schizophrenia,0.39851
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0002050,depressive disorder,0.38424
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0008526,status epilepticus,0.38049
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0008575,nicotine dependence,0.3797
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0001300,Parkinsonism,0.37308
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005186,cocaine dependence,0.36095
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005579,idiopathic generalized epilepsy,0.35534
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007743,attention deficit-hyperactivity disorder,0.33477
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0011918,anxiety,0.32407
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0010826,childhood absence epilepsy,0.29992
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007147,obstructive sleep apnea syndrome,0.28679
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005371,mood disorder,0.27752
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0100081,sleep disorder,0.26087
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_1000643,infantile epileptic encephalopathy,0.25994
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0002197,Generalized-onset seizure,0.25994
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0032660,Convulsive status epilepticus,0.25994
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0011147,Typical absence seizure,0.25902
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0009964,bipolar II disorder,0.25902
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0007634,major depressive episode,0.25902
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005929,postpartum depression,0.18501
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0030955,Addictive alcohol use,0.18501
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0011097,Epileptic spasm,0.18501
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0018214,generalized epilepsy with febrile seizures plus,0.14395
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0002373,Febrile seizure (within the age range of 3 months to 6 years),0.14137
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005258,autism spectrum disorder,0.13979
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0002121,Generalized non-motor (absence) seizure,0.12766
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007367,"febrile seizures, familial, 1",0.11841
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0001263,Global developmental delay,0.11216
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0009696,juvenile myoclonic epilepsy,0.10277
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005260,autism,0.10201
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0800501,developmental and/or epileptic encephalopathy with spike-wave activation in sleep,0.09523
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0007558,self-limited childhood occipital epilepsy,0.09452
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0100062,genetic developmental and epileptic encephalopathy,0.09411
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0019448,benign adult familial myoclonic epilepsy,0.09184
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0013741,familial temporal lobe epilepsy 5,0.08998
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014633,epilepsy with myoclonic atonic seizures,0.08905
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0020000,developmental and epileptic encephalopathy 94,0.08905
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0008354,cognitive function measurement,0.08773
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0018614,undetermined early-onset epileptic encephalopathy,0.08673
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0100543,Cognitive impairment,0.08665
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0010898,autosomal dominant epilepsy with auditory features,0.08431
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0015346,epilepsy with eyelid myoclonia,0.08384
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0800496,epilepsy with auditory features,0.07904
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0011904,"seizures, benign familial infantile, 3",0.07435
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0859263,"developmental delay, impaired speech, and behavioral abnormalities, with or without seizures",0.07425
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0006586,neurotic excoriation,0.074
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0004319,smoking cessation,0.074
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0001942,generalized anxiety disorder,0.074
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0015643,photosensitive epilepsy,0.074
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0007585,Cannabis use,0.074
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0015587,rolandic epilepsy-speech dyspraxia syndrome,0.0732
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0017615,benign familial infantile epilepsy,0.07314
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030921,"intellectual disability, autosomal dominant 55, with seizures",0.07171
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0020310,familial focal epilepsy with variable foci,0.06929
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0019770,X-linked dominant intellectual disability-epilepsy syndrome,0.06489
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0000030,familial sleep-related hypermotor epilepsy,0.0643
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0100631,sleep-related hypermotor epilepsy,0.0643
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0012391,neuronal ceroid lipofuscinosis 8 northern epilepsy variant,0.06186
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014952,intellectual disability-epilepsy-extrapyramidal syndrome,0.06087
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0004329,alcohol drinking,0.05993
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030988,developmental delay with dysmorphic facies and dental anomalies,0.05897
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0060551,"cerebellar atrophy, developmental delay, and seizures",0.05869
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0031021,developmental and epileptic encephalopathy 104,0.05737
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014921,"developmental and epileptic encephalopathy, 43",0.05648
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0004337,intelligence,0.05638
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0020074,progressive myoclonus epilepsy,0.05483
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0012812,"developmental and epileptic encephalopathy, 4",0.05458
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0700105,myoclonic epilepsy of infancy,0.05419
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0013389,"developmental and epileptic encephalopathy, 12",0.05416
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0800453,juvenile absence epilepsy,0.05382
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0000160,"epilepsy, familial adult myoclonic",0.05382
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0033363,"developmental and epileptic encephalopathy, 54",0.05379
+SCN9A,STRING_neighbour,ENSG00000169432,EFO_0010445,cocaine use disorder,0.05277
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014598,"developmental and epileptic encephalopathy, 31A",0.05188
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0013801,"developmental and epileptic encephalopathy, 13",0.05182
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030900,intellectual developmental disorder with paroxysmal dyskinesia or seizures,0.05175
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014625,"developmental and epileptic encephalopathy, 33",0.05117
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0032900,neurodevelopmental disorder with hypotonia and autistic features with or without hyperkinetic movements,0.05076
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0011970,rolandic epilepsy-paroxysmal exercise-induced dystonia-writer's cramp syndrome,0.05052
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014328,"developmental and epileptic encephalopathy, 19",0.0501
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0011506,familial infantile myoclonic epilepsy,0.05002
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0044326,developmental delay and seizures with or without movement abnormalities,0.048
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0012276,generalized epilepsy-paroxysmal dyskinesia syndrome,0.04752
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0004456,cocaine abuse,0.04625
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0017325,early-onset epileptic encephalopathy and intellectual disability due to GRIN2A mutation,0.04553
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030930,neurodevelopmental disorder with or without early-onset generalized epilepsy,0.04474
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0014917,"developmental and epileptic encephalopathy, 42",0.04309
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030968,"intellectual developmental disorder, autosomal recessive 76",0.04302
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0018199,new-onset refractory status epilepticus,0.04044
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0030957,developmental and epileptic encephalopathy 103,0.04033
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0016027,benign neonatal seizures,0.03737
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0002039,cognitive disorder,0.037
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0060629,"neurodevelopmental disorder with or without hyperkinetic movements and seizures, autosomal recessive",0.03387
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0008199,late-onset Parkinson disease,0.03292
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0017809,parkinsonism due to ATP13A2 deficiency,0.0324
+SCN9A,STRING_neighbour,ENSG00000169432,HP_0200134,Epileptic encephalopathy,0.00912
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0100574,generalized epilepsy,0.00893
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005115,temporal lobe epilepsy,0.0074
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005689,cannabis dependence,0.0074
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005134,experimental autoimmune encephalomyelitis,0.00592
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0005433,alcohol withdrawal,0.00504
+SCN9A,STRING_neighbour,ENSG00000169432,MONDO_0100577,myoclonic epilepsy,0.00426

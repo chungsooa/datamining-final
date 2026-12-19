@@ -1,0 +1,11 @@
+chemical_a,chemical_b,m1_shared_genes,m1_position,m1_rank,m1_tied,m2_jaccard,m2_position,m2_rank,m2_tied,m3_shared_pathways,m3_shared_pathways_nested,m3_position,m3_rank,m3_tied,methods_placing_pair_in_top_3_positions
+deltamethrin,permethrin,22,1,NA,no,0.05176,3,NA,no,12,42,1,NA,no,0
+bifenthrin,permethrin,17,2,NA,no,0.04057,5,NA,no,5,21,2,NA,yes,0
+bifenthrin,deltamethrin,7,3,NA,no,0.06604,2,NA,no,5,21,2,NA,yes,0
+permethrin,prallethrin,5,4,NA,no,0.01295,7,NA,no,1,4,4,NA,yes,0
+bifenthrin,prallethrin,4,5,NA,no,0.07547,1,NA,no,1,4,4,NA,yes,0
+deltamethrin,prallethrin,3,6,NA,no,0.04615,4,NA,no,1,4,4,NA,yes,0
+permethrin,piperonyl butoxide,2,7,NA,no,0.00506,8,NA,no,1,17,4,NA,yes,0
+deltamethrin,piperonyl butoxide,1,8,NA,no,0.0137,6,NA,no,1,15,4,NA,yes,0
+bifenthrin,piperonyl butoxide,0,9,NA,yes,0.0,9,NA,yes,1,11,4,NA,yes,0
+piperonyl butoxide,prallethrin,0,9,NA,yes,0.0,9,NA,yes,0,0,10,NA,no,0

@@ -1,0 +1,6 @@
+product_term,status,hit_count,studies_retrieved,studies_with_a_compound,co_exposure_studies,query_url,retrieved
+Olyset Plus,ok,7,7,5,3,https://clinicaltrials.gov/api/v2/studies?query.intr=Olyset%20Plus&countTotal=true&pageSize=100&format=json,2026-12-19
+PermaNet 3.0,ok,3,3,3,2,https://clinicaltrials.gov/api/v2/studies?query.intr=PermaNet%203.0&countTotal=true&pageSize=100&format=json,2026-12-19
+Veeralin,ok,1,1,1,0,https://clinicaltrials.gov/api/v2/studies?query.intr=Veeralin&countTotal=true&pageSize=100&format=json,2026-12-19
+PBO net,ok,6,6,6,3,https://clinicaltrials.gov/api/v2/studies?query.intr=PBO%20net&countTotal=true&pageSize=100&format=json,2026-12-19
+piperonyl butoxide net,ok,8,8,8,4,https://clinicaltrials.gov/api/v2/studies?query.intr=piperonyl%20butoxide%20net&countTotal=true&pageSize=100&format=json,2026-12-19

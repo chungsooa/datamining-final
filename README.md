@@ -1,0 +1,192 @@
+# A shared clearance route between pyrethroid insecticides and psychotropic drugs
+
+Final project for the data-mining course. Public-database evidence is integrated
+to ask whether pyrethroid insecticides, the synergist piperonyl butoxide, and
+prescribed psychotropic drugs can interact through the enzymes that clear them,
+and whether people differ in that route.
+
+## If you are grading this
+
+**To reproduce the report:** hand this repository's link to a coding agent and
+ask it to read **`skill/evidence-report/SKILL.md`** and write the English
+report from it. That file is the instruction sheet; `skill/SKILL.md` is only a
+folder index that points at it. The agent needs nothing else from a person: the
+collected tables, the figures and the fact sheet are all committed, and
+`skill/prompt.md` holds the exact brief, for a model with an API key and for one
+being pasted into by hand.
+
+**Who wrote what.** The collection scripts and the analysis were run by Codex on
+the machine that had the network access the cloud container lacked; the
+instruction sheet, the fact sheet, the figures and the checker were built with
+Claude; the final report in `report/` is written by **Solar Pro4** reading
+`skill/`. No person edits the report: a wrong sentence is fixed by changing a
+rule in `skill/` and generating again.
+
+**Does that hold on another model?** It was tested rather than asserted. A
+Claude agent that knew nothing about the project was given `skill/prompt.md` and
+nothing else; it proposed the same combination for the same reasons, listed the
+same counter-examples, stated the same database count, passed the checker and
+measured 15 pages. Its output is kept at
+`experiment/crosscheck/report_claude_v1.md`, as a record of the test and not as
+a report; `report/` holds the final report alone. Details are under "Does the
+skill reproduce on another model?" below.
+
+**What it is built on:** 18 public databases, listed under "Databases used".
+
+**The three files worth opening first:** `skill/evidence-report/SKILL.md` for
+the rules the report obeys, `skill/report_facts.md` for every number it is
+allowed to state and the caveats it must carry, and `experiment/attempt_log.md`
+for what was tried, what went wrong and what changed because of it.
+
+## Layout
+
+| folder | contents |
+|---|---|
+| `data/` | tables extracted from public databases. These are inputs; nothing here is computed by this project except where a filename says so. |
+| `experiment/` | every script that was run, the logs they wrote, the intermediate tables, the figures, and `failed_attempts/` with the versions that did not work. |
+| `skill/` | what the report-writing model reads: instructions, outline, style rules, the generated fact sheet, and the prompt. |
+| `report/` | the final report, in English. |
+| `coursework/` | the classroom practice files this project grew out of: lecture material, earlier spreadsheets, scratch scripts and `failed_attempts/`. Nothing in the four folders above reads from here. It is kept so the working history is visible, not because the report depends on it. |
+
+`MANIFEST.csv` records the one-off step that chose which coursework files were
+copied into the submission folders and which were left out, with a checksum for
+each. It is a record of that selection, not a listing of the repository as it
+stands now.
+
+## Databases used
+
+**18 databases.** They are the rows of Table 1, which is built from
+`skill/report_facts.md`; `n_databases` there is the single value the title, the
+abstract and section 2 all use, and it is the authority if this paragraph ever
+falls behind it. They are GEO (GSE251778), CTD, STRING v12.5,
+KEGG, Reactome, Open Targets, GWAS Catalog, UniProt Proteins API, ChEMBL,
+PubChem BioAssay, Europe PMC, CPIC, AOP-Wiki, Enrichr/LINCS, RCSB PDB,
+ClinicalTrials.gov, ClinPGx and EPA CompTox / ToxCast (InvitroDB).
+
+Two further sources are used but not counted as databases: the INCB Green and
+Yellow lists, which are PDFs read by hand, and the figure and log files in
+`experiment/`. Expression Atlas and TCGA/GDC/cBioPortal were read early and
+dropped — baseline tissue expression and tumour tissue do not speak to a blood
+transcriptome in depression — and the report says so rather than implying they
+held nothing. PharmGKB is no longer a separate source: it is now ClinPGx, and
+`api.pharmgkb.org` no longer answers.
+
+Access dates and the identifier used for each join are in
+`experiment/search_log.md` and the per-database logs beside it. Row counts are in
+`skill/report_facts.md`.
+
+### A note on where the collection ran
+
+The analysis machine's network allowed only EBI-hosted services
+(`www.ebi.ac.uk`). Everything reachable from there — ChEMBL, Open Targets, GWAS
+Catalog, UniProt, Europe PMC — was collected by the scripts in `experiment/`.
+The rest was collected on a second machine using the prompts in
+`experiment/codex_prompts/`. Both write into `data/` with the same column
+schemas, so the analysis does not care which machine a table came from.
+
+## Reproducing the report
+
+Nothing below needs network access: the collected tables are committed.
+
+```bash
+pip install -r requirements.txt             # matplotlib, numpy, openpyxl, rdkit
+
+cd experiment
+python3 build_gene_evidence_table_v3.py     # gene x database evidence table
+python3 build_ctd_pair_shared_genes_v3.py   # shared CTD target genes per pair
+python3 classify_assay_roles_v1.py          # what each PubChem assay measured
+python3 build_shared_nodes_v1.py            # the three methods, side by side
+python3 build_ctd_sensitivity_v1.py         # the same three without CTD
+python3 build_combination_candidates_v1.py  # candidate pairs and evidence axes
+python3 build_report_figures_v1.py          # figures 1 to 7
+python3 build_method_comparison_figure_v1.py
+python3 build_ctd_sensitivity_figure_v1.py
+python3 build_assay_roles_figure_v1.py      # inhibition / induction / receptor
+python3 build_cpic_population_figure_v1.py  # CPIC allele frequencies by group
+python3 build_y_confound_figure_v1.py       # Reactome with and without Y genes
+python3 build_upset_figure_v1.py           # gene-set overlap, UpSet
+python3 build_pxr_measurements_figure_v1.py # every PXR and CYP3A4 concentration
+python3 build_docking_figure_v1.py          # needs the docking outputs below
+python3 build_docking_size_figure_v1.py     # score against molecular size
+
+cd ../skill
+python3 build_report_facts.py               # the numbers the report may state
+python3 build_data_dictionary.py            # what each table holds
+
+# then either
+python3 run_solar.py                        # needs UPSTAGE_API_KEY
+# or follow route A in skill/prompt.md and paste the files into Solar Pro4
+python3 run_solar.py --check                # word count per section vs the caps
+```
+
+Each build script writes a log beside itself with a self-check table. If a check
+says FAIL, the output is not trustworthy and the reason is in the log.
+
+The docking experiment is a separate step because it takes about half an hour
+and needs two things pip cannot supply: AutoDock Vina, installed with the system
+package manager (`apt-get install autodock-vina`), and Open Babel for the pdbqt
+conversion.
+
+```bash
+cd experiment
+python3 prepare_docking_inputs_v1.py        # structures and ligands
+python3 run_docking_v1.py                   # 2 enzymes x 8 ligands x 3 seeds
+```
+
+Its outputs are committed but are not part of the byte-for-byte check below:
+AutoDock Vina's result depends on the build and the processor as well as on the
+seed, so the procedure is fixed and written down (`experiment/docking_log_v1.md`)
+rather than the bytes being guaranteed.
+
+`python3 experiment/verify_reproduction.py` runs every build step, compares
+the rebuilt outputs with the committed ones byte for byte, and scans every log
+for failed checks. It writes `experiment/reproduction_check.md`. Only the figure
+step needs the pinned package versions; the tables and the fact sheet rebuild on
+the standard library alone.
+
+## Refreshing the data
+
+The `query_*.py` scripts in `experiment/` re-fetch from the public APIs. They are
+rate-limited, log their failures, and write the same filenames, so the report can
+be rebuilt on newer data by rerunning them and then the build scripts above.
+`query_europepmc_v1.py` caches its answers in `europepmc_cache_v1.json`; delete
+that file to force a fresh fetch.
+
+`query_clinicaltrials_v1.py`, `query_clinicaltrials_products_v1.py`,
+`query_clinpgx_v1.py` and `query_toxcast_v1.py` are the four added last; all are stdlib-only and write their logs beside
+themselves. `query_toxcast_v1.py` resolves each compound's DTXSID by name
+through the dashboard's own search, so no identifier is hard-coded.
+
+`query_citations_v1.py` is the one to rerun after adding a paper to the
+analysis. It reads the PMIDs out of the files that cite them and writes the
+full bibliographic record of each to `data/citations_v1.csv`, which is where
+the report's reference list is copied from.
+
+## Does the skill reproduce on another model?
+
+The report is written by a model reading `skill/`, and a grader may hand the
+repository to a different agent than the one it was built for. So it was tried:
+on 2026-12-19 a Claude agent with no knowledge of the project was given
+`skill/prompt.md` and nothing else and asked to write the report. Its output is
+in `experiment/crosscheck/report_claude_v1.md`, kept as evidence rather than as a
+deliverable.
+
+It proposed the same combination, permethrin + piperonyl butoxide, for the same
+reasons in the same order, listed the same counter-examples including the ones
+that weaken the pair, stated the same database count, passed
+`build_report.py --check` with no problems, and measured 15 pages. The
+conclusions did not move.
+
+It also found four faults in the instructions, which are fixed and recorded in
+`experiment/attempt_log.md` rows 73 to 76: stale numbers left in example
+sentences, two files carrying the same word caps with different values, a
+caveat-numbering rule that collided with the number check, and a table whose
+stated source was a file the writing step is forbidden to read.
+
+## What this project does not show
+
+The report's limitations section is the honest version, generated from the data.
+In short: GSE251778 is a depression cohort, not an exposure cohort; no mixture
+was measured here; receptor induction and enzyme inhibition pull in opposite
+directions and the net effect is not predicted; and seven of the twenty-four
+genes are Y-linked and track sex rather than chemistry.

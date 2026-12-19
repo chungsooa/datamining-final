@@ -1,0 +1,552 @@
+chemical,node_type,node_id,node_label,node_sources,species,supporting_pmids,pmid_count
+bifenthrin,gene,1081,CGA,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,1374,CPT1A,CTD,Homo sapiens,29554630,1
+bifenthrin,gene,1576,CYP3A4,CTD,Homo sapiens,19249324,1
+bifenthrin,gene,1583,CYP11A1,CTD,Homo sapiens,34896276,1
+bifenthrin,gene,1584,CYP11B1,CTD,Homo sapiens,34896276,1
+bifenthrin,gene,1585,CYP11B2,CTD,Homo sapiens,34896276,1
+bifenthrin,gene,1586,CYP17A1,CTD,Homo sapiens,24938463; 34896276,2
+bifenthrin,gene,1588,CYP19A1,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,1589,CYP21A2,CTD,Homo sapiens,34896276,1
+bifenthrin,gene,1728,NQO1,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,2064,ERBB2,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,2099,ESR1,CTD,Homo sapiens,20097460; 32278787; 33049310,3
+bifenthrin,gene,2100,ESR2,CTD,Homo sapiens,33049310,1
+bifenthrin,gene,2194,FASN,CTD,Homo sapiens,29554630,1
+bifenthrin,gene,2263,FGFR2,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,249,ALPL,CTD,Homo sapiens,29149346,1
+bifenthrin,gene,2796,GNRH1,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,2798,GNRHR,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,2908,NR3C1,CTD,Homo sapiens,26647222,1
+bifenthrin,gene,3135,HLA-G,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,3284,HSD3B2,CTD,Homo sapiens,24938463; 34896276,2
+bifenthrin,gene,3292,HSD17B1,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,3303,HSPA1A,CTD,Homo sapiens,16271832,1
+bifenthrin,gene,3309,HSPA5,CTD,Homo sapiens,16271832,1
+bifenthrin,gene,3312,HSPA8,CTD,Homo sapiens,16271832,1
+bifenthrin,gene,3316,HSPB2,CTD,Homo sapiens,16271832,1
+bifenthrin,gene,3569,IL6,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,4306,NR3C2,CTD,Homo sapiens,29149346,1
+bifenthrin,gene,4780,NFE2L2,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,5241,PGR,CTD,Homo sapiens,24938463,1
+bifenthrin,gene,5467,PPARD,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,5468,PPARG,CTD,Homo sapiens,29554630; 33049310,2
+bifenthrin,gene,5594,MAPK1,CTD,Homo sapiens,19442700,1
+bifenthrin,gene,5595,MAPK3,CTD,Homo sapiens,19442700,1
+bifenthrin,gene,5743,PTGS2,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,5970,RELA,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,6095,RORA,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,6097,RORC,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,6319,SCD,CTD,Homo sapiens,29554630,1
+bifenthrin,gene,6462,SHBG,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,6714,SRC,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,672,BRCA1,CTD,Homo sapiens,32278787,1
+bifenthrin,gene,6770,STAR,CTD,Homo sapiens,34896276,1
+bifenthrin,gene,7031,TFF1,CTD,Homo sapiens,20097460,1
+bifenthrin,gene,7124,TNF,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,847,CAT,CTD,Homo sapiens,19833193; 32061760,2
+bifenthrin,gene,8824,CES2,CTD,Homo sapiens,19249324,1
+bifenthrin,gene,8856,NR1I2,CTD,Homo sapiens,19249324; 29554630; 33049310,3
+bifenthrin,gene,948,CD36,CTD,Homo sapiens,29554630,1
+bifenthrin,gene,9536,PTGES,CTD,Homo sapiens,32061760,1
+bifenthrin,gene,9971,NR1H4,CTD,Homo sapiens,25257666,1
+bifenthrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+bifenthrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,gene,1066,CES1,CTD,Homo sapiens,18983829; 19249324,2
+deltamethrin,gene,1244,ABCC2,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,1543,CYP1A1,CTD,Homo sapiens,19326768,1
+deltamethrin,gene,1548,CYP2A6,CTD,Homo sapiens,22310298,1
+deltamethrin,gene,1555,CYP2B6,CTD,Homo sapiens,19326768; 22310298; 22634058,3
+deltamethrin,gene,1557,CYP2C19,CTD,Homo sapiens,22310298,1
+deltamethrin,gene,1558,CYP2C8,CTD,Homo sapiens,22310298,1
+deltamethrin,gene,1559,CYP2C9,CTD,Homo sapiens,22310298,1
+deltamethrin,gene,1565,CYP2D6,CTD,Homo sapiens,20183062,1
+deltamethrin,gene,1576,CYP3A4,CTD,Homo sapiens,16790556; 19249324; 19326768; 22310298,4
+deltamethrin,gene,1649,DDIT3,CTD,Homo sapiens,21555338,1
+deltamethrin,gene,1965,EIF2S1,CTD,Homo sapiens,21555338,1
+deltamethrin,gene,203,AK1,CTD,Homo sapiens,19326768,1
+deltamethrin,gene,213,ALB,CTD,Homo sapiens,27016408,1
+deltamethrin,gene,216,ALDH1A1,CTD,Homo sapiens,40976440,1
+deltamethrin,gene,23198,PSME4,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,27113,BBC3,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,2944,GSTM1,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,329,BIRC2,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,331,XIAP,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,367,AR,CTD,Homo sapiens,20410157,1
+deltamethrin,gene,43,ACHE,CTD,Homo sapiens,12191869,1
+deltamethrin,gene,4363,ABCC1,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,5015,OTX2,CTD,Homo sapiens,32949729,1
+deltamethrin,gene,5080,PAX6,CTD,Homo sapiens,32949729,1
+deltamethrin,gene,5243,ABCB1,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,5366,PMAIP1,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,54205,CYCS,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,5468,PPARG,CTD,Homo sapiens,27553674,1
+deltamethrin,gene,5594,MAPK1,CTD,Homo sapiens,22634059,1
+deltamethrin,gene,5595,MAPK3,CTD,Homo sapiens,22634059,1
+deltamethrin,gene,581,BAX,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,596,BCL2,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,6277,S100A6,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,6326,SCN2A,CTD,Homo sapiens,25358543,1
+deltamethrin,gene,6328,SCN3A,CTD,Homo sapiens,25358543,1
+deltamethrin,gene,6334,SCN8A,CTD,Homo sapiens,32387285,1
+deltamethrin,gene,6336,SCN10A,CTD,Homo sapiens,16325806,1
+deltamethrin,gene,6464,SHC1,CTD,Homo sapiens,28987327,1
+deltamethrin,gene,65018,PINK1,CTD,Homo sapiens,27553674,1
+deltamethrin,gene,6528,SLC5A5,CTD,Homo sapiens,27979590,1
+deltamethrin,gene,6531,SLC6A3,CTD,Homo sapiens,16005927,1
+deltamethrin,gene,6647,SOD1,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,7001,PRDX2,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,7054,TH,CTD,Homo sapiens,27553674,1
+deltamethrin,gene,7124,TNF,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,7157,TP53,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,7311,UBA52,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,761,CA3,CTD,Homo sapiens,23892563,1
+deltamethrin,gene,79923,NANOG,CTD,Homo sapiens,32949729,1
+deltamethrin,gene,823,CAPN1,CTD,Homo sapiens,21555338,1
+deltamethrin,gene,836,CASP3,CTD,Homo sapiens,21555338; 27553674; 32800223,3
+deltamethrin,gene,841,CASP8,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,842,CASP9,CTD,Homo sapiens,21555338; 27553674,2
+deltamethrin,gene,8600,TNFSF11,CTD,Homo sapiens,22634059,1
+deltamethrin,gene,8795,TNFRSF10B,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,8797,TNFRSF10A,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,8854,ALDH1A2,CTD,Homo sapiens,40976440,1
+deltamethrin,gene,8856,NR1I2,CTD,Homo sapiens,19249324; 21115097,2
+deltamethrin,gene,9429,ABCG2,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,9961,MVP,CTD,Homo sapiens,32800223,1
+deltamethrin,gene,9971,NR1H4,CTD,Homo sapiens,25257666,1
+deltamethrin,pathway,REACTOME-TOP::Cellular responses to stimuli,Cellular responses to stimuli (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Developmental Biology,Developmental Biology (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Disease,Disease (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Immune System,Immune System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Neuronal System,Neuronal System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Programmed Cell Death,Programmed Cell Death (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Sensory Perception,Sensory Perception (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Signal Transduction,Signal Transduction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+deltamethrin,pathway,REACTOME-TOP::Transport of small molecules,Transport of small molecules (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,gene,100127206,MINAR2,CTD,Homo sapiens,37047231,1
+permethrin,gene,100128164,FHL1P1,CTD,Homo sapiens,37047231,1
+permethrin,gene,100128264,HTR5A-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,100128378,LINC00696,CTD,Homo sapiens,37047231,1
+permethrin,gene,100129027,PCBP3-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,100130581,LINC00910,CTD,Homo sapiens,37047231,1
+permethrin,gene,100130771,EFCAB10,CTD,Homo sapiens,37047231,1
+permethrin,gene,100131137,BSPH1,CTD,Homo sapiens,37047231,1
+permethrin,gene,100131691,MZF1-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,100268168,RPL26L1-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,1003,CDH5,CTD,Homo sapiens,36167171,1
+permethrin,gene,10060,ABCC9,CTD,Homo sapiens,37047231,1
+permethrin,gene,100874392,ANKRD20A12P,CTD,Homo sapiens,37047231,1
+permethrin,gene,100996465,L1CAM-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,101927433,LINC01255,CTD,Homo sapiens,37047231,1
+permethrin,gene,101929780,NBPF25P,CTD,Homo sapiens,37047231,1
+permethrin,gene,102723778,LINC02497,CTD,Homo sapiens,37047231,1
+permethrin,gene,102723895,LINC02552,CTD,Homo sapiens,37047231,1
+permethrin,gene,104355293,LINC00376,CTD,Homo sapiens,37047231,1
+permethrin,gene,1066,CES1,CTD,Homo sapiens,16359636; 16387282; 18983829,3
+permethrin,gene,10739,RFPL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,10842,PPP1R17,CTD,Homo sapiens,37047231,1
+permethrin,gene,10880,ACTL7B,CTD,Homo sapiens,37047231,1
+permethrin,gene,10917,BTNL3,CTD,Homo sapiens,37047231,1
+permethrin,gene,11085,ADAM30,CTD,Homo sapiens,37047231,1
+permethrin,gene,11202,KLK8,CTD,Homo sapiens,37047231,1
+permethrin,gene,114336,CGB2,CTD,Homo sapiens,37047231,1
+permethrin,gene,114760,TTTY3,CTD,Homo sapiens,37047231,1
+permethrin,gene,114786,XKR4,CTD,Homo sapiens,37047231,1
+permethrin,gene,114787,GPRIN1,CTD,Homo sapiens,37047231,1
+permethrin,gene,114897,C1QTNF1,CTD,Homo sapiens,37047231,1
+permethrin,gene,116159,CYYR1,CTD,Homo sapiens,37047231,1
+permethrin,gene,117178,SSX2IP,CTD,Homo sapiens,37047231,1
+permethrin,gene,119587,CPXM2,CTD,Homo sapiens,37047231,1
+permethrin,gene,125115,KRT40,CTD,Homo sapiens,37047231,1
+permethrin,gene,128153,SPATA17,CTD,Homo sapiens,37047231,1
+permethrin,gene,128876,SACK1C,CTD,Homo sapiens,37047231,1
+permethrin,gene,1295,COL8A1,CTD,Homo sapiens,37047231,1
+permethrin,gene,131909,ARB2BP,CTD,Homo sapiens,37047231,1
+permethrin,gene,132141,IQCF1,CTD,Homo sapiens,37047231,1
+permethrin,gene,133022,TRAM1L1,CTD,Homo sapiens,37047231,1
+permethrin,gene,134187,POU5F2,CTD,Homo sapiens,37047231,1
+permethrin,gene,1356,CP,CTD,Homo sapiens,37047231,1
+permethrin,gene,135886,TMEM270,CTD,Homo sapiens,37047231,1
+permethrin,gene,1374,CPT1A,CTD,Homo sapiens,30738135,1
+permethrin,gene,138881,OR1L8,CTD,Homo sapiens,37047231,1
+permethrin,gene,140701,ABHD16B,CTD,Homo sapiens,37047231,1
+permethrin,gene,140886,PABPC5,CTD,Homo sapiens,37047231,1
+permethrin,gene,143162,FRMPD2,CTD,Homo sapiens,37047231,1
+permethrin,gene,144568,A2ML1,CTD,Homo sapiens,37047231,1
+permethrin,gene,1448,CSN3,CTD,Homo sapiens,37047231,1
+permethrin,gene,145978,LINC00052,CTD,Homo sapiens,37047231,1
+permethrin,gene,146894,CD300LG,CTD,Homo sapiens,37047231,1
+permethrin,gene,147945,NLRP4,CTD,Homo sapiens,37047231,1
+permethrin,gene,148266,ZNF569,CTD,Homo sapiens,37047231,1
+permethrin,gene,149483,CCDC17,CTD,Homo sapiens,37047231,1
+permethrin,gene,150159,SLC9B1,CTD,Homo sapiens,37047231,1
+permethrin,gene,150568,LINC01102,CTD,Homo sapiens,37047231,1
+permethrin,gene,151234,SULT1C5P,CTD,Homo sapiens,37047231,1
+permethrin,gene,151254,CATSPERT,CTD,Homo sapiens,37047231,1
+permethrin,gene,152405,TEX55,CTD,Homo sapiens,37047231,1
+permethrin,gene,152573,SHISA3,CTD,Homo sapiens,37047231,1
+permethrin,gene,152831,KLB,CTD,Homo sapiens,37047231,1
+permethrin,gene,153572,IRX2,CTD,Homo sapiens,37047231,1
+permethrin,gene,153642,ARSK,CTD,Homo sapiens,37047231,1
+permethrin,gene,1543,CYP1A1,CTD,Homo sapiens,19326768; 21784029,2
+permethrin,gene,1544,CYP1A2,CTD,Homo sapiens,21784029,1
+permethrin,gene,154796,AMOT,CTD,Homo sapiens,37047231,1
+permethrin,gene,1548,CYP2A6,CTD,Homo sapiens,19326768,1
+permethrin,gene,1555,CYP2B6,CTD,Homo sapiens,19326768; 21924250; 31312845,3
+permethrin,gene,1557,CYP2C19,CTD,Homo sapiens,24548679,1
+permethrin,gene,1576,CYP3A4,CTD,Homo sapiens,16790556; 19249324; 19326768; 21924250; 24548679; 31312845,6
+permethrin,gene,1577,CYP3A5,CTD,Homo sapiens,19326768,1
+permethrin,gene,1579,CYP4A11,CTD,Homo sapiens,32040184,1
+permethrin,gene,158297,SAXO1,CTD,Homo sapiens,37047231,1
+permethrin,gene,158471,PRUNE2,CTD,Homo sapiens,37047231,1
+permethrin,gene,158506,CBLL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,162514,TRPV3,CTD,Homo sapiens,37047231,1
+permethrin,gene,1634,DCN,CTD,Homo sapiens,37047231,1
+permethrin,gene,163479,FNDC7,CTD,Homo sapiens,37047231,1
+permethrin,gene,164684,WBP2NL,CTD,Homo sapiens,37047231,1
+permethrin,gene,1649,DDIT3,CTD,Homo sapiens,30738135,1
+permethrin,gene,169355,IDO2,CTD,Homo sapiens,37047231,1
+permethrin,gene,1733,DIO1,CTD,Homo sapiens,37047231,1
+permethrin,gene,1832,DSP,CTD,Homo sapiens,37047231,1
+permethrin,gene,1910,EDNRB,CTD,Homo sapiens,37047231,1
+permethrin,gene,196051,PLPP4,CTD,Homo sapiens,37047231,1
+permethrin,gene,199990,FAAP20,CTD,Homo sapiens,37047231,1
+permethrin,gene,203,AK1,CTD,Homo sapiens,19326768,1
+permethrin,gene,203074,PRSS55,CTD,Homo sapiens,37047231,1
+permethrin,gene,203413,CT83,CTD,Homo sapiens,37047231,1
+permethrin,gene,204962,SLC44A5,CTD,Homo sapiens,37047231,1
+permethrin,gene,2064,ERBB2,CTD,Homo sapiens,11222871,1
+permethrin,gene,2099,ESR1,CTD,Homo sapiens,15064155; 16395479; 20397420; 20574910; 24388911; 32278787; 33049310,7
+permethrin,gene,2100,ESR2,CTD,Homo sapiens,33049310,1
+permethrin,gene,2120,ETV6,CTD,Homo sapiens,28624474,1
+permethrin,gene,216,ALDH1A1,CTD,Homo sapiens,40976440,1
+permethrin,gene,2191,FAP,CTD,Homo sapiens,37047231,1
+permethrin,gene,219438,OR5D18,CTD,Homo sapiens,37047231,1
+permethrin,gene,219595,FOLH1B,CTD,Homo sapiens,37047231,1
+permethrin,gene,2199,FBLN2,CTD,Homo sapiens,37047231,1
+permethrin,gene,220115,TPTE2P3,CTD,Homo sapiens,37047231,1
+permethrin,gene,221391,OPN5,CTD,Homo sapiens,37047231,1
+permethrin,gene,221400,TDRD6,CTD,Homo sapiens,37047231,1
+permethrin,gene,221416,LINC03040,CTD,Homo sapiens,37047231,1
+permethrin,gene,221472,FGD2,CTD,Homo sapiens,37047231,1
+permethrin,gene,221718,LINC00518,CTD,Homo sapiens,37047231,1
+permethrin,gene,2263,FGFR2,CTD,Homo sapiens,37047231,1
+permethrin,gene,2277,VEGFD,CTD,Homo sapiens,37047231,1
+permethrin,gene,22866,CNKSR2,CTD,Homo sapiens,37047231,1
+permethrin,gene,22881,ANKRD6,CTD,Homo sapiens,37047231,1
+permethrin,gene,22924,MAPRE3,CTD,Homo sapiens,37047231,1
+permethrin,gene,2299,FOXI1,CTD,Homo sapiens,37047231,1
+permethrin,gene,23007,PLCH1,CTD,Homo sapiens,37047231,1
+permethrin,gene,23114,NFASC,CTD,Homo sapiens,37047231,1
+permethrin,gene,23117,NPIPB3,CTD,Homo sapiens,37047231,1
+permethrin,gene,23120,ATP10B,CTD,Homo sapiens,37047231,1
+permethrin,gene,23555,TSPAN15,CTD,Homo sapiens,37047231,1
+permethrin,gene,249,ALPL,CTD,Homo sapiens,16326432; 29149346,2
+permethrin,gene,254251,LCORL,CTD,Homo sapiens,37047231,1
+permethrin,gene,254887,ZDHHC23,CTD,Homo sapiens,37047231,1
+permethrin,gene,2549,GAB1,CTD,Homo sapiens,37047231,1
+permethrin,gene,255480,TBX5-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,256006,ANKRD31,CTD,Homo sapiens,37047231,1
+permethrin,gene,256158,HMCN2,CTD,Homo sapiens,37047231,1
+permethrin,gene,25758,KIAA1549L,CTD,Homo sapiens,37047231,1
+permethrin,gene,25802,LMOD1,CTD,Homo sapiens,37047231,1
+permethrin,gene,25813,SAMM50,CTD,Homo sapiens,37047231,1
+permethrin,gene,25827,FBXL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,25837,RAB26,CTD,Homo sapiens,37047231,1
+permethrin,gene,25859,PART1,CTD,Homo sapiens,37047231,1
+permethrin,gene,25878,MXRA5,CTD,Homo sapiens,37047231,1
+permethrin,gene,259239,WFDC11,CTD,Homo sapiens,37047231,1
+permethrin,gene,259295,TAS2R20,CTD,Homo sapiens,37047231,1
+permethrin,gene,2626,GATA4,CTD,Homo sapiens,37047231,1
+permethrin,gene,26343,OR5E1P,CTD,Homo sapiens,37047231,1
+permethrin,gene,2657,GDF1,CTD,Homo sapiens,37047231,1
+permethrin,gene,266722,HS6ST3,CTD,Homo sapiens,37047231,1
+permethrin,gene,266919,LINC00307,CTD,Homo sapiens,37047231,1
+permethrin,gene,267020,ATP5MGL,CTD,Homo sapiens,37047231,1
+permethrin,gene,26707,OR2J2,CTD,Homo sapiens,37047231,1
+permethrin,gene,27010,TPK1,CTD,Homo sapiens,37047231,1
+permethrin,gene,2707,GJB3,CTD,Homo sapiens,37047231,1
+permethrin,gene,27185,DISC1,CTD,Homo sapiens,37047231,1
+permethrin,gene,27233,SULT1C4,CTD,Homo sapiens,37047231,1
+permethrin,gene,27288,RBMXL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,282966,C10ORF53,CTD,Homo sapiens,37047231,1
+permethrin,gene,282980,LINC00700,CTD,Homo sapiens,37047231,1
+permethrin,gene,283143,LINC00900,CTD,Homo sapiens,37047231,1
+permethrin,gene,283461,REDIC1,CTD,Homo sapiens,37047231,1
+permethrin,gene,284467,TAFA3,CTD,Homo sapiens,37047231,1
+permethrin,gene,284656,EPHA10,CTD,Homo sapiens,37047231,1
+permethrin,gene,285016,ALKAL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,285043,LINC01936,CTD,Homo sapiens,37047231,1
+permethrin,gene,285220,EPHA6,CTD,Homo sapiens,37047231,1
+permethrin,gene,285335,SLC9C1,CTD,Homo sapiens,37047231,1
+permethrin,gene,285375,LINC00620,CTD,Homo sapiens,37047231,1
+permethrin,gene,285456,RPL34-DT,CTD,Homo sapiens,37047231,1
+permethrin,gene,285547,LINC01097,CTD,Homo sapiens,37047231,1
+permethrin,gene,285943,HOXA-AS2,CTD,Homo sapiens,37047231,1
+permethrin,gene,286144,TRIQK,CTD,Homo sapiens,37047231,1
+permethrin,gene,286183,NKAIN3,CTD,Homo sapiens,37047231,1
+permethrin,gene,2890,GRIA1,CTD,Homo sapiens,37047231,1
+permethrin,gene,2894,GRID1,CTD,Homo sapiens,37047231,1
+permethrin,gene,2912,GRM2,CTD,Homo sapiens,37047231,1
+permethrin,gene,3044,HBBP1,CTD,Homo sapiens,37047231,1
+permethrin,gene,316,AOX1,CTD,Homo sapiens,37047231,1
+permethrin,gene,3215,HOXB5,CTD,Homo sapiens,37047231,1
+permethrin,gene,339122,RAB43,CTD,Homo sapiens,37047231,1
+permethrin,gene,339210,C17ORF67,CTD,Homo sapiens,37047231,1
+permethrin,gene,339766,MROH2A,CTD,Homo sapiens,37047231,1
+permethrin,gene,339862,BALR6,CTD,Homo sapiens,37047231,1
+permethrin,gene,340113,LINC02120,CTD,Homo sapiens,37047231,1
+permethrin,gene,340204,CLPSL1,CTD,Homo sapiens,37047231,1
+permethrin,gene,343035,RD3,CTD,Homo sapiens,37047231,1
+permethrin,gene,343066,AADACL4,CTD,Homo sapiens,37047231,1
+permethrin,gene,3434,IFIT1,CTD,Homo sapiens,37047231,1
+permethrin,gene,344148,NCKAP5,CTD,Homo sapiens,37047231,1
+permethrin,gene,3443,IFNA6,CTD,Homo sapiens,37047231,1
+permethrin,gene,344387,CDKL4,CTD,Homo sapiens,37047231,1
+permethrin,gene,344658,SAMD7,CTD,Homo sapiens,37047231,1
+permethrin,gene,347688,TUBB8,CTD,Homo sapiens,37047231,1
+permethrin,gene,348110,ARPIN,CTD,Homo sapiens,37047231,1
+permethrin,gene,3492,IGH,CTD,Homo sapiens,28624474,1
+permethrin,gene,353219,KAAG1,CTD,Homo sapiens,37047231,1
+permethrin,gene,353299,RGSL1,CTD,Homo sapiens,37047231,1
+permethrin,gene,355,FAS,CTD,Homo sapiens,30738135,1
+permethrin,gene,3552,IL1A,CTD,Homo sapiens,37047231,1
+permethrin,gene,3598,IL13RA2,CTD,Homo sapiens,37047231,1
+permethrin,gene,3601,IL15RA,CTD,Homo sapiens,37047231,1
+permethrin,gene,3630,INS,CTD,Homo sapiens,28866332,1
+permethrin,gene,3667,IRS1,CTD,Homo sapiens,28866332,1
+permethrin,gene,367,AR,CTD,Homo sapiens,16621434; 16857237; 17980950; 20410157; 28803809,5
+permethrin,gene,3694,ITGB6,CTD,Homo sapiens,37047231,1
+permethrin,gene,387129,NPSR1,CTD,Homo sapiens,37047231,1
+permethrin,gene,387978,LINC01551,CTD,Homo sapiens,37047231,1
+permethrin,gene,388550,CEACAM22P,CTD,Homo sapiens,37047231,1
+permethrin,gene,388743,CAPN8,CTD,Homo sapiens,37047231,1
+permethrin,gene,388795,EFCAB8,CTD,Homo sapiens,37047231,1
+permethrin,gene,388815,MIR99AHG,CTD,Homo sapiens,37047231,1
+permethrin,gene,388818,KRTAP26-1,CTD,Homo sapiens,37047231,1
+permethrin,gene,388820,SMIM34,CTD,Homo sapiens,37047231,1
+permethrin,gene,388910,LINC00207,CTD,Homo sapiens,37047231,1
+permethrin,gene,388946,TMEM247,CTD,Homo sapiens,37047231,1
+permethrin,gene,389136,VGLL3,CTD,Homo sapiens,37047231,1
+permethrin,gene,389151,PRR23B,CTD,Homo sapiens,37047231,1
+permethrin,gene,389170,LEKR1,CTD,Homo sapiens,37047231,1
+permethrin,gene,389332,SMIM32,CTD,Homo sapiens,37047231,1
+permethrin,gene,389376,SFTA2,CTD,Homo sapiens,37047231,1
+permethrin,gene,389799,CFAP77,CTD,Homo sapiens,37047231,1
+permethrin,gene,389852,SPACA5,CTD,Homo sapiens,37047231,1
+permethrin,gene,390093,OR10A6,CTD,Homo sapiens,37047231,1
+permethrin,gene,400508,ABCA15P,CTD,Homo sapiens,37047231,1
+permethrin,gene,400757,C1ORF141,CTD,Homo sapiens,37047231,1
+permethrin,gene,400797,CLEC20A,CTD,Homo sapiens,37047231,1
+permethrin,gene,401124,DTHD1,CTD,Homo sapiens,37047231,1
+permethrin,gene,401137,PRR27,CTD,Homo sapiens,37047231,1
+permethrin,gene,414152,C10ORF105,CTD,Homo sapiens,37047231,1
+permethrin,gene,4254,KITLG,CTD,Homo sapiens,37047231,1
+permethrin,gene,4297,KMT2A,CTD,Homo sapiens,12937054; 28624474,2
+permethrin,gene,4306,NR3C2,CTD,Homo sapiens,29149346,1
+permethrin,gene,4316,MMP7,CTD,Homo sapiens,37047231,1
+permethrin,gene,4322,MMP13,CTD,Homo sapiens,37047231,1
+permethrin,gene,439927,LINC01555,CTD,Homo sapiens,37047231,1
+permethrin,gene,439996,IFIT1B,CTD,Homo sapiens,37047231,1
+permethrin,gene,440117,LINC02372,CTD,Homo sapiens,37047231,1
+permethrin,gene,440335,SMIM22,CTD,Homo sapiens,37047231,1
+permethrin,gene,440689,H2BC18,CTD,Homo sapiens,37047231,1
+permethrin,gene,441161,OOEP,CTD,Homo sapiens,37047231,1
+permethrin,gene,4632,MYL1,CTD,Homo sapiens,37047231,1
+permethrin,gene,4661,MYT1,CTD,Homo sapiens,37047231,1
+permethrin,gene,4929,NR4A2,CTD,Homo sapiens,31175960,1
+permethrin,gene,493869,GPX8,CTD,Homo sapiens,37047231,1
+permethrin,gene,494558,CFAP95-DT,CTD,Homo sapiens,37047231,1
+permethrin,gene,50832,TAS2R4,CTD,Homo sapiens,37047231,1
+permethrin,gene,5101,PCDH9,CTD,Homo sapiens,37047231,1
+permethrin,gene,51145,PBX3-DT,CTD,Homo sapiens,37047231,1
+permethrin,gene,5161,PDHA2,CTD,Homo sapiens,37047231,1
+permethrin,gene,51634,RBMX2,CTD,Homo sapiens,37047231,1
+permethrin,gene,51733,UPB1,CTD,Homo sapiens,37047231,1
+permethrin,gene,5207,PFKFB1,CTD,Homo sapiens,37047231,1
+permethrin,gene,5225,PGC,CTD,Homo sapiens,37047231,1
+permethrin,gene,5241,PGR,CTD,Homo sapiens,16326432,1
+permethrin,gene,5284,PIGR,CTD,Homo sapiens,37047231,1
+permethrin,gene,5340,PLG,CTD,Homo sapiens,37047231,1
+permethrin,gene,5354,PLP1,CTD,Homo sapiens,37047231,1
+permethrin,gene,54102,CLIC6,CTD,Homo sapiens,37047231,1
+permethrin,gene,54345,SOX18,CTD,Homo sapiens,37047231,1
+permethrin,gene,54437,SEMA5B,CTD,Homo sapiens,37047231,1
+permethrin,gene,5465,PPARA,CTD,Homo sapiens,30738135,1
+permethrin,gene,54660,PCDHB18P,CTD,Homo sapiens,37047231,1
+permethrin,gene,54677,CROT,CTD,Homo sapiens,37047231,1
+permethrin,gene,5468,PPARG,CTD,Homo sapiens,33049310,1
+permethrin,gene,5469,MED1,CTD,Homo sapiens,31312845,1
+permethrin,gene,54716,SLC6A20,CTD,Homo sapiens,37047231,1
+permethrin,gene,5475,PPEF1,CTD,Homo sapiens,37047231,1
+permethrin,gene,54798,DCHS2,CTD,Homo sapiens,37047231,1
+permethrin,gene,54933,RHBDL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,55017,C14ORF119,CTD,Homo sapiens,37047231,1
+permethrin,gene,55022,PID1,CTD,Homo sapiens,37047231,1
+permethrin,gene,55220,KLHDC8A,CTD,Homo sapiens,37047231,1
+permethrin,gene,55227,LRRC1,CTD,Homo sapiens,37047231,1
+permethrin,gene,55721,IQCC,CTD,Homo sapiens,37047231,1
+permethrin,gene,5594,MAPK1,CTD,Homo sapiens,28866332; 30205134; 37047231,3
+permethrin,gene,5595,MAPK3,CTD,Homo sapiens,28866332; 30205134,2
+permethrin,gene,5596,MAPK4,CTD,Homo sapiens,37047231,1
+permethrin,gene,55966,AJAP1,CTD,Homo sapiens,37047231,1
+permethrin,gene,56140,PCDHA8,CTD,Homo sapiens,37047231,1
+permethrin,gene,56288,PARD3,CTD,Homo sapiens,37047231,1
+permethrin,gene,56344,CABP5,CTD,Homo sapiens,25622337,1
+permethrin,gene,5638,PRRG1,CTD,Homo sapiens,37047231,1
+permethrin,gene,56666,PANX2,CTD,Homo sapiens,37047231,1
+permethrin,gene,57369,GJD2,CTD,Homo sapiens,37047231,1
+permethrin,gene,57452,GALNT16,CTD,Homo sapiens,37047231,1
+permethrin,gene,57580,PREX1,CTD,Homo sapiens,25622337,1
+permethrin,gene,57663,USP29,CTD,Homo sapiens,37047231,1
+permethrin,gene,57698,SHTN1,CTD,Homo sapiens,37047231,1
+permethrin,gene,57716,PRX,CTD,Homo sapiens,37047231,1
+permethrin,gene,57733,GBA3,CTD,Homo sapiens,37047231,1
+permethrin,gene,5792,PTPRF,CTD,Homo sapiens,37047231,1
+permethrin,gene,58494,JAM2,CTD,Homo sapiens,37047231,1
+permethrin,gene,5927,KDM5A,CTD,Homo sapiens,37047231,1
+permethrin,gene,596,BCL2,CTD,Homo sapiens,28624474,1
+permethrin,gene,6091,ROBO1,CTD,Homo sapiens,37047231,1
+permethrin,gene,619207,SCART1,CTD,Homo sapiens,37047231,1
+permethrin,gene,627,BDNF,CTD,Homo sapiens,37047231,1
+permethrin,gene,6335,SCN9A,CTD,Homo sapiens,37047231,1
+permethrin,gene,63915,BLOC1S5,CTD,Homo sapiens,37047231,1
+permethrin,gene,641516,KC6,CTD,Homo sapiens,37047231,1
+permethrin,gene,64220,STRA6,CTD,Homo sapiens,37047231,1
+permethrin,gene,642273,FAM110C,CTD,Homo sapiens,37047231,1
+permethrin,gene,643236,TMEM72,CTD,Homo sapiens,37047231,1
+permethrin,gene,643812,KRTAP27-1,CTD,Homo sapiens,37047231,1
+permethrin,gene,64388,GREM2,CTD,Homo sapiens,37047231,1
+permethrin,gene,6439,SFTPB,CTD,Homo sapiens,37047231,1
+permethrin,gene,6444,SGCD,CTD,Homo sapiens,37047231,1
+permethrin,gene,646300,COL6A4P2,CTD,Homo sapiens,37047231,1
+permethrin,gene,646480,FABP9,CTD,Homo sapiens,37047231,1
+permethrin,gene,646486,FABP12,CTD,Homo sapiens,37047231,1
+permethrin,gene,646522,LINC02743,CTD,Homo sapiens,37047231,1
+permethrin,gene,647166,C13ORF42,CTD,Homo sapiens,37047231,1
+permethrin,gene,65217,PCDH15,CTD,Homo sapiens,37047231,1
+permethrin,gene,6531,SLC6A3,CTD,Homo sapiens,16005927,1
+permethrin,gene,653203,FAM230A,CTD,Homo sapiens,37047231,1
+permethrin,gene,6563,SLC14A1,CTD,Homo sapiens,37047231,1
+permethrin,gene,6570,SLC18A1,CTD,Homo sapiens,37047231,1
+permethrin,gene,65991,FUNDC2,CTD,Homo sapiens,37047231,1
+permethrin,gene,6698,SPRR1A,CTD,Homo sapiens,37047231,1
+permethrin,gene,6752,SSTR2,CTD,Homo sapiens,37047231,1
+permethrin,gene,6785,ELOVL4,CTD,Homo sapiens,37047231,1
+permethrin,gene,6819,SULT1C2,CTD,Homo sapiens,37047231,1
+permethrin,gene,6854,SYN2,CTD,Homo sapiens,37047231,1
+permethrin,gene,6913,TBX15,CTD,Homo sapiens,37047231,1
+permethrin,gene,7031,TFF1,CTD,Homo sapiens,12396874; 20397420,2
+permethrin,gene,7058,THBS2,CTD,Homo sapiens,37047231,1
+permethrin,gene,7068,THRB,CTD,Homo sapiens,33049310,1
+permethrin,gene,7071,KLF10,CTD,Homo sapiens,25622337,1
+permethrin,gene,728339,FRG1-DT,CTD,Homo sapiens,37047231,1
+permethrin,gene,728342,LINC00992,CTD,Homo sapiens,37047231,1
+permethrin,gene,728723,ZBED3-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,728752,ZNF566-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,729159,NPAP1L,CTD,Homo sapiens,37047231,1
+permethrin,gene,729451,SAMD4A-AS1,CTD,Homo sapiens,37047231,1
+permethrin,gene,729467,HSD52,CTD,Homo sapiens,37047231,1
+permethrin,gene,7480,WNT10B,CTD,Homo sapiens,12437293,1
+permethrin,gene,7481,WNT11,CTD,Homo sapiens,37047231,1
+permethrin,gene,7498,XDH,CTD,Homo sapiens,37047231,1
+permethrin,gene,7594,ZNF43,CTD,Homo sapiens,37047231,1
+permethrin,gene,761,CA3,CTD,Homo sapiens,37047231,1
+permethrin,gene,768239,PSAPL1,CTD,Homo sapiens,37047231,1
+permethrin,gene,7903,ST8SIA4,CTD,Homo sapiens,37047231,1
+permethrin,gene,79054,TRPM8,CTD,Homo sapiens,37047231,1
+permethrin,gene,791114,PWRN1,CTD,Homo sapiens,37047231,1
+permethrin,gene,79750,ZNF385D,CTD,Homo sapiens,37047231,1
+permethrin,gene,79875,THSD4,CTD,Homo sapiens,37047231,1
+permethrin,gene,79923,NANOG,CTD,Homo sapiens,32949729,1
+permethrin,gene,79944,L2HGDH,CTD,Homo sapiens,37047231,1
+permethrin,gene,79971,WLS,CTD,Homo sapiens,37047231,1
+permethrin,gene,80139,ZNF703,CTD,Homo sapiens,37047231,1
+permethrin,gene,80174,DBF4B,CTD,Homo sapiens,37047231,1
+permethrin,gene,8022,LHX3,CTD,Homo sapiens,37047231,1
+permethrin,gene,80310,PDGFD,CTD,Homo sapiens,37047231,1
+permethrin,gene,80852,GRIP2,CTD,Homo sapiens,37047231,1
+permethrin,gene,8091,HMGA2,CTD,Homo sapiens,37047231,1
+permethrin,gene,81025,GJA9,CTD,Homo sapiens,37047231,1
+permethrin,gene,81492,RSPH6A,CTD,Homo sapiens,37047231,1
+permethrin,gene,8202,NCOA3,CTD,Homo sapiens,31312845,1
+permethrin,gene,8288,EPX,CTD,Homo sapiens,37047231,1
+permethrin,gene,83448,PUS7L,CTD,Homo sapiens,37047231,1
+permethrin,gene,83734,ATG10,CTD,Homo sapiens,37047231,1
+permethrin,gene,8399,PLA2G10,CTD,Homo sapiens,37047231,1
+permethrin,gene,84446,BRSK1,CTD,Homo sapiens,37047231,1
+permethrin,gene,84620,ST6GAL2,CTD,Homo sapiens,37047231,1
+permethrin,gene,84694,GJA10,CTD,Homo sapiens,37047231,1
+permethrin,gene,847,CAT,CTD,Homo sapiens,32278787,1
+permethrin,gene,84889,SLC7A3,CTD,Homo sapiens,37047231,1
+permethrin,gene,8490,RGS5,CTD,Homo sapiens,37047231,1
+permethrin,gene,84935,MEDAG,CTD,Homo sapiens,37047231,1
+permethrin,gene,8534,CHST1,CTD,Homo sapiens,37047231,1
+permethrin,gene,8600,TNFSF11,CTD,Homo sapiens,37047231,1
+permethrin,gene,861,RUNX1,CTD,Homo sapiens,28624474,1
+permethrin,gene,8648,NCOA1,CTD,Homo sapiens,21924250; 31312845,2
+permethrin,gene,8707,B3GALT2,CTD,Homo sapiens,37047231,1
+permethrin,gene,8824,CES2,CTD,Homo sapiens,16359636; 16387282; 18983829; 19249324,4
+permethrin,gene,8854,ALDH1A2,CTD,Homo sapiens,40976440,1
+permethrin,gene,8856,NR1I2,CTD,Homo sapiens,16565514; 19249324; 21115097; 22206814; 31312845; 33049310,6
+permethrin,gene,8858,PROZ,CTD,Homo sapiens,37047231,1
+permethrin,gene,8863,PER3,CTD,Homo sapiens,37047231,1
+permethrin,gene,8932,MBD2,CTD,Homo sapiens,37047231,1
+permethrin,gene,8972,MGAM,CTD,Homo sapiens,37047231,1
+permethrin,gene,90522,YIF1B,CTD,Homo sapiens,37047231,1
+permethrin,gene,90632,LINC00473,CTD,Homo sapiens,37047231,1
+permethrin,gene,9068,ANGPTL1,CTD,Homo sapiens,37047231,1
+permethrin,gene,91452,ACBD5,CTD,Homo sapiens,37047231,1
+permethrin,gene,92565,FANK1,CTD,Homo sapiens,37047231,1
+permethrin,gene,93492,TPTE2,CTD,Homo sapiens,37047231,1
+permethrin,gene,93556,EGFEM1P,CTD,Homo sapiens,37047231,1
+permethrin,gene,9429,ABCG2,CTD,Homo sapiens,23169446,1
+permethrin,gene,9502,XAGE2,CTD,Homo sapiens,37047231,1
+permethrin,gene,971,CD72,CTD,Homo sapiens,37047231,1
+permethrin,gene,9771,RAPGEF5,CTD,Homo sapiens,37047231,1
+permethrin,gene,9890,PLPPR4,CTD,Homo sapiens,37047231,1
+permethrin,gene,9953,HS3ST3B1,CTD,Homo sapiens,37047231,1
+permethrin,gene,9970,NR1I3,CTD,Homo sapiens,21924250; 26187274; 28927721; 31312845,4
+permethrin,gene,9971,NR1H4,CTD,Homo sapiens,30738135,1
+permethrin,pathway,REACTOME-TOP::Cellular responses to stimuli,Cellular responses to stimuli (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Developmental Biology,Developmental Biology (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Disease,Disease (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Drug ADME,Drug ADME (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Immune System,Immune System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Metabolism of proteins,Metabolism of proteins (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Muscle contraction,Muscle contraction (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Neuronal System,Neuronal System (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Sensory Perception,Sensory Perception (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,REACTOME-TOP::Transport of small molecules,Transport of small molecules (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+permethrin,pathway,hsa04925,Aldosterone synthesis and secretion - Homo sapiens (human),KEGG,Homo sapiens,NA,NA
+permethrin,pathway,hsa04928,"Parathyroid hormone synthesis, secretion and action - Homo sapiens (human)",KEGG,Homo sapiens,NA,NA
+piperonyl butoxide,gene,1543,CYP1A1,CTD,Homo sapiens,21784029,1
+piperonyl butoxide,gene,1544,CYP1A2,CTD,Homo sapiens,21784029,1
+piperonyl butoxide,gene,27250,PDCD4,CTD,Homo sapiens,21873647,1
+piperonyl butoxide,gene,2735,GLI1,CTD,Homo sapiens,31642701,1
+piperonyl butoxide,gene,3458,IFNG,CTD,Homo sapiens,10414782,1
+piperonyl butoxide,gene,3553,IL1B,CTD,Homo sapiens,36941454,1
+piperonyl butoxide,gene,3565,IL4,CTD,Homo sapiens,10414782,1
+piperonyl butoxide,gene,3845,KRAS,CTD,Homo sapiens,7565889,1
+piperonyl butoxide,gene,4048,LTA4H,CTD,Homo sapiens,2827578,1
+piperonyl butoxide,gene,6469,SHH,CTD,Homo sapiens,31642701,1
+piperonyl butoxide,gene,7128,TNFAIP3,CTD,Homo sapiens,21873647,1
+piperonyl butoxide,gene,7163,TPD52,CTD,Homo sapiens,21873647,1
+piperonyl butoxide,pathway,REACTOME-TOP::Metabolism,Metabolism (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA
+prallethrin,gene,2099,ESR1,CTD,Homo sapiens,33049310,1
+prallethrin,gene,2100,ESR2,CTD,Homo sapiens,33049310,1
+prallethrin,gene,367,AR,CTD,Homo sapiens,33049310,1
+prallethrin,gene,5468,PPARG,CTD,Homo sapiens,32473317; 33049310,2
+prallethrin,gene,7494,XBP1,CTD,Homo sapiens,20143881,1
+prallethrin,gene,8856,NR1I2,CTD,Homo sapiens,33049310,1
+prallethrin,pathway,REACTOME-TOP::Gene expression (Transcription),Gene expression (Transcription) (Reactome top-level pathway),Reactome,Homo sapiens,NA,NA

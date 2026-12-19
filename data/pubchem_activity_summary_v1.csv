@@ -1,0 +1,47 @@
+﻿compound_name,target_gene_symbol,records,active_records,inactive_records,records_with_a_value,min_activity_um,median_activity_um,max_activity_um,activity_names,example_assay
+bifenthrin,ABCB1,4,2,2,4,2.45372,28.2629,29.8674,AC50,LTEA_HepaRG_ABCB1: Life Technologies and Expression Analysis (LTEA) Assay for ABC Transporter (ABCB1) using HepaRG
+bifenthrin,CYP1A2,10,3,4,8,0.000394941,56.3879,76.2718,AC50; Potency,LTEA_HepaRG_CYP1A2: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP1A2) using HepaRG
+bifenthrin,CYP2B6,4,4,0,4,3.38842,4.37275,12.5551,AC50,LTEA_HepaRG_CYP2B6: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP2B6) using HepaRG
+bifenthrin,CYP2C9,10,6,3,10,0.0004,11.222,19.565,AC50; Potency,Cytochrome P450 Family 2 Subfamily C Member 9 (CYP2C9) small molecule antagonists: luciferase reporter qHTS assay
+bifenthrin,CYP2D6,6,2,2,4,23.6736,39.8173,39.8173,AC50; Potency,TOX21_p450_CYP2D6_Antagonist: Tox21 Cytochrome P450-Glo Antagonism CYP2D6 Assay
+bifenthrin,CYP2E1,1,1,0,1,48.1851,48.1851,48.1851,AC50,LTEA_HepaRG_CYP2E1: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP2E1) using HepaRG
+bifenthrin,CYP3A4,10,5,2,8,3.43845,11.32,61.8701,AC50; Potency,LTEA_HepaRG_CYP3A4: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A4) using HepaRG
+bifenthrin,CYP3A5,1,0,1,1,0.106007,0.106007,0.106007,AC50,LTEA_HepaRG_CYP3A5: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A5) using HepaRG
+bifenthrin,NR1I2,8,6,2,7,2.00056,3.54765,26.6686,AC50; Potency,"Human pregnane X receptor (PXR) small molecule agonists, qHTS assay"
+bifenthrin,NR1I3,7,1,5,7,4.38319e-05,11.4168,50.0,AC50,ATG_PBREM_CIS: Attagene CIS-FACTORIAL HepG2 Assay for human Phenobarbital-responsive Enhancer Module (PBREM)
+deltamethrin,CYP1A2,6,1,5,2,33.5759,41.982,41.982,AC50; Potency,TOX21_p450_CYP1A2_Antagonist: Tox21 Cytochrome P450-Glo Antagonism CYP1A2 Assay
+deltamethrin,CYP2C9,6,6,0,6,1.8559,3.9915,4.2229,AC50; Potency,Cytochrome P450 Family 2 Subfamily C Member 9 (CYP2C9) small molecule antagonists: luciferase reporter qHTS assay
+deltamethrin,CYP2D6,7,3,4,3,0.000147129,2.27358,59.4224,AC50; Potency,NVS_ADME_hCYP2D6: NovaScreen (NVS) CYP450-related Enzyme Activity (ADME) Assay for human CYP2D6
+deltamethrin,CYP3A4,6,0,4,6,5.2306,7.9641,10.6704,AC50; Potency,Cytochrome P450 Family 3 Subfamily A Member 4 (CYP3A4) small molecule antagonists: luciferase reporter qHTS assay
+deltamethrin,NR1I2,8,7,0,8,0.166413,6.82663,25.0,AC50; Potency,qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway
+deltamethrin,NR1I3,6,2,4,6,0.0118679,1.01134,39.3218,AC50,ATG_PBREM_CIS: Attagene CIS-FACTORIAL HepG2 Assay for human Phenobarbital-responsive Enhancer Module (PBREM)
+permethrin,ABCB1,6,0,5,4,0.00198064,0.0955751,0.195255,AC50,qHTS assay for MDR1-selective chemotherapeutics: Primary screen using the parental adenocarcinoma cell KB-3-1
+permethrin,CYP1A2,10,4,2,10,9.51234,36.2139,62.8483,AC50; Potency,LTEA_HepaRG_CYP1A2: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP1A2) using HepaRG
+permethrin,CYP2B6,4,4,0,4,0.0830293,7.11789,11.9758,AC50,LTEA_HepaRG_CYP2B6: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP2B6) using HepaRG
+permethrin,CYP2C9,10,6,4,10,0.0004,8.9358,50.0,AC50; Potency,Cytochrome P450 Family 2 Subfamily C Member 9 (CYP2C9) small molecule antagonists: luciferase reporter qHTS assay
+permethrin,CYP2D6,6,2,0,6,15.8904,30.3158,35.3422,AC50; Potency,TOX21_p450_CYP2D6_Antagonist: Tox21 Cytochrome P450-Glo Antagonism CYP2D6 Assay
+permethrin,CYP2E1,1,1,0,1,26.1976,26.1976,26.1976,AC50,LTEA_HepaRG_CYP2E1: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP2E1) using HepaRG
+permethrin,CYP3A4,11,1,8,9,11.1762,17.8293,37.1936,AC50; Potency,LTEA_HepaRG_CYP3A4: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A4) using HepaRG
+permethrin,CYP3A5,1,0,1,1,50.0,50.0,50.0,AC50,LTEA_HepaRG_CYP3A5: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A5) using HepaRG
+permethrin,NR1I2,14,7,1,13,1.72933,20.1504,50.1187,AC50; Potency,"Human pregnane X receptor (PXR) small molecule agonists, qHTS assay"
+permethrin,NR1I3,7,2,3,7,4.30469,5.73172,30.0733,AC50,TOX21_CAR_LUC_Agonist: Tox21 HepG2 Constitutive Androstane Receptor (CAR) Agonism Luciferase Assay
+piperonyl butoxide,ABCB1,4,1,1,4,3.9685,20.0,20.0,AC50,LTEA_HepaRG_ABCB1: Life Technologies and Expression Analysis (LTEA) Assay for ABC Transporter (ABCB1) using HepaRG
+piperonyl butoxide,CYP1A2,11,11,0,11,0.3209,0.857565,16.5073,AC50; Potency,Cytochrome P450 Family 1 Subfamily A Member 2 (CYP1A2) small molecule antagonists: luciferase reporter qHTS assay
+piperonyl butoxide,CYP2B6,5,5,0,5,0.830413,1.89982,10.0,AC50,NVS_ADME_hCYP2B6: NovaScreen (NVS) CYP450-related Enzyme Activity (ADME) Assay for human CYP2B6
+piperonyl butoxide,CYP2C9,13,10,1,13,0.123,0.5495,37.2104,AC50; Potency,Cytochrome P450 family 2 subfamily C member 9 (CYP2C9) small molecule antagonists: luciferase cell-based qHTS assay
+piperonyl butoxide,CYP2D6,9,9,0,9,0.6404,3.87126,9.4304,AC50; Potency,Cytochrome P450 family 2 subfamily D member 6 (CYP2D6) small molecule antagonists: luciferase cell-based qHTS assay
+piperonyl butoxide,CYP2E1,1,1,0,1,13.9706,13.9706,13.9706,AC50,LTEA_HepaRG_CYP2E1: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP2E1) using HepaRG
+piperonyl butoxide,CYP3A4,16,14,2,15,0.0453,0.5012,3.65734,AC50; IC50; Potency,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4
+piperonyl butoxide,CYP3A5,1,0,1,1,11.121,11.121,11.121,AC50,LTEA_HepaRG_CYP3A5: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A5) using HepaRG
+piperonyl butoxide,NR1I2,9,7,1,8,2.21002,11.8832,44.6684,AC50; Potency,qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway
+piperonyl butoxide,NR1I3,7,3,2,7,1.03925,13.7013,25.0,AC50,ATG_PBREM_CIS: Attagene CIS-FACTORIAL HepG2 Assay for human Phenobarbital-responsive Enhancer Module (PBREM)
+prallethrin,ABCB1,4,0,4,4,1.8887,37.6743,49.75,AC50,LTEA_HepaRG_ABCB1: Life Technologies and Expression Analysis (LTEA) Assay for ABC Transporter (ABCB1) using HepaRG
+prallethrin,CYP1A2,7,5,2,7,20.0,24.3081,49.75,AC50; Potency,Cytochrome P450 Family 1 Subfamily A Member 2 (CYP1A2) small molecule antagonists: luciferase reporter qHTS assay
+prallethrin,CYP2B6,4,4,0,4,1.0831,4.91167,12.1434,AC50,LTEA_HepaRG_CYP2B6: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP2B6) using HepaRG
+prallethrin,CYP2C9,8,4,3,8,0.0193849,12.5399,20.0,AC50; Potency,Cytochrome P450 Family 2 Subfamily C Member 9 (CYP2C9) small molecule antagonists: luciferase reporter qHTS assay
+prallethrin,CYP2D6,3,3,0,3,39.6546,39.6546,48.2837,AC50; Potency,Cytochrome P450 Family 2 Subfamily D Member 6 (CYP2D6) small molecule antagonists: luciferase reporter qHTS assay
+prallethrin,CYP2E1,1,1,0,1,73.2502,73.2502,73.2502,AC50,LTEA_HepaRG_CYP2E1: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP2E1) using HepaRG
+prallethrin,CYP3A4,7,6,1,7,2.84101,7.59824,14.0582,AC50; Potency,Cytochrome P450 Family 3 Subfamily A Member 4 (CYP3A4) small molecule antagonists: luciferase reporter qHTS assay
+prallethrin,CYP3A5,1,0,1,1,49.75,49.75,49.75,AC50,LTEA_HepaRG_CYP3A5: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A5) using HepaRG
+prallethrin,NR1I2,6,6,0,6,0.320371,3.12238,15.4663,AC50; Potency,"Human pregnane X receptor (PXR) small molecule agonists, qHTS assay"
+prallethrin,NR1I3,5,2,2,5,4.27062,25.0,57.1262,AC50,ATG_PBREM_CIS: Attagene CIS-FACTORIAL HepG2 Assay for human Phenobarbital-responsive Enhancer Module (PBREM)

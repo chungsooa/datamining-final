@@ -1,0 +1,6 @@
+compound,status,dtxsid,n_endpoints,n_hits,n_nuclear_receptor,n_cyp,record_url,query_url,retrieved
+permethrin,ok,DTXSID8022292,1188,135,216,47,https://comptox.epa.gov/dashboard/chemical/details/DTXSID8022292,https://comptox.epa.gov/dashboard-api/ccdapp1/bioactivity-summary/search/by-dtxsid?id=DTXSID8022292,2026-12-19
+deltamethrin,ok,DTXSID8020381,948,137,139,18,https://comptox.epa.gov/dashboard/chemical/details/DTXSID8020381,https://comptox.epa.gov/dashboard-api/ccdapp1/bioactivity-summary/search/by-dtxsid?id=DTXSID8020381,2026-12-19
+bifenthrin,ok,DTXSID9020160,1139,180,201,47,https://comptox.epa.gov/dashboard/chemical/details/DTXSID9020160,https://comptox.epa.gov/dashboard-api/ccdapp1/bioactivity-summary/search/by-dtxsid?id=DTXSID9020160,2026-12-19
+prallethrin,ok,DTXSID0032572,824,226,158,46,https://comptox.epa.gov/dashboard/chemical/details/DTXSID0032572,https://comptox.epa.gov/dashboard-api/ccdapp1/bioactivity-summary/search/by-dtxsid?id=DTXSID0032572,2026-12-19
+piperonyl butoxide,ok,DTXSID1021166,1001,142,152,64,https://comptox.epa.gov/dashboard/chemical/details/DTXSID1021166,https://comptox.epa.gov/dashboard-api/ccdapp1/bioactivity-summary/search/by-dtxsid?id=DTXSID1021166,2026-12-19

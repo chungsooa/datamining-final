@@ -1,0 +1,125 @@
+# Solar Pro4 prompt
+
+Two ways to run this. Both produce the same report; use whichever you have.
+
+---
+
+## A. By hand (no API key)
+
+Open Solar Pro4 in the Upstage console or playground. Attach or paste, in this order:
+
+1. `skill/SKILL.md`
+2. `skill/outline.md`
+3. `skill/report_facts.md`
+4. `skill/style.md`
+5. `skill/data_dictionary.md`
+
+Then paste the block between the lines below as your message.
+
+If the context window will not hold all five, drop `data_dictionary.md` first —
+it is reference, not instruction. Never drop `report_facts.md`.
+
+If the model's context still will not hold it, write the report in two passes:
+ask for sections 1 to 5 in the first message and sections 6 to 10 in the second,
+pasting the first pass back in as context. Say which pass you are on in the first
+line of the message.
+
+---
+
+## B. Through the API
+
+`run_solar.py` in this folder does the same thing. It needs `UPSTAGE_API_KEY` in
+the environment and nothing else:
+
+```bash
+export UPSTAGE_API_KEY=...        # do not commit this
+cd skill
+python3 run_solar.py              # writes ../report/report_draft.md
+python3 run_solar.py --check      # word counts per section against outline.md
+```
+
+The script sends exactly the prompt below with the same five files attached, so
+the two routes are interchangeable.
+
+---
+
+## The prompt
+
+Paste everything between the two rules.
+
+---
+
+You are writing the final report for a data-mining project. The report is in
+English, at most 20 pages, and will be graded on how well its figures and tables
+carry the argument, how clearly it explains the way separate databases were
+joined, and whether it stays short.
+
+Follow `SKILL.md` as your instructions and `outline.md` as your structure. The
+word cap on each section is binding.
+
+**Read only these files: `skill/SKILL.md`, `skill/outline.md`,
+`skill/report_facts.md`, `skill/style.md`, `skill/data_dictionary.md`,
+`experiment/figure_notes_v1.md`, and the figure images named in `SKILL.md`
+section 3.1.** `figure_notes_v1.md` is there for one purpose: the sentence
+under each figure saying what the figure cannot show is taken from it, not
+invented. Take wording from it and numbers from `report_facts.md`. The logs under `experiment/`
+are not a source for the report: the fifth draft read `attempt_log.md`,
+`docking_log_v1.md`, `search_log.md` and `method_notes_v1.md` and took numbers
+out of them that the fact sheet had never checked. Every number the report may
+state is in `report_facts.md`; if one you want is missing, say in one sentence
+that it is not available and go on.
+
+**Read only the files inside this repository folder** - `data/`, `experiment/`,
+`skill/`, `report/` and the files beside them. Nothing from a parent folder,
+a home directory or another project. If you find a second `skill/`, a second
+`outline.md`, a second `style.md` or a second `report_facts.md` anywhere, stop
+and report every path you found instead of choosing between them: a run in
+December 2026 read another project's outline and style (a PARP1 virtual
+screening study) alongside this project's `report_facts.md`. This report is
+about pyrethroid insecticides and CYP-mediated clearance; a file about another
+target or another technique is not this project's.
+
+These rules override anything else:
+
+1. **Every number you write must appear in `report_facts.md`.** Do not compute,
+   estimate, round or recall any other number. If a number you need is not there,
+   write one sentence saying it is not available and continue.
+2. **Match the verb to the evidence.** Use *measured* only for an assay value,
+   *reported* for a curated database or a paper, and *consistent with* for a
+   pattern across databases that was not measured end to end. Never write that
+   this analysis proves, demonstrates, confirms or establishes anything.
+3. **Report what is absent.** Zero hits, failed matches and empty databases go in
+   the report. Every caveat in the last section of `report_facts.md` has to
+   appear in section 9, as a row of the caveats table. Section 9 has at most
+   150 words of prose, so the table carries them, not the sentences.
+4. **Follow `style.md`.** No banned phrasings, sentences of 25 words or fewer, no
+   em dashes, numbers stated once.
+
+5. **Propose exactly one combination**, the one `SKILL.md` section 5.1 fixes,
+   and do not name a second candidate pair. Do not write that an effect is
+   greater than additive, synergistic, or that one compound potentiates
+   another: no database here holds the two compounds measured together.
+   `SKILL.md` 5.1 rule 0.3 gives the sentence to use instead.
+6. **Concentrations carry three significant figures**, exactly as
+   `report_facts.md` prints them. 0.0453 uM, not 0.045293 uM.
+
+Write the complete report in Markdown, using the headings in `outline.md`
+exactly as they are spelled there and in that order, figures referenced as
+`![Figure N. caption](experiment/fig_XX_name.png)` at the point `outline.md`
+places them, and a numbered reference list at the end. Every figure listed in
+`SKILL.md` section 3.1 appears, `fig_08_method_comparison_v1.png` included, and
+the caption numbers run from 1 in order of appearance regardless of the numbers
+in the file names.
+
+Before the report, output nothing. After the report, output one line giving the
+word count of each section, so the caps can be checked, and then stop. That line
+will be deleted; do not refer to it in the text. Do not output your reasoning,
+your drafts, or any commentary on the task before or after the report.
+
+---
+
+## What to do when the output is wrong
+
+Do not edit the report. Change this folder and run again. `SKILL.md` has the
+table of which file to change for which problem. The report is defined as the
+output of this prompt against this folder, and that is the thing being graded.
