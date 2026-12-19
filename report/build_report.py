@@ -139,6 +139,23 @@ REQUIRED = [
     (r"fig_09_ctd_sensitivity_v1",
      "section 7: the sensitivity test that removes CTD has a figure and it "
      "belongs with the attempts and corrections"),
+    (r"fig_11_docking_score_vs_size_v1",
+     "R3: the score-versus-size figure is the evidence that a docking score "
+     "may not be used as an ordering, and it belongs right after the docking "
+     "passage (SKILL.md section 3.1, Figure 8)"),
+    (r"fig_12_assay_roles_v1",
+     "R3: the assay-role figure has to come before any compound is called an "
+     "inhibitor, because the same label Active means a different claim on an "
+     "inhibition, a gene-expression and a receptor assay (SKILL.md 5.1)"),
+    (r"fig_13_cpic_populations_v1",
+     "section 6: the CPIC population figure is the extra-credit evidence for "
+     "interindividual variation (SKILL.md section 3.1, Figure 13)"),
+    (r"fig_14_y_confound_v1",
+     "section 2: the Y-linked confound check has a figure, and the reason the "
+     "seven Y genes are set aside has to be shown, not asserted"),
+    (r"49|forty-nine",
+     "section 2: give both Reactome counts, 49 significant pathways on all 24 "
+     "genes and 5 on the 17 that are not Y-linked"),
     (r"CYP2C19",
      "R3: the second docking target has to be named, with the reason it was "
      "added (SKILL.md 5.1.2 rule 6)"),

@@ -115,23 +115,28 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 
 ### 3.1 어느 그림을 어디에 쓰는가
 
-보고서가 쓸 그림은 아래 10장입니다. 전부 `experiment/` 에 있고
-`experiment/build_report_figures_v1.py` 와
-`experiment/build_method_comparison_figure_v1.py` 가 생성합니다. **새 그림을 그리지
+보고서가 쓸 그림은 아래 14장입니다. 전부 `experiment/` 에 있고 README 의 빌드
+명령 목록에 있는 스크립트들이 생성합니다. **새 그림을 그리지
 않습니다.** 필요하면 생성 스크립트를 고치고 다시 돌립니다.
 
-| 파일 | 쓰는 절 | 무엇을 보이는가 |
-|---|---|---|
-| `fig_01_db_coverage.png` | §2 (R1) | DB × 유전자 커버리지. 빈 칸은 기록 없음 |
-| `fig_05_integration_map.png` | §3 (R2) | DB 간 연결 지도. 실선/점선 구분 |
-| `fig_06_literature_support.png` | §3 (R2) | 주장별 색인 논문 수 |
-| `fig_04_mechanism_chain.png` | §4 (R3) | 측정값으로 본 기전 사슬 |
-| `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
-| `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
-| `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음** |
-| `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
-| `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
-| `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
+표의 순서가 곧 보고서 등장 순서이고, 캡션 번호 Figure 1~14 는 이 순서입니다.
+
+| 캡션 | 파일 | 쓰는 절 | 무엇을 보이는가 |
+|---|---|---|---|
+| Figure 1 | `fig_01_db_coverage.png` | §2 (R1) | DB × 유전자 커버리지. 빈 칸은 기록 없음 |
+| Figure 2 | `fig_14_y_confound_v1.png` | §2 (R1) | Y 유전자를 빼면 Reactome 농축 49개가 5개로 줄어듦 (성별 교란 점검) |
+| Figure 3 | `fig_05_integration_map.png` | §3 (R2) | DB 간 연결 지도. 실선/점선 구분 |
+| Figure 4 | `fig_06_literature_support.png` | §3 (R2) | 주장별 색인 논문 수 |
+| Figure 5 | `fig_04_mechanism_chain.png` | §4 (R3) | 측정값으로 본 기전 사슬 |
+| Figure 6 | `fig_12_assay_roles_v1.png` | §4 (R3) | assay 종점별 역할 분류(억제 126 / 유도 88 / 수용체 작용 62). 같은 "Active" 가 다른 주장임을 보임 |
+| Figure 7 | `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음**. CYP3A4 는 §5.1.2 규칙 2.1 대로 방법의 한계로만 씀 |
+| Figure 8 | `fig_11_docking_score_vs_size_v1.png` | §4 (R3) | 도킹 점수가 분자 크기를 따라감 (r = −0.89 / −0.84). **도킹 점수를 순위로 쓰면 안 되는 이유** |
+| Figure 9 | `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
+| Figure 10 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
+| Figure 11 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
+| Figure 12 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
+| Figure 13 | `fig_13_cpic_populations_v1.png` | §6 (추가) | CPIC 집단별 비-*1 대립유전자 비율. 기록 없는 칸 3개는 표시함 |
+| Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
 
 `fig_*_v3.png`, `fig_*_v5.png` 는 수업 중 만든 옛 그림입니다. **보고서에 쓰지
 않습니다.**
@@ -140,7 +145,7 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 기준이고, `report/build_report.py` 가 변환할 때 찾아냅니다.
 
 ```markdown
-![Figure 3. Candidate combinations under three methods.](experiment/fig_08_method_comparison_v1.png)
+![Figure 10. Candidate combinations under three methods.](experiment/fig_08_method_comparison_v1.png)
 ```
 
 - **번호는 등장 순서대로 매깁니다.** 파일 이름의 번호(`fig_05`, `fig_07`)는
@@ -150,15 +155,19 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
   | 캡션 번호 | 파일 | 절 |
   |---|---|---|
   | Figure 1 | `fig_01_db_coverage.png` | §2 |
-  | Figure 2 | `fig_05_integration_map.png` | §3 |
-  | Figure 3 | `fig_06_literature_support.png` | §3 |
-  | Figure 4 | `fig_04_mechanism_chain.png` | §4 |
-  | Figure 5 | `fig_10_docking_two_enzymes_v1.png` | §4 |
-  | Figure 6 | `fig_07_combination_axes.png` | §4 |
-  | Figure 7 | `fig_08_method_comparison_v1.png` | §4 |
-  | Figure 8 | `fig_02_psychiatric_landscape.png` | §5 |
-  | Figure 9 | `fig_03_variability.png` | §6 |
-  | Figure 10 | `fig_09_ctd_sensitivity_v1.png` | §7 |
+  | Figure 2 | `fig_14_y_confound_v1.png` | §2 |
+  | Figure 3 | `fig_05_integration_map.png` | §3 |
+  | Figure 4 | `fig_06_literature_support.png` | §3 |
+  | Figure 5 | `fig_04_mechanism_chain.png` | §4 |
+  | Figure 6 | `fig_12_assay_roles_v1.png` | §4 |
+  | Figure 7 | `fig_10_docking_two_enzymes_v1.png` | §4 |
+  | Figure 8 | `fig_11_docking_score_vs_size_v1.png` | §4 |
+  | Figure 9 | `fig_07_combination_axes.png` | §4 |
+  | Figure 10 | `fig_08_method_comparison_v1.png` | §4 |
+  | Figure 11 | `fig_02_psychiatric_landscape.png` | §5 |
+  | Figure 12 | `fig_03_variability.png` | §6 |
+  | Figure 13 | `fig_13_cpic_populations_v1.png` | §6 |
+  | Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 |
 
   본문에서 그림을 가리킬 때도 이 번호로 부릅니다. 파일 이름의 번호로 부르지
   않습니다.
@@ -421,9 +430,29 @@ CYP2C19 를 더 잘 문다" 같은 문장은 자료가 뒷받침하지 않습니
 본문 양쪽에 씁니다.
 
 **2. 재도킹 결과를 도킹 주장 옆에 같이 씁니다.** `docking_redock_validation_v1.csv`
-에 효소별 상위 포즈 RMSD 가 있습니다. 상위 포즈가 2 Å 안에 들어오지 않은
-효소에서는 **포즈(결합 방식)에 대한 주장을 하지 않고**, 점수를 거친 선별로만
-씁니다. 검증이 통과한 효소와 통과하지 못한 효소를 같은 확신으로 쓰지 않습니다.
+에 효소별 상위 포즈 RMSD 가 있습니다. 검증이 통과한 효소와 통과하지 못한 효소를
+같은 확신으로 쓰지 않습니다.
+
+**2.1 CYP3A4 도킹 점수는 논증에서 뺍니다.** 재도킹이 3회 중 3회 실패했고
+(상위 포즈 5.79–5.81 Å, 결정 포즈는 5~8위에서 1.05–1.78 Å), 이는 이 표적에서
+채점 함수가 올바른 포즈를 1위로 올리지 못한다는 뜻입니다. 올바른 포즈를
+고르지 못하는 점수로 화합물을 **거르거나 선별하는 것도 근거가 없습니다**.
+그러므로:
+- CYP3A4 도킹 점수로 화합물을 비교하거나 정렬하거나 "거친 선별"에 쓰지
+  않습니다. 이 표현 자체를 쓰지 않습니다.
+- CYP3A4 도킹은 **방법의 한계를 보여준 결과로만** 씁니다. 즉 "재도킹이
+  실패했으므로 이 표적의 점수는 해석하지 않는다"가 이 실험의 결론입니다.
+  이것은 실패가 아니라 검증이 작동한 사례이므로 그렇게 씁니다.
+- 같은 방향의 사실을 옆에 둡니다: 이 효소의 유일한 실측 억제제인 PBO
+  (억제 Active 7 / Inactive 0, 0.0453–3 µM)가 연구 화합물 5종 중 점수 꼴찌
+  입니다. 실측과 점수가 어긋나는 표적입니다.
+
+**2.2 결합 가능성 언급은 CYP2C19 에 한정합니다.** 재도킹이 통과한 표적은
+CYP2C19 뿐입니다 (0.69 Å, 3/3). 거기서도 말할 수 있는 것은
+**"이 구조와 이 설정에서 활성 부위에 들어갈 수 있는 모양"** 까지입니다.
+친화도, 억제 세기, 효능, 결합 상수로 번역하지 않습니다. 이 표적에서도
+§5.1.2 규칙 8(점수가 분자 크기를 따라감, 티클로피딘 6위)은 그대로 적용되므로,
+점수로 화합물 순위를 만들지 않습니다.
 
 **3. 대조군을 숨기지 않습니다.** 양성 대조(케토코나졸 — CYP3A4, 티클로피딘 —
 CYP2C19)와 음성 대조(D-글루코스)의 점수를 화합물과 같은 표·그림에 둡니다.
@@ -659,9 +688,20 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] R3 양성·음성 대조의 점수와 그 근거(PMID)를 같이 썼다
 [ ] R3 도킹 값에 *measured* 가 아니라 *predicted* 를 썼다
 [ ] §7 CTD 를 뺀 민감도 분석 결과를 썼다 (순서가 바뀌고 전부 동점이 됨)
-[ ] 그림 10장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
+[ ] 그림 14장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
     제시 문단 뒤에 있다
-[ ] 캡션 번호가 **등장 순서대로** Figure 1–10 이다
+[ ] 캡션 번호가 **등장 순서대로** Figure 1–14 이다
+[ ] R3 CYP3A4 도킹 점수로 화합물을 비교하거나 선별하지 않았고, 재도킹 실패를
+    방법의 한계로 기술했다 (§5.1.2 규칙 2.1)
+[ ] R3 결합 가능성 문장이 CYP2C19 에만 있고, "이 구조와 이 설정에서 활성
+    부위에 들어갈 수 있는 모양" 이상을 말하지 않는다 (§5.1.2 규칙 2.2)
+[ ] R3 `fig_11_docking_score_vs_size_v1.png` 이 도킹 문단 바로 뒤에 있고,
+    "실측과 도킹이 어긋나면 실측이 이긴다" 문장이 그 아래에 있다
+[ ] R3 `fig_12_assay_roles_v1.png` 이 어떤 화합물을 억제제라고 부르기 **전에**
+    나온다
+[ ] §2 `fig_14_y_confound_v1.png` 으로 Y 유전자 제외 근거를 보였다 (49 → 5)
+[ ] §6 `fig_13_cpic_populations_v1.png` 을 넣고, 대립유전자 기능을 조인하지
+    못했다는 한계를 같이 썼다
 [ ] §8 주의사항이 표로 들어갔고, 산문이 120 단어 이하다
 [ ] 농도가 유효숫자 3자리로 적혀 있다
 [ ] 총 분량 20쪽 이하 (목표 12–15쪽)

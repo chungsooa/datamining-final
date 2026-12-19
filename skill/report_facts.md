@@ -324,10 +324,10 @@ Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nod
 |---|---|---|---|
 | `redock_top_pose_rmsd_min_a::CYP3A4` | 5.79 | `data/docking_redock_validation_v1.csv` | best of the three runs |
 | `redock_top_pose_rmsd_max_a::CYP3A4` | 5.81 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
-| `redock_runs_under_2a::CYP3A4` | 0 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0, the score is a coarse screen and nothing may be said about how the ligand sits |
+| `redock_runs_under_2a::CYP3A4` | 0 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0 the scores at that enzyme are not interpreted at all, neither as a ranking nor as a screen |
 | `redock_top_pose_rmsd_min_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | best of the three runs |
 | `redock_top_pose_rmsd_max_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
-| `redock_runs_under_2a::CYP2C19` | 3 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0, the score is a coarse screen and nothing may be said about how the ligand sits |
+| `redock_runs_under_2a::CYP2C19` | 3 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0 the scores at that enzyme are not interpreted at all, neither as a ranking nor as a screen |
 
 ### Mean score per ligand, inside each enzyme
 

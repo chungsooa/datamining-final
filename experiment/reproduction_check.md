@@ -17,6 +17,11 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `build_method_comparison_figure_v1.py` | ok |
 | `build_ctd_sensitivity_v1.py` | ok |
 | `build_ctd_sensitivity_figure_v1.py` | ok |
+| `build_assay_roles_figure_v1.py` | ok |
+| `build_cpic_population_figure_v1.py` | ok |
+| `build_y_confound_figure_v1.py` | ok |
+| `build_docking_figure_v1.py` | ok |
+| `build_docking_size_figure_v1.py` | ok |
 | `build_report_facts.py` | ok |
 | `build_data_dictionary.py` | ok |
 
@@ -45,6 +50,11 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `fig_07_combination_axes.png` | identical |
 | `fig_08_method_comparison_v1.png` | identical |
 | `fig_09_ctd_sensitivity_v1.png` | identical |
+| `fig_12_assay_roles_v1.png` | identical |
+| `fig_13_cpic_populations_v1.png` | identical |
+| `fig_14_y_confound_v1.png` | identical |
+| `fig_10_docking_two_enzymes_v1.png` | identical |
+| `fig_11_docking_score_vs_size_v1.png` | identical |
 | `report_facts.md` | identical |
 
 ## Self-checks reported by each log

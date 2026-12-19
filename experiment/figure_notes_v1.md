@@ -60,3 +60,31 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - **Cannot show:** which enzyme binds a compound more tightly. The two panels come from different structures and boxes and the score is not calibrated across targets, so no comparison runs between them.
 - **Also shows:** that the score is largely a function of molecular size (CYP3A4 r = -0.89; CYP2C19 r = -0.84), so a better score is not a prediction of stronger inhibition.
 - **Is not:** a measurement. Every number here is computed by a scoring function against a rigid receptor; the verb for it is *predicted*, and the re-docking result in the panel title says how far the procedure can be trusted at that enzyme.
+
+## fig_11_docking_score_vs_size_v1.png
+
+- 8 ligands per enzyme, mean of 3 runs each; retrieved 2026-12-19
+- **Shows:** how much of the docking score is accounted for by the size of the molecule, and where the compounds with measured inhibition sit relative to that trend.
+- **Cannot show:** that a larger molecule binds more tightly. The relation here is a property of the scoring function over this set of eight ligands, not a chemical fact.
+- **Is not:** a model. The line is a least-squares trend through eight points, and nothing may be read off it or extrapolated from it.
+
+## fig_12_assay_roles_v1.png
+
+- 292 records, 10 endpoint classes; retrieved 2026-12-17
+- **Shows:** how many records each compound has in each kind of assay, and how those records came out, with Inactive and Inconclusive kept in view.
+- **Cannot show:** how strongly a compound acts. These are counts of records, not potencies; the concentrations are in report_facts.md.
+- **Is not:** addable across panels. Active means inhibited in the first panel and made more enzyme in the second, and the two point in opposite directions.
+
+## fig_13_cpic_populations_v1.png
+
+- 5 enzymes x 9 population groups, 3 cells with no record; retrieved 2026-12-17
+- **Shows:** how much the share of non-reference alleles differs between population groups, for the enzymes this report's clearance argument runs through.
+- **Cannot show:** how many people are slow metabolisers. Allele function is not joined here, so a non-reference allele may be normal, decreased, increased or uncertain in function.
+- **Is not:** complete. CYP3A4 has no CPIC entry, and some population groups have no published frequency for some genes; those cells are marked rather than drawn as zero.
+
+## fig_14_y_confound_v1.png
+
+- top 14 pathways of 49 significant; retrieved 2026-12-17
+- **Shows:** which enriched pathways depend on the seven Y-linked genes and which do not, by rerunning the same test without them.
+- **Cannot show:** that the surviving pathways are caused by depression. Over-representation is a statement about the gene list, and GSE251778 measured no chemical exposure.
+- **Is not:** a comparison of effect sizes. The axis is an FDR, so a line that moves right became more surprising, not larger.

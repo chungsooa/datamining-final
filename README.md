@@ -57,7 +57,11 @@ python3 build_combination_candidates_v1.py  # candidate pairs and evidence axes
 python3 build_report_figures_v1.py          # figures 1 to 7
 python3 build_method_comparison_figure_v1.py
 python3 build_ctd_sensitivity_figure_v1.py
+python3 build_assay_roles_figure_v1.py      # inhibition / induction / receptor
+python3 build_cpic_population_figure_v1.py  # CPIC allele frequencies by group
+python3 build_y_confound_figure_v1.py       # Reactome with and without Y genes
 python3 build_docking_figure_v1.py          # needs the docking outputs below
+python3 build_docking_size_figure_v1.py     # score against molecular size
 
 cd ../skill
 python3 build_report_facts.py               # the numbers the report may state

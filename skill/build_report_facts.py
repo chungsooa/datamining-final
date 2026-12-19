@@ -504,8 +504,8 @@ def main():
             fact(f"redock_runs_under_2a::{e}", f"{passed} of {len(rs)}",
                  "data/docking_redock_validation_v1.csv",
                  "runs whose top-scored pose lands within 2 A of the crystal "
-                 "pose. Where this is 0, the score is a coarse screen and "
-                 "nothing may be said about how the ligand sits")
+                 "pose. Where this is 0 the scores at that enzyme are not "
+                 "interpreted at all, neither as a ranking nor as a screen")
         lines.append("")
         lines.append("### Mean score per ligand, inside each enzyme")
         lines.append("")

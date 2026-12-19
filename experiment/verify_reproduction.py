@@ -40,6 +40,11 @@ BUILD_STEPS = [
     (HERE, "build_method_comparison_figure_v1.py", ["--overwrite"]),
     (HERE, "build_ctd_sensitivity_v1.py", ["--overwrite"]),
     (HERE, "build_ctd_sensitivity_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_assay_roles_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_cpic_population_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_y_confound_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_docking_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_docking_size_figure_v1.py", ["--overwrite"]),
     (SKILL, "build_report_facts.py", []),
     (SKILL, "build_data_dictionary.py", []),
 ]
@@ -51,7 +56,9 @@ BUILD_STEPS = [
 # analysis. `experiment/run_docking_v1.py` rebuilds the docking outputs when
 # they are wanted, and `experiment/docking_log_v1.md` records the engine
 # version and settings so that a reader can tell what produced them. The
-# docking csv files are therefore not in TRACKED either: they are reproducible
+# The two docking FIGURES are checked, because they are drawn by matplotlib
+# from the committed csv files and do not call Vina; only the csv files
+# themselves are left out. The docking csv files are therefore not in TRACKED: they are reproducible
 # in the sense that the procedure is fixed and written down, not in the sense
 # that the bytes come back identical on another machine. The report says so.
 
@@ -78,6 +85,11 @@ TRACKED = [
     (HERE, "fig_07_combination_axes.png"),
     (HERE, "fig_08_method_comparison_v1.png"),
     (HERE, "fig_09_ctd_sensitivity_v1.png"),
+    (HERE, "fig_12_assay_roles_v1.png"),
+    (HERE, "fig_13_cpic_populations_v1.png"),
+    (HERE, "fig_14_y_confound_v1.png"),
+    (HERE, "fig_10_docking_two_enzymes_v1.png"),
+    (HERE, "fig_11_docking_score_vs_size_v1.png"),
     (SKILL, "report_facts.md"),
 ]
 
