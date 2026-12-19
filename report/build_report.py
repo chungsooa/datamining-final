@@ -201,6 +201,11 @@ def check(text, strict):
     problems, notes = [], []
 
     secs = sections(text)
+    # A check that silently skips what it cannot match reports "no problem"
+    # for a section it never looked at. That is how the first draft's section
+    # 8 passed at six times its cap (attempt_log.md rows 3 and 33), so the
+    # count of what was actually checked is printed beside the result.
+    checked = 0
     for head, body in secs:
         low = head.lower()
         # Only a report section carries a budget. The title is a heading too,
@@ -214,6 +219,7 @@ def check(text, strict):
                 mark = "OVER" if n > cap else "ok"
                 notes.append(f"  {mark:5} {head[:38]:40} {n:>5} words "
                              f"(target {target}, cap {cap})")
+                checked += 1
                 if n > cap:
                     problems.append(
                         f"section '{head}' is {n} words, over its {cap} cap. "
@@ -322,6 +328,11 @@ def check(text, strict):
             problems.append(f"... and {len(unknown) - 40} more numbers not in "
                             f"report_facts.md")
 
+    report_sections = [h for h, _ in secs
+                       if h.lower().startswith("abstract") or h[:1].isdigit()]
+    notes.append(f"  budget applied to {checked} of {len(report_sections)} "
+                 f"report sections (a section the budget cannot match is a "
+                 f"section whose length was never checked)")
     total = sum(words(b) for _, b in secs)
     notes.append(f"  total prose: {total} words "
                  f"(target about 3,950; cap 5,520)")
