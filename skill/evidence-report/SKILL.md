@@ -23,6 +23,14 @@
   `report_facts.md` 와 함께 읽은 일이 있었습니다.
 - 작업을 시작하기 전에 읽을 파일의 경로를 전부 출력하고, 모두 같은 저장소
   최상위 아래인지 확인합니다. 아니면 멈춥니다.
+- **`experiment/` 의 로그는 보고서의 수치 출처가 아닙니다.** `attempt_log.md`·
+  `docking_log_v1.md`·`search_log.md`·`method_notes_v1.md` 는 무엇을 했는지
+  읽는 용도이고, **거기 있는 숫자를 보고서에 옮기지 않습니다.** 5차 생성본이
+  로그에서 숫자 11개를 가져왔고 그중 10개는 실제로 맞는 값이었지만 fact 로
+  검증된 적이 없었습니다(지금은 `report_facts.md` 에 들어 있습니다). 필요한
+  숫자가 `report_facts.md` 에 없으면 **없다고 한 문장 쓰고 넘어갑니다.**
+  한 가지는 영구히 금지입니다 — **Europe PMC 색인 논문 편수(115 등)** 는
+  연구량 지표라 근거의 세기로 쓰지 않습니다 (§5.1.1).
 - 이 보고서의 주제는 **피레스로이드계 살충제와 CYP 매개 청소 경로**입니다.
   읽은 파일에 다른 표적(예: PARP1), 다른 기법(예: 가상 스크리닝 라이브러리),
   다른 질환이 나오면 그 파일은 이 프로젝트의 것이 아닙니다.
@@ -281,13 +289,18 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 ### 3.1.2 용어: allele 과 phenotype 을 섞지 않습니다
 
 - CPIC 에서 가져온 것은 **대립유전자 빈도(allele frequency)** 입니다.
-- **표현형 빈도(phenotype frequency)가 아닙니다.** 이 프로젝트는 대립유전자와
-  그 기능을 연결하지 못했습니다(attempt_log 참조). 그래서 "느린 대사자가 몇
-  퍼센트인가" 는 말할 수 없습니다.
-- 같은 절에서 "기능을 조인하지 못했다" 고 써 놓고 "phenotype frequencies" 라고
-  쓰면 두 문장이 서로를 부정합니다. `report/build_report.py` 가
-  "phenotype frequenc" 를 찾으면 거부합니다.
-- Figure 13 이 그리는 값의 이름은 **share of catalogued alleles that are not
+- **표현형 빈도가 아닙니다.** 이 프로젝트는 대립유전자와 그 기능을 연결하지
+  못했습니다(attempt_log 참조). 그래서 "느린 대사자가 몇 퍼센트인가" 는 말할
+  수 없습니다.
+- 같은 절에서 "기능을 조인하지 못했다" 고 써 놓고 표현형 쪽 단어를 빈도 앞에
+  붙이면 두 문장이 서로를 부정합니다. `report/build_report.py` 가 그 조합을
+  찾으면 거부합니다. **이 지시서는 그 틀린 문장을 영문으로 적지 않습니다** —
+  네 번 연속으로 모델이 예시 문장을 규칙 대신 베껴 갔기 때문입니다.
+- Table 1 의 CPIC 행도 마찬가지입니다. CPIC 가 내놓는 권고는 대사자 군별
+  권고이지 빈도가 아니므로, `report_facts.md` 의 DB 표는 **dosing
+  recommendations by metaboliser group** 으로 적혀 있습니다. Table 1 은 그
+  문구를 그대로 옮깁니다.
+- Figure 14 가 그리는 값의 이름은 **share of catalogued alleles that are not
   the reference allele (\*1)** 입니다.
 
 ### 3.1.3 AOP-Wiki 는 한 가지 사실만 씁니다

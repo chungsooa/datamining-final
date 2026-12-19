@@ -34,7 +34,7 @@ This is the list Table 1 of the report is built from. The number of rows here is
 | ChEMBL | activity records, curated metabolism records and ATC class N drug-enzyme pairs | `data/chembl_pyrethroid_activities_v1.csv`, `data/chembl_cns_drug_cyp_v1.csv` |
 | PubChem BioAssay | ADME assay records, classified by endpoint | `data/pubchem_assay_roles_v1.csv`, `data/pubchem_assaysummary_v1.csv` |
 | Europe PMC | indexed article counts per claim, and the abstracts read for the substrate question | `data/europepmc_claim_hits_v1.csv`, `data/substrate_literature_v1.csv` |
-| CPIC | gene-drug pairs, phenotype recommendations and allele frequencies by population group | `data/cpic_gene_drug_pairs_v1.csv`, `data/cpic_allele_frequency_v1.csv` |
+| CPIC | gene-drug pairs, dosing recommendations by metaboliser group and allele frequencies by population group | `data/cpic_gene_drug_pairs_v1.csv`, `data/cpic_allele_frequency_v1.csv` |
 | AOP-Wiki | adverse outcome pathways and their chemical stressors | `data/aopwiki_aops_v1.csv`, `data/aopwiki_stressors_v1.csv` |
 | Enrichr / LINCS | enrichment of the differentially expressed gene set against chemical perturbation libraries | `data/enrichr_results_v2.csv` |
 | RCSB PDB | the two crystal structures the docking ran against, 3NXU (CYP3A4) and 4GQS (CYP2C19) | `data/docking_inputs_v1.csv` |
@@ -71,6 +71,15 @@ This is the list Table 1 of the report is built from. The number of rows here is
 | `n_cpic_gene_drug_pairs` | 218 | `data/cpic_gene_drug_pairs_v1.csv` |  |
 | `n_reactome_significant_all_24_genes` | 49 | `data/reactome_enrichment_geo_24_all_v1.csv` | sex-confound check, not method 3: pathways at FDR < 0.05 when all 24 differentially expressed genes are submitted |
 | `n_reactome_significant_17_non_y_genes` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` | the same check with the 7 Y-linked genes removed. The drop from the line above is the evidence that the enrichment was carried by sex-linked genes. Neither number is a shared-pathway count and neither may be used in the three-method comparison |
+| `n_pubchem_assay_records` | 9735 | `data/pubchem_assaysummary_v1.csv` | every assay record returned for the five compounds, before the ADME panel was selected from it |
+| `n_aopwiki_aops` | 598 | `data/aopwiki_aops_v1.csv` | adverse outcome pathways retrieved |
+| `n_aopwiki_stressors` | 884 | `data/aopwiki_stressors_v1.csv` | chemical stressors retrieved |
+| `n_reactome_pathways_returned_all_24_genes` | 119 | `data/reactome_enrichment_geo_24_all_v1.csv` | pathways the over-representation run returned, significant or not. The FDR < 0.05 count is the line above, not this one |
+| `n_reactome_pathways_returned_17_non_y_genes` | 101 | `data/reactome_enrichment_geo_17_nonY_v1.csv` | the same, with the 7 Y-linked genes removed |
+| `n_reactome_pathways_mapped_to_top_level` | 174 | `data/reactome_pathway_hierarchy_v1.csv` | pathways with a top-level parent on record. Method 3 counts the top-level pathways, not these |
+| `n_incb_substances_read` | 373 | `experiment/chembl_log_v1.md` | substances read from the two INCB lists. The link file carries 354 of them, which is the shortfall its own self-check reports |
+| `n_incb_substances_with_a_chembl_metabolism_record` | 3 | `data/chembl_incb_metabolism_link_v1.csv` | the failed match that sent the drug panel to WHO ATC class N. State it with its denominator, never as a bare percentage |
+| `string_interaction_score_threshold` | 0.700 | `experiment/query_string_kegg_v1.py` | required_score=700 on the STRING API, which is 0.700 on the scale STRING prints. The physical-subnetwork request used 0.400 |
 
 ## Database coverage of the differentially expressed genes
 
@@ -122,6 +131,8 @@ Source: `data/chembl_pyrethroid_activities_v1.csv`.
 | Piperonyl butoxide | CYP3A4 | Potency | 0.501 |
 
 Source: `data/chembl_pyrethroid_activities_v1.csv`.
+
+The two tables above hold `n_pxr_and_cyp3a4_measurement_records` = **18** records in total, which is every record Figure 5 draws.
 
 ### PubChem BioAssay records, split by what the assay measured
 

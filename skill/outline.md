@@ -315,11 +315,12 @@ set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
 ## 7. Interindividual variation (extra) + **Figure 13** + **Figure 14** + **Table 5**
 
-The word is **allele**, never phenotype. CPIC gave allele frequencies, allele
-function was not joined, and a phenotype frequency would be a claim this project
-cannot make. "The CPIC phenotype frequencies are available for CYP2B6" is wrong
-and contradicts the sentence above it; `report/build_report.py` refuses the
-phrase.
+The word in every sentence of this section is **allele**. CPIC gave allele
+frequencies; allele function was not joined, so what fraction of people are slow
+metabolisers is not known here and no frequency in this report describes a
+metaboliser group. `report/build_report.py` refuses the other word beside
+"frequency", and this instruction does not spell the wrong sentence out, because
+four drafts in a row copied the example instead of the rule.
 
 **Figure 13** is `fig_03_variability.png`. **Figure 14** is `fig_13_cpic_populations_v1.png`:
 for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each

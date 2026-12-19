@@ -82,6 +82,15 @@ or antagonistic classification was made" is required by section 5.1, and
   log-scale curve fit, not out of the assay, and writing them claims a precision
   the measurement does not have. `report_facts.md` is already rounded this way,
   so copying what it says is enough; do not go back to a csv for more digits.
+- **Every quantity is written as a digit, never as a word.** 15 databases, not
+  eleven databases. 3 runs, not three runs. 10 pairs, not ten pairs. This is
+  not a matter of taste: every number in the report is checked against
+  `report_facts.md`, and a number spelled as a word slips past that check,
+  which is how two invented numbers reached an earlier draft.
+  `report/build_report.py` refuses the words three to twenty, thirty, forty,
+  fifty, sixty, seventy, eighty, ninety, hundred and thousand anywhere but the
+  reference list and the headings. A number that opens a sentence is reworded
+  so that it does not: "3 runs were made" becomes "the docking ran 3 times".
 - Large counts take thousands separators: 20,963 not 20963.
 - Percentages need their denominator: "3 of 373 (0.8 %)", not "0.8 %".
 

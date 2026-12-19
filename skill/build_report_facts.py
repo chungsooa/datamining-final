@@ -51,7 +51,8 @@ DATABASES = [
     ("Europe PMC", "indexed article counts per claim, and the abstracts read "
      "for the substrate question",
      ["europepmc_claim_hits_v1.csv", "substrate_literature_v1.csv"]),
-    ("CPIC", "gene-drug pairs, phenotype recommendations and allele "
+    ("CPIC", "gene-drug pairs, dosing recommendations by metaboliser group "
+             "and allele "
      "frequencies by population group",
      ["cpic_gene_drug_pairs_v1.csv", "cpic_allele_frequency_v1.csv"]),
     ("AOP-Wiki", "adverse outcome pathways and their chemical stressors",
@@ -72,6 +73,12 @@ GEO_24 = [
 Y_LINKED = ["KDM5D", "DDX3Y", "ZFY", "USP9Y", "RPS4Y1", "UTY", "EIF1AY"]
 
 absent = []
+
+
+# The two INCB lists are PDFs, read once by hand into the PubChem cross-table;
+# the count is printed by experiment/chembl_log_v1.md, which is the only place
+# it exists, so it is quoted here rather than recomputed.
+INCB_SUBSTANCES_READ = 373
 
 
 def read(folder, name):
@@ -309,6 +316,59 @@ def main():
              "by sex-linked genes. Neither number is a shared-pathway count "
              "and neither may be used in the three-method comparison")
 
+    # Numbers the fifth draft took straight out of experiment/*.md because
+    # they were nowhere here: the model read the logs when the fact sheet had
+    # no entry (attempt_log.md row 58). They are real, so they are named here
+    # and the logs stay out of the reading list.
+    pubchem_all = read(DATA, "pubchem_assaysummary_v1.csv")
+    if pubchem_all:
+        fact("n_pubchem_assay_records", len(pubchem_all),
+             "data/pubchem_assaysummary_v1.csv",
+             "every assay record returned for the five compounds, before the "
+             "ADME panel was selected from it")
+    aops = read(DATA, "aopwiki_aops_v1.csv")
+    if aops:
+        fact("n_aopwiki_aops", len(aops), "data/aopwiki_aops_v1.csv",
+             "adverse outcome pathways retrieved")
+    stressors = read(DATA, "aopwiki_stressors_v1.csv")
+    if stressors:
+        fact("n_aopwiki_stressors", len(stressors),
+             "data/aopwiki_stressors_v1.csv", "chemical stressors retrieved")
+    if reactome_all:
+        fact("n_reactome_pathways_returned_all_24_genes", len(reactome_all),
+             "data/reactome_enrichment_geo_24_all_v1.csv",
+             "pathways the over-representation run returned, significant or "
+             "not. The FDR < 0.05 count is the line above, not this one")
+    if reactome:
+        fact("n_reactome_pathways_returned_17_non_y_genes", len(reactome),
+             "data/reactome_enrichment_geo_17_nonY_v1.csv", "the same, "
+             "with the 7 Y-linked genes removed")
+    hier = read(DATA, "reactome_pathway_hierarchy_v1.csv")
+    if hier:
+        fact("n_reactome_pathways_mapped_to_top_level", len(hier),
+             "data/reactome_pathway_hierarchy_v1.csv",
+             "pathways with a top-level parent on record. Method 3 counts the "
+             "top-level pathways, not these")
+    incb_link = read(DATA, "chembl_incb_metabolism_link_v1.csv")
+    if incb_link:
+        matched = {(r.get("incb_drug_name") or "").strip()
+                   for r in incb_link if (r.get("enzyme_name") or "").strip()}
+        total = len({(r.get("incb_ids_code") or "").strip()
+                     for r in incb_link})
+        fact("n_incb_substances_read", INCB_SUBSTANCES_READ,
+             "experiment/chembl_log_v1.md",
+             "substances read from the two INCB lists. The link file carries "
+             f"{total} of them, which is the shortfall its own self-check "
+             "reports")
+        fact("n_incb_substances_with_a_chembl_metabolism_record", len(matched),
+             "data/chembl_incb_metabolism_link_v1.csv",
+             "the failed match that sent the drug panel to WHO ATC class N. "
+             "State it with its denominator, never as a bare percentage")
+    fact("string_interaction_score_threshold", "0.700",
+         "experiment/query_string_kegg_v1.py",
+         "required_score=700 on the STRING API, which is 0.700 on the scale "
+         "STRING prints. The physical-subnetwork request used 0.400")
+
     # --------------------------------------------------- coverage
     if cov:
         section("Database coverage of the differentially expressed genes")
@@ -374,6 +434,14 @@ def main():
     ic50 = [v for c, iso, m, v in cyp_rows if m == "IC50"]
     if ic50:
         facts["pbo::cyp3a4_ic50_uM"] = sig3(min(ic50))
+    # Figure 5 draws both tables above. The fifth draft stated this count from
+    # the figure's own log because it was not here (attempt_log.md row 58).
+    lines.append("")
+    lines.append(f"The two tables above hold "
+                 f"`n_pxr_and_cyp3a4_measurement_records` = "
+                 f"**{len(pxr_rows) + len(cyp_rows)}** records in total, which "
+                 f"is every record Figure 5 draws.")
+    facts["n_pxr_and_cyp3a4_measurement_records"] = len(pxr_rows) + len(cyp_rows)
 
     if pc_roles:
         lines.append("")

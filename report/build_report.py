@@ -389,8 +389,14 @@ def check(text, strict):
     # A banned word used to deny the thing is fine, and is in fact required:
     # the figure captions say "it is coverage, not a ranking". Only an
     # affirmative use is a problem.
-    NEGATED = re.compile(r"(not|never|no|without|neither|nor|rather than|"
-                         r"instead of|cannot|can't|is not a|are not)\W+(\w+\W+){0,3}$")
+    # "none of them carries a rank" and "the comparison carries no rank" are
+    # the sentences this report is required to write, so the denial list has
+    # to cover the words it actually uses, not only "not" (attempt_log row 57).
+    NEGATED = re.compile(r"\b(not|never|no|none|nothing|without|neither|nor|"
+                         r"rather than|instead of|cannot|can't|lacks?|lacking|"
+                         r"free of|withdrew|withdrawn|no longer|"
+                         r"does not|do not|is not|are not|was not|were not)\b"
+                         r"\W+(\w+\W+){0,5}$")
     for w in BANNED:
         for m in re.finditer(r"\b" + re.escape(w) + r"\b", low_text):
             if NEGATED.search(low_text[max(0, m.start() - 60):m.start()]):
@@ -550,7 +556,11 @@ def check(text, strict):
             f"fig_12_assay_roles_v1.png (SKILL.md section 3.1)")
 
     # Caption numbers run in order of appearance (SKILL.md section 3.1).
-    caps = [int(n) for n in re.findall(r"(?:\*\*)?Figure (\d+)\.", text)]
+    # Only the caption on the image line counts. A draft had [1, 1, 2, 2, ...]
+    # because the sentence under each figure also opened with "Figure N.", and
+    # the fix is on both sides: the prose writes "in Figure N" (SKILL.md
+    # section 3.1) and the check reads the image lines alone.
+    caps = [int(n) for n in re.findall(r"!\[\s*(?:\*\*)?Figure (\d+)\.", text)]
     if caps != sorted(set(caps)) or (caps and caps[0] != 1):
         problems.append(
             f"figure caption numbers are {caps}, which is not 1, 2, 3 ... in "
