@@ -38,9 +38,22 @@ BUILD_STEPS = [
     (HERE, "build_combination_candidates_v1.py", []),
     (HERE, "build_report_figures_v1.py", []),
     (HERE, "build_method_comparison_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_ctd_sensitivity_v1.py", ["--overwrite"]),
+    (HERE, "build_ctd_sensitivity_figure_v1.py", ["--overwrite"]),
     (SKILL, "build_report_facts.py", []),
     (SKILL, "build_data_dictionary.py", []),
 ]
+
+# The docking step is deliberately left out of BUILD_STEPS. It takes about
+# half an hour and it calls an external binary, AutoDock Vina, whose output
+# depends on the build and the processor as well as on the seed. Re-running it
+# here would make this check fail for a reason that has nothing to do with the
+# analysis. `experiment/run_docking_v1.py` rebuilds the docking outputs when
+# they are wanted, and `experiment/docking_log_v1.md` records the engine
+# version and settings so that a reader can tell what produced them. The
+# docking csv files are therefore not in TRACKED either: they are reproducible
+# in the sense that the procedure is fixed and written down, not in the sense
+# that the bytes come back identical on another machine. The report says so.
 
 # outputs whose bytes should not change when rebuilt from the same inputs
 TRACKED = [
@@ -54,6 +67,7 @@ TRACKED = [
     (DATA, "chemical_node_sets_v1.csv"),
     (DATA, "pair_shared_nodes_v1.csv"),
     (DATA, "method_comparison_v1.csv"),
+    (DATA, "ctd_sensitivity_v1.csv"),
     (DATA, "compound_enzyme_links_v1.csv"),
     (HERE, "fig_01_db_coverage.png"),
     (HERE, "fig_02_psychiatric_landscape.png"),
@@ -63,6 +77,7 @@ TRACKED = [
     (HERE, "fig_06_literature_support.png"),
     (HERE, "fig_07_combination_axes.png"),
     (HERE, "fig_08_method_comparison_v1.png"),
+    (HERE, "fig_09_ctd_sensitivity_v1.png"),
     (SKILL, "report_facts.md"),
 ]
 
@@ -83,6 +98,8 @@ LOGS = [
     (HERE, "method_notes_v1.md"),
     (HERE, "assay_roles_log_v1.md"),
     (HERE, "substrate_literature_log_v1.md"),
+    (HERE, "docking_inputs_log_v1.md"),
+    (HERE, "docking_log_v1.md"),
 ]
 
 

@@ -26,7 +26,7 @@ pip install -r requirements.txt
 python3 experiment/verify_reproduction.py
 ```
 
-이 스크립트는 빌드 6단계를 네트워크 없이 다시 돌리고, 산출물을 커밋된 것과
+이 스크립트는 빌드 단계를 네트워크 없이 다시 돌리고, 산출물을 커밋된 것과
 바이트 단위로 비교하고, 모든 로그에서 실패한 자체점검을 찾습니다.
 
 - **통과하면** 작성을 시작합니다.
@@ -35,6 +35,13 @@ python3 experiment/verify_reproduction.py
   받을 수 없습니다.
 - 숫자가 달라졌으면 `report_facts.md` 를 다시 생성한 뒤 그 값을 씁니다. 옛 값을
   기억해서 쓰지 않습니다.
+- **도킹은 이 검사에 들어 있지 않습니다.** 30분쯤 걸리고 외부 바이너리
+  (AutoDock Vina)를 부르는데, 그 출력은 시드뿐 아니라 빌드와 CPU 에도
+  의존합니다. 그래서 바이트 동일성 검사 대상에서 뺐습니다. 절차와 설정은
+  `experiment/docking_log_v1.md` 에 고정되어 있고, 다시 돌리려면
+  `python3 experiment/run_docking_v1.py --overwrite` 입니다. **"절차가
+  고정되어 재현된다"와 "바이트가 같다"는 다른 말이고, 보고서는 이 구분을
+  Limitations 에 씁니다.**
 
 ---
 
@@ -108,7 +115,7 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 
 ### 3.1 어느 그림을 어디에 쓰는가
 
-보고서가 쓸 그림은 아래 8장입니다. 전부 `experiment/` 에 있고
+보고서가 쓸 그림은 아래 10장입니다. 전부 `experiment/` 에 있고
 `experiment/build_report_figures_v1.py` 와
 `experiment/build_method_comparison_figure_v1.py` 가 생성합니다. **새 그림을 그리지
 않습니다.** 필요하면 생성 스크립트를 고치고 다시 돌립니다.
@@ -121,8 +128,10 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 | `fig_04_mechanism_chain.png` | §4 (R3) | 측정값으로 본 기전 사슬 |
 | `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
+| `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음** |
 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
+| `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
 
 `fig_*_v3.png`, `fig_*_v5.png` 는 수업 중 만든 옛 그림입니다. **보고서에 쓰지
 않습니다.**
@@ -144,10 +153,12 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
   | Figure 2 | `fig_05_integration_map.png` | §3 |
   | Figure 3 | `fig_06_literature_support.png` | §3 |
   | Figure 4 | `fig_04_mechanism_chain.png` | §4 |
-  | Figure 5 | `fig_07_combination_axes.png` | §4 |
-  | Figure 6 | `fig_08_method_comparison_v1.png` | §4 |
-  | Figure 7 | `fig_02_psychiatric_landscape.png` | §5 |
-  | Figure 8 | `fig_03_variability.png` | §6 |
+  | Figure 5 | `fig_10_docking_two_enzymes_v1.png` | §4 |
+  | Figure 6 | `fig_07_combination_axes.png` | §4 |
+  | Figure 7 | `fig_08_method_comparison_v1.png` | §4 |
+  | Figure 8 | `fig_02_psychiatric_landscape.png` | §5 |
+  | Figure 9 | `fig_03_variability.png` | §6 |
+  | Figure 10 | `fig_09_ctd_sensitivity_v1.png` | §7 |
 
   본문에서 그림을 가리킬 때도 이 번호로 부릅니다. 파일 이름의 번호로 부르지
   않습니다.
@@ -173,10 +184,10 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 |---|---|
 | §2 (R1) | `gene_evidence_db_coverage_v3.csv`, 각 DB 의 `experiment/*_log_v1.md` |
 | §3 (R2) | `gene_evidence_table_v3.csv`, `chemical_node_sets_v1.csv`, `compound_enzyme_links_v1.csv` |
-| §4 (R3) | `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`** |
+| §4 (R3) | `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`**, `docking_summary_v1.csv`, `docking_redock_validation_v1.csv`, `docking_inputs_v1.csv` |
 | §5 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
 | §6 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv` |
-| §7 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
+| §7 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md`, `ctd_sensitivity_v1.csv` |
 | §8 | `experiment/reproduction_check.md`, 각 로그의 "Caveats" 절 |
 | §9 (R4) | `report/references.md` (`europepmc_articles_v1.csv` 에서 생성) |
 
@@ -393,6 +404,60 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
   방향 근거이고, 반드시 같이 인용합니다.
 - `report/build_references.py` 를 다시 돌리면 후보가 갱신됩니다.
 
+### 5.1.2 도킹 결과 쓰는 법 (R3)
+
+도킹은 이 프로젝트가 **직접 실행한 유일한 계산 실험**입니다. 나머지는 전부
+공개 DB 에서 가져온 기록이라, 섞어 쓰면 논증의 층위가 무너집니다.
+
+**0. 도킹 점수는 측정값이 아닙니다.** 동사는 *predicted* 입니다 (§6 의 네 번째
+동사). "measured" 를 쓰면 틀립니다. 점수는 강체 수용체에 대한 채점 함수의
+출력이고, 결합 상수도 자유에너지 실측도 아닙니다.
+
+**1. 두 효소의 점수를 가로질러 비교하지 않습니다.** CYP3A4(3NXU, 2.00 Å)와
+CYP2C19(4GQS, 2.87 Å)는 **서로 다른 구조, 서로 다른 박스, 서로 다른 해상도**
+입니다. AutoDock Vina 의 점수는 표적 사이에서 보정되지 않으므로, "이 화합물은
+CYP2C19 를 더 잘 문다" 같은 문장은 자료가 뒷받침하지 않습니다.
+**한 효소 안에서 화합물끼리 비교하는 것까지만** 합니다. 이 제한을 그림 캡션과
+본문 양쪽에 씁니다.
+
+**2. 재도킹 결과를 도킹 주장 옆에 같이 씁니다.** `docking_redock_validation_v1.csv`
+에 효소별 상위 포즈 RMSD 가 있습니다. 상위 포즈가 2 Å 안에 들어오지 않은
+효소에서는 **포즈(결합 방식)에 대한 주장을 하지 않고**, 점수를 거친 선별로만
+씁니다. 검증이 통과한 효소와 통과하지 못한 효소를 같은 확신으로 쓰지 않습니다.
+
+**3. 대조군을 숨기지 않습니다.** 양성 대조(케토코나졸 — CYP3A4, 티클로피딘 —
+CYP2C19)와 음성 대조(D-글루코스)의 점수를 화합물과 같은 표·그림에 둡니다.
+양성 대조가 연구 화합물보다 좋은 점수를 받지 못했다면 그 사실을 씁니다.
+양성 대조의 근거(IC50 0.12 µM, PMID 10563513 / Ki 3.7 µM, PMID 9390115)를
+한 줄로 밝힙니다. 음성 대조가 하나뿐이라 약한 대조라는 점도 씁니다.
+
+**4. 시드 3개는 오차 막대가 아닙니다.** 확률적 탐색이 남긴 흔들림이지 실험
+반복이 아닙니다. "n=3" 으로 통계 검정을 하지 않습니다.
+
+**5. 헴 철 배위를 모형화하지 않았다는 점을 밝힙니다.** 아졸계 억제제가
+CYP3A4 를 강하게 억제하는 기전이 바로 그 배위인데, 이 채점 함수는 그것을
+계산하지 않습니다. 그래서 케토코나졸의 점수는 그 물질의 실제 효능과 다른
+것을 재고 있습니다.
+
+**6. CYP2C19 를 왜 넣었는지 한 줄로 씁니다.** Hedges et al., 2019
+(Xenobiotica, **PMID 29779438**) 이 퍼메트린·델타메트린의 고유청소율 1위를
+CYP2C19 로 보고했기 때문입니다. 이 보고서의 논증은 CYP3A4 중심이므로, 문헌이
+주 경로라고 한 효소에서도 같은 양상이 나오는지 보는 것이 이 실험의 목적입니다.
+
+**8. 이번 결과가 말하는 것부터 씁니다 — 도킹은 억제를 예측하지 못했습니다.**
+점수가 **분자 크기를 따라갑니다**: 중원자 수와의 상관이 CYP3A4 **r = -0.89**,
+CYP2C19 **r = -0.84** 입니다. 그리고 CYP2C19 의 실측 억제제인 티클로피딘
+(Ki 3.7 µM)은 8개 중 **6위**이고, CYP3A4 실측 억제제인 PBO 는 연구 화합물
+5종 중 **꼴찌**(-7.03 kcal/mol)입니다. 즉 이 도킹은 "모양과 접촉"을 재고
+있고 억제 세기를 예측하지 않습니다. **실측 assay 와 도킹 점수가 어긋나면
+실측이 이깁니다.** 이 문장을 도킹 문단 안에 직접 씁니다. 도킹 점수로 PBO 가
+약한 억제제라고 쓰면 §5.1 규칙 0.1 의 실측 근거(억제 Active 7 / Inactive 0,
+0.0453–3 µM)와 정면으로 어긋납니다.
+
+**7. 도킹으로 조합을 바꾸지 않습니다.** 제시 조합은 §5.1 규칙 0.1 로 고정되어
+있고, 그 근거는 역할 기준 기전 근거입니다. 도킹은 그 논증을 **시험**하는
+것이지 고르는 수단이 아닙니다. 도킹 결과가 조합과 어긋나면 어긋난 대로 씁니다.
+
 ### 5.2 공통 근거 규칙
 
 1. 공통 노드가 많을수록 상호작용 가능성이 높다고 **읽되**, 그것은 가설이지
@@ -457,7 +522,7 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 | 1 | Summary | 1 (0.5) |
 | 2 | Databases and what was extracted (R1) | 3 (2) |
 | 3 | How the data were linked (R2) | 3 (2) |
-| 4 | Combination and plausibility (R3) | 4 (3) |
+| 4 | Combination and plausibility (R3) | 4 (3.5) |
 | 5 | Psychiatric association (추가) | 2 (1.5) |
 | 6 | Interindividual variation (추가) | 2 (1.5) |
 | 7 | Attempts and corrections | 2 (1.5) |
@@ -466,20 +531,20 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 | | **합계** | **19 (13)** |
 
 쪽수는 쓰는 중에 셀 수 없으므로 **단어 수로 통제합니다.** 본문 1쪽 ≈ 450 단어,
-표와 그림이 든 쪽 ≈ 200 단어로 봅니다. 목표 합계는 **약 3,800 단어**입니다.
+표와 그림이 든 쪽 ≈ 200 단어로 봅니다. 목표 합계는 **약 4,000 단어**입니다.
 
 | 절 | 목표 단어 | 상한 단어 |
 |---|---|---|
 | 1 Summary | 200 | 300 |
 | 2 Databases (R1) | 600 | 900 |
 | 3 Linking (R2) | 600 | 900 |
-| 4 Combination (R3) | 900 | 1,200 |
+| 4 Combination (R3) | 1,000 | 1,400 |
 | 5 Psychiatric | 450 | 600 |
 | 6 Variation | 450 | 600 |
-| 7 Attempts | 450 | 600 |
+| 7 Attempts | 550 | 700 |
 | 8 Limitations | 100 | **120** |
 | 9 References | — | — |
-| **합계** | **3,750** | **5,220** |
+| **합계** | **3,950** | **5,520** |
 
 `python3 report/build_report.py --check` 가 절별 단어 수를 세어 상한과 비교합니다.
 상한을 넘으면 그 절을 고치기 전에는 변환하지 않습니다.
@@ -512,8 +577,10 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 - **문단은 3문장 이하.**
 - 분량이 상한을 넘으면 문장을 지우고 그 내용을 표로 옮깁니다. 표를 지우고 글을
   남기지 않습니다.
-- 동사는 세 가지만 씁니다 — *measured* (이 프로젝트가 읽은 측정값),
-  *reported* (DB·논문이 보고한 것), *consistent with* (어긋나지 않는다).
+- 동사는 네 가지만 씁니다 — *measured* (이 프로젝트가 읽은 측정값),
+  *reported* (DB·논문이 보고한 것), *predicted* (이 프로젝트가 계산한 값,
+  즉 도킹 점수), *consistent with* (어긋나지 않는다). 도킹 점수에
+  *measured* 를 쓰면 틀립니다 (§5.1.2 규칙 0).
 - **금지어**: proves, demonstrates, confirms, establishes, clearly shows,
   significant (통계적 유의가 아닌 뜻으로), safe, dangerous, causes.
 - **순위 표현 금지**: rank, ranked, ranking, top-ranked, highest-ranked,
@@ -583,9 +650,18 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] R3 조합을 **정확히 하나**만 제시했다 (두 번째 후보를 쓰지 않았다)
 [ ] R3 상승작용을 크기로 분류하는 표현을 쓰지 않았다
     ("greater than additive" 등), 지정된 대체 문장을 썼다
-[ ] 그림 8장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
+[ ] R3 도킹을 두 효소(CYP3A4, CYP2C19)에 같은 절차로 돌렸다고 썼고,
+    CYP2C19 를 넣은 이유(PMID 29779438)를 한 줄로 썼다
+[ ] R3 **두 효소의 점수를 가로질러 비교하지 않았다**. 그 제한을 본문과
+    캡션에 썼다
+[ ] R3 재도킹 RMSD 를 효소별로 썼고, 검증이 통과하지 못한 효소에서는
+    결합 방식(포즈)을 주장하지 않았다
+[ ] R3 양성·음성 대조의 점수와 그 근거(PMID)를 같이 썼다
+[ ] R3 도킹 값에 *measured* 가 아니라 *predicted* 를 썼다
+[ ] §7 CTD 를 뺀 민감도 분석 결과를 썼다 (순서가 바뀌고 전부 동점이 됨)
+[ ] 그림 10장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
     제시 문단 뒤에 있다
-[ ] 캡션 번호가 **등장 순서대로** Figure 1–8 이다
+[ ] 캡션 번호가 **등장 순서대로** Figure 1–10 이다
 [ ] §8 주의사항이 표로 들어갔고, 산문이 120 단어 이하다
 [ ] 농도가 유효숫자 3자리로 적혀 있다
 [ ] 총 분량 20쪽 이하 (목표 12–15쪽)

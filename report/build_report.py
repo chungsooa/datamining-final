@@ -36,10 +36,10 @@ BUDGET = {
     "summary": (200, 300),
     "databases": (600, 900),
     "link": (600, 900),
-    "combination": (900, 1200),
+    "combination": (1000, 1400),
     "psychiatric": (450, 600),
     "variation": (450, 600),
-    "attempt": (450, 600),
+    "attempt": (550, 700),
     # Limitations is 120 words of prose, not 600. The caveats go in a table,
     # which this script does not count, because 18 caveats written out as
     # sentences overran the old cap in every draft (SKILL.md section 6).
@@ -133,6 +133,27 @@ REQUIRED = [
     (r"six of the ten|6 of the 10|six of ten",
      "R3: say that six of the ten pairs tie under method 3, and write a tie "
      "as a tie (SKILL.md 5.1 rule 1)"),
+    (r"fig_10_docking_two_enzymes_v1",
+     "R3: the docking figure is missing. It is the only calculation this "
+     "project ran itself and belongs in section 4 (SKILL.md 5.1.2)"),
+    (r"fig_09_ctd_sensitivity_v1",
+     "section 7: the sensitivity test that removes CTD has a figure and it "
+     "belongs with the attempts and corrections"),
+    (r"CYP2C19",
+     "R3: the second docking target has to be named, with the reason it was "
+     "added (SKILL.md 5.1.2 rule 6)"),
+    (r"predicted",
+     "R3: a docking score is predicted, not measured, and the report must "
+     "use that verb for it (SKILL.md 5.1.2 rule 0)"),
+    (r"re-dock|redock|RMSD",
+     "R3: the re-docking check is what says how far the docking can be "
+     "trusted, and it must be reported beside the scores"),
+    (r"ketoconazole|ticlopidine",
+     "R3: the positive controls and their measured evidence belong beside "
+     "the compounds (SKILL.md 5.1.2 rule 3)"),
+    (r"not .{0,40}compar|cannot .{0,40}compar|separately",
+     "R3: the report must say that the two enzymes' scores are not "
+     "comparable with each other (SKILL.md 5.1.2 rule 1)"),
     (r"52918-63-5", "R1: the canonical CAS behind the decamethrin merge"),
     (r"stereochem",
      "R1: the merge is a curation decision; the stereochemistry difference "
@@ -303,9 +324,9 @@ def check(text, strict):
 
     total = sum(words(b) for _, b in secs)
     notes.append(f"  total prose: {total} words "
-                 f"(target about 3,750; cap 5,220)")
-    if total > 5220:
-        problems.append(f"total is {total} words, over the 5,220 cap")
+                 f"(target about 3,950; cap 5,520)")
+    if total > 5520:
+        problems.append(f"total is {total} words, over the 5,520 cap")
 
     print("word budget")
     print("\n".join(notes))

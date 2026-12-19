@@ -1,0 +1,441 @@
+MODEL 1
+REMARK VINA RESULT:    -9.608      0.000      0.000
+REMARK INTER + INTRA:         -11.629
+REMARK INTER:                 -11.012
+REMARK INTRA:                  -0.617
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -80.979  20.604 -42.818  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -81.356  19.431 -42.825  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -78.826  19.200 -40.721  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -78.573  20.279 -41.770  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -77.328  20.812 -41.962  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -77.392  21.743 -42.955  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -76.397  22.574 -43.533  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -76.742  23.469 -44.573  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -78.079  23.534 -45.036  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -79.077  22.708 -44.464  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -78.727  21.809 -43.417  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -79.461  20.886 -42.665  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -82.048  21.733 -42.954  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -83.104  21.585 -43.897  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -84.084  22.601 -44.039  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -85.211  22.414 -45.063  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -84.028  23.782 -43.243  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -82.972  23.929 -42.302  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -82.882  25.187 -41.431  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -81.993  22.916 -42.158  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -84.977  24.755 -43.389  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -84.901  25.383 -44.080  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -9.595      0.049      1.911
+REMARK INTER + INTRA:         -11.615
+REMARK INTER:                 -11.007
+REMARK INTRA:                  -0.608
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -80.989  20.596 -42.814  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -81.367  19.424 -42.807  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -78.842  19.202 -40.703  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -78.585  20.275 -41.758  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -77.340  20.806 -41.949  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -77.400  21.731 -42.947  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -76.403  22.559 -43.527  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -76.744  23.447 -44.573  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -78.080  23.511 -45.040  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -79.080  22.689 -44.466  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -78.734  21.796 -43.413  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -79.470  20.877 -42.658  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -82.056  21.725 -42.968  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -81.969  22.884 -42.147  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -82.931  23.920 -42.269  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -82.814  25.158 -41.371  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -83.995  23.817 -43.212  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -84.080  22.658 -44.031  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -85.212  22.517 -45.056  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -83.121  21.623 -43.912  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -84.916  24.821 -43.320  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -85.503  24.841 -44.050  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -9.083      2.719      5.071
+REMARK INTER + INTRA:         -11.027
+REMARK INTER:                 -10.638
+REMARK INTRA:                  -0.389
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.099  24.438 -43.467  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -80.919  24.789 -43.451  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -84.576  23.072 -45.200  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -83.467  22.381 -44.411  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -83.383  21.019 -44.341  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -82.304  20.680 -43.581  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -81.778  19.417 -43.202  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -80.621  19.349 -42.391  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -79.990  20.541 -41.958  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -80.509  21.804 -42.332  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -81.674  21.869 -43.148  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -82.414  22.933 -43.675  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -83.204  25.525 -43.288  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -83.881  25.635 -42.041  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -84.891  26.614 -41.859  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -85.604  26.709 -40.503  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -85.244  27.501 -42.918  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -84.567  27.390 -44.163  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -84.923  28.329 -45.322  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -83.558  26.415 -44.347  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -86.220  28.440 -42.731  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -85.997  29.287 -42.400  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -9.066      2.687      4.866
+REMARK INTER + INTRA:         -11.008
+REMARK INTER:                 -10.604
+REMARK INTRA:                  -0.404
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.094  24.423 -43.495  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -80.922  24.799 -43.521  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -84.569  22.988 -45.175  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -83.437  22.328 -44.392  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -83.327  20.969 -44.305  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -82.231  20.660 -43.555  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -81.677  19.412 -43.166  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -80.508  19.377 -42.370  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -79.893  20.587 -41.962  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -80.441  21.835 -42.346  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -81.617  21.867 -43.147  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -82.384  22.909 -43.678  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -83.216  25.489 -43.290  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -83.565  26.352 -44.366  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -84.579  27.330 -44.199  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -84.934  28.247 -45.377  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -85.263  27.463 -42.955  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -84.914  26.600 -41.881  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -85.630  26.717 -40.531  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -83.902  25.623 -42.046  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -86.238  28.409 -42.806  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -87.114  28.150 -42.597  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -9.037      1.065      6.224
+REMARK INTER + INTRA:         -10.974
+REMARK INTER:                 -10.336
+REMARK INTRA:                  -0.638
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.407  21.625 -43.597  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -82.986  20.583 -43.907  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -84.788  22.727 -45.628  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -84.248  23.368 -44.353  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -84.738  24.556 -43.888  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -84.081  24.888 -42.741  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -84.206  26.005 -41.873  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -83.384  26.103 -40.726  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -82.437  25.087 -40.446  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -82.307  23.971 -41.307  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -83.135  23.875 -42.461  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -83.248  22.925 -43.481  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -80.867  21.579 -43.349  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -80.016  22.461 -44.073  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -78.613  22.432 -43.865  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -77.721  23.395 -44.659  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -78.035  21.523 -42.931  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -78.886  20.643 -42.210  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -78.296  19.653 -41.198  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -80.286  20.670 -42.415  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -76.682  21.504 -42.740  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -76.111  21.858 -43.394  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -9.036      1.066      6.247
+REMARK INTER + INTRA:         -10.974
+REMARK INTER:                 -10.332
+REMARK INTRA:                  -0.642
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.428  21.649 -43.636  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -82.992  20.594 -43.930  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -84.835  22.700 -45.663  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -84.300  23.356 -44.393  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -84.809  24.539 -43.933  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -84.153  24.887 -42.790  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -84.294  26.006 -41.927  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -83.469  26.124 -40.784  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -82.504  25.125 -40.502  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -82.359  24.007 -41.358  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -83.190  23.891 -42.508  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -83.290  22.934 -43.523  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -80.885  21.631 -43.404  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -80.331  20.726 -42.456  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -78.931  20.697 -42.228  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -78.362  19.710 -41.199  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -78.059  21.570 -42.942  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -78.614  22.474 -43.888  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -77.704  23.426 -44.673  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -80.011  22.505 -44.118  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -76.713  21.533 -42.713  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -76.125  21.960 -43.304  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -8.962      3.030      7.191
+REMARK INTER + INTRA:         -10.889
+REMARK INTER:                 -10.126
+REMARK INTRA:                  -0.763
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.137  25.767 -43.253  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -81.125  26.293 -42.787  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -82.345  27.490 -46.080  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -83.351  27.407 -44.935  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -84.533  28.092 -44.973  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -85.231  27.834 -43.831  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -86.499  28.287 -43.379  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -86.998  27.852 -42.129  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -86.233  26.967 -41.330  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -84.969  26.511 -41.775  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -84.468  26.950 -43.033  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -83.288  26.689 -43.736  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -82.206  24.209 -43.319  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -83.238  23.587 -44.076  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -83.320  22.172 -44.146  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -84.444  21.530 -44.970  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -82.374  21.354 -43.464  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -81.343  21.977 -42.708  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -80.309  21.125 -41.962  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -81.259  23.388 -42.637  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -82.464  19.992 -43.538  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -82.881  19.512 -42.850  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -8.812      2.117      7.112
+REMARK INTER + INTRA:         -10.717
+REMARK INTER:                  -9.973
+REMARK INTRA:                  -0.745
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.687  24.656 -44.864  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -82.195  25.478 -45.638  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -85.505  23.703 -46.335  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -85.321  24.468 -45.027  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -86.391  24.864 -44.275  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -85.938  25.518 -43.168  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -86.625  26.120 -42.081  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -85.894  26.743 -41.043  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -84.479  26.766 -41.089  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -83.787  26.168 -42.170  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -84.524  25.542 -43.214  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -84.147  24.880 -44.387  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -81.814  23.447 -44.404  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -80.398  23.583 -44.364  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -79.587  22.495 -43.952  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -78.063  22.671 -43.918  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -80.173  21.252 -43.572  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -81.588  21.118 -43.613  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -82.250  19.795 -43.212  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -82.400  22.202 -44.024  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -79.381  20.211 -43.178  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -79.532  19.794 -42.353  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -8.702      2.048      6.841
+REMARK INTER + INTRA:         -10.591
+REMARK INTER:                  -9.829
+REMARK INTRA:                  -0.763
+REMARK UNBOUND:                -0.617
+REMARK  Name = /home/user/datamining-final/experiment/../data/docking/4GQS_reference_ligand.pdb
+REMARK  6 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CAV_1  and  CAI_2
+REMARK    2  A    between atoms: CAG_10  and  CAJ_11
+REMARK    3  A    between atoms: CAJ_11  and  CAL_13
+REMARK    4  A    between atoms: CAN_15  and  CAO_16
+REMARK    5  A    between atoms: CAP_17  and  OAW_18
+REMARK    6  A    between atoms: CAQ_19  and  CAT_20
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CAJ 0XV A 502     -82.453  24.525 -44.932  0.00  0.00    +0.000 C 
+ATOM      2  OAK 0XV A 502     -81.940  25.285 -45.755  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   1  12
+ATOM      3  CAV 0XV A 502     -85.306  23.801 -46.464  0.00  0.00    +0.000 C 
+ATOM      4  CAI 0XV A 502     -85.091  24.508 -45.128  0.00  0.00    +0.000 A 
+ATOM      5  OAH 0XV A 502     -86.144  24.944 -44.373  0.00  0.00    +0.000 OA
+ATOM      6  CAB 0XV A 502     -85.664  25.530 -43.240  0.00  0.00    +0.000 A 
+ATOM      7  CAC 0XV A 502     -86.326  26.136 -42.140  0.00  0.00    +0.000 A 
+ATOM      8  CAD 0XV A 502     -85.571  26.676 -41.072  0.00  0.00    +0.000 A 
+ATOM      9  CAE 0XV A 502     -84.156  26.612 -41.103  0.00  0.00    +0.000 A 
+ATOM     10  CAF 0XV A 502     -83.490  26.009 -42.198  0.00  0.00    +0.000 A 
+ATOM     11  CAA 0XV A 502     -84.252  25.467 -43.270  0.00  0.00    +0.000 A 
+ATOM     12  CAG 0XV A 502     -83.902  24.824 -44.462  0.00  0.00    +0.000 A 
+ENDBRANCH   1  12
+BRANCH   1  13
+ATOM     13  CAL 0XV A 502     -81.616  23.318 -44.407  0.00  0.00    +0.000 A 
+ATOM     14  CAM 0XV A 502     -82.279  22.110 -44.052  0.00  0.00    +0.000 A 
+ATOM     15  CAN 0XV A 502     -81.537  21.002 -43.568  0.00  0.00    +0.000 A 
+ATOM     16  CAO 0XV A 502     -82.279  19.712 -43.193  0.00  0.00    +0.000 C 
+ATOM     17  CAP 0XV A 502     -80.120  21.079 -43.431  0.00  0.00    +0.000 A 
+ATOM     18  CAQ 0XV A 502     -79.459  22.287 -43.786  0.00  0.00    +0.000 A 
+ATOM     19  CAT 0XV A 502     -77.936  22.403 -43.650  0.00  0.00    +0.000 C 
+ATOM     20  CAU 0XV A 502     -80.197  23.394 -44.269  0.00  0.00    +0.000 A 
+BRANCH  17  21
+ATOM     21  OAW 0XV A 502     -79.416  20.006 -42.963  0.00  0.00    +0.000 OA
+ATOM     22  H   0XV A 502     -78.855  20.102 -42.219  0.00  0.00    +0.000 HD
+ENDBRANCH  17  21
+ENDBRANCH   1  13
+TORSDOF 3
+ENDMDL

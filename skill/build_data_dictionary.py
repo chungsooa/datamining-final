@@ -18,6 +18,26 @@ DATA = os.path.join(HERE, "..", "data")
 EXP = os.path.join(HERE, "..", "experiment")
 
 DESCRIPTIONS = {
+    "ctd_sensitivity_v1.csv":
+        "The three methods run twice: once with the chemical-to-gene link "
+        "taken from CTD and once with it taken from PubChem BioAssay. Shows "
+        "how much of the pair comparison rests on one database. Positions, "
+        "never ranks.",
+    "docking_inputs_v1.csv":
+        "The eight ligands docked: five study compounds and three controls, "
+        "with the PubChem CID, the SMILES the 3D conformer was built from, "
+        "and, for a control, the measured evidence and PMID that make it one.",
+    "docking_results_v1.csv":
+        "One row per docking run: two enzymes x eight ligands x three seeds. "
+        "The scores are predicted by AutoDock Vina, not measured, and scores "
+        "from different enzymes are not comparable with each other.",
+    "docking_summary_v1.csv":
+        "The mean, SD and spread of the three runs per ligand per enzyme. The "
+        "spread measures the stochastic search, not experimental error.",
+    "docking_redock_validation_v1.csv":
+        "The re-docking check: the co-crystal ligand docked back into its own "
+        "site, and how far the result sits from the crystal pose. This is "
+        "what says how far the docking can be trusted at each enzyme.",
     "substrate_literature_v1.csv": "The four papers read for the substrate leg of the combination, with what each measured, what it supports and the caveat that travels with it. Assembled by reading abstracts, not by counting search hits; one of the four is counter-evidence.",
     "pubchem_assay_roles_v1.csv": "Every PubChem record with what its assay actually measured: inhibition, induction by gene expression, receptor agonism, binding. An Active record means something different in each, so the endpoint must be read with the count.",
     "pubchem_role_summary_v1.csv": "The same records counted per compound, enzyme and endpoint. This is the table the combination argument is built on; the undifferentiated summary beside it must not be used for that.",

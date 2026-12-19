@@ -305,6 +305,97 @@ Ten chemical pairs, one question - which pair is most likely to interact - answe
 Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nodes_v1.py`; the limitations of each method are in `experiment/method_notes_v1.md`. The 'before collapsing' column is what method 3 would have counted if nested Reactome pathways had each been counted as a separate shared pathway; it is shown so the correction is visible, and must not be reported as a result.
 
 
+## Docking: two enzymes, the same procedure
+
+**These are predicted values, not measured ones.** Everywhere else in this file a number is something somebody recorded from an experiment. These come out of a scoring function run against a rigid receptor, and the verb for them is *predicted*. A score from one enzyme may not be compared with a score from the other: different structures, different boxes, and AutoDock Vina's score is not calibrated across targets.
+
+### Re-docking check, by enzyme
+
+| enzyme | PDB | seed | top pose RMSD (A) | closest pose RMSD (A) | rank of closest | top pose under 2 A |
+|---|---|---|---|---|---|---|
+| CYP3A4 | 3NXU | 1 | 5.81 | 1.77 | 8 | no |
+| CYP3A4 | 3NXU | 2 | 5.79 | 1.78 | 5 | no |
+| CYP3A4 | 3NXU | 3 | 5.79 | 1.05 | 8 | no |
+| CYP2C19 | 4GQS | 1 | 0.69 | 0.69 | 1 | yes |
+| CYP2C19 | 4GQS | 2 | 0.69 | 0.69 | 1 | yes |
+| CYP2C19 | 4GQS | 3 | 0.69 | 0.69 | 1 | yes |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `redock_top_pose_rmsd_min_a::CYP3A4` | 5.79 | `data/docking_redock_validation_v1.csv` | best of the three runs |
+| `redock_top_pose_rmsd_max_a::CYP3A4` | 5.81 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
+| `redock_runs_under_2a::CYP3A4` | 0 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0, the score is a coarse screen and nothing may be said about how the ligand sits |
+| `redock_top_pose_rmsd_min_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | best of the three runs |
+| `redock_top_pose_rmsd_max_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
+| `redock_runs_under_2a::CYP2C19` | 3 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0, the score is a coarse screen and nothing may be said about how the ligand sits |
+
+### Mean score per ligand, inside each enzyme
+
+| enzyme | ligand | role | mean score (kcal/mol) | SD over 3 runs | spread |
+|---|---|---|---|---|---|
+| CYP3A4 | permethrin | study compound | -9.08 | 0.387 | 0.94 |
+| CYP3A4 | deltamethrin | study compound | -9.03 | 0.031 | 0.08 |
+| CYP3A4 | bifenthrin | study compound | -10.12 | 0.078 | 0.17 |
+| CYP3A4 | piperonyl butoxide | study compound | -7.03 | 0.074 | 0.18 |
+| CYP3A4 | prallethrin | study compound | -8.19 | 0.009 | 0.02 |
+| CYP3A4 | ketoconazole | positive control | -10.45 | 0.054 | 0.13 |
+| CYP3A4 | ticlopidine | positive control | -7.93 | 0.009 | 0.02 |
+| CYP3A4 | D-glucose | negative control | -5.28 | 0.004 | 0.01 |
+| CYP2C19 | permethrin | study compound | -10.12 | 0.012 | 0.03 |
+| CYP2C19 | deltamethrin | study compound | -9.84 | 0.031 | 0.07 |
+| CYP2C19 | bifenthrin | study compound | -10.32 | 0.009 | 0.02 |
+| CYP2C19 | piperonyl butoxide | study compound | -6.93 | 0.044 | 0.11 |
+| CYP2C19 | prallethrin | study compound | -8.67 | 0.013 | 0.03 |
+| CYP2C19 | ketoconazole | positive control | -10.16 | 0.012 | 0.03 |
+| CYP2C19 | ticlopidine | positive control | -7.85 | 0.014 | 0.03 |
+| CYP2C19 | D-glucose | negative control | -5.31 | 0.146 | 0.33 |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `docking_score_vs_heavy_atoms_r::CYP3A4` | -0.89 | `data/docking_summary_v1.csv, data/docking_inputs_v1.csv` | Pearson correlation between the mean score and the number of heavy atoms. A value near -1 means the score is largely molecular size, so a better score is not a prediction of stronger inhibition |
+| `docking_place_of_positive_control::CYP3A4` | 1 of 8 | `data/docking_summary_v1.csv` | where the compound with measured inhibition of this enzyme lands among the eight ligands scored against it |
+| `docking_score_vs_heavy_atoms_r::CYP2C19` | -0.84 | `data/docking_summary_v1.csv, data/docking_inputs_v1.csv` | Pearson correlation between the mean score and the number of heavy atoms. A value near -1 means the score is largely molecular size, so a better score is not a prediction of stronger inhibition |
+| `docking_place_of_positive_control::CYP2C19` | 6 of 8 | `data/docking_summary_v1.csv` | where the compound with measured inhibition of this enzyme lands among the eight ligands scored against it |
+| `docking_largest_spread_between_runs_kcal` | 0.94 | `data/docking_summary_v1.csv` | the widest gap between the three runs of one ligand in one enzyme. This measures the stochastic search, not an experimental error |
+| `docking_control::ketoconazole` | positive control for CYP3A4 | `data/docking_inputs_v1.csv` | most potent inhibitor of midazolam alpha-hydroxylation in human liver microsomes, IC50 0.12 uM (PMID 10563513) |
+| `docking_control::ticlopidine` | positive control for CYP2C19 | `data/docking_inputs_v1.csv` | potent inhibitor of CYP2C19 in human liver microsomes, Ki 3.7 uM; weak on CYP2C9, Ki 38.8 uM (PMID 9390115) |
+| `docking_control::D-glucose` | negative control for both | `data/docking_inputs_v1.csv` | hydrophilic sugar with no reported inhibition of either enzyme; included as a floor for the score, not as a measured non-binder |
+
+Source: `data/docking_summary_v1.csv` and `data/docking_redock_validation_v1.csv`, written by `experiment/run_docking_v1.py`; inputs and structure choice in `experiment/docking_inputs_log_v1.md`. CYP2C19 is the second target because Hedges et al., 2019 (Xenobiotica, PMID 29779438) measured the highest intrinsic clearance of permethrin and deltamethrin there rather than at CYP3A4.
+
+
+## Sensitivity: the pair comparison without CTD
+
+All three methods take the chemical-to-gene link from CTD. The link was rebuilt from PubChem BioAssay and the comparison run again, to measure how much of the answer one database is holding up.
+
+| A | B | shared genes with CTD | without | position with CTD (m1) | without (m1) | position with CTD (m3) | without (m3) |
+|---|---|---|---|---|---|---|---|
+| bifenthrin | deltamethrin | 7 | 6 | 3 | 7 | 2 | 1 |
+| bifenthrin | permethrin | 17 | 10 | 2 | 1 | 2 | 1 |
+| bifenthrin | piperonyl butoxide | 0 | 10 | 9 | 1 | 4 | 1 |
+| bifenthrin | prallethrin | 4 | 10 | 5 | 1 | 4 | 1 |
+| deltamethrin | permethrin | 22 | 6 | 1 | 7 | 1 | 1 |
+| deltamethrin | piperonyl butoxide | 1 | 6 | 8 | 7 | 4 | 1 |
+| deltamethrin | prallethrin | 3 | 6 | 6 | 7 | 4 | 1 |
+| permethrin | piperonyl butoxide | 2 | 10 | 7 | 1 | 4 | 1 |
+| permethrin | prallethrin | 5 | 10 | 4 | 1 | 4 | 1 |
+| piperonyl butoxide | prallethrin | 0 | 10 | 9 | 1 | 10 | 1 |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `ctd_removed_pairs_that_move::m1` | 10 of 10 | `data/ctd_sensitivity_v1.csv` | method: shared gene count |
+| `ctd_removed_largest_move_places::m1` | 8 | `data/ctd_sensitivity_v1.csv` | method: shared gene count |
+| `ctd_removed_pairs_tied::m1` | 10 of 10 | `data/ctd_sensitivity_v1.csv` | pairs sharing a position with at least one other once CTD is removed; a tie is written as a tie and not put in an order |
+| `ctd_removed_pairs_that_move::m2` | 9 of 10 | `data/ctd_sensitivity_v1.csv` | method: Jaccard similarity |
+| `ctd_removed_largest_move_places::m2` | 8 | `data/ctd_sensitivity_v1.csv` | method: Jaccard similarity |
+| `ctd_removed_pairs_tied::m2` | 10 of 10 | `data/ctd_sensitivity_v1.csv` | pairs sharing a position with at least one other once CTD is removed; a tie is written as a tie and not put in an order |
+| `ctd_removed_pairs_that_move::m3` | 9 of 10 | `data/ctd_sensitivity_v1.csv` | method: shared pathway count |
+| `ctd_removed_largest_move_places::m3` | 9 | `data/ctd_sensitivity_v1.csv` | method: shared pathway count |
+| `ctd_removed_pairs_tied::m3` | 10 of 10 | `data/ctd_sensitivity_v1.csv` | pairs sharing a position with at least one other once CTD is removed; a tie is written as a tie and not put in an order |
+
+Source: `data/ctd_sensitivity_v1.csv`, written by `experiment/build_ctd_sensitivity_v1.py`; the paragraph to paraphrase is the 'Sensitivity' block of `experiment/method_notes_v1.md`. The replacement node set is a PubChem set, not an everything-except-CTD set: ChEMBL names its human targets by protein preferred name with no gene identifier, and this project never built that crosswalk.
+
+
 ## Literature support
 
 | claim group | claims | claims with at least one paper | total hits |
@@ -342,3 +433,8 @@ Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has be
 16. **CYP3A4 is not permethrin's main clearance route.** The paper that measures individual human enzymes puts the highest intrinsic clearance on CYP2C19, with CYP2B6 also ahead of CYP3A4 (PMID 29779438). The shared route the combination argues for is real but secondary, and saying so is part of the argument, not a hedge.
 17. **Both sides of the proposed pair have induction records on CYP3A4, not only the synergist.** Permethrin is Active in 1 and Inactive in 3 hepatocyte gene-expression records; piperonyl butoxide is Active in 4. Yang 2009 (PMID 19249324) reports that every pyrethroid tested except tetramethrin significantly induced CYP3A4 in primary human hepatocytes, with the size of the induction inversely correlated with the compound's hydrolysis rate and positively correlated with PXR activation. Writing that only the synergist induces the enzyme is wrong.
 18. **In humans the main clearance route may not be a CYP at all.** Hedges 2019 (PMID 29537356) reports that in human liver deltamethrin and trans-permethrin are metabolised mainly by carboxylesterase enzymes, and only cis-permethrin by both CYP and CES. Inhibiting CYP3A4 leaves that route open, which limits how much a synergist can do through the shared CYP route. The route also depends on the isomer, and this project's CTD and PubChem extracts do not distinguish cis- from trans-permethrin, so no measured record here can be assigned to one isomer. Both sentences belong in the section that proposes the combination.
+19. **The docking scores are predicted, not measured.** They are the output of a scoring function run against a rigid receptor, with the ligand conformer built from a SMILES string rather than taken from a bound structure. They are not binding constants and not free energies, and the verb for them is *predicted*.
+20. **The two docking targets are not comparable with each other.** CYP3A4 (PDB 3NXU, 2.00 A) and CYP2C19 (PDB 4GQS, 2.87 A) are different structures with different box volumes, and AutoDock Vina's score is not calibrated between targets. Compare compounds inside one enzyme and nowhere else.
+21. **The haem iron is treated as an ordinary atom.** Azole inhibitors such as ketoconazole bind CYP3A4 by coordinating that iron, and this scoring function does not model the coordination, so the positive control is being scored for shape and contact rather than for the bond that makes it potent. Read its score with that in mind.
+22. **Three runs measure the search, not the chemistry.** The spread between seeds says how stable the number is under a stochastic search. It is not an experimental error bar and no statistical test is run on it. One decoy, D-glucose, is a weak negative control, and the re-docking RMSD per enzyme says how far the procedure can be trusted at that enzyme.
+23. **Removing CTD does not leave a second measurement of the same thing.** When the chemical-to-gene link is taken from PubChem BioAssay instead, every pair ties under all three methods and the gene counts collapse (permethrin from 385 genes to 10). The two node sets differ in size and in purpose, so this is a test of whether the ordering depends on one database, and the answer is that it does. A pair that rises to a shared first position has not been promoted.

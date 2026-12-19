@@ -1,7 +1,7 @@
 # Report outline and word budget
 
-Total target: **about 3,750 words of prose**, 8 figures, 6 tables. That lands at
-roughly 13 pages. The cap is 20 pages; being well under it is worth marks, so
+Total target: **about 3,950 words of prose**, 10 figures, 7 tables. That lands at
+roughly 14 pages. The cap is 20 pages; being well under it is worth marks, so
 treat the targets as ceilings and not as quotas to fill.
 
 Words in a table cell and words in a figure do not count against the budget, and
@@ -19,10 +19,10 @@ list of abbreviations, or acknowledgements.
 | `## 1. Summary` | 200 | 300 |
 | `## 2. Databases and what was extracted` | 600 | 900 |
 | `## 3. How the data were linked` | 600 | 900 |
-| `## 4. Combination and plausibility` | 900 | 1,200 |
+| `## 4. Combination and plausibility` | 1,000 | 1,400 |
 | `## 5. Psychiatric association` | 450 | 600 |
 | `## 6. Interindividual variation` | 450 | 600 |
-| `## 7. Attempts and corrections` | 450 | 600 |
+| `## 7. Attempts and corrections` | 550 | 700 |
 | `## 8. Limitations` | 100 | **120** |
 | `## 9. References` | — | — |
 
@@ -87,7 +87,7 @@ State the one join that failed: INCB controlled substances against ChEMBL's
 curated metabolism table. Give the rate from `report_facts.md` and say why the
 two sets barely overlap.
 
-## 4. Combination and plausibility (R3) + **Figure 4** + **Figure 5** + **Figure 6** + **Table 2**
+## 4. Combination and plausibility (R3) + **Figure 4** to **Figure 7** + **Table 2** + **Table 3**
 
 The core of the report, and the section with the most rules on it. Read
 `SKILL.md` section 5.1 in full before writing it. The order below is the order
@@ -103,17 +103,51 @@ short paragraph: induction raises CYP3A4 and inhibition lowers it, the
 concentration ranges overlap, and the net direction of a mixture is not predicted
 by this analysis. Do not smooth this over.
 
+**Then the docking experiment, with Figure 5**
+(`fig_10_docking_two_enzymes_v1.png`). This is the one calculation this
+project ran itself, so say what it is before saying what it found: eight
+ligands, the five study compounds and three controls, docked into human
+CYP3A4 (PDB 3NXU) and human CYP2C19 (PDB 4GQS) by the same procedure, three
+runs each. Read `SKILL.md` 5.1.2 before writing a word of this, and take every
+number from `docking_summary_v1.csv` and
+`docking_redock_validation_v1.csv`.
+
+Four things are required in this passage and a fifth is required in the
+caption:
+
+1. why CYP2C19 is here at all: Hedges et al., 2019 (Xenobiotica, PMID
+   29779438) measured the highest intrinsic clearance of permethrin and
+   deltamethrin at CYP2C19, not at CYP3A4, so the enzyme this report is built
+   around is not the one the literature calls the main route;
+2. the re-docking result for each enzyme, in angstroms, and what it licenses:
+   where the top-scored pose did not land within 2 A of the crystal pose, the
+   score is a coarse screen and nothing is said about how the ligand sits;
+3. the positive and negative controls with their scores, and the measured
+   evidence that makes them controls (ketoconazole, IC50 0.12 uM, PMID
+   10563513; ticlopidine, Ki 3.7 uM, PMID 9390115);
+4. the verb: these values are *predicted*, not *measured*. Nowhere else in
+   this report does a number come out of a calculation, and the reader has to
+   be told that this one does.
+
+In the caption, and again in the prose: **the two panels may not be compared
+with each other.** Different structures, different boxes, uncalibrated score.
+Compare compounds inside one enzyme and stop there.
+
+**Table 3**: the docking summary, from `docking_summary_v1.csv`. Columns:
+enzyme, ligand, role, mean score over three runs, spread between runs. Give
+the re-docking RMSD per enzyme in the table caption, not in a second table.
+
 **Then the combination, exactly one** (`SKILL.md` 5.1 rules 0.1 and 0.2):
 permethrin + piperonyl butoxide. Write the four rationale points in the order
 given there, on the separation of roles, and do not name a second candidate pair
 anywhere in this paragraph. Where the shared enzyme is named, use the sentence
 `SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
 
-**Figure 5** is `fig_07_combination_axes.png`: assay coverage per pair,
+**Figure 6** is `fig_07_combination_axes.png`: assay coverage per pair,
 alphabetical. Say in the sentence below it that it is coverage and not an
 ordering.
 
-**Then Figure 6**, `fig_08_method_comparison_v1.png`, immediately after the
+**Then Figure 7**, `fig_08_method_comparison_v1.png`, immediately after the
 combination paragraph and before the counter-examples. Three sentences of prose
 go with it and all three facts are required:
 
@@ -141,18 +175,18 @@ human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
 antagonistic classification was made.
 
-## 5. Psychiatric association (extra) + **Figure 7** + **Table 3**
+## 5. Psychiatric association (extra) + **Figure 8** + **Table 4**
 
-**Figure 7** is `fig_02_psychiatric_landscape.png`. **Table 3**: the strongest
+**Figure 8** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
 gene-disease associations, from `opentargets_psychiatric_v1.csv` and
 `gwas_psychiatric_associations_v1.csv`.
 
 Prose: the associations cluster on a few genes rather than spreading across the
 set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
-## 6. Interindividual variation (extra) + **Figure 8** + **Table 4**
+## 6. Interindividual variation (extra) + **Figure 9** + **Table 5**
 
-**Figure 8** is `fig_03_variability.png`. **Table 4**: per enzyme, annotated
+**Figure 9** is `fig_03_variability.png`. **Table 5**: per enzyme, annotated
 variants / clinically significant variants / variants with a reported frequency,
 from `report_facts.md`.
 
@@ -161,20 +195,31 @@ for the isoforms that matter most, say what fraction carries a clinical
 significance, and connect it back: a shared route only produces a shared problem
 in people whose enzymes are already slow. Give the CPIC phenotype frequencies.
 
-## 7. Attempts and corrections + **Table 5**
+## 7. Attempts and corrections + **Figure 10** + **Table 6**
 
-**Table 5**: from `experiment/attempt_log.md`. Columns: what was tried, what came
+**Table 6**: from `experiment/attempt_log.md`. Columns: what was tried, what came
 out, what changed because of it. Take the rows where the result changed a
 conclusion, not every row.
 
-Prose: name the two corrections that changed an answer, the assay-role split and
-the withdrawal of the ranking, and say what each of them changed. This section is
-evidence that the analysis was checked, so write it as a record and not as an
-apology.
+Prose: name the three corrections that changed an answer, the assay-role split,
+the withdrawal of the ranking, and the removal of CTD, and say what each of them
+changed. This section is evidence that the analysis was checked, so write it as
+a record and not as an apology.
 
-## 8. Limitations + **Table 6**
+**Figure 10** is `fig_09_ctd_sensitivity_v1.png`, and the paragraph that goes
+with it is the sensitivity test: every method takes its chemical-to-gene link
+from CTD, so the link was rebuilt from PubChem BioAssay and the comparison run
+again. Take the numbers from `data/ctd_sensitivity_v1.csv` and the wording from
+the "Sensitivity" block of `experiment/method_notes_v1.md`. Three facts are
+required: the gene counts collapse (permethrin 385 genes to 10), every pair ends
+up tied under all three methods, and the proposed pair's rise to a shared first
+position is not a promotion because nine other pairs share it. Say what the
+result means: the ordering is a property of one database's coverage, which is
+why no method here carries a rank.
 
-**Table 6 carries the caveats, and the prose is capped at 120 words.** Columns:
+## 8. Limitations + **Table 7**
+
+**Table 7 carries the caveats, and the prose is capped at 120 words.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
 `report_facts.md`, keep its number, cut it to one sentence, and do not soften it.
 The `what it affects` cell names the section or claim it shakes.
@@ -195,7 +240,7 @@ not cited in the text.
 
 ## Figure placement rules
 
-- **Caption numbers run in order of appearance, Figure 1 to Figure 8.** The
+- **Caption numbers run in order of appearance, Figure 1 to Figure 10.** The
   number in the file name is the order the figures were built, not the order they
   are read. Keep the file names; number the captions as above. Refer to a figure
   in the text by its caption number.
@@ -212,5 +257,6 @@ not cited in the text.
 
 Run `python3 report/build_report.py --check`. It counts prose per section
 against the table above, refuses a section over its cap, refuses a missing
-heading, and refuses a report with no reference to
-`fig_08_method_comparison_v1.png`. Fix what it reports before delivering.
+heading, and refuses a report that does not reference
+`fig_08_method_comparison_v1.png`, `fig_09_ctd_sensitivity_v1.png` and
+`fig_10_docking_two_enzymes_v1.png`. Fix what it reports before delivering.

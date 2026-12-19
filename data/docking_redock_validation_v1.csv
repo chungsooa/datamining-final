@@ -1,0 +1,7 @@
+enzyme,pdb,reference_ligand,heavy_atoms,seed,exhaustiveness,top_pose_affinity_kcal_per_mol,top_pose_rmsd_a,closest_pose_rmsd_a,rank_of_closest_pose,top_pose_under_2a,any_pose_under_2a,seconds
+CYP3A4,3NXU,RIT,50,1,16,-11.37,5.81,1.77,8,no,yes,102.1
+CYP3A4,3NXU,RIT,50,2,16,-11.37,5.79,1.78,5,no,yes,106.6
+CYP3A4,3NXU,RIT,50,3,16,-11.34,5.79,1.05,8,no,yes,101.7
+CYP2C19,4GQS,0XV,21,1,16,-9.605,0.69,0.69,1,yes,yes,5.3
+CYP2C19,4GQS,0XV,21,2,16,-9.612,0.69,0.69,1,yes,yes,6.3
+CYP2C19,4GQS,0XV,21,3,16,-9.608,0.69,0.69,1,yes,yes,6.0

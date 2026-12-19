@@ -45,13 +45,19 @@ schemas, so the analysis does not care which machine a table came from.
 Nothing below needs network access: the collected tables are committed.
 
 ```bash
-pip install -r requirements.txt             # matplotlib, numpy, openpyxl
+pip install -r requirements.txt             # matplotlib, numpy, openpyxl, rdkit
 
 cd experiment
 python3 build_gene_evidence_table_v3.py     # gene x database evidence table
 python3 build_ctd_pair_shared_genes_v3.py   # shared CTD target genes per pair
+python3 classify_assay_roles_v1.py          # what each PubChem assay measured
+python3 build_shared_nodes_v1.py            # the three methods, side by side
+python3 build_ctd_sensitivity_v1.py         # the same three without CTD
 python3 build_combination_candidates_v1.py  # candidate pairs and evidence axes
-python3 build_report_figures_v1.py          # the seven report figures
+python3 build_report_figures_v1.py          # figures 1 to 7
+python3 build_method_comparison_figure_v1.py
+python3 build_ctd_sensitivity_figure_v1.py
+python3 build_docking_figure_v1.py          # needs the docking outputs below
 
 cd ../skill
 python3 build_report_facts.py               # the numbers the report may state
@@ -66,7 +72,23 @@ python3 run_solar.py --check                # word count per section vs the caps
 Each build script writes a log beside itself with a self-check table. If a check
 says FAIL, the output is not trustworthy and the reason is in the log.
 
-`python3 experiment/verify_reproduction.py` runs all six build steps, compares
+The docking experiment is a separate step because it takes about half an hour
+and needs two things pip cannot supply: AutoDock Vina, installed with the system
+package manager (`apt-get install autodock-vina`), and Open Babel for the pdbqt
+conversion.
+
+```bash
+cd experiment
+python3 prepare_docking_inputs_v1.py        # structures and ligands
+python3 run_docking_v1.py                   # 2 enzymes x 8 ligands x 3 seeds
+```
+
+Its outputs are committed but are not part of the byte-for-byte check below:
+AutoDock Vina's result depends on the build and the processor as well as on the
+seed, so the procedure is fixed and written down (`experiment/docking_log_v1.md`)
+rather than the bytes being guaranteed.
+
+`python3 experiment/verify_reproduction.py` runs every build step, compares
 the rebuilt outputs with the committed ones byte for byte, and scans every log
 for failed checks. It writes `experiment/reproduction_check.md`. Only the figure
 step needs the pinned package versions; the tables and the fact sheet rebuild on

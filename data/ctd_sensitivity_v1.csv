@@ -1,0 +1,11 @@
+compound_a,compound_b,with_ctd_m1_shared_genes,without_ctd_m1_shared_genes,with_ctd_m2_jaccard,without_ctd_m2_jaccard,with_ctd_m3_shared_pathways,without_ctd_m3_shared_pathways,position_with_ctd_m1,position_without_ctd_m1,position_change_m1,tied_without_ctd_m1,position_with_ctd_m2,position_without_ctd_m2,position_change_m2,tied_without_ctd_m2,position_with_ctd_m3,position_without_ctd_m3,position_change_m3,tied_without_ctd_m3,ctd_genes_a,ctd_genes_b,pubchem_genes_a,pubchem_genes_b
+bifenthrin,deltamethrin,7,6,0.0660,0.6000,5,3,3,7,4,yes,2,7,5,yes,2,1,-1,yes,51,62,10,6
+bifenthrin,permethrin,17,10,0.0406,1.0000,5,3,2,1,-1,yes,5,1,-4,yes,2,1,-1,yes,51,385,10,10
+bifenthrin,piperonyl butoxide,0,10,0.0000,1.0000,1,3,9,1,-8,yes,9,1,-8,yes,4,1,-3,yes,51,12,10,10
+bifenthrin,prallethrin,4,10,0.0755,1.0000,1,3,5,1,-4,yes,1,1,0,yes,4,1,-3,yes,51,6,10,10
+deltamethrin,permethrin,22,6,0.0518,0.6000,12,3,1,7,6,yes,3,7,4,yes,1,1,0,yes,62,385,6,10
+deltamethrin,piperonyl butoxide,1,6,0.0137,0.6000,1,3,8,7,-1,yes,6,7,1,yes,4,1,-3,yes,62,12,6,10
+deltamethrin,prallethrin,3,6,0.0462,0.6000,1,3,6,7,1,yes,4,7,3,yes,4,1,-3,yes,62,6,6,10
+permethrin,piperonyl butoxide,2,10,0.0051,1.0000,1,3,7,1,-6,yes,8,1,-7,yes,4,1,-3,yes,385,12,10,10
+permethrin,prallethrin,5,10,0.0130,1.0000,1,3,4,1,-3,yes,7,1,-6,yes,4,1,-3,yes,385,6,10,10
+piperonyl butoxide,prallethrin,0,10,0.0000,1.0000,0,3,9,1,-8,yes,9,1,-8,yes,10,1,-9,yes,12,6,10,10

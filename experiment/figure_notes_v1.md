@@ -45,3 +45,18 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - **Shows:** whether the ten chemical pairs keep the same position when the question is answered by shared gene count, by Jaccard similarity and by shared pathway count.
 - **Is not:** a ranking. All three methods route the chemical-to-node link through CTD, so every rank column in method_comparison_v1.csv is NA and the axis is labelled position, not rank.
 - **Cannot show:** which method is right, or that any pair interacts. Position is relative to the other nine pairs and carries no effect size. The largest change in position across methods is 5 places, which means the answer is method-dependent and must not be reported as a single ranking.
+
+## fig_09_ctd_sensitivity_v1.png
+
+- 10 pairs plotted; retrieved 2026-12-17
+- **Shows:** whether a pair keeps its position when the chemical-to-gene link is taken from PubChem BioAssay instead of CTD.
+- **Cannot show:** which of the two node sets is the better description of the chemistry. They differ in size and in what they were built to measure, so the figure measures dependence on one database and nothing else.
+- **Is not:** a re-ranking. Every position on the right is shared with other pairs, and a line that rises has not been promoted.
+
+## fig_10_docking_two_enzymes_v1.png
+
+- 8 ligands in 2 enzymes, 3 runs each; retrieved 2026-12-19
+- **Shows:** how the five study compounds and three controls score against each other inside CYP3A4, and separately inside CYP2C19, together with the spread left by the stochastic search.
+- **Cannot show:** which enzyme binds a compound more tightly. The two panels come from different structures and boxes and the score is not calibrated across targets, so no comparison runs between them.
+- **Also shows:** that the score is largely a function of molecular size (CYP3A4 r = -0.89; CYP2C19 r = -0.84), so a better score is not a prediction of stronger inhibition.
+- **Is not:** a measurement. Every number here is computed by a scoring function against a rigid receptor; the verb for it is *predicted*, and the re-docking result in the panel title says how far the procedure can be trusted at that enzyme.

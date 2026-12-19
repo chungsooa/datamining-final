@@ -120,6 +120,10 @@ def main():
     pc_cyp = read(DATA, "pubchem_cyp_assays_v1.csv")
     pc_roles = read(DATA, "pubchem_role_summary_v1.csv")
     sub_lit = read(DATA, "substrate_literature_v1.csv")
+    dock_sum = read(DATA, "docking_summary_v1.csv")
+    dock_val = read(DATA, "docking_redock_validation_v1.csv")
+    dock_in = read(DATA, "docking_inputs_v1.csv")
+    sens = read(DATA, "ctd_sensitivity_v1.csv")
 
     lines.append("# Report facts")
     lines.append("")
@@ -458,6 +462,173 @@ def main():
                      "a result.")
         lines.append("")
 
+    # --------------------------------------------------- docking
+    if dock_sum and dock_val:
+        section("Docking: two enzymes, the same procedure")
+        lines.append("**These are predicted values, not measured ones.** "
+                     "Everywhere else in this file a number is something "
+                     "somebody recorded from an experiment. These come out of "
+                     "a scoring function run against a rigid receptor, and "
+                     "the verb for them is *predicted*. A score from one "
+                     "enzyme may not be compared with a score from the other: "
+                     "different structures, different boxes, and AutoDock "
+                     "Vina's score is not calibrated across targets.")
+        lines.append("")
+        lines.append("### Re-docking check, by enzyme")
+        lines.append("")
+        lines.append("| enzyme | PDB | seed | top pose RMSD (A) | closest "
+                     "pose RMSD (A) | rank of closest | top pose under 2 A |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for r in dock_val:
+            lines.append(f"| {r['enzyme']} | {r['pdb']} | {r['seed']} | "
+                         f"{r['top_pose_rmsd_a']} | "
+                         f"{r['closest_pose_rmsd_a']} | "
+                         f"{r['rank_of_closest_pose']} | "
+                         f"{r['top_pose_under_2a']} |")
+        lines.append("")
+        table_head()
+        enzymes = []
+        for r in dock_val:
+            if r["enzyme"] not in enzymes:
+                enzymes.append(r["enzyme"])
+        for e in enzymes:
+            rs = [r for r in dock_val if r["enzyme"] == e]
+            passed = sum(1 for r in rs if r["top_pose_under_2a"] == "yes")
+            tops = [fnum(r["top_pose_rmsd_a"]) for r in rs]
+            fact(f"redock_top_pose_rmsd_min_a::{e}", sig3(min(tops)),
+                 "data/docking_redock_validation_v1.csv",
+                 "best of the three runs")
+            fact(f"redock_top_pose_rmsd_max_a::{e}", sig3(max(tops)),
+                 "data/docking_redock_validation_v1.csv",
+                 "worst of the three runs")
+            fact(f"redock_runs_under_2a::{e}", f"{passed} of {len(rs)}",
+                 "data/docking_redock_validation_v1.csv",
+                 "runs whose top-scored pose lands within 2 A of the crystal "
+                 "pose. Where this is 0, the score is a coarse screen and "
+                 "nothing may be said about how the ligand sits")
+        lines.append("")
+        lines.append("### Mean score per ligand, inside each enzyme")
+        lines.append("")
+        lines.append("| enzyme | ligand | role | mean score (kcal/mol) | SD "
+                     "over 3 runs | spread |")
+        lines.append("|---|---|---|---|---|---|")
+        for r in dock_sum:
+            lines.append(f"| {r['enzyme']} | {r['ligand']} | {r['role']} | "
+                         f"{r['mean_best_affinity_kcal_per_mol']} | "
+                         f"{r['sd_across_seeds']} | "
+                         f"{r['spread_kcal_per_mol']} |")
+            facts[f"docking_mean_kcal::{r['enzyme']}::{r['ligand']}"] = \
+                r["mean_best_affinity_kcal_per_mol"]
+            facts[f"docking_spread_kcal::{r['enzyme']}::{r['ligand']}"] = \
+                r["spread_kcal_per_mol"]
+        lines.append("")
+        table_head()
+        # How much of the score is molecular size? If most of it is, the
+        # report may not read a better score as a prediction of stronger
+        # inhibition, and the number that says so belongs here.
+        def _pearson(xs, ys):
+            mx = sum(xs) / len(xs)
+            my = sum(ys) / len(ys)
+            num = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
+            den = (sum((a - mx) ** 2 for a in xs)
+                   * sum((b - my) ** 2 for b in ys)) ** 0.5
+            return num / den if den else 0.0
+
+        heavy = {r["ligand"]: fnum(r["heavy_atoms"]) for r in dock_in}
+        for e in enzymes:
+            rs = [r for r in dock_sum if r["enzyme"] == e]
+            r_size = _pearson([heavy[r["ligand"]] for r in rs],
+                              [fnum(r["mean_best_affinity_kcal_per_mol"])
+                               for r in rs])
+            ordered = sorted(rs, key=lambda r:
+                             fnum(r["mean_best_affinity_kcal_per_mol"]))
+            place = next((i + 1 for i, r in enumerate(ordered)
+                          if r["control_for"] == e), "NA")
+            fact(f"docking_score_vs_heavy_atoms_r::{e}", f"{r_size:.2f}",
+                 "data/docking_summary_v1.csv, data/docking_inputs_v1.csv",
+                 "Pearson correlation between the mean score and the number "
+                 "of heavy atoms. A value near -1 means the score is "
+                 "largely molecular size, so a better score is not a "
+                 "prediction of stronger inhibition")
+            fact(f"docking_place_of_positive_control::{e}",
+                 f"{place} of {len(ordered)}",
+                 "data/docking_summary_v1.csv",
+                 "where the compound with measured inhibition of this enzyme "
+                 "lands among the eight ligands scored against it")
+        fact("docking_largest_spread_between_runs_kcal",
+             max(fnum(r["spread_kcal_per_mol"]) for r in dock_sum),
+             "data/docking_summary_v1.csv",
+             "the widest gap between the three runs of one ligand in one "
+             "enzyme. This measures the stochastic search, not an "
+             "experimental error")
+        for r in dock_in:
+            if r["role"] != "study compound":
+                fact(f"docking_control::{r['ligand']}",
+                     f"{r['role']} for {r['control_for']}",
+                     "data/docking_inputs_v1.csv",
+                     r["control_evidence"]
+                     + (f" (PMID {r['control_evidence_pmid']})"
+                        if r["control_evidence_pmid"] != "NA" else ""))
+        lines.append("")
+        lines.append("Source: `data/docking_summary_v1.csv` and "
+                     "`data/docking_redock_validation_v1.csv`, written by "
+                     "`experiment/run_docking_v1.py`; inputs and structure "
+                     "choice in `experiment/docking_inputs_log_v1.md`. "
+                     "CYP2C19 is the second target because Hedges et al., "
+                     "2019 (Xenobiotica, PMID 29779438) measured the highest "
+                     "intrinsic clearance of permethrin and deltamethrin "
+                     "there rather than at CYP3A4.")
+        lines.append("")
+
+    # --------------------------------------------------- CTD sensitivity
+    if sens:
+        section("Sensitivity: the pair comparison without CTD")
+        lines.append("All three methods take the chemical-to-gene link from "
+                     "CTD. The link was rebuilt from PubChem BioAssay and the "
+                     "comparison run again, to measure how much of the answer "
+                     "one database is holding up.")
+        lines.append("")
+        lines.append("| A | B | shared genes with CTD | without | position "
+                     "with CTD (m1) | without (m1) | position with CTD (m3) | "
+                     "without (m3) |")
+        lines.append("|---|---|---|---|---|---|---|---|")
+        for r in sens:
+            lines.append(f"| {r['compound_a']} | {r['compound_b']} | "
+                         f"{r['with_ctd_m1_shared_genes']} | "
+                         f"{r['without_ctd_m1_shared_genes']} | "
+                         f"{r['position_with_ctd_m1']} | "
+                         f"{r['position_without_ctd_m1']} | "
+                         f"{r['position_with_ctd_m3']} | "
+                         f"{r['position_without_ctd_m3']} |")
+        lines.append("")
+        table_head()
+        for m, label in (("m1", "shared gene count"),
+                         ("m2", "Jaccard similarity"),
+                         ("m3", "shared pathway count")):
+            moved = sum(1 for r in sens if inum(r[f"position_change_{m}"]) != 0)
+            big = max(abs(inum(r[f"position_change_{m}"])) for r in sens)
+            tied = sum(1 for r in sens
+                       if r[f"tied_without_ctd_{m}"] == "yes")
+            fact(f"ctd_removed_pairs_that_move::{m}", f"{moved} of {len(sens)}",
+                 "data/ctd_sensitivity_v1.csv", f"method: {label}")
+            fact(f"ctd_removed_largest_move_places::{m}", big,
+                 "data/ctd_sensitivity_v1.csv", f"method: {label}")
+            fact(f"ctd_removed_pairs_tied::{m}", f"{tied} of {len(sens)}",
+                 "data/ctd_sensitivity_v1.csv",
+                 "pairs sharing a position with at least one other once CTD "
+                 "is removed; a tie is written as a tie and not put in an "
+                 "order")
+        lines.append("")
+        lines.append("Source: `data/ctd_sensitivity_v1.csv`, written by "
+                     "`experiment/build_ctd_sensitivity_v1.py`; the paragraph "
+                     "to paraphrase is the 'Sensitivity' block of "
+                     "`experiment/method_notes_v1.md`. The replacement node "
+                     "set is a PubChem set, not an everything-except-CTD set: "
+                     "ChEMBL names its human targets by protein preferred "
+                     "name with no gene identifier, and this project never "
+                     "built that crosswalk.")
+        lines.append("")
+
     # --------------------------------------------------- literature
     if epmc_hits:
         section("Literature support")
@@ -587,6 +758,38 @@ def main():
                  "from trans-permethrin, so no measured record here can be assigned to "
                  "one isomer. Both sentences belong in the section that proposes the "
                  "combination.")
+    if dock_sum:
+        lines.append("19. **The docking scores are predicted, not measured.** They are "
+                     "the output of a scoring function run against a rigid receptor, "
+                     "with the ligand conformer built from a SMILES string rather than "
+                     "taken from a bound structure. They are not binding constants and "
+                     "not free energies, and the verb for them is *predicted*.")
+        lines.append("20. **The two docking targets are not comparable with each other.** "
+                     "CYP3A4 (PDB 3NXU, 2.00 A) and CYP2C19 (PDB 4GQS, 2.87 A) are "
+                     "different structures with different box volumes, and AutoDock "
+                     "Vina's score is not calibrated between targets. Compare compounds "
+                     "inside one enzyme and nowhere else.")
+        lines.append("21. **The haem iron is treated as an ordinary atom.** Azole "
+                     "inhibitors such as ketoconazole bind CYP3A4 by coordinating that "
+                     "iron, and this scoring function does not model the coordination, "
+                     "so the positive control is being scored for shape and contact "
+                     "rather than for the bond that makes it potent. Read its score "
+                     "with that in mind.")
+        lines.append("22. **Three runs measure the search, not the chemistry.** The "
+                     "spread between seeds says how stable the number is under a "
+                     "stochastic search. It is not an experimental error bar and no "
+                     "statistical test is run on it. One decoy, D-glucose, is a weak "
+                     "negative control, and the re-docking RMSD per enzyme says how far "
+                     "the procedure can be trusted at that enzyme.")
+    if sens:
+        lines.append("23. **Removing CTD does not leave a second measurement of the same "
+                     "thing.** When the chemical-to-gene link is taken from PubChem "
+                     "BioAssay instead, every pair ties under all three methods and the "
+                     "gene counts collapse (permethrin from 385 genes to 10). The two "
+                     "node sets differ in size and in purpose, so this is a test of "
+                     "whether the ordering depends on one database, and the answer is "
+                     "that it does. A pair that rises to a shared first position has "
+                     "not been promoted.")
 
     # --------------------------------------------------- not collected
     if absent:

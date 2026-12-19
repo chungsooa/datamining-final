@@ -57,3 +57,23 @@ method 3      chemical -> CTD -> gene -> KEGG/Reactome -> pathway
 - A ranking is withheld where the chemical reaches its nodes through one database, which is the case for all three methods here.
 - Shared genes whose support on both sides rests on a single PubMed id are counted in `shared_genes_resting_on_one_pmid`, because one paper cited twice is one observation.
 - Ties are reported as ties. Where every pair ties, that is the result.
+
+<!-- ctd-sensitivity:start -->
+## Sensitivity: what happens when CTD is removed
+
+All three methods take the chemical-to-gene link from CTD, so the whole comparison inherits one database's coverage. This is the measurement of how much it is holding up. The link was rebuilt from PubChem BioAssay instead: a compound is joined to a gene when an assay tested that compound against that gene's product. Pathways were then built from those genes exactly as before.
+
+The node sets do not survive the swap. Gene counts per compound go from bifenthrin 51 to 10, deltamethrin 62 to 6, permethrin 385 to 10, piperonyl butoxide 12 to 10, prallethrin 6 to 10. CTD contributes hundreds of genes because it curates every reported interaction in the literature; PubChem contributes the ten ADME genes that somebody ran a screen on. The two sets are not the same kind of object, and the second is a subset of what a liver panel was designed to measure.
+
+The comparison does not survive. Under method 1 (shared gene count) 10 of 10 pairs change position and the largest change is 8 places; method 2 (Jaccard) moves 9 pairs by up to 8 places and method 3 (shared pathways) moves 9 by up to 9. Every pair is tied with at least one other under all three methods (10 / 10 / 10 of 10).
+
+The shape of what is left says more than the movement does. Without CTD, method 3 gives all ten pairs the same three shared pathways, which is no comparison at all. Method 1 gives only two values, 6 and 10, and they track how many of the ten ADME genes each compound was screened against: deltamethrin was tested on six, every other compound on ten. A pair of fully screened compounds shares ten genes, a pair containing deltamethrin shares six, and the chemistry has not entered into it.
+
+So the answer to the question is that the ordering changes completely, and what replaces it is the same kind of artefact. The proposed pair, permethrin and piperonyl butoxide, sits at 7 / 8 / 4 with CTD and at 1 / 1 / 1 without it, and the second set of numbers is a position it shares with 5, 5 and 9 other pairs. That is not a promotion and must not be read as one.
+
+This is the measurement behind a decision the project had already taken on an argument: the ordering of the pairs is a property of a database's coverage and not of the chemistry, which is why no method here carries a rank and the results are described as positions. The proposed combination was not chosen on any of these orderings, so nothing here changes it.
+
+Two limits on this test. ChEMBL's human activity records name their targets by protein preferred name with no gene identifier, and this project never built a protein-name to symbol crosswalk, so they are counted but not joined: the without-CTD set is a PubChem set, not an everything-except-CTD set. And PubChem's panel was chosen for ADME genes, so the two node sets differ in what they were looking for as well as in how large they are. A pair that moves here may be moving because the second panel never looked at the genes it shares.
+
+Source: `experiment/build_ctd_sensitivity_v1.py`, `data/ctd_sensitivity_v1.csv`, `fig_09_ctd_sensitivity_v1.png`.
+<!-- ctd-sensitivity:end -->
