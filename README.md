@@ -27,7 +27,7 @@ The databases the report counts are the rows of Table 1, which is built from
 abstract and section 2 all use. They are GEO (GSE251778), CTD, STRING v12.5,
 KEGG, Reactome, Open Targets, GWAS Catalog, UniProt Proteins API, ChEMBL,
 PubChem BioAssay, Europe PMC, CPIC, AOP-Wiki, Enrichr/LINCS, RCSB PDB,
-ClinicalTrials.gov and ClinPGx.
+ClinicalTrials.gov, ClinPGx and EPA CompTox / ToxCast (InvitroDB).
 
 Two further sources are used but not counted as databases: the INCB Green and
 Yellow lists, which are PDFs read by hand, and the figure and log files in
@@ -118,8 +118,10 @@ be rebuilt on newer data by rerunning them and then the build scripts above.
 `query_europepmc_v1.py` caches its answers in `europepmc_cache_v1.json`; delete
 that file to force a fresh fetch.
 
-`query_clinicaltrials_v1.py` and `query_clinpgx_v1.py` are the two added last;
-both are stdlib-only and write their logs beside themselves.
+`query_clinicaltrials_v1.py`, `query_clinicaltrials_products_v1.py`,
+`query_clinpgx_v1.py` and `query_toxcast_v1.py` are the four added last; all are stdlib-only and write their logs beside
+themselves. `query_toxcast_v1.py` resolves each compound's DTXSID by name
+through the dashboard's own search, so no identifier is hard-coded.
 
 `query_citations_v1.py` is the one to rerun after adding a paper to the
 analysis. It reads the PMIDs out of the files that cite them and writes the

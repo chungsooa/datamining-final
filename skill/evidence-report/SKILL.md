@@ -342,11 +342,26 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
   처럼 intervention 시험이 0건인 물질은 의약품이 아니라 살충제이므로 애초에
   사람 대상 시험을 등록할 이유가 없습니다. 0 은 **연구되지 않았다**는 뜻이지
   안전하다는 뜻이 아닙니다. 이 문장을 0 을 쓰는 자리 바로 옆에 씁니다.
-- 사람에게 **피레스로이드와 공력제를 함께** 투여한 등록 시험은
-  `clinicaltrials_co_exposure_trial::*` 한 건뿐입니다. 1차 결과 지표가
-  말라리아 발생률이므로, 이 시험은 **둘이 사람에게 함께 쓰인다는 사실**만
-  보여주고 효소에 대해서는 아무것도 측정하지 않습니다. 이 한계를 같은
-  문단에 씁니다.
+- **제품명으로 등록된 시험이 따로 있습니다.** 모기장은 상품명으로
+  등록되고 화합물은 intervention 설명 안에 적혀 있어서, 화합물명 검색만으로는
+  잡히지 않습니다. 제품명 검색 결과가
+  `clinicaltrials_product_studies_v1.csv` 입니다. **상품명에서 조성을
+  추론하지 않습니다.** 등록부 본문이 화합물을 적은 경우만 인정하고, 그
+  문장을 `registry_sentence` 로 그대로 보관해 두었습니다. 인용할 때 그
+  문장을 씁니다.
+- **제안 쌍(permethrin + piperonyl butoxide)의 사람 공동 노출 시험이
+  있습니다**: `n_human_co_exposure_studies_proposed_pair` 건. 전문을 적어 둔
+  것은 `co_exposure_trial_proposed_pair::*` 입니다. §5 의 근거로 이것을
+  씁니다.
+- 다른 피레스로이드와 PBO 를 함께 쓴 시험
+  (`co_exposure_trial_other_pyrethroid::*`)은 **맥락으로 한 줄만** 씁니다.
+  후보 조합으로 읽히게 쓰면 규칙 0.2 위반입니다. "같은 공력제를 다른
+  피레스로이드와 함께 쓴 시험도 있다" 정도로 끝냅니다.
+- **두 경우 모두 한계를 같은 문단에 씁니다.** (1) 1차 결과 지표가 말라리아라
+  효소에 대해서는 아무것도 측정하지 않고, 둘이 사람에게 함께 쓰인다는 사실만
+  보여줍니다. (2) 모기장은 자는 동안의 피부·호흡기 접촉이라 경구나 전신
+  노출과 다르고, 사람에게 들어간 용량은 어느 기록에도 없습니다. 이 두
+  문장을 한계 절로 미루지 않습니다.
 - ClinPGx 에 화합물 레코드가 있다는 것은 **목록에 있다**는 뜻이지 어떤
   결과와 연관이 있다는 뜻이 아닙니다. 5개 중 레코드가 있는 것은 permethrin
   하나이고 나머지 넷은 `no_entry` 입니다.
@@ -376,7 +391,7 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 | §2 (R1) | `gene_evidence_db_coverage_v3.csv`, `clinicaltrials_search_v1.csv`, `clinpgx_chemical_search_v1.csv`, 각 DB 의 `experiment/*_log_v1.md` |
 | §3 (R2) | `gene_evidence_table_v3.csv`, `chemical_node_sets_v1.csv`, `compound_enzyme_links_v1.csv` |
 | §4 (R3) | **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`**, `chembl_pyrethroid_activities_v1.csv`, `chembl_cns_drug_cyp_v1.csv`, `docking_summary_v1.csv`, `docking_redock_validation_v1.csv`, `docking_inputs_v1.csv` |
-| §5 (R3) | `clinicaltrials_studies_v1.csv`, `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
+| §5 (R3) | `clinicaltrials_product_studies_v1.csv`, `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
 | §6 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
 | §7 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv`, `clinpgx_evidence_v1.csv` |
 | §8 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
@@ -499,6 +514,16 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 4. 그래서 **역할이 서로 다른 조합**이 됩니다: 측정된 억제제(PBO) + 문헌상
    기질(퍼메트린). 이것이 이 조합을 고른 이유이고, 위치나 순위는 이유가
    아닙니다.
+5. **이 두 물질은 실제로 사람에게 함께 쓰입니다 — 등록된 시험으로.**
+   `co_exposure_trial_proposed_pair::*` 가 그 시험이고, 등록부 본문이
+   그 제품에 퍼메트린과 PBO 가 둘 다 들어 있다고 적어 두었습니다
+   (`registry_sentence` 를 그대로 인용합니다). 같은 조건의 시험이
+   `n_human_co_exposure_studies_proposed_pair` 건 있습니다. **바로 이어서 같은
+   문단에 두 한계를 씁니다**: (1) 1차 결과 지표가 말라리아라 효소에 대해서는
+   아무것도 측정하지 않고, 둘이 함께 쓰인다는 사실만 보여줍니다. (2) 모기장은
+   자는 동안의 피부·호흡기 접촉이라 경구나 전신 노출과 다르고, 사람에게 들어간
+   용량은 기록돼 있지 않습니다. 다른 피레스로이드와 PBO 를 쓴 시험도 있지만
+   **맥락 한 줄로만** 쓰고 후보로 쓰지 않습니다 (규칙 0.2).
 
 **반례 (바로 이어서, 같은 절에 씁니다):**
 
@@ -506,7 +531,9 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
    재지 않습니다. 제목에 substrate 가 들어간 screen 하나
    (*qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4*) 는 결과를
    하나로만 내보내 억제와 기질 전환을 **구분할 수 없습니다**. ChEMBL 의 큐레이션된
-   대사표에는 5종 중 **어느 것도 수록돼 있지 않습니다**. 논증의 한쪽 다리가
+   대사표에는 5종 중 **어느 것도 수록돼 있지 않습니다**. **EPA ToxCast 를
+   추가한 뒤에도 그대로입니다** — ToxCast 의 CYP 종점은 간세포가 효소를
+   얼마나 만드는지를 재므로 유도이지 기질 여부가 아닙니다. 논증의 한쪽 다리가
    문헌이라는 사실을 숨기지 않습니다.
 2. **사람 CTD 공통 유전자가 2개뿐입니다 — CYP1A1 과 CYP1A2 이고, 그중 하나는
    PMID 한 편에 기대고 있습니다.** PBO 의 사람 CTD 기록이 **12 유전자 /
@@ -539,7 +566,11 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
    고 쓰면 틀립니다. 이 문장을 조합 제시 문단에 반드시 넣습니다.
    문헌도 같은 방향입니다 — **Yang et al., 2009, Toxicol Appl Pharmacol.
    PMID 19249324** 은 **테트라메트린을 제외한 모든 피레스로이드가** 사람 1차
-   간세포에서 CYP3A4 를 유의하게 유도한다고 보고합니다. 즉 **퍼메트린도 유도
+   간세포에서 CYP3A4 를 유의하게 유도한다고 보고합니다. **EPA ToxCast 의
+   실측도 같은 방향입니다** — 다섯 물질 모두 사람 PXR 리포터에서 Active 이고
+   (`toxcast_human_pxr_ac50_range_micromolar::*`), 퍼메트린을 포함해 네 물질이
+   CYP3A4 발현 종점에서 Active 입니다 (`n_toxcast_cyp3a4_active::*`). 즉
+   **유도 쪽 근거는 이제 문헌만이 아니라 실측이기도 합니다.** 즉 **퍼메트린도 유도
    쪽입니다.** 같은 논문이 기전도 줍니다 — **유도 크기는 그 물질의 가수분해
    속도와 역상관, PXR 활성화와 정상관**입니다. 이 프로젝트의 PXR 실측 기록
    (퍼메트린·PBO 둘 다 NR1I2 Active)이 그 고리에 맞습니다. 지지 근거만 인용하고
@@ -985,8 +1016,10 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
     않았다 (§3.1.3-1)
 [ ] completed 를 결과 게시로 쓰지 않았고, 시험 0건을 위험 없음으로 쓰지
     않았다 (§3.1.3-1)
-[ ] 공동 노출 시험을 썼다면 1차 결과 지표가 말라리아 발생률이라는 한계를 같은
-    문단에 썼다 (§3.1.3-1)
+[ ] 공동 노출 시험을 썼다면 1차 결과 지표가 말라리아라는 것과 모기장이
+    피부 접촉 노출이라는 것을 같은 문단에 썼다 (§3.1.3-1)
+[ ] 제안 쌍의 공동 노출 시험을 근거로 쓰고, 다른 피레스로이드 쌍의 시험은
+    맥락 한 줄로만 썼다 (§3.1.3-1, 규칙 0.2)
 [ ] CPIC 과 ClinPGx 를 서로 독립된 확인으로 쓰지 않았다 (§3.1.3-1)
 [ ] 수업에서 다뤘으나 쓰지 않은 DB(Expression Atlas, TCGA/GDC/cBioPortal)를
     한계 절에 한 줄씩 적었다 (report_facts 주의사항 30)

@@ -23,6 +23,7 @@ Log (cwd): clinicaltrials_log_v1.md
 import csv
 import json
 import os
+import re
 import ssl
 import sys
 import time
@@ -101,12 +102,18 @@ def main():
                 outcomes = (s["protocolSection"].get("outcomesModule", {})
                             or {}).get("primaryOutcomes") or []
                 ivs = interventions(s)
-                hay = " | ".join(f"{t} {n} {o}" for t, n, o in ivs).lower()
-                kind = "intervention" if name.lower() in hay else "text_only"
+                hay = " | ".join(f"{t} {n} {o}" for t, n, o in ivs)
+                # Word-bounded, or "permethrin" matches inside
+                # "alpha-cypermethrin", which is a different pyrethroid and
+                # not one of the five. The hyphen is in the lookbehind for
+                # the "alpha-cypermethrin" spelling.
+                pat = re.compile(r"(?<![A-Za-z-])" + re.escape(name)
+                                 + r"(?![A-Za-z])", re.I)
+                kind = "intervention" if pat.search(hay) else "text_only"
                 if kind == "text_only":
                     blob = []
                     walk(s, blob)
-                    where = [b for b in blob if name.lower() in b.lower()]
+                    where = [b for b in blob if pat.search(b)]
                     why = (f"named in: {where[0][:160]}" if where
                            else "no field holds the name; matched by the "
                                 "API's own text index")

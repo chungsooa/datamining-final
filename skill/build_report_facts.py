@@ -62,10 +62,15 @@ DATABASES = [
      ["enrichr_results_v2.csv"]),
     ("ClinicalTrials.gov", "registered human trials that name one of the five "
      "compounds as an intervention",
-     ["clinicaltrials_search_v1.csv", "clinicaltrials_studies_v1.csv"]),
+     ["clinicaltrials_search_v1.csv", "clinicaltrials_studies_v1.csv",
+      "clinicaltrials_product_studies_v1.csv"]),
     ("ClinPGx", "pharmacogenomic chemical records and the clinical "
      "annotations held for CYP3A4",
      ["clinpgx_chemical_search_v1.csv", "clinpgx_evidence_v1.csv"]),
+    ("EPA CompTox / ToxCast (InvitroDB)", "high-throughput screening "
+     "endpoints for the five compounds, including the human PXR reporters "
+     "and the CYP expression panels",
+     ["toxcast_search_v1.csv", "toxcast_nr_cyp_v1.csv"]),
     ("RCSB PDB", "the two crystal structures the docking ran against, "
      "3NXU (CYP3A4) and 4GQS (CYP2C19)", ["docking_inputs_v1.csv"]),
 ]
@@ -360,37 +365,148 @@ def main():
              "data/clinicaltrials_studies_v1.csv",
              "completed is a status, not a publication: this is how many of "
              "the completed studies have posted results")
-        # The one registered trial in which a pyrethroid and the synergist are
-        # given together. It is the only human co-exposure record this project
-        # found, and it measures malaria, not metabolism, so it supports the
-        # claim that the pair is used together and nothing about the enzymes.
-        PYR = ("permethrin", "deltamethrin", "bifenthrin", "prallethrin",
-               "cypermethrin")
-        both = [r for r in ct_studies
-                if r["match_kind"] == "intervention"
-                and "piperonyl butoxide" in r["interventions"].lower()
-                and any(p in r["interventions"].lower() for p in PYR)]
-        fact("n_clinicaltrials_pyrethroid_with_synergist_studies",
-             len({r["nct_id"] for r in both}),
-             "data/clinicaltrials_studies_v1.csv",
-             "registered trials whose own intervention list names both a "
-             "pyrethroid and piperonyl butoxide")
-        for r in both[:1]:
-            for key, col in (("nct_id", "nct_id"),
-                             ("title", "brief_title"),
-                             ("condition", "conditions"),
-                             ("design", "intervention_model"),
-                             ("allocation", "allocation"),
-                             ("enrolment", "enrollment"),
-                             ("primary_outcome", "primary_outcome"),
-                             ("overall_status", "overall_status"),
-                             ("has_results", "has_results")):
-                fact(f"clinicaltrials_co_exposure_trial::{key}", r[col],
-                     "data/clinicaltrials_studies_v1.csv",
-                     "the co-exposure trial recorded in full. Its outcome is "
-                     "malaria incidence, so it shows the pair is deployed "
-                     "together on people and measures nothing about the "
-                     "clearance enzymes")
+        # Human co-exposure to a pyrethroid and the synergist. The first
+        # pass misses these, because a net is registered under its product
+        # name and the chemicals are inside the intervention description;
+        # query_clinicaltrials_products_v1.py searches the product names and
+        # keeps the registry's own sentence. Nothing here is inferred from a
+        # brand.
+        prod = read(DATA, "clinicaltrials_product_studies_v1.csv")
+        if prod:
+            strong = [r for r in prod if r["match_kind"] != "text_only"]
+            by_nct = {}
+            for r in strong:
+                by_nct.setdefault(r["nct_id"], set()).add(r["compound"])
+            pairs = {n: c for n, c in by_nct.items()
+                     if "piperonyl butoxide" in c and len(c) > 1}
+            proposed = sorted(n for n, c in pairs.items()
+                              if "permethrin" in c)
+            other = sorted(n for n, c in pairs.items()
+                           if "permethrin" not in c)
+            fact("n_human_co_exposure_studies_proposed_pair", len(proposed),
+                 "data/clinicaltrials_product_studies_v1.csv",
+                 "registered studies whose own text says the product carries "
+                 "both permethrin and piperonyl butoxide. This is the human "
+                 "evidence that the proposed pair is used together")
+            fact("n_human_co_exposure_studies_other_pyrethroid", len(other),
+                 "data/clinicaltrials_product_studies_v1.csv",
+                 "the same for a pyrethroid other than permethrin. These are "
+                 "context, not candidate combinations: the pair this report "
+                 "proposes is chosen on mechanism, and a trial of another "
+                 "pair is not a reason to propose that pair")
+            # The one written out in full: interventional and randomised
+            # first, then the lowest NCT number, so the choice is fixed and
+            # does not move when the search is rerun.
+            def _key(n):
+                r = next(x for x in strong if x["nct_id"] == n)
+                return (0 if r["study_type"] == "INTERVENTIONAL" else 1,
+                        0 if r["allocation"] == "RANDOMIZED" else 1, n)
+            if proposed:
+                pick = sorted(proposed, key=_key)[0]
+                r = next(x for x in strong if x["nct_id"] == pick)
+                quote = next((x["evidence_quote"] for x in strong
+                              if x["nct_id"] == pick and x["evidence_quote"]),
+                             "")
+                for key, val in (("nct_id", r["nct_id"]),
+                                 ("title", r["brief_title"]),
+                                 ("condition", r["conditions"]),
+                                 ("study_type", r["study_type"]),
+                                 ("allocation", r["allocation"]),
+                                 ("design", r["intervention_model"]),
+                                 ("enrolment", r["enrollment"]),
+                                 ("primary_outcome", r["primary_outcome"]),
+                                 ("overall_status", r["overall_status"]),
+                                 ("has_results", r["has_results"]),
+                                 ("registry_sentence", quote)):
+                    fact(f"co_exposure_trial_proposed_pair::{key}", val,
+                         "data/clinicaltrials_product_studies_v1.csv",
+                         "the proposed pair's co-exposure trial, written out "
+                         "in full. Its primary outcome is malaria, so it "
+                         "measures nothing about the clearance enzymes, and "
+                         "a treated net is skin and airway contact during "
+                         "sleep, which is neither oral nor systemic dosing")
+            if other:
+                pick = sorted(other, key=_key)[0]
+                r = next(x for x in strong if x["nct_id"] == pick)
+                fact("co_exposure_trial_other_pyrethroid::nct_id",
+                     r["nct_id"],
+                     "data/clinicaltrials_product_studies_v1.csv",
+                     "named in one sentence as context only: trials of "
+                     "another pyrethroid with the same synergist exist. It "
+                     "must not be written as a candidate combination")
+                fact("co_exposure_trial_other_pyrethroid::compounds",
+                     ", ".join(sorted(by_nct[pick])),
+                     "data/clinicaltrials_product_studies_v1.csv", "")
+
+    # EPA CompTox / ToxCast. The first measured records this project has for
+    # all five compounds at one receptor, so the per-compound numbers are
+    # named individually; they are what section 5's counter-example turns on.
+    tox_search = read(DATA, "toxcast_search_v1.csv")
+    tox_sub = read(DATA, "toxcast_nr_cyp_v1.csv")
+    if tox_search:
+        for r in tox_search:
+            c = r["compound"].replace(" ", "_")
+            fact(f"n_toxcast_endpoints::{c}", r["n_endpoints"],
+                 "data/toxcast_search_v1.csv",
+                 "assay endpoints the dashboard holds for this compound. "
+                 "Panels differ in size between compounds, so hit totals are "
+                 "not comparable across compounds")
+            fact(f"n_toxcast_active_endpoints::{c}", r["n_hits"],
+                 "data/toxcast_search_v1.csv",
+                 "endpoints that fired. The rest were run and did not fire, "
+                 "which is evidence against activity, not a missing value")
+        fact("n_toxcast_endpoints_all_compounds",
+             sum(inum(r["n_endpoints"]) for r in tox_search
+                 if r["status"] == "ok"),
+             "data/toxcast_search_v1.csv", "")
+    if tox_sub:
+        def _tox(group, pred):
+            return [r for r in tox_sub
+                    if r["group"] == group and fnum(r["hit_call"]) == 1
+                    and pred(r)]
+
+        pxr_h = _tox("nuclear receptor (PXR/CAR)",
+                     lambda r: r["receptor_construct_species"] == "human")
+        pxr_m = _tox("nuclear receptor (PXR/CAR)",
+                     lambda r: r["receptor_construct_species"] == "mouse")
+        fact("n_toxcast_compounds_active_at_human_pxr",
+             len({r["compound"] for r in pxr_h}),
+             "data/toxcast_nr_cyp_v1.csv",
+             "of the five. This is a measured record for every compound at "
+             "one human receptor, in reporter assays run in a human cell "
+             "line")
+        fact("n_toxcast_human_pxr_active_records", len(pxr_h),
+             "data/toxcast_nr_cyp_v1.csv", "")
+        fact("n_toxcast_mouse_pxr_active_records", len(pxr_m),
+             "data/toxcast_nr_cyp_v1.csv",
+             "kept apart: the dashboard's organism field names the cell, not "
+             "the receptor construct, so these must not be read as human")
+        for comp in sorted({r["compound"] for r in pxr_h}):
+            vals = sorted(fnum(r["ac50_micromolar"])
+                          for r in pxr_h if r["compound"] == comp)
+            fact(f"toxcast_human_pxr_ac50_range_micromolar::{comp.replace(' ', '_')}",
+                 f"{sig3(vals[0])} to {sig3(vals[-1])}",
+                 "data/toxcast_nr_cyp_v1.csv",
+                 f"{len(vals)} active human PXR records. An AC50 here is a "
+                 "concentration in a well, not a dose in a person")
+        cyp3a4 = [r for r in tox_sub
+                  if r["group"] == "cyp"
+                  and "CYP3A4" in r["assay_component_endpoint_name"]]
+        for comp in sorted({r["compound"] for r in cyp3a4}):
+            mine = [r for r in cyp3a4 if r["compound"] == comp]
+            act = [r for r in mine if fnum(r["hit_call"]) == 1]
+            c = comp.replace(" ", "_")
+            fact(f"n_toxcast_cyp3a4_active::{c}", len(act),
+                 "data/toxcast_nr_cyp_v1.csv",
+                 f"of {len(mine)} CYP3A4 endpoints run. These panels read a "
+                 "change in how much enzyme the cell makes, so an active "
+                 "record is induction, not a measurement of the compound "
+                 "being a substrate of CYP3A4")
+            if act:
+                vals = sorted(fnum(r["ac50_micromolar"]) for r in act)
+                fact(f"toxcast_cyp3a4_ac50_range_micromolar::{c}",
+                     f"{sig3(vals[0])} to {sig3(vals[-1])}",
+                     "data/toxcast_nr_cyp_v1.csv", "")
 
     clinpgx_chem = read(DATA, "clinpgx_chemical_search_v1.csv")
     clinpgx_ev = read(DATA, "clinpgx_evidence_v1.csv")
@@ -1246,6 +1362,37 @@ def main():
                  "expression rather than a chemical link, and TCGA is tumour tissue, "
                  "which does not speak to a blood transcriptome in depression. The "
                  "report says they were not used; it does not claim they held nothing.")
+
+    lines.append("31. **ToxCast is cell-based high-throughput screening.** An AC50 "
+                 "from it is a concentration in a well, not a dose in a person, and "
+                 "it says nothing about how two people differ. Its CYP panels read "
+                 "how much enzyme a liver cell line makes, so an active CYP3A4 "
+                 "record there is **induction**, not evidence that the compound is a "
+                 "substrate of CYP3A4. The substrate question is still unmeasured in "
+                 "this project and still rests on indexed literature.")
+    lines.append("32. **ToxCast panel sizes differ between compounds.** Deltamethrin was "
+                 "run on 2 CYP3A4 endpoints and piperonyl butoxide on 7, so a larger "
+                 "count of active records can be a larger panel rather than more "
+                 "activity. Compare within an endpoint, never across totals.")
+
+    lines.append("33. **A treated net is not a dose.** The human co-exposure records "
+                 "are bed-net trials: contact with skin and airway while sleeping, "
+                 "with no dose to the person recorded anywhere in them. They are not "
+                 "oral and not systemic exposure, and they measure malaria, not the "
+                 "clearance enzymes. Write both of those in the same paragraph as the "
+                 "trial, not in the limitations section.")
+    lines.append("34. **A product name is not a composition.** A net is registered "
+                 "under its brand, so the chemicals were read out of the registry's "
+                 "own intervention description and the sentence is stored verbatim in "
+                 "`clinicaltrials_product_studies_v1.csv`. Quote that sentence; do "
+                 "not state a composition that the registry does not state. The "
+                 "product terms searched are a convenience sample of synergist nets, "
+                 "not a systematic search.")
+    lines.append("35. **`permethrin` is a substring of `alpha-cypermethrin`.** Every "
+                 "compound match in the trial searches is bounded on both sides for "
+                 "that reason. A count that looks like permethrin evidence but comes "
+                 "from a cypermethrin net is a wrong count, and this is how it was "
+                 "caught (attempt_log.md).")
 
     # --------------------------------------------------- not collected
     if absent:

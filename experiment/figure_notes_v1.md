@@ -92,9 +92,9 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 
 ## fig_15_pxr_cyp_measurements_v1.png
 
-- 18 records, 3 of 5 compounds; retrieved 2026-12-17
-- **Shows:** every concentration ChEMBL holds for these compounds on PXR (NR1I2) and on CYP3A4, as one marker per record, with the species of the receptor in the marker shape and the kind of measurement in the colour.
-- **Cannot show:** which compound acts at a lower concentration than another. The three kinds of measurement on this axis are different experiments and are not calibrated against each other; the axis is shared for reading, not for ranking. It also cannot show potency in people: the rat records are rat, and a human qHTS potency is a cell assay, not a dose.
+- 58 records (18 ChEMBL, 40 EPA ToxCast), 5 of 5 compounds; retrieved 2026-12-17 and 2026-12-19
+- **Shows:** every concentration ChEMBL and EPA ToxCast hold for these compounds on PXR (NR1I2) and on CYP3A4, as one marker per record, with the species of the receptor in the marker shape, the kind of measurement in the colour and the source in whether the marker is filled or hollow.
+- **Cannot show:** which compound acts at a lower concentration than another. The three kinds of measurement on this axis are different experiments and are not calibrated against each other; the axis is shared for reading, not for ranking. It also cannot show potency in people: the rat records are rat, and a human qHTS potency is a cell assay, not a dose. It cannot show that a pyrethroid is a substrate of CYP3A4: the ToxCast CYP endpoints measure how much enzyme the cell makes, which is induction, and no assay in either source tests the compound as a substrate.
 - **Is not:** a dose-response curve. Each marker is one summary value already fitted by the depositor, so the spread inside a compound is between experiments, not inside one.
 
 ## fig_16_gene_set_overlap_v1.png
