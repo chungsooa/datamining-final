@@ -242,8 +242,24 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 `report_facts.md` 의 "The reproduction run" 절에서 가져옵니다 —
 `n_build_steps_rerun`, `n_build_steps_ok`, `n_tracked_outputs_identical`,
 `n_tracked_outputs_changed`. "seven of eight build steps" 같은 문장은
-지어낸 것입니다. 도킹이 이 검사 밖에 있다는 사실은 같은 문단에서 한 줄로
+지어낸 것입니다. **검사기가 막습니다** — "build step" 이 든 문장에
+`n_build_steps_rerun`(17)이 없거나, "byte-identical" 이 든 문장에
+`n_tracked_outputs_identical`(28)이 없으면 변환이 거부됩니다. 도킹이 이 검사 밖에 있다는 사실은 같은 문단에서 한 줄로
 밝힙니다.
+
+### 3.1.6 숫자는 전부 숫자로 씁니다
+
+**수량을 영어 단어로 쓰지 않습니다.** *eleven public databases* 가 아니라
+**15 public databases**, *seven of eight build steps* 가 아니라
+**17 build steps** 입니다. 이유는 문체가 아니라 검사입니다 — 보고서의 모든
+숫자는 `report_facts.md` 에 있는지 기계적으로 대조되는데, 단어로 쓴 수량은
+그 대조를 통과하지 못하고 그냥 빠져나갑니다. 실제로 지어낸 숫자 두 개가
+이렇게 빠져나갔습니다.
+
+`report/build_report.py` 는 본문에서 three~twenty, thirty, forty, fifty,
+sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습니다.
+참고문헌 절(논문 제목은 인용이므로)과 제목 줄은 예외입니다. one 과 two 는
+허용되지만, 수량이면 역시 숫자로 쓰는 편이 안전합니다.
 
 ### 3.1.2 용어: allele 과 phenotype 을 섞지 않습니다
 
@@ -281,6 +297,11 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 - 그 표에 없는 논문은 Europe PMC 로 확인되지 않은 것이므로 인용하지 않습니다.
 - `report/build_report.py` 가 참고문헌 절에서 PMID 를 찾았는데 같은 줄에
   연도가 없으면 거부합니다.
+- **문자열 비교까지 합니다.** 보고서에 어떤 PMID 가 나오면, 그 PMID 의
+  "Full citations" 행 전체가 보고서 안에 **그대로** 있어야 합니다
+  (대소문자·강조·공백만 무시). 저널명을 바꾸거나 제목을 의역하면 변환이
+  막히고, 어느 부분이 다른지 함께 출력됩니다. 3차 생성본에서 저널명 2개가
+  지어내졌기 때문에 넣은 검사입니다.
 
 ### 3.2 절마다 어느 파일을 근거로 쓰는가
 
@@ -428,6 +449,18 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
    패널로 자른 값입니다 — 이 프로젝트가 쓰지 않겠다고 한 조인입니다. 사람
    기준 숫자는 **2** 이고, 7 을 "사람 공통 유전자" 라고 쓰면 틀립니다.
    7 을 언급하려면 심볼 조인이고 종이 섞였다는 말을 같은 문장에 씁니다.
+   **공유 유전자 수는 이제 이 조합을 지지하는 근거가 아니라 반례입니다.**
+   10쌍을 전부 사람 Entrez 조인으로 다시 세면 (`report_facts.md` 의 "All ten
+   pairs, shared genes on the human Entrez join" 표) 제안 쌍의 2 는
+   **피레스로이드끼리의 쌍 여섯 개보다 모두 적습니다** (22 / 17 / 7 / 5 / 4 / 3).
+   피레스로이드–공력제 쌍은 **다섯 개가 아니라 네 개**이고, 제안 쌍은 그 넷 중
+   가장 크지만 그 값이 2 입니다. **"7 is the largest shared-gene count among the
+   five pyrethroid-synergist pairs" 같은 문장을 쓰지 않습니다** — 숫자도
+   쌍의 개수도 틀렸고, 근거의 방향도 반대입니다. 쓸 문장은 하나입니다:
+   제안 쌍의 사람 공통 유전자는 2개(CYP1A1, CYP1A2)이고 그중 하나는 PMID 한
+   편에 기대며, 이는 다른 어느 피레스로이드 쌍보다 적다.
+   공유 유전자 수로 이 조합을 고른 것이 아니라는 점(규칙 0, 기전 근거)이
+   같은 절에 이미 쓰여 있어야 합니다.
 3. **세 방법 어느 것도 이 조합을 상위 세 위치에 두지 않았습니다** (위치 7 / 8 / 4).
    이 조합은 위치로 고른 것이 아닙니다. 이 문장을 반드시 넣습니다.
 4. **조합의 양쪽이 모두 CYP3A4 유도 기록을 가지고 있습니다 — 방향이 반대인
@@ -815,6 +848,13 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] 추가: 정신질환 연관성 그림 1 + 표 1
 [ ] 추가: 개인별 부작용 차이 그림 1 + 표 1
 [ ] 모든 수치가 report_facts.md 에서 나왔다
+[ ] 수량을 영어 단어로 쓴 곳이 없다 (전부 숫자, §3.1.6)
+[ ] 참고문헌 각 항목이 report_facts.md 의 Full citations 행과 글자까지
+    같다 (저널명·제목을 바꾸지 않았다, §3.1.4)
+[ ] 재현 숫자가 빌드 17단계 / 바이트 동일 28개뿐이고 §8 에만 있다 (§3.1.5)
+[ ] R3 제안 쌍의 사람 공통 유전자를 2개(CYP1A1, CYP1A2)로 썼고, 그중
+    하나가 단일 PMID 에 기댄다는 것과 다른 피레스로이드 쌍보다 적다는
+    것을 같은 절에 썼다 (§5.1 반례 2)
 [ ] 결측이 NA / no_entry / 0 으로 구분되어 있다
 [ ] 반례와 결측이 지지 근거 옆에 있다
 [ ] R3 조합을 **정확히 하나**만 제시했다 (두 번째 후보를 쓰지 않았다)

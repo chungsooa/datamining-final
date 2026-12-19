@@ -252,6 +252,17 @@ join on gene **symbol** with no species filter, restricted afterwards to the
 the human number as the human number; if the panel count is given at all, name
 the join and the species pooling in the same sentence.
 
+**The shared-gene count is a counter-example here, not support.** Recounted on
+the human Entrez join, every pyrethroid-pyrethroid pair has more shared genes
+than the proposed pair (22, 17, 7, 5, 4 and 3 against 2). There are **four**
+pyrethroid-synergist pairs, not five, and the proposed pair is the largest of
+those four at 2. Do not write that seven is the largest shared-gene count among
+the five pyrethroid-synergist pairs: the count, the number of pairs and the
+direction of the evidence are all wrong. Write instead that the proposed pair
+shares two human genes, CYP1A1 and CYP1A2, one of them resting on a single
+PMID, and that this is fewer than any pyrethroid-pyrethroid pair. The pair was
+chosen on mechanism, not on this count, and the section has to say so.
+
 **Sort Table 2 alphabetically by compound A, then compound B.** Sorting it by
 assay coverage makes it read as a ranking, and this report withdrew every
 ranking. The caption's first sentence says so: *Pairs are listed
@@ -340,9 +351,27 @@ title, journal, year, PMID and DOI, **copied whole from the "Full citations"
 table in `report_facts.md`** - that table was fetched from Europe PMC and is the
 only source for a reference. A bare PMID is not a reference and does not meet the
 brief's source requirement; `report/build_report.py` refuses a reference line
-that carries a PMID and no year. An article that is not in that table was not
-checked and is not cited. Between 12 and 20 references, 250 to 600 words. No
+that carries a PMID and no year, and it compares every reference that carries a
+PMID against its row in that table **character for character**, so a reworded
+title or a changed journal name stops the conversion. An article that is not in
+that table was not checked and is not cited. Between 12 and 20 references, 250 to 600 words. No
 reference that is not cited in the text.
+
+---
+
+## Numbers are written as digits
+
+Never a quantity as a word: **15 public databases**, not *eleven public
+databases*; **17 build steps**, not *seven of eight build steps*. Every number
+in the report is checked against `report_facts.md`, and a number written as a
+word slips past that check - which is how two invented numbers reached an
+earlier draft. `build_report.py` stops the conversion on three to twenty,
+thirty, forty, fifty, sixty, seventy, eighty, ninety, hundred and thousand
+anywhere but the reference list and the headings.
+
+The reproduction numbers are 17 build steps re-run and 28 tracked outputs
+byte-identical, and they appear only in section 8. A sentence that names build
+steps without 17, or byte-identical outputs without 28, stops the conversion.
 
 ---
 

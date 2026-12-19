@@ -546,6 +546,53 @@ def main():
                     human_syms[k] or NA_TEXT)
             facts[f"shared_genes_symbol_join_panel::{a}::{b}"] = \
                 r['ctd_shared_gene_count']
+        # All ten pairs on the human join, so the sentence "the largest
+        # shared-gene count" can be checked rather than carried over from the
+        # symbol-joined table (attempt_log.md row 51).
+        lines.append("")
+        lines.append("### All ten pairs, shared genes on the human Entrez join")
+        lines.append("")
+        lines.append("| A | B | shared human genes | the genes | resting on "
+                     "one PMID | symbol-join panel count, for contrast |")
+        lines.append("|---|---|---|---|---|---|")
+        ordered = sorted(
+            shared_pairs,
+            key=lambda r: (-inum(r.get("shared_genes")),
+                           r["chemical_a"], r["chemical_b"]))
+        for r in ordered:
+            k = frozenset((r["chemical_a"], r["chemical_b"]))
+            sym = next((c["ctd_shared_gene_count"] for c in cand
+                        if frozenset((c["compound_a"], c["compound_b"])) == k),
+                       NA_TEXT)
+            lines.append(f"| {r['chemical_a']} | {r['chemical_b']} | "
+                         f"{r.get('shared_genes')} | "
+                         f"{r.get('shared_gene_symbols') or NA_TEXT} | "
+                         f"{r.get('shared_genes_resting_on_one_pmid')} | "
+                         f"{sym} |")
+            facts[f"shared_genes_one_pmid::{r['chemical_a']}::{r['chemical_b']}"] = \
+                r.get("shared_genes_resting_on_one_pmid")
+        lines.append("")
+        syn = [r for r in shared_pairs
+               if "piperonyl butoxide" in (r["chemical_a"], r["chemical_b"])]
+        syn.sort(key=lambda r: -inum(r.get("shared_genes")))
+        facts["n_pyrethroid_synergist_pairs"] = len(syn)
+        if syn:
+            best = syn[0]
+            other = [r for r in shared_pairs if r not in syn]
+            lowest_pyr = min((inum(r.get("shared_genes")) for r in other),
+                             default=0)
+            lines.append(
+                f"There are **{len(syn)}** pyrethroid-synergist pairs, not "
+                f"five. On the human join the largest of them is "
+                f"{best['chemical_a']} + {best['chemical_b']} with "
+                f"**{best.get('shared_genes')}**, and that is still fewer "
+                f"than every pyrethroid-pyrethroid pair, the smallest of "
+                f"which has {lowest_pyr}. The two joins do not even agree on "
+                f"order outside the synergist pairs: bifenthrin + permethrin "
+                f"has 17 genes on the human join and 4 on the symbol-joined "
+                f"panel count, because the panel keeps only the 45 genes this "
+                f"project studies.")
+
         prop = frozenset(("permethrin", "piperonyl butoxide"))
         sym_panel = next((r["ctd_shared_gene_count"] for r in cand
                           if frozenset((r["compound_a"], r["compound_b"]))

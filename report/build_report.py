@@ -299,6 +299,52 @@ def table_rows(text, label):
     return None
 
 
+def facts_citations():
+    """{PMID: the one reference string report_facts.md allows}, or None.
+
+    The report may not paraphrase a citation: Solar invented two journal names
+    and reworded five titles in an earlier run, and a reader cannot tell an
+    invented journal from a real one. The table in report_facts.md is fetched
+    from Europe PMC, so it is the only legal wording.
+    """
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    start = text.find("## Full citations")
+    if start < 0:
+        return None
+    block = text[start:]
+    end = block.find("\n## ", 4)
+    if end > 0:
+        block = block[:end]
+    out = {}
+    for m in re.finditer(r"^\|\s*(\d{7,8})\s*\|\s*(.+?)\s*\|\s*$",
+                         block, re.MULTILINE):
+        out[m.group(1)] = m.group(2)
+    return out or None
+
+
+def flat(s):
+    """Lower case, no markdown emphasis, single spaces - for comparing text."""
+    s = re.sub(r"[*_`]", "", s)
+    s = s.replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+# Counted quantities are written as digits, so that the number-tracing check
+# can see them. "eleven public databases" and "seven of eight build steps" both
+# got through an earlier run because a word is not a digit.
+NUMBER_WORDS = ("three", "four", "five", "six", "seven", "eight", "nine",
+                "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+                "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "thirty", "forty", "fifty", "sixty", "seventy", "eighty",
+                "ninety", "hundred", "thousand")
+WORD_NUM = re.compile(r"(?<![\w-])(" + "|".join(NUMBER_WORDS) + r")(?![\w-])",
+                      re.IGNORECASE)
+
+
 def check(text, strict):
     problems, notes = [], []
 
@@ -563,6 +609,74 @@ def check(text, strict):
                  f"supposed to go")
     if total > 6120:
         problems.append(f"total is {total} words, over the 6,120 cap")
+
+    # Each citation has to be the Europe PMC wording, character for character.
+    cites = facts_citations()
+    if cites is None:
+        notes.append("  note  no Full citations table in report_facts.md; "
+                     "citation check skipped")
+    else:
+        flat_text = flat(text)
+        missing = 0
+        for pmid, ref in sorted(cites.items()):
+            if pmid not in text:
+                continue
+            if flat(ref) in flat_text:
+                continue
+            missing += 1
+            # say which part is wrong, so the fix is one line
+            journal = None
+            jm = re.search(r"\.\s*([^.]+?)\.\s*(\d{4});", ref)
+            if jm:
+                journal = jm.group(1).strip()
+            why = []
+            if journal and flat(journal) not in flat_text:
+                why.append(f"the journal is '{journal}'")
+            ym = re.search(r"(\d{4});", ref)
+            if ym and ym.group(1) not in text:
+                why.append(f"the year is {ym.group(1)}")
+            tail = (" - " + "; ".join(why)) if why else ""
+            problems.append(
+                f"the reference for PMID {pmid} does not match the Full "
+                f"citations table in report_facts.md{tail}. Copy the row "
+                f"verbatim: {ref} (SKILL.md section 3.1.4)")
+        notes.append(f"  citations checked against report_facts.md: "
+                     f"{len(cites)} known, {missing} mismatched")
+
+    # The reproduction numbers are two, and only two. Digits alone do not
+    # catch "7 of 8 build steps", because 7 and 8 are in report_facts.md for
+    # other reasons, so the sentence that names the thing is checked instead.
+    n_steps = facts_value("n_build_steps_rerun")
+    n_same = facts_value("n_tracked_outputs_identical")
+    for sent in re.split(r"(?<=[.;])\s+", text):
+        low = sent.lower()
+        if n_steps and "build step" in low and str(n_steps) not in sent:
+            problems.append(
+                f"a sentence names the build steps without the only number "
+                f"the run produced ({n_steps}): \"{sent.strip()[:120]}\" "
+                f"(SKILL.md section 3.1.5)")
+        if (n_same and re.search(r"byte[- ]identical|identical output", low)
+                and str(n_same) not in sent):
+            problems.append(
+                f"a sentence names the byte-identical outputs without the "
+                f"only number the run produced ({n_same}): "
+                f"\"{sent.strip()[:120]}\" (SKILL.md section 3.1.5)")
+
+    # A counted quantity written as a word cannot be traced, so it is banned.
+    # The reference list is exempt: an article title is quoted, not asserted.
+    in_refs = False
+    for i, line in enumerate(lines, 1):
+        st = line.strip()
+        if st.startswith("#"):
+            in_refs = "reference" in st.lower()
+            continue
+        if in_refs or not st or st.startswith((">", "![", "|")):
+            continue
+        for m in WORD_NUM.finditer(st):
+            problems.append(
+                f"line {i}: '{m.group(1)}' is a quantity written as a word. "
+                f"Write it as a digit, so that every number in the report can "
+                f"be checked against report_facts.md (SKILL.md section 2, G3)")
 
     print("word budget")
     print("\n".join(notes))

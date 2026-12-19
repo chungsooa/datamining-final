@@ -309,6 +309,23 @@ Source: `data/combination_candidates_v1.csv` and `data/pair_shared_nodes_v1.csv`
 
 **The two gene columns are not the same measurement and the smaller one is the human one.** The human column is the intersection of the two compounds' human CTD node sets, joined on Entrez GeneID (`data/pair_shared_nodes_v1.csv`, `shared_genes`); it is the number method 1 uses. The other column comes from `build_ctd_pair_shared_genes_v3.py`, which joins on gene **symbol** with no species filter and then keeps only the 45 genes this project studies. A symbol join pools species, which is the join this project's own rule forbids, so that column may be reported only with those words beside it and never in a column called human.
 
+### All ten pairs, shared genes on the human Entrez join
+
+| A | B | shared human genes | the genes | resting on one PMID | symbol-join panel count, for contrast |
+|---|---|---|---|---|---|
+| deltamethrin | permethrin | 22 | ABCG2; AK1; ALDH1A1; ALDH1A2; AR; BCL2; CA3; CES1; CYP1A1; CYP2A6; CYP2B6; CYP2C19; CYP3A4; DDIT3; MAPK1; MAPK3; NANOG; NR1H4; NR1I2; PPARG; SLC6A3; TNFSF11 | 5 | 14 |
+| bifenthrin | permethrin | 17 | ALPL; CAT; CES2; CPT1A; CYP3A4; ERBB2; ESR1; ESR2; FGFR2; MAPK1; MAPK3; NR1H4; NR1I2; NR3C2; PGR; PPARG; TFF1 | 2 | 4 |
+| bifenthrin | deltamethrin | 7 | CYP3A4; MAPK1; MAPK3; NR1H4; NR1I2; PPARG; TNF | 1 | 3 |
+| permethrin | prallethrin | 5 | AR; ESR1; ESR2; NR1I2; PPARG | 1 | 1 |
+| bifenthrin | prallethrin | 4 | ESR1; ESR2; NR1I2; PPARG | 1 | 1 |
+| deltamethrin | prallethrin | 3 | AR; NR1I2; PPARG | 0 | 1 |
+| permethrin | piperonyl butoxide | 2 | CYP1A1; CYP1A2 | 1 | 7 |
+| deltamethrin | piperonyl butoxide | 1 | CYP1A1 | 0 | 5 |
+| bifenthrin | piperonyl butoxide | 0 | NA | 0 | 2 |
+| piperonyl butoxide | prallethrin | 0 | NA | 0 | 1 |
+
+There are **4** pyrethroid-synergist pairs, not five. On the human join the largest of them is permethrin + piperonyl butoxide with **2**, and that is still fewer than every pyrethroid-pyrethroid pair, the smallest of which has 3. The two joins do not even agree on order outside the synergist pairs: bifenthrin + permethrin has 17 genes on the human join and 4 on the symbol-joined panel count, because the panel keeps only the 45 genes this project studies.
+
 For the proposed pair the human Entrez answer is **2** (CYP1A1; CYP1A2), of which 1 rests on a single PMID. The symbol-join panel count for the same pair is 7. A sentence that says seven shared human genes is wrong.
 
 ## The same question under three methods
