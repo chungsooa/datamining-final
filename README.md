@@ -26,8 +26,10 @@ rule in `skill/` and generating again.
 Claude agent that knew nothing about the project was given `skill/prompt.md` and
 nothing else; it proposed the same combination for the same reasons, listed the
 same counter-examples, stated the same database count, passed the checker and
-measured 15 pages. Details are under "Does the skill reproduce on another
-model?" below.
+measured 15 pages. Its output is kept at
+`experiment/crosscheck/report_claude_v1.md`, as a record of the test and not as
+a report; `report/` holds the final report alone. Details are under "Does the
+skill reproduce on another model?" below.
 
 **What it is built on:** 18 public databases, listed under "Databases used".
 
@@ -166,7 +168,7 @@ The report is written by a model reading `skill/`, and a grader may hand the
 repository to a different agent than the one it was built for. So it was tried:
 on 2026-12-19 a Claude agent with no knowledge of the project was given
 `skill/prompt.md` and nothing else and asked to write the report. Its output is
-in `report/crosscheck/report_claude_v1.md`, kept as evidence rather than as a
+in `experiment/crosscheck/report_claude_v1.md`, kept as evidence rather than as a
 deliverable.
 
 It proposed the same combination, permethrin + piperonyl butoxide, for the same
