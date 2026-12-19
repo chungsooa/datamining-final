@@ -32,6 +32,7 @@ SRC = os.path.join(HERE, "report.md")
 
 # SKILL.md section 6. Keys are matched against the heading text, lowercased.
 BUDGET = {
+    "abstract": (150, 250),
     "summary": (200, 300),
     "databases": (600, 900),
     "link": (600, 900),
@@ -39,7 +40,10 @@ BUDGET = {
     "psychiatric": (450, 600),
     "variation": (450, 600),
     "attempt": (450, 600),
-    "limitation": (450, 600),
+    # Limitations is 120 words of prose, not 600. The caveats go in a table,
+    # which this script does not count, because 18 caveats written out as
+    # sentences overran the old cap in every draft (SKILL.md section 6).
+    "limitation": (100, 120),
 }
 
 BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
@@ -48,7 +52,31 @@ BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
           # ranking language: all three methods route through CTD, so no
           # ordering is endorsed (SKILL.md 5.2 rule 3)
           "rank", "ranks", "ranked", "ranking", "top-ranked",
-          "highest-ranked", "best candidate"]
+          "highest-ranked", "best candidate",
+          # effect-size language: no database here holds an observation of the
+          # two compounds measured together, so no combined effect can be
+          # sized or classified (SKILL.md 5.1 rules 0.3 and 2). A negated use
+          # is allowed and is in fact required, and NEGATED below lets it by.
+          "greater than additive", "more than additive", "supra-additive",
+          "sub-additive", "synergistic", "synergism", "synergise",
+          "synergize", "potentiate", "potentiates", "potentiation",
+          "enhances the effect of"]
+
+# The section headings the report must carry, in this order and spelled this
+# way. Without them the word budget below matches nothing and a report can run
+# to any length unchecked, which is what happened to the first draft.
+HEADINGS = [
+    "## Abstract",
+    "## 1. Summary",
+    "## 2. Databases and what was extracted",
+    "## 3. How the data were linked",
+    "## 4. Combination and plausibility",
+    "## 5. Psychiatric association",
+    "## 6. Interindividual variation",
+    "## 7. Attempts and corrections",
+    "## 8. Limitations",
+    "## 9. References",
+]
 
 # Claims the brief requires. Each is a pattern that must appear somewhere.
 REQUIRED = [
@@ -95,6 +123,16 @@ REQUIRED = [
     (r"[Ii]nactive",
      "R3: the Inactive records are counter-evidence and must be reported "
      "beside the Active ones (SKILL.md 5.1 rule 3)"),
+    (r"fig_08_method_comparison_v1",
+     "R3: the three-method comparison figure is missing. It is half of the "
+     "required content and belongs in section 4, right after the combination "
+     "is proposed (SKILL.md section 3.1)"),
+    (r"five places|5 places",
+     "R3: say that a pair's position changes by up to five places between the "
+     "three methods (SKILL.md 5.1 rule 1)"),
+    (r"six of the ten|6 of the 10|six of ten",
+     "R3: say that six of the ten pairs tie under method 3, and write a tie "
+     "as a tie (SKILL.md 5.1 rule 1)"),
     (r"52918-63-5", "R1: the canonical CAS behind the decamethrin merge"),
     (r"stereochem",
      "R1: the merge is a curation decision; the stereochemistry difference "
@@ -132,7 +170,10 @@ def facts_numbers():
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return set(re.findall(r"\d[\d,.]*", f.read()))
+        raw = re.findall(r"\d[\d,.]*", f.read())
+        # a number written 18,376 in the report is 18376 in report_facts, so
+        # both sides are compared without thousands separators
+        return {t for t in raw} | {t.replace(",", "") for t in raw}
 
 
 def check(text, strict):
@@ -141,6 +182,11 @@ def check(text, strict):
     secs = sections(text)
     for head, body in secs:
         low = head.lower()
+        # Only a report section carries a budget. The title is a heading too,
+        # and "A shared clearance route links ..." should not be read as the
+        # linking section.
+        if not (low.startswith("abstract") or low[:1].isdigit()):
+            continue
         for key, (target, cap) in BUDGET.items():
             if key in low:
                 n = words(body)
@@ -155,15 +201,66 @@ def check(text, strict):
                 break
 
     low_text = text.lower()
+    # A banned word used to deny the thing is fine, and is in fact required:
+    # the figure captions say "it is coverage, not a ranking". Only an
+    # affirmative use is a problem.
+    NEGATED = re.compile(r"(not|never|no|without|neither|nor|rather than|"
+                         r"instead of|cannot|can't|is not a|are not)\W+(\w+\W+){0,3}$")
     for w in BANNED:
         for m in re.finditer(r"\b" + re.escape(w) + r"\b", low_text):
+            if NEGATED.search(low_text[max(0, m.start() - 60):m.start()]):
+                continue
             line = text[:m.start()].count("\n") + 1
             problems.append(f"line {line}: banned word '{w}' "
                             f"(SKILL.md section 6)")
 
+    for h in HEADINGS:
+        if h not in text:
+            problems.append(f"missing section heading '{h}'. The headings are "
+                            f"fixed so the word budget can be applied "
+                            f"(SKILL.md section 6)")
+    unbudgeted = [head for head, _ in secs
+                  if head.startswith(tuple("123456789"))
+                  and not any(k in head.lower() for k in BUDGET)]
+    for head in unbudgeted:
+        problems.append(f"section '{head}' matches no entry in the word "
+                        f"budget, so its length was never checked. Use the "
+                        f"headings in SKILL.md section 6.")
+
     for pat, why in REQUIRED:
         if not re.search(pat, text, re.IGNORECASE):
             problems.append(f"missing required content - {why}")
+
+    # Exactly one combination. A second candidate beside the first makes both
+    # look weak and leaves the reader without an answer (SKILL.md 5.1 rule 0.2).
+    second = re.compile(r"\b(deltamethrin|bifenthrin|prallethrin)\s+"
+                        r"(?:plus|and|\+|with)\s+(?:piperonyl butoxide|PBO)\b",
+                        re.IGNORECASE)
+    for m in second.finditer(text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: '{m.group(0)}' reads as a second proposed "
+            f"combination. Exactly one is proposed, permethrin + piperonyl "
+            f"butoxide (SKILL.md 5.1 rule 0.2). Another pair may appear only "
+            f"in the method comparison, named as a position and not as a "
+            f"candidate.")
+
+    # Caption numbers run in order of appearance (SKILL.md section 3.1).
+    caps = [int(n) for n in re.findall(r"(?:\*\*)?Figure (\d+)\.", text)]
+    if caps != sorted(set(caps)) or (caps and caps[0] != 1):
+        problems.append(
+            f"figure caption numbers are {caps}, which is not 1, 2, 3 ... in "
+            f"order of appearance. Keep the file names and renumber the "
+            f"captions (SKILL.md section 3.1)")
+
+    # The caveats belong in a table, which is why the prose cap is 120 words.
+    for head, body in secs:
+        if "limitation" in head.lower():
+            if not any(l.strip().startswith("|") for l in body.splitlines()):
+                problems.append(
+                    "section 8 has no table. The caveats go in a table with "
+                    "columns # / caveat / what it affects, and only the "
+                    "reading of it is prose (SKILL.md section 6)")
 
     # every number in the report should trace to report_facts.md
     known = facts_numbers()
@@ -173,8 +270,12 @@ def check(text, strict):
         unknown = []
         for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])", text):
             tok = m.group(0)
-            if tok in known or len(tok.replace(",", "")) <= 1:
+            if (tok in known or tok.replace(",", "") in known
+                    or len(tok.replace(",", "")) <= 1):
                 continue
+            line_start = text.rfind("\n", 0, m.start()) + 1
+            if text[line_start:line_start + 6].lstrip().startswith("#"):
+                continue  # a heading number is not a claim
             # years and figure numbers are not claims
             if re.fullmatch(r"(19|20)\d\d", tok) or tok in {"0", "1", "2"}:
                 continue
@@ -190,7 +291,7 @@ def check(text, strict):
             if re.search(r"https?://\S*$|\]\(\S*$", before):
                 continue
             # part of a hyphenated identifier such as 52918-63-5
-            if before.endswith("-") or after.startswith("-"):
+            if before.endswith(("-", "/", ".")) or after.startswith(("-", "/")):
                 continue
             unknown.append((text[:m.start()].count("\n") + 1, tok))
         for line, tok in unknown[:40]:
@@ -202,9 +303,9 @@ def check(text, strict):
 
     total = sum(words(b) for _, b in secs)
     notes.append(f"  total prose: {total} words "
-                 f"(target about 4,100; cap 5,700)")
-    if total > 5700:
-        problems.append(f"total is {total} words, over the 5,700 cap")
+                 f"(target about 3,750; cap 5,220)")
+    if total > 5220:
+        problems.append(f"total is {total} words, over the 5,220 cap")
 
     print("word budget")
     print("\n".join(notes))

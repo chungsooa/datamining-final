@@ -134,6 +134,27 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 ![Figure 3. Candidate combinations under three methods.](experiment/fig_08_method_comparison_v1.png)
 ```
 
+- **번호는 등장 순서대로 매깁니다.** 파일 이름의 번호(`fig_05`, `fig_07`)는
+  만든 순서이지 읽는 순서가 아닙니다. 파일 이름은 그대로 두고 **캡션 번호만**
+  보고서에 나오는 순서대로 Figure 1 부터 붙입니다. 아래가 그 순서입니다.
+
+  | 캡션 번호 | 파일 | 절 |
+  |---|---|---|
+  | Figure 1 | `fig_01_db_coverage.png` | §2 |
+  | Figure 2 | `fig_05_integration_map.png` | §3 |
+  | Figure 3 | `fig_06_literature_support.png` | §3 |
+  | Figure 4 | `fig_04_mechanism_chain.png` | §4 |
+  | Figure 5 | `fig_07_combination_axes.png` | §4 |
+  | Figure 6 | `fig_08_method_comparison_v1.png` | §4 |
+  | Figure 7 | `fig_02_psychiatric_landscape.png` | §5 |
+  | Figure 8 | `fig_03_variability.png` | §6 |
+
+  본문에서 그림을 가리킬 때도 이 번호로 부릅니다. 파일 이름의 번호로 부르지
+  않습니다.
+- **`fig_08_method_comparison_v1.png` 은 빠뜨리면 안 됩니다.** 세 방법 비교는
+  필수 내용 (3) 의 절반이고, 그림 없이 결론 한 줄로 끝내면 그 절은 미완입니다.
+  §4 의 조합 제시 문단 **바로 뒤**, 반례 목록 앞에 둡니다.
+  `report/build_report.py` 가 이 파일 이름을 찾지 못하면 변환하지 않습니다.
 - 캡션은 `Figure N.` 으로 시작하고 영문 한 문장입니다.
 - 그림마다 **바로 아래에 해석 1–2문장**을 둡니다. 그림이 이미 말하는 것을
   다시 쓰지 않고, 그림이 **말할 수 없는 것**을 한 문장 덧붙입니다.
@@ -213,6 +234,28 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 
 > **Proposed combination: permethrin + piperonyl butoxide.**
 
+**0.2 조합은 정확히 하나만 제시합니다. 두 번째 후보는 언급하지 않습니다.** 두
+개를 나란히 쓰면 둘 다 근거가 약해 보이고, 읽는 사람은 어느 쪽이 답인지 알 수
+없습니다. "permethrin + PBO 와 deltamethrin + PBO" 처럼 쓰지 않습니다.
+**델타메트린·바이펜트린·프랄레트린이 든 쌍은 조합 제시 문장에 넣지 않습니다.**
+다른 쌍을 언급해도 되는 곳은 두 군데뿐입니다 — 반례 3(세 방법에서의 위치)과
+방법 비교 표·그림입니다. 거기서도 "후보" 나 "두 번째로 유력한" 으로 부르지
+않습니다. `report/build_report.py` 가 "델타메트린 + PBO" 꼴의 문장을 찾으면
+변환을 막습니다.
+
+**0.3 상승작용을 사실상 분류하는 문장을 쓰지 않습니다.** "a greater than
+additive effect is plausible" 는 가능성을 말하는 것처럼 보이지만 **크기를
+분류한 문장**이고, 이 프로젝트에는 두 물질을 함께 측정한 관측치가 없습니다
+(규칙 2). 대신 아래 한 문장을 씁니다.
+
+> The two compounds act on the same enzyme, so a combined exposure could change
+> clearance; the direction and size are not measured here.
+
+금지 표현은 `style.md` 의 표에 있습니다 — *greater than additive*,
+*more than additive*, *synergistic*, *potentiate* 와 그 변형. 공지문이 묻는
+"상승작용 가능성의 이유" 에 대한 답은 **공유 효소를 이름으로 대는 것**까지이고,
+그 이상은 측정되지 않았습니다.
+
 **먼저 역할을 구분합니다 (이것이 이 절의 핵심입니다).** PBO 가 공력제로 작동하는
 고전적 기전은 "**PBO 가 CYP 를 억제해서, 그 CYP 의 기질인 살충제가 덜 분해된다**"
 입니다. 그러려면 두 물질의 역할이 **서로 달라야** 합니다 — 한쪽은 **억제제**,
@@ -227,7 +270,7 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 **선정 근거 (이 순서로 씁니다):**
 
 1. **PBO 는 억제제 쪽입니다 — 측정값으로.** CYP3A4 억제 assay 에서
-   **Active 7건 / Inactive 0건, 0.045–3 µM** 입니다 (readout 이 AC50·IC50·Potency
+   **Active 7건 / Inactive 0건, 0.0453–3 µM** 입니다 (readout 이 AC50·IC50·Potency
    로 섞여 있으므로 **하나의 수치로 평균 내지 않습니다**). PBO 가 살충제가 아니라
    공력제로 쓰이는 이유와 측정값이 맞습니다.
 2. **퍼메트린은 억제제 쪽이 아닙니다 — 역시 측정값으로.** 같은 CYP3A4 억제
@@ -267,7 +310,7 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 3. **세 방법 어느 것도 이 조합을 상위 세 위치에 두지 않았습니다** (위치 7 / 8 / 4).
    이 조합은 위치로 고른 것이 아닙니다. 이 문장을 반드시 넣습니다.
 4. **조합의 양쪽이 모두 CYP3A4 유도 기록을 가지고 있습니다 — 방향이 반대인
-   근거가 공존합니다.** PBO 는 CYP3A4 에서 **억제 Active 7건 (0.045–3 µM)** 과
+   근거가 공존합니다.** PBO 는 CYP3A4 에서 **억제 Active 7건 (0.0453–3 µM)** 과
    **유도(간세포 유전자 발현) Active 4건 (2.09–3.66 µM)** 을 둘 다 가집니다.
    **퍼메트린도 같은 효소에 유도 기록이 있습니다 (유도 Active 1 / Inactive 3).**
    억제는 효소 활성을 낮추고 유도는 올립니다. **농도 범위가 겹치기까지 해서**
@@ -418,12 +461,12 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 | 5 | Psychiatric association (추가) | 2 (1.5) |
 | 6 | Interindividual variation (추가) | 2 (1.5) |
 | 7 | Attempts and corrections | 2 (1.5) |
-| 8 | Limitations | 2 (1.5) |
+| 8 | Limitations | 1 (0.5) |
 | 9 | References (R4) | 1 (0.5) |
-| | **합계** | **20 (14)** |
+| | **합계** | **19 (13)** |
 
 쪽수는 쓰는 중에 셀 수 없으므로 **단어 수로 통제합니다.** 본문 1쪽 ≈ 450 단어,
-표와 그림이 든 쪽 ≈ 200 단어로 봅니다. 목표 합계는 **약 4,200 단어**입니다.
+표와 그림이 든 쪽 ≈ 200 단어로 봅니다. 목표 합계는 **약 3,800 단어**입니다.
 
 | 절 | 목표 단어 | 상한 단어 |
 |---|---|---|
@@ -434,12 +477,34 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 | 5 Psychiatric | 450 | 600 |
 | 6 Variation | 450 | 600 |
 | 7 Attempts | 450 | 600 |
-| 8 Limitations | 450 | 600 |
+| 8 Limitations | 100 | **120** |
 | 9 References | — | — |
-| **합계** | **4,100** | **5,700** |
+| **합계** | **3,750** | **5,220** |
 
 `python3 report/build_report.py --check` 가 절별 단어 수를 세어 상한과 비교합니다.
 상한을 넘으면 그 절을 고치기 전에는 변환하지 않습니다.
+
+**표의 칸은 단어로 세지 않습니다.** 검사 스크립트는 `|` 로 시작하는 줄과 그림
+줄을 빼고 셉니다. 공지문이 "글을 줄이고 표·그림을 배치하라" 고 한 것이 이
+뜻입니다. 상한에 걸리면 문장을 표로 옮기는 것이 정답이고, 표를 지워 글을 남기는
+것은 반대로 가는 것입니다.
+
+**§8 Limitations 는 120 단어입니다. 이것은 산문의 상한이고, 주의사항 자체는 표로
+씁니다.** 450 단어 상한은 지킬 수 없는 규칙이었습니다 — 주의사항이 18개인데
+산문으로 풀면 어느 모델이 써도 넘깁니다. 구조를 바꿉니다.
+
+| §8 의 구성 | 분량 |
+|---|---|
+| 주의사항 표 (`report_facts.md` 끝의 목록 전부) | 단어 수에 들어가지 않음 |
+| 표 아래 해석 2–3문장 | 약 80 단어 |
+| "무엇이 이 질문을 해결할 것인가" 한 문장 | 약 30 단어 |
+
+표의 열은 **`#` / `caveat` / `what it affects`** 입니다. `#` 는
+`report_facts.md` 의 주의사항 번호를 그대로 씁니다. `caveat` 는 한 문장으로
+줄이고, 누그러뜨리지 않습니다. `what it affects` 는 그 주의사항이 흔드는 절이나
+주장을 적습니다 (예: *the substrate leg of the combination*, *§4 position
+comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이지 항목 수가
+아닙니다.
 
 문체 규칙:
 
@@ -454,6 +519,14 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 - **순위 표현 금지**: rank, ranked, ranking, top-ranked, highest-ranked,
   "the best candidate", "1st". 대신 *position*, *appears in the top three
   positions* 를 씁니다. 이유는 §5.2 규칙 3 입니다.
+- **효과 크기 표현 금지**: greater than additive, more than additive,
+  supra-additive, synergistic, synergism, potentiate, potentiation,
+  "enhances the effect of". 혼합물을 함께 측정한 관측치가 없어서 크기를 말할 수
+  없습니다. 대체 문장은 §5.1 규칙 0.3 과 `style.md` 에 있습니다. 분류하지
+  않았다고 **부정하는** 문장에서는 이 단어들을 써도 됩니다.
+- **농도는 유효숫자 3자리**입니다. 0.0453 uM, 11.2 uM. 0.045293 uM 이나
+  11.2202 uM 로 쓰지 않습니다. `report_facts.md` 가 이미 반올림해 두었으므로
+  거기 적힌 대로 옮기면 됩니다. 원본 csv 에서 자릿수를 더 가져오지 않습니다.
 - 같은 사실을 두 번 쓰지 않습니다. 요약에 쓴 수치를 본문에서 반복하지 않습니다.
 
 ---
@@ -487,7 +560,7 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 [ ] R3 CYP3A4 가 퍼메트린의 **주 경로가 아니라는** 한계를 같이 썼다 (CYP2C19 가
     고유청소율 최고, PMID 29779438)
 [ ] R3 PBO 의 **유도 기록(Active 4, 2.09–3.66 µM)** 을 억제 기록(Active 7,
-    0.045–3 µM) 옆에 반례로 썼고, 어느 쪽이 우세한지 판단할 수 없다고 썼다
+    0.0453–3 µM) 옆에 반례로 썼고, 어느 쪽이 우세한지 판단할 수 없다고 썼다
 [ ] R3 피레스로이드 자체가 — 퍼메트린을 포함해 — CYP3A4 를 유도한다는 반대
     근거(PMID 19249324)를 인용했다
 [ ] 색인 논문 **편수를 근거의 세기로 쓰지 않았다**
@@ -507,6 +580,14 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
 [ ] 모든 수치가 report_facts.md 에서 나왔다
 [ ] 결측이 NA / no_entry / 0 으로 구분되어 있다
 [ ] 반례와 결측이 지지 근거 옆에 있다
+[ ] R3 조합을 **정확히 하나**만 제시했다 (두 번째 후보를 쓰지 않았다)
+[ ] R3 상승작용을 크기로 분류하는 표현을 쓰지 않았다
+    ("greater than additive" 등), 지정된 대체 문장을 썼다
+[ ] 그림 8장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
+    제시 문단 뒤에 있다
+[ ] 캡션 번호가 **등장 순서대로** Figure 1–8 이다
+[ ] §8 주의사항이 표로 들어갔고, 산문이 120 단어 이하다
+[ ] 농도가 유효숫자 3자리로 적혀 있다
 [ ] 총 분량 20쪽 이하 (목표 12–15쪽)
 [ ] verify_reproduction.py 결과를 Limitations 에 적었다
 ```

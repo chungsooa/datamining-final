@@ -126,6 +126,12 @@ def inum(x, d=0):
 # every day and the reproduction check would read that as a silent change.
 RETRIEVED = "2026-12-17"
 
+
+def _sig3(v):
+    """Three significant figures. A potency of 11.2202 uM carries four
+    decimals from a log-scale fit, not from the assay (style.md, Numbers)."""
+    return f"{float(v):#.3g}".rstrip("0").rstrip(".")
+
 # Which databases each figure is drawn from. Printed under the figure so that
 # the report never has to assert a provenance the figure itself does not carry.
 SOURCES = {
@@ -591,7 +597,7 @@ def fig_mechanism_chain():
                     color=SERIES[1], markeredgecolor=SURFACE, markeredgewidth=0.7,
                     zorder=3)
         v = pts[0][1]
-        ax.text(v * 1.25, i, f"{v:g} uM, n={len(pts)}", va="center", fontsize=6.3,
+        ax.text(v * 1.25, i, f"{_sig3(v)} uM, n={len(pts)}", va="center", fontsize=6.3,
                 color=TEXT_SECONDARY)
     ax.set_yticks(range(len(keys)))
     ax.set_yticklabels([f"{c}\n{m}" for c, m in keys])

@@ -1,11 +1,30 @@
 # Report outline and word budget
 
-Total target: **2,600 words of body text**, 7 figures, 3 tables.
-That lands at roughly 12 pages. The cap is 20 pages; being well under it is worth
-marks, so treat 2,600 as a ceiling and not a target to reach.
+Total target: **about 3,750 words of prose**, 8 figures, 6 tables. That lands at
+roughly 13 pages. The cap is 20 pages; being well under it is worth marks, so
+treat the targets as ceilings and not as quotas to fill.
 
-Do not add sections. Do not add a table of contents, a list of abbreviations, or
-an acknowledgements section. Every word in the report has to earn its place.
+Words in a table cell and words in a figure do not count against the budget, and
+`report/build_report.py --check` does not count them. When a section runs long,
+the fix is to move prose into a table, never to delete a table and keep prose.
+
+**The headings below are fixed.** Use them exactly, in this order, spelled this
+way. They are what the word budget is keyed on, and a heading that does not
+match leaves its section unchecked. Do not add sections, a table of contents, a
+list of abbreviations, or acknowledgements.
+
+| heading | target | cap |
+|---|---|---|
+| `## Abstract` | 200 | 250 |
+| `## 1. Summary` | 200 | 300 |
+| `## 2. Databases and what was extracted` | 600 | 900 |
+| `## 3. How the data were linked` | 600 | 900 |
+| `## 4. Combination and plausibility` | 900 | 1,200 |
+| `## 5. Psychiatric association` | 450 | 600 |
+| `## 6. Interindividual variation` | 450 | 600 |
+| `## 7. Attempts and corrections` | 450 | 600 |
+| `## 8. Limitations` | 100 | **120** |
+| `## 9. References` | — | — |
 
 ---
 
@@ -16,137 +35,182 @@ One line, stating the finding rather than the topic. Not "An analysis of...".
 Suggested form, adapt it: *A shared clearance route links pyrethroid insecticides
 to psychotropic drug metabolism: an integration of eleven public databases.*
 
-## Abstract — 130 words
+## Abstract
 
 Four sentences. What was asked, what was integrated, what was found, what it does
 not show. No citations, no figure references. State the number of databases and
 the number of genes once each.
 
-## 1. Introduction — 220 words
+## 1. Summary
 
 Why pyrethroids and psychotropic substances are worth looking at together: both
 reach the nervous system, both are cleared by the same enzyme family, and people
-differ in that family. State the question in one sentence at the end of the
-section. Do not review the literature here; section 6 does that.
+differ in that family. Name the five study compounds here. State the question in
+one sentence at the end of the section. Do not review the literature here.
 
-## 2. Data sources — 280 words + **Table 1**
+## 2. Databases and what was extracted (R1) + **Table 1** + **Figure 1**
 
 **Table 1**: one row per database, columns: database, what was extracted, number
 of records, identifier used, access route. Build it from the "Database contents
 retrieved" section of `report_facts.md`.
 
-Prose: name what each database contributed that no other one could. One sentence
-each for the ones that carry the argument (GEO, CTD, ChEMBL, Open Targets,
-UniProt, Europe PMC); group the rest. End with the access constraint: part of the
-collection ran on a machine whose network allowed only EBI-hosted services, and
-the rest was collected separately — say this plainly, it explains the file layout.
+**Figure 1** is `fig_01_db_coverage.png`: which databases hold records for which
+genes. Say which genes are well covered and which are nearly invisible, and that
+a blank cell is "no record", not zero. Flag the seven Y-linked genes here and say
+they are kept separate from this point on.
 
-## 3. How the databases were joined — 300 words + **Figure: `fig_05_integration_map.png`**
+Prose: name what each database contributed that no other one could. One sentence
+each for the ones that carry the argument (GEO, CTD, ChEMBL, PubChem, Open
+Targets, UniProt, Europe PMC); group the rest. This section also carries the two
+curation statements required by `SKILL.md` section 3.0: the decamethrin merge,
+with both CAS numbers and the stereochemistry difference, and why cypermethrin is
+not a study compound (`no_entry` in one place, `NA` in the others). End with the
+access constraint: part of the collection ran on a machine whose network allowed
+only EBI-hosted services, and the rest was collected separately.
+
+## 3. How the data were linked (R2) + **Figure 2** + **Figure 3**
 
 This section is worth as much as the results. Be concrete.
+
+**Figure 2** is `fig_05_integration_map.png`: the join map, solid and dotted
+edges distinguished. **Figure 3** is `fig_06_literature_support.png`: how much
+indexed work stands behind each claim group. Say in one sentence that a hit count
+measures attention, not truth, and that no number in this report leans on one.
 
 Cover: the identifier used at each join (Entrez GeneID, Ensembl gene, UniProt
 accession, CAS number, PMID), what was done when identifiers disagreed, and why
 the blood transcriptome is the hub rather than the chemicals. Name one join that
-was hard and say how it was resolved — the deltamethrin CAS number discrepancy in
-`experiment/search_log.md` is the example to use.
+was hard and say how it was resolved: the deltamethrin CAS discrepancy in
+`experiment/search_log.md`.
 
 State the one join that failed: INCB controlled substances against ChEMBL's
 curated metabolism table. Give the rate from `report_facts.md` and say why the
 two sets barely overlap.
 
-## 4. What each layer shows — 900 words total
+## 4. Combination and plausibility (R3) + **Figure 4** + **Figure 5** + **Figure 6** + **Table 2**
 
-### 4.1 Gene-level evidence — 200 words + **Figure: `fig_01_db_coverage.png`**
+The core of the report, and the section with the most rules on it. Read
+`SKILL.md` section 5.1 in full before writing it. The order below is the order
+the rules require.
 
-What the coverage matrix shows: which databases hold records for which genes, and
-that coverage is uneven. Say which genes are well covered and which are nearly
-invisible. Flag the seven Y-linked genes here and say that they are kept separate
-from this point on.
+**The mechanism first, with Figure 4** (`fig_04_mechanism_chain.png`). Three
+measured steps: the compounds activate PXR (NR1I2), with the per-compound human
+and rat record counts from `report_facts.md`; PXR induces CYP3A4, CYP2B6, CYP2C9
+and ABCB1, a step that is **reported** from the STRING neighbourhood and the
+literature and not measured here; piperonyl butoxide inhibits CYP3A4, and
+psychotropic drugs are cleared by the same isoform. Then the tension, in its own
+short paragraph: induction raises CYP3A4 and inhibition lowers it, the
+concentration ranges overlap, and the net direction of a mixture is not predicted
+by this analysis. Do not smooth this over.
 
-### 4.2 Neurological and psychiatric association — 250 words + **Figure: `fig_02_psychiatric_landscape.png`**
+**Then the combination, exactly one** (`SKILL.md` 5.1 rules 0.1 and 0.2):
+permethrin + piperonyl butoxide. Write the four rationale points in the order
+given there, on the separation of roles, and do not name a second candidate pair
+anywhere in this paragraph. Where the shared enzyme is named, use the sentence
+`SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
 
-The strongest gene-disease associations and what they are. Make the point that
-the associations cluster on a few genes rather than spreading across the set.
-Note where GWAS Catalog agrees with Open Targets and where it does not.
+**Figure 5** is `fig_07_combination_axes.png`: assay coverage per pair,
+alphabetical. Say in the sentence below it that it is coverage and not an
+ordering.
 
-### 4.3 The mechanism — 450 words + **Figure: `fig_04_mechanism_chain.png`**
+**Then Figure 6**, `fig_08_method_comparison_v1.png`, immediately after the
+combination paragraph and before the counter-examples. Three sentences of prose
+go with it and all three facts are required:
 
-The core of the report. Three measured steps, in order:
+1. the three methods are shared gene count, Jaccard similarity and shared pathway
+   count, and all three route the chemical to its nodes through CTD alone, so
+   none of them carries a rank;
+2. a pair's **position changes by up to five places** between the three methods;
+3. under method 3, **six of the ten pairs tie**, because the Reactome pathways
+   were collapsed to their top-level pathways; a tie is written as a tie and not
+   put in an order.
 
-1. pyrethroids and the synergist activate PXR (NR1I2), with the per-compound
-   human and rat record counts from `report_facts.md`;
-2. PXR induces CYP3A4, CYP2B6, CYP2C9 and ABCB1 — this step is **reported**, from
-   the STRING neighbourhood and the literature, not measured here;
-3. piperonyl butoxide inhibits CYP3A4, and psychotropic drugs are cleared by the
-   same isoform.
+Give the proposed pair's own three positions (7 / 8 / 4) here, and say that it is
+in no method's top three positions.
 
-Then state the tension, in its own short paragraph: induction raises CYP3A4 and
-inhibition lowers it, so the net direction of a mixture is not predicted by this
-analysis. Do not smooth this over. It is the most honest paragraph in the report
-and the most interesting one.
+**Table 2**: the pairs and their evidence, from `report_facts.md`. Columns:
+compound A, compound B, shared CYP isoform, shared genes (human CTD), assay
+coverage, position under each of the three methods. The "shared genes" column is
+the human Entrez count from method 1; do not put a differently counted gene
+number in a column with that name.
 
-## 5. Candidate combinations — 350 words + **Figure: `fig_07_combination_axes.png`** + **Table 2**
+**Then the five counter-examples**, from `SKILL.md` 5.1, in the same section:
+substrate status not measured; two shared human CTD genes; no method's top three
+positions; induction records on **both** sides; carboxylesterase may be the main
+human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
+5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
+antagonistic classification was made.
 
-**Table 2**: the pairs supported by three or more evidence axes, from
-`report_facts.md`. Columns: compound A, compound B, type, axes supported, shared
-CYP isoform, shared target genes.
+## 5. Psychiatric association (extra) + **Figure 7** + **Table 3**
 
-Prose: explain what an evidence axis is, in one sentence. Then take the top two
-or three pairs and say, for each, why a greater than additive effect is plausible
-— naming the shared enzyme and the shared genes. End by saying what the axis
-count is not: it is not an effect size and no synergy was measured here.
+**Figure 7** is `fig_02_psychiatric_landscape.png`. **Table 3**: the strongest
+gene-disease associations, from `opentargets_psychiatric_v1.csv` and
+`gwas_psychiatric_associations_v1.csv`.
 
-## 6. Interindividual variability — 300 words + **Figure: `fig_03_variability.png`** + **Table 3**
+Prose: the associations cluster on a few genes rather than spreading across the
+set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
-**Table 3**: per enzyme, annotated variants / clinically significant variants /
-variants with a reported frequency, from `report_facts.md`.
+## 6. Interindividual variation (extra) + **Figure 8** + **Table 4**
+
+**Figure 8** is `fig_03_variability.png`. **Table 4**: per enzyme, annotated
+variants / clinically significant variants / variants with a reported frequency,
+from `report_facts.md`.
 
 Prose: the clearance route is not the same in everybody. Give the variant load
 for the isoforms that matter most, say what fraction carries a clinical
 significance, and connect it back: a shared route only produces a shared problem
-in people whose enzymes are already slow. If CPIC data is present, give the
-phenotype frequencies; if not, say that this is the step the analysis is missing.
+in people whose enzymes are already slow. Give the CPIC phenotype frequencies.
 
-## 7. What the literature adds — 220 words + **Figure: `fig_06_literature_support.png`**
+## 7. Attempts and corrections + **Table 5**
 
-How much published work stands behind each claim, by claim group. Name the
-best-supported claim and the claims with no indexed paper at all. Cite between
-five and eight specific articles by PMID from `data/europepmc_articles_v1.csv`,
-chosen for the claims that carry the argument. Say in one sentence that a hit
-count measures attention, not truth.
+**Table 5**: from `experiment/attempt_log.md`. Columns: what was tried, what came
+out, what changed because of it. Take the rows where the result changed a
+conclusion, not every row.
 
-## 8. Limitations — 250 words
+Prose: name the two corrections that changed an answer, the assay-role split and
+the withdrawal of the ranking, and say what each of them changed. This section is
+evidence that the analysis was checked, so write it as a record and not as an
+apology.
 
-Work through the caveat list at the end of `report_facts.md` in your own words.
-Do not soften any of them. Add one sentence on what would settle the question: a
-concentration-response experiment on human hepatocytes with the mixture, with
-genotyped donors.
+## 8. Limitations + **Table 6**
 
-## 9. Conclusion — 150 words
+**Table 6 carries the caveats, and the prose is capped at 120 words.** Columns:
+`#`, `caveat`, `what it affects`. Take every caveat from the end of
+`report_facts.md`, keep its number, cut it to one sentence, and do not soften it.
+The `what it affects` cell names the section or claim it shakes.
 
-What was found, at the strength the evidence supports. One sentence on what the
-integration method itself contributes. No new facts, no new numbers.
+Under the table: two or three sentences reading the table, and one sentence on
+what would settle the question, a concentration-response experiment on human
+hepatocytes with the mixture and genotyped donors. Nothing else. Everything that
+wants more room goes in the table.
 
-## References
+## 9. References
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
-title, journal, year, PMID. Between 12 and 20 references. No references that are
+title, journal, year, PMID. Between 12 and 20 references. No reference that is
 not cited in the text.
 
 ---
 
 ## Figure placement rules
 
-- Every figure is referenced in the text before it appears.
+- **Caption numbers run in order of appearance, Figure 1 to Figure 8.** The
+  number in the file name is the order the figures were built, not the order they
+  are read. Keep the file names; number the captions as above. Refer to a figure
+  in the text by its caption number.
+- Every figure is referenced in the text before it appears, and no figure appears
+  without being discussed.
 - Caption format: **Figure N.** One sentence saying what the figure shows, then
   one sentence saying what to conclude. The longer explanatory caption burned
   into the image stays as it is; do not repeat it.
-- No figure appears without being discussed.
+- The sentence under each figure that says what the figure **cannot** show is
+  taken from `experiment/figure_notes_v1.md`, not invented.
+- Source and retrieval date are already inside the image. Do not repeat them.
 
 ## Length check before you finish
 
-Count the words in each section. Write the counts at the end of your draft as a
-single line, then delete that line from the final text. If any section is over
-its cap, cut it before delivering.
+Run `python3 report/build_report.py --check`. It counts prose per section
+against the table above, refuses a section over its cap, refuses a missing
+heading, and refuses a report with no reference to
+`fig_08_method_comparison_v1.png`. Fix what it reports before delivering.

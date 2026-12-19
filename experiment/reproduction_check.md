@@ -1,6 +1,6 @@
 # Reproduction check
 
-Run 2026-12-18 by `experiment/verify_reproduction.py`.
+Run 2026-12-19 by `experiment/verify_reproduction.py`.
 
 No network calls. Collection scripts were not run; the committed tables in `data/` are the inputs.
 

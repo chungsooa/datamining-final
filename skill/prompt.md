@@ -68,17 +68,30 @@ Four rules override anything else:
    this analysis proves, demonstrates, confirms or establishes anything.
 3. **Report what is absent.** Zero hits, failed matches and empty databases go in
    the report. Every caveat in the last section of `report_facts.md` has to
-   appear somewhere in your own words.
+   appear in section 8, as a row of the caveats table. Section 8 has at most
+   120 words of prose, so the table carries them, not the sentences.
 4. **Follow `style.md`.** No banned phrasings, sentences of 25 words or fewer, no
    em dashes, numbers stated once.
 
-Write the complete report in Markdown, with the section headings from
-`outline.md`, figures referenced as `![Figure N](../experiment/fig_XX_name.png)`
-at the point `outline.md` places them, and a numbered reference list at the end.
+5. **Propose exactly one combination**, the one `SKILL.md` section 5.1 fixes,
+   and do not name a second candidate pair. Do not write that an effect is
+   greater than additive, synergistic, or that one compound potentiates
+   another: no database here holds the two compounds measured together.
+   `SKILL.md` 5.1 rule 0.3 gives the sentence to use instead.
+6. **Concentrations carry three significant figures**, exactly as
+   `report_facts.md` prints them. 0.0453 uM, not 0.045293 uM.
+
+Write the complete report in Markdown, using the ten headings in `outline.md`
+exactly as they are spelled there, figures referenced as
+`![Figure N. caption](experiment/fig_XX_name.png)` at the point `outline.md`
+places them, and a numbered reference list at the end. All eight figures appear,
+`fig_08_method_comparison_v1.png` included, and the caption numbers run 1 to 8
+in order of appearance regardless of the numbers in the file names.
 
 Before the report, output nothing. After the report, output one line giving the
-word count of each section, so the caps can be checked. That line will be
-deleted; do not refer to it in the text.
+word count of each section, so the caps can be checked, and then stop. That line
+will be deleted; do not refer to it in the text. Do not output your reasoning,
+your drafts, or any commentary on the task before or after the report.
 
 ---
 

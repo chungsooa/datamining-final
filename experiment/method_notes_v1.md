@@ -1,6 +1,6 @@
 # Method comparison notes v1
 
-- date: 2026-12-18
+- date: 2026-12-19
 - species: Homo sapiens only. CTD rows for other species are counted per chemical but never pooled with human rows, because the Entrez id differs between species and joining by symbol would merge them.
 - genes are joined on Entrez id, never on symbol.
 

@@ -30,9 +30,32 @@ examine the relationship between X and Y" is not a sentence, it is a delay.
 | robust, novel, cutting-edge, significant (when not statistical) | (delete, or give the measurement) |
 | Furthermore, Moreover, Additionally (as a paragraph opener) | (delete, or join to the previous sentence) |
 | This finding suggests the possibility that there may be a potential link. | The databases point the same way. Nothing was measured end to end. |
+| a greater than additive effect is plausible | the two compounds act on the same enzyme, so a combined exposure could change clearance; the direction and size are not measured here |
+| more than additive / supra-additive / sub-additive | (same rewrite; no mixture was measured, so no combined effect can be sized) |
+| synergistic, synergism, synergise, synergize | (name the shared enzyme instead, then say the combined effect was not measured) |
+| potentiate, potentiates, potentiation, enhances the effect of | inhibits the enzyme that clears it; what that does to the combined effect was not measured |
+| acts in concert with / works together with | shares a clearance route with |
 
 "Significant" is reserved for statistical significance with a p-value beside it.
 Anywhere else, delete it.
+
+## The one sentence to use instead of a synergy claim
+
+The brief asks why synergy is plausible. No database in this project holds an
+observation of the two compounds measured **together**, so the report explains a
+shared route and stops there. Write this, and nothing stronger:
+
+> The two compounds act on the same enzyme, so a combined exposure could change
+> clearance; the direction and size are not measured here.
+
+The words in the table above are banned because each of them sizes an effect
+that was never measured. "Greater than additive" is a classification, and
+section 5.1 rule 2 of `SKILL.md` says this project does not classify. Naming the
+shared enzyme is the whole of the claim.
+
+A banned word is allowed in a sentence that denies it: "no additive, synergistic
+or antagonistic classification was made" is required by section 5.1, and
+`report/build_report.py` reads the negation and lets it through.
 
 ## Sentence and paragraph shape
 
@@ -54,6 +77,11 @@ Anywhere else, delete it.
 - Give units every time: uM, nM, not "a low concentration".
 - Keep the precision of the source. If `report_facts.md` says 3 uM, write 3 uM,
   not "approximately 3 uM" and not "3.0 uM".
+- **Concentrations: three significant figures, no more.** 0.0453 uM, 11.2 uM,
+  3.66 uM. Not 0.045293 uM, not 11.2202 uM. The extra decimals come out of a
+  log-scale curve fit, not out of the assay, and writing them claims a precision
+  the measurement does not have. `report_facts.md` is already rounded this way,
+  so copying what it says is enough; do not go back to a csv for more digits.
 - Large counts take thousands separators: 20,963 not 20963.
 - Percentages need their denominator: "3 of 373 (0.8 %)", not "0.8 %".
 

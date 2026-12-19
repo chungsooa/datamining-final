@@ -48,14 +48,33 @@ def fnum(x, d=0.0):
         return d
 
 
+NA_TEXT = "NA"
+
+
+def sig3(x, d=NA_TEXT):
+    """Concentrations to three significant figures.
+
+    A qHTS potency of 11.2202 uM carries four decimals because it came out of
+    a log-scale fit, not because the assay resolved it that finely. Writing it
+    that way in the report claims a precision the measurement does not have,
+    so every concentration this file emits is rounded here and the report
+    copies what it finds (SKILL.md section 6, style.md "Numbers").
+    """
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return d
+    if v == 0:
+        return "0"
+    return f"{v:#.3g}".rstrip("0").rstrip(".")
+
+
 def inum(x, d=0):
     try:
         return int(float(x))
     except (TypeError, ValueError):
         return d
 
-
-NA_TEXT = "NA"
 
 
 def main():
@@ -233,7 +252,7 @@ def main():
     lines.append("| compound | assay species | measure | value (uM) |")
     lines.append("|---|---|---|---|")
     for c, sp, m, v in sorted(pxr_rows):
-        lines.append(f"| {c} | {sp} | {m} | {v:g} |")
+        lines.append(f"| {c} | {sp} | {m} | {sig3(v)} |")
     lines.append("")
     lines.append("Source: `data/chembl_pyrethroid_activities_v1.csv`.")
     for comp in sorted({c for c, *_ in pxr_rows}):
@@ -242,8 +261,8 @@ def main():
         facts[f"pxr::{comp}::human_records"] = len(hum)
         facts[f"pxr::{comp}::rat_records"] = len(rat)
         if hum:
-            facts[f"pxr::{comp}::human_min_uM"] = min(hum)
-            facts[f"pxr::{comp}::human_max_uM"] = max(hum)
+            facts[f"pxr::{comp}::human_min_uM"] = sig3(min(hum))
+            facts[f"pxr::{comp}::human_max_uM"] = sig3(max(hum))
 
     lines.append("")
     lines.append("### Activity on cytochrome P450, every record")
@@ -251,12 +270,12 @@ def main():
     lines.append("| compound | enzyme | measure | value (uM) |")
     lines.append("|---|---|---|---|")
     for c, iso, m, v in sorted(cyp_rows):
-        lines.append(f"| {c} | {iso} | {m} | {v:g} |")
+        lines.append(f"| {c} | {iso} | {m} | {sig3(v)} |")
     lines.append("")
     lines.append("Source: `data/chembl_pyrethroid_activities_v1.csv`.")
     ic50 = [v for c, iso, m, v in cyp_rows if m == "IC50"]
     if ic50:
-        facts["pbo::cyp3a4_ic50_uM"] = min(ic50)
+        facts["pbo::cyp3a4_ic50_uM"] = sig3(min(ic50))
 
     if pc_roles:
         lines.append("")
@@ -279,13 +298,14 @@ def main():
             e = r["assay_endpoint"]
             lines.append(f"| {c} | {g} | {e.replace('_', ' ')} | "
                          f"{r['active_records']} | {r['inactive_records']} | "
-                         f"{r['min_active_value']} | {r['max_active_value']} | "
+                         f"{sig3(r['min_active_value'])} | "
+                         f"{sig3(r['max_active_value'])} | "
                          f"{r['readouts_behind_the_range']} |")
             facts[f"pubchem_active::{c}::{g}::{e}"] = inum(r["active_records"])
             facts[f"pubchem_inactive::{c}::{g}::{e}"] = inum(r["inactive_records"])
             if r["min_active_value"] != "NA":
-                facts[f"pubchem_active_min_uM::{c}::{g}::{e}"] = r["min_active_value"]
-                facts[f"pubchem_active_max_uM::{c}::{g}::{e}"] = r["max_active_value"]
+                facts[f"pubchem_active_min_uM::{c}::{g}::{e}"] = sig3(r["min_active_value"])
+                facts[f"pubchem_active_max_uM::{c}::{g}::{e}"] = sig3(r["max_active_value"])
         lines.append("")
         lines.append("Source: `data/pubchem_role_summary_v1.csv`, written by "
                      "`experiment/classify_assay_roles_v1.py` from "
@@ -536,7 +556,7 @@ def main():
                  "against substrate status; a substrate is expected to be Inactive "
                  "there.")
     lines.append("15. **Piperonyl butoxide has induction records on the same enzyme it "
-                 "inhibits.** On CYP3A4 it is Active in 7 inhibition records (0.045-3 "
+                 "inhibits.** On CYP3A4 it is Active in 7 inhibition records (0.0453-3 "
                  "uM) and Active in 4 hepatocyte gene-expression records (2.09-3.66 "
                  "uM). Inhibition lowers enzyme activity and induction raises it, the "
                  "concentration ranges overlap, and nothing in this project says which "
