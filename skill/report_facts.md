@@ -292,20 +292,24 @@ CPIC allele-frequency rows available: 2,876 (`data/cpic_allele_frequency_v1.csv`
 
 Pairs evaluated: 58. Pairs supported by three or more independent evidence axes: 10.
 
-| A | B | type | axes | shared CYP | shared genes (CTD) |
-|---|---|---|---|---|---|
-| bifenthrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | ABCB1; CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 2 |
-| prallethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
-| permethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 7 |
-| deltamethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 5 |
-| bifenthrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
-| permethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 1 |
-| deltamethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 1 |
-| permethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 4 |
-| deltamethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 3 |
-| permethrin | deltamethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 14 |
+| A | B | type | axes | shared CYP | shared genes, human Entrez join | shared genes, symbol join over the 45-gene panel, all species |
+|---|---|---|---|---|---|---|
+| bifenthrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | ABCB1; CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 0 | 2 |
+| prallethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 0 | 1 |
+| permethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 2 | 7 |
+| deltamethrin | piperonyl butoxide | pyrethroid_synergist | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 1 | 5 |
+| bifenthrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 4 | 1 |
+| permethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 5 | 1 |
+| deltamethrin | prallethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C9; CYP2D6; CYP3A4 | 3 | 1 |
+| permethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP2E1; CYP3A4 | 17 | 4 |
+| deltamethrin | bifenthrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 7 | 3 |
+| permethrin | deltamethrin | pyrethroid_pyrethroid | 5/5 | CYP1A2; CYP2B6; CYP2C19; CYP2C9; CYP2D6; CYP3A4 | 22 | 14 |
 
-Source: `data/combination_candidates_v1.csv`. The axis count says how many independent kinds of evidence exist, not how large the effect is.
+Source: `data/combination_candidates_v1.csv` and `data/pair_shared_nodes_v1.csv`. The axis count says how many independent kinds of evidence exist, not how large the effect is.
+
+**The two gene columns are not the same measurement and the smaller one is the human one.** The human column is the intersection of the two compounds' human CTD node sets, joined on Entrez GeneID (`data/pair_shared_nodes_v1.csv`, `shared_genes`); it is the number method 1 uses. The other column comes from `build_ctd_pair_shared_genes_v3.py`, which joins on gene **symbol** with no species filter and then keeps only the 45 genes this project studies. A symbol join pools species, which is the join this project's own rule forbids, so that column may be reported only with those words beside it and never in a column called human.
+
+For the proposed pair the human Entrez answer is **2** (CYP1A1; CYP1A2), of which 1 rests on a single PMID. The symbol-join panel count for the same pair is 7. A sentence that says seven shared human genes is wrong.
 
 ## The same question under three methods
 
@@ -455,6 +459,17 @@ Every article the report cites, as Europe PMC holds it. A reference with only a 
 | 29537356 | Hedges L, Brown S, Vardy A, Doyle E, Yoon M, Osimitz TG, Lake BG. Metabolism of deltamethrin and cis- and trans-permethrin by rat and human liver microsomes, liver cytosol and plasma preparations. Xenobiotica; the fate of foreign compounds in biological systems. 2019;49: 388-396. PMID 29537356. DOI 10.1080/00498254.2018.1451011. |
 
 `n_full_citations` = 7. A reference in the report that is not in this table has not been checked against Europe PMC and must not be cited.
+
+## The reproduction run - the only numbers that may be stated
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `n_build_steps_rerun` | 17 | `experiment/reproduction_check.md` | build scripts the check reran |
+| `n_build_steps_ok` | 17 | `experiment/reproduction_check.md` |  |
+| `n_tracked_outputs_identical` | 28 | `experiment/reproduction_check.md` | outputs that came back byte for byte the same |
+| `n_tracked_outputs_changed` | 0 | `experiment/reproduction_check.md` |  |
+
+Docking is deliberately outside this check: it calls an external binary whose output depends on the build and the processor. The procedure is fixed and written down in `experiment/docking_log_v1.md`; the bytes are not promised. **No other QC identifier exists.** A sentence naming one, or giving any count other than the four above, is invented.
 
 ## Caveats that the report must state
 

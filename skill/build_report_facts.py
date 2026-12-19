@@ -159,6 +159,7 @@ def main():
     cpic_freq = read(DATA, "cpic_allele_frequency_v1.csv")
     reactome = read(DATA, "reactome_enrichment_geo_17_nonY_v1.csv")
     meth = read(DATA, "method_comparison_v1.csv")
+    shared_pairs = read(DATA, "pair_shared_nodes_v1.csv")
     pc_cyp = read(DATA, "pubchem_cyp_assays_v1.csv")
     pc_roles = read(DATA, "pubchem_role_summary_v1.csv")
     sub_lit = read(DATA, "substrate_literature_v1.csv")
@@ -495,16 +496,69 @@ def main():
         lines.append(f"Pairs evaluated: {len(cand)}. "
                      f"Pairs supported by three or more independent evidence axes: {len(top)}.")
         lines.append("")
-        lines.append("| A | B | type | axes | shared CYP | shared genes (CTD) |")
-        lines.append("|---|---|---|---|---|---|")
+        # Two shared-gene counts existed under the same words, and a draft put
+        # the larger one in a column it labelled human. They are different
+        # measurements and both are printed, each with its own definition
+        # (attempt_log.md row 47).
+        human_shared, human_syms, one_pmid = {}, {}, {}
+        for r in (shared_pairs or []):
+            k = frozenset((r["chemical_a"], r["chemical_b"]))
+            human_shared[k] = r.get("shared_genes")
+            human_syms[k] = r.get("shared_gene_symbols") or ""
+            one_pmid[k] = r.get("shared_genes_resting_on_one_pmid")
+        lines.append("| A | B | type | axes | shared CYP | "
+                     "shared genes, human Entrez join | "
+                     "shared genes, symbol join over the 45-gene panel, all "
+                     "species |")
+        lines.append("|---|---|---|---|---|---|---|")
         for r in (top or cand)[:15]:
+            k = frozenset((r['compound_a'], r['compound_b']))
+            h = human_shared.get(k, NA_TEXT)
             lines.append(f"| {r['compound_a']} | {r['compound_b']} | {r['pair_type']} | "
                          f"{r['evidence_axes_supported']}/5 | "
                          f"{r['shared_cyp_isoforms'] or '-'} | "
+                         f"{h} | "
                          f"{r['ctd_shared_gene_count']} |")
         lines.append("")
-        lines.append("Source: `data/combination_candidates_v1.csv`. The axis count says how "
-                     "many independent kinds of evidence exist, not how large the effect is.")
+        lines.append("Source: `data/combination_candidates_v1.csv` and "
+                     "`data/pair_shared_nodes_v1.csv`. The axis count says how "
+                     "many independent kinds of evidence exist, not how large "
+                     "the effect is.")
+        lines.append("")
+        lines.append("**The two gene columns are not the same measurement and "
+                     "the smaller one is the human one.** The human column is "
+                     "the intersection of the two compounds' human CTD node "
+                     "sets, joined on Entrez GeneID "
+                     "(`data/pair_shared_nodes_v1.csv`, `shared_genes`); it is "
+                     "the number method 1 uses. The other column comes from "
+                     "`build_ctd_pair_shared_genes_v3.py`, which joins on gene "
+                     "**symbol** with no species filter and then keeps only "
+                     "the 45 genes this project studies. A symbol join pools "
+                     "species, which is the join this project's own rule "
+                     "forbids, so that column may be reported only with those "
+                     "words beside it and never in a column called human.")
+        for r in (top or cand)[:15]:
+            k = frozenset((r['compound_a'], r['compound_b']))
+            a, b = r['compound_a'], r['compound_b']
+            if k in human_shared:
+                facts[f"shared_genes_human_entrez::{a}::{b}"] = human_shared[k]
+                facts[f"shared_gene_symbols_human::{a}::{b}"] = (
+                    human_syms[k] or NA_TEXT)
+            facts[f"shared_genes_symbol_join_panel::{a}::{b}"] = \
+                r['ctd_shared_gene_count']
+        prop = frozenset(("permethrin", "piperonyl butoxide"))
+        sym_panel = next((r["ctd_shared_gene_count"] for r in cand
+                          if frozenset((r["compound_a"], r["compound_b"]))
+                          == prop), NA_TEXT)
+        if prop in human_shared:
+            lines.append("")
+            lines.append(f"For the proposed pair the human Entrez answer is "
+                         f"**{human_shared[prop]}** "
+                         f"({human_syms[prop] or NA_TEXT}), of which "
+                         f"{one_pmid.get(prop, NA_TEXT)} rests on a single "
+                         f"PMID. The symbol-join panel count for the same pair "
+                         f"is {sym_panel}. A sentence that says seven "
+                         f"shared human genes is wrong.")
         facts["n_candidate_pairs"] = len(cand)
         facts["n_candidate_pairs_3plus_axes"] = len(top)
 
@@ -770,6 +824,41 @@ def main():
         lines.append(f"`n_full_citations` = {len(cites)}. A reference in the "
                      f"report that is not in this table has not been checked "
                      f"against Europe PMC and must not be cited.")
+
+    # ------------------------------------------- what the reproduction run did
+    # A draft wrote "the reproduction run passed seven of eight build steps"
+    # and invented a QC id. The numbers are in the report produced by
+    # verify_reproduction.py and are read from it (attempt_log.md row 49).
+    rc_path = os.path.join(HERE, "..", "experiment", "reproduction_check.md")
+    if os.path.exists(rc_path):
+        with open(rc_path, encoding="utf-8") as f:
+            rc = f.read()
+        section("The reproduction run - the only numbers that may be stated")
+        steps_ok = len(re.findall(r"^\|\s*`[^`]+\.py`\s*\|\s*ok\s*\|",
+                                  rc, re.M))
+        steps_bad = len(re.findall(r"^\|\s*`[^`]+\.py`\s*\|\s*(?!ok)\S+\s*\|",
+                                   rc, re.M))
+        same = len(re.findall(r"^\|\s*`[^`]+`\s*\|\s*identical\s*\|", rc, re.M))
+        changed = len(re.findall(r"^\|\s*`[^`]+`\s*\|\s*CHANGED\s*\|", rc, re.M))
+        table_head()
+        fact("n_build_steps_rerun", steps_ok + steps_bad,
+             "experiment/reproduction_check.md",
+             "build scripts the check reran")
+        fact("n_build_steps_ok", steps_ok,
+             "experiment/reproduction_check.md", "")
+        fact("n_tracked_outputs_identical", same,
+             "experiment/reproduction_check.md",
+             "outputs that came back byte for byte the same")
+        fact("n_tracked_outputs_changed", changed,
+             "experiment/reproduction_check.md", "")
+        lines.append("")
+        lines.append("Docking is deliberately outside this check: it calls an "
+                     "external binary whose output depends on the build and "
+                     "the processor. The procedure is fixed and written down "
+                     "in `experiment/docking_log_v1.md`; the bytes are not "
+                     "promised. **No other QC identifier exists.** A sentence "
+                     "naming one, or giving any count other than the four "
+                     "above, is invented.")
 
     section("Caveats that the report must state")
     lines.append("1. The PXR activation records come from two species. Both human and rat "

@@ -107,11 +107,23 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
   **"CTD 에서 같은 물질로 묶인다"는 것과 "화학적으로 동일하다"는 것은 다릅니다.**
   병합은 데이터베이스 수록 단위를 맞추기 위한 것이고, 입체이성질체의 활성 차이는
   이 프로젝트가 확인하지 않았다고 한 줄로 밝힙니다.
-- **cypermethrin 은 분석 대상이 아닙니다.** 상태를 구분해서 씁니다 — Enrichr 계열
-  (LINCS, DrugMatrix, TG-GATEs)에서는 **조회했고 0건(no_entry)** 이고
+- **cypermethrin 은 분석 대상이 아닙니다.** 상태를 구분해서 씁니다 — Enrichr
+  라이브러리(LINCS, DrugMatrix, TG-GATEs)에서는 **조회했고 0건(no_entry)** 이고
   (`enrichr_targeted_coverage_v1.csv`), CTD·KEGG·PubChem·ChEMBL 에서는
   **조회하지 않았습니다(NA)**. AOP-Wiki stressor 목록에는 이름이 있습니다.
-  "없다"가 아니라 "조회하지 않았다"로 씁니다.
+  "없다"가 아니라 "조회하지 않았다"로 씁니다. 보고서에 쓸 영문 문장은 아래
+  그대로입니다.
+
+  > Cypermethrin is not a study compound. The Enrichr libraries (LINCS,
+  > DrugMatrix, TG-GATEs) were queried and returned no entry; CTD, KEGG,
+  > PubChem and ChEMBL were not queried for it, which is NA and not zero. It
+  > does appear in the AOP-Wiki stressor list.
+
+**이 지시서는 한국어로 쓰여 있지만 보고서는 전부 영문입니다.** 지시서의 한국어를
+보고서에 옮기지 않습니다. 3차 생성본의 §2 에는 "Enrichr 계열 libraries" 라는
+구절이 그대로 들어갔습니다. 보고서에 들어갈 문장이 지시서에 필요할 때는 위처럼
+**영문 인용 블록**으로 적어 두고, 그 블록만 옮깁니다. `report/build_report.py`
+가 보고서 본문에서 한글 문자를 찾으면 변환을 거부합니다.
 
 ### 3.1 어느 그림을 어디에 쓰는가
 
@@ -216,6 +228,22 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 
 **표에 들어간 숫자는 산문에서 다시 쓰지 않습니다.** 표는 내용을 옮겨 두는
 자리이고, 옮긴 다음 본문에 그대로 남겨 두면 분량만 두 배가 됩니다.
+
+### 3.1.5 §7 의 표와 재현 결과
+
+**Table 6 에는 `experiment/attempt_log.md` 의 행만 들어갑니다.** 결론을 바꾼
+시도를 고르고, 열은 **무엇을 했는가 / 무엇이 나왔는가 / 무엇이 바뀌었는가**
+입니다. 3차 생성본에는 `QC-0001 retained: parser ok` 라는 행이 들어갔는데,
+**이 프로젝트에 그런 식별자는 없습니다.** 내부 점검 번호나 파서 상태는 시도가
+아니므로 표에 넣지 않습니다. `report/build_report.py` 가 `QC-숫자` 꼴을 찾으면
+거부합니다.
+
+**재현 결과는 §8 마지막 문단에만 쓰고, 숫자는 네 개뿐입니다.**
+`report_facts.md` 의 "The reproduction run" 절에서 가져옵니다 —
+`n_build_steps_rerun`, `n_build_steps_ok`, `n_tracked_outputs_identical`,
+`n_tracked_outputs_changed`. "seven of eight build steps" 같은 문장은
+지어낸 것입니다. 도킹이 이 검사 밖에 있다는 사실은 같은 문단에서 한 줄로
+밝힙니다.
 
 ### 3.1.2 용어: allele 과 phenotype 을 섞지 않습니다
 
@@ -392,8 +420,14 @@ Active(효소를 억제함)** 와 **유전자 발현 assay 의 Active(효소량�
    하나로만 내보내 억제와 기질 전환을 **구분할 수 없습니다**. ChEMBL 의 큐레이션된
    대사표에는 5종 중 **어느 것도 수록돼 있지 않습니다**. 논증의 한쪽 다리가
    문헌이라는 사실을 숨기지 않습니다.
-2. **사람 CTD 공통 유전자가 2개뿐입니다.** PBO 의 사람 CTD 기록이
-   **12 유전자 / 16 레코드**뿐이어서 커버리지 때문일 수 있습니다. 둘 다 씁니다.
+2. **사람 CTD 공통 유전자가 2개뿐입니다 — CYP1A1 과 CYP1A2 이고, 그중 하나는
+   PMID 한 편에 기대고 있습니다.** PBO 의 사람 CTD 기록이 **12 유전자 /
+   16 레코드**뿐이어서 커버리지 때문일 수 있습니다. 둘 다 씁니다.
+   **주의: `report_facts.md` 의 후보 조합 표에는 같은 쌍에 7 이라는 숫자가
+   있습니다.** 그 7 은 유전자 **심볼**로, 종 구분 없이 조인한 뒤 45개 연구
+   패널로 자른 값입니다 — 이 프로젝트가 쓰지 않겠다고 한 조인입니다. 사람
+   기준 숫자는 **2** 이고, 7 을 "사람 공통 유전자" 라고 쓰면 틀립니다.
+   7 을 언급하려면 심볼 조인이고 종이 섞였다는 말을 같은 문장에 씁니다.
 3. **세 방법 어느 것도 이 조합을 상위 세 위치에 두지 않았습니다** (위치 7 / 8 / 4).
    이 조합은 위치로 고른 것이 아닙니다. 이 문장을 반드시 넣습니다.
 4. **조합의 양쪽이 모두 CYP3A4 유도 기록을 가지고 있습니다 — 방향이 반대인

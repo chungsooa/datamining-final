@@ -378,30 +378,48 @@ def check(text, strict):
             f"candidate.")
 
     # No run of values in the prose, of any kind: concentrations, docking
-    # scores, counts. The first version of this check required every value to
-    # be separated by a comma, so "7.94, 39.8, 44.7 and 50.1 uM" - the way
-    # English actually writes a list - slipped through, and so did every
-    # negative number because the pattern had no minus sign. Both are fixed
-    # here (SKILL.md 5.1.3, attempt_log.md row 41).
-    NUM = (r"(?<![A-Za-z0-9.])-?\d+(?:\.\d+)?(?![A-Za-z0-9])"
-           r"\s*(?:uM|µM|nM|kcal/mol|%)?")
-    SEP = r"\s*(?:,\s*(?:and\s+)?|\s+and\s+)"
-    runs = re.compile(NUM + r"(?:" + SEP + NUM + r"){3,}")
-    PRECISE = re.compile(r"\d+\.\d+|uM|µM|nM|kcal/mol|%")
-    for m in runs.finditer(text):
-        before = text[:m.start()]
-        line = before.count("\n") + 1
-        if lines[line - 1].lstrip().startswith("|"):
-            continue                      # a table row is where values belong
-        # a bare list of small integers is a cross-reference ("Figures 1, 2,
-        # 3 and 4"), not a run of measurements
-        if len(PRECISE.findall(m.group(0))) < 2:
+    # scores, counts. Two earlier versions of this check missed the real
+    # drafts. The first required every value to be comma-separated, so
+    # "7.94, 39.8, 44.7 and 50.1 uM" slipped through. The second still looked
+    # for separators, so "bifenthrin -10.32 kcal/mol, ketoconazole -10.16
+    # kcal/mol, ..." slipped through because a name sits between the values.
+    # Counting instead of matching a shape catches both: four or more precise
+    # values in one sentence is a list, however it is punctuated
+    # (SKILL.md 5.1.3, attempt_log.md rows 41 and 49).
+    PRECISE = re.compile(
+        r"(?<![A-Za-z0-9.])[-\u2212\u2013]?\d+\.\d+(?![A-Za-z0-9])"
+        r"|(?<![A-Za-z0-9.])[-\u2212\u2013]?\d+(?:\.\d+)?\s*"
+        r"(?:uM|µM|nM|kcal/mol)")
+    pos = 0
+    for raw in lines:
+        st = raw.strip()
+        here, pos = pos, pos + len(raw) + 1
+        if is_table_line(st) or st.startswith("!["):
             continue
+        for sent in re.split(r"(?<=[.;])\s+", st):
+            vals = PRECISE.findall(sent)
+            if len(vals) < 4:
+                continue
+            line = text[:here].count("\n") + 1
+            problems.append(
+                f"line {line}: this sentence states {len(vals)} values - "
+                f"'{sent[:56]}...'. Four or more values in one sentence is a "
+                f"list however it is punctuated; values live in a figure or a "
+                f"table and the sentence says where to look. A value already "
+                f"in a table is never repeated in the prose "
+                f"(SKILL.md 5.1.3)")
+            break
+
+    # An internal quality-control identifier is a line out of this project's
+    # own tooling, not a result. A draft put "QC-0001 retained: parser ok" in
+    # the attempts table (attempt_log.md row 49).
+    for m in re.finditer(r"\bQC-?\d{2,}\b", text):
+        line = text[:m.start()].count("\n") + 1
         problems.append(
-            f"line {line}: '{m.group(0)[:46]}' is a run of four or more "
-            f"values in prose. Values live in a figure or a table and the "
-            f"sentence says where to look; a value already in a table is "
-            f"never repeated in the prose (SKILL.md 5.1.3)")
+            f"line {line}: '{m.group(0)}' is an internal check identifier and "
+            f"no such id exists in this project. The reproduction result is "
+            f"four numbers in report_facts.md and belongs in section 8 "
+            f"(SKILL.md section 3.1.5)")
 
     # The database count is stated three times - title, abstract, section 2 -
     # and the first draft said eleven while Table 1 listed thirteen. One

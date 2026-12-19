@@ -146,7 +146,7 @@ more enzymes, not that it is more affected. This figure used to carry the PXR
 and CYP3A4 concentrations as two summary panels; they were removed because
 Figure 5 now holds the same records in full.
 
-**Then the roles behind the word "Active", with Figure 7**
+Figure 7 comes next, and with it the roles behind the word "Active"
 (`fig_12_assay_roles_v1.png`). Before any compound is called an inhibitor, show
 that the 292 PubChem ADME records split by endpoint into 126 inhibition, 88
 gene-expression and 62 receptor records, and that the same label "Active" means a
@@ -156,7 +156,7 @@ their roles different; bifenthrin's CYP3A4 Actives are mostly induction, not
 inhibition. Say in the caption sentence that the panels pool all target genes, so
 a bar is larger than the CYP3A4-only count quoted in the prose.
 
-**Then the docking experiment, with Figure 8**
+Figure 8 carries the docking experiment
 (`fig_10_docking_two_enzymes_v1.png`). This is the one calculation this
 project ran itself, so say what it is before saying what it found: eight
 ligands, the five study compounds and three controls, docked into human
@@ -203,8 +203,12 @@ wins. The trend line is a trend line and not a prediction; say so in the caption
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
 the re-docking RMSD per enzyme in the table caption, not in a second table.
 
-**Then the combination, exactly one** (`SKILL.md` 5.1 rules 0.1 and 0.2):
-permethrin + piperonyl butoxide. Write the four rationale points in the order
+Next comes the combination, and there is exactly one (`SKILL.md` 5.1 rules
+0.1 and 0.2): permethrin + piperonyl butoxide. Write it as a finding, not as a
+step in a procedure - a sentence like "Then the combination, exactly one" or
+"The four rationale points are given in order" is an instruction to the writer
+and has no place in the report; `report/build_report.py` refuses those
+phrasings. Write the four rationale points in the order
 given there, on the separation of roles, and do not name a second candidate pair
 anywhere in this paragraph. Where the shared enzyme is named, use the sentence
 `SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
@@ -216,7 +220,7 @@ Using that figure as evidence would put the report at odds with its own
 correction, and a caveat in the caption does not fix it. The role split is
 Figure 7's job. The file stays in `experiment/`; it does not go in the report.
 
-**Then Figure 10**, `fig_08_method_comparison_v1.png`, immediately after the
+Figure 10 is `fig_08_method_comparison_v1.png`, and it goes immediately after the
 combination paragraph and before the counter-examples. Three sentences of prose
 go with it and all three facts are required:
 
@@ -232,10 +236,21 @@ Give the proposed pair's own three positions (7 / 8 / 4) here, and say that it i
 in no method's top three positions.
 
 **Table 2**: the pairs and their evidence, from `report_facts.md`. Columns:
-compound A, compound B, shared CYP isoform, shared genes (human CTD), assay
-coverage, position under each of the three methods. The "shared genes" column is
-the human Entrez count from method 1; do not put a differently counted gene
-number in a column with that name.
+compound A, compound B, evidence axes (n/5), shared CYP isoform, shared genes
+(human Entrez join), assay coverage, position under each of the three methods.
+Every column the prose mentions has to be in the table: a sentence about "the
+all-five axis count" with no axis column leaves the reader looking for it.
+
+**There are two shared-gene counts and they are not interchangeable.** The
+column above is the human one, `shared_genes_human_entrez` in
+`report_facts.md`, which is the intersection of the two compounds' human CTD
+node sets joined on Entrez GeneID, and it is the number method 1 uses - **2**
+for the proposed pair, CYP1A1 and CYP1A2, one of them resting on a single PMID.
+The larger count in the candidates table, **7** for the same pair, comes from a
+join on gene **symbol** with no species filter, restricted afterwards to the
+45-gene study panel. That is the join this report says it does not use. Report
+the human number as the human number; if the panel count is given at all, name
+the join and the species pooling in the same sentence.
 
 **Sort Table 2 alphabetically by compound A, then compound B.** Sorting it by
 assay coverage makes it read as a ranking, and this report withdrew every
@@ -244,7 +259,8 @@ alphabetically; the order carries no ranking.* Put **only** the proposed pair's
 row in bold, and say in the caption that the bold marks the pair the section
 proposes on mechanistic grounds, not a first place.
 
-**Then the five counter-examples**, from `SKILL.md` 5.1, in the same section:
+Five counter-examples follow in the same section, from `SKILL.md` 5.1. Give
+them as findings, not as a numbered announcement:
 substrate status not measured; two shared human CTD genes; no method's top three
 positions; induction records on **both** sides; carboxylesterase may be the main
 human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
