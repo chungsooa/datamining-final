@@ -44,6 +44,11 @@ BUDGET = {
     # which this script does not count, because 18 caveats written out as
     # sentences overran the old cap in every draft (SKILL.md section 6).
     "limitation": (100, 120),
+    # The reference list is not prose, but it is text on the page and it has
+    # to be checked like everything else: a section with no budget entry is a
+    # section the checker never looks at (attempt_log.md row 33). 18 to 20
+    # full citations run to about 400 words.
+    "reference": (250, 600),
 }
 
 BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
@@ -150,6 +155,10 @@ REQUIRED = [
     (r"fig_13_cpic_populations_v1",
      "section 6: the CPIC population figure is the extra-credit evidence for "
      "interindividual variation (SKILL.md section 3.1, Figure 13)"),
+    (r"alphabetical",
+     "Table 2 is sorted alphabetically and its caption has to say so, "
+     "because a table sorted by assay coverage reads as a ranking and every "
+     "ranking in this report was withdrawn (SKILL.md section 3.1.1)"),
     (r"fig_15_pxr_cyp_measurements_v1",
      "R3: the PXR and CYP3A4 concentrations belong in a figure, not in a "
      "sentence. Insert it where the mechanism is described and write 'the "
@@ -195,16 +204,48 @@ def sections(text):
     return [p for p in parts if p[1].strip() or p[0] != "(before first heading)"]
 
 
+WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
+
+
+def is_table_line(st):
+    """True for a row of a table in any of the shapes pandoc accepts.
+
+    The budget counts prose, so a caveats table is not a 700-word section.
+    Only pipe tables were recognised at first, which made a section look
+    enormous when the table came back in another shape (attempt_log.md
+    row 42).
+    """
+    if st.startswith("|") or st.endswith("|"):
+        return True
+    if re.match(r"^[+|][-=+|: ]+[+|]$", st):      # grid table rule
+        return True
+    if re.match(r"^[-=]{3,}(\s+[-=]{3,})+$", st):  # simple table rule
+        return True
+    if st.count(" | ") >= 2:                      # a row that lost its edges
+        return True
+    if st.startswith("<t") or st.startswith("</t"):
+        return True
+    return False
+
+
 def words(body):
-    """Words of prose. Table rows and image lines are not prose and the page
-    budget already accounts for them separately."""
-    out = []
+    """(prose words, all words, table rows) for one section.
+
+    Both counts are returned and both are printed, so that a section which
+    looks over budget can be told apart from a section whose table was
+    counted as prose.
+    """
+    prose, allw, rows = [], [], 0
     for line in body.splitlines():
         st = line.strip()
-        if st.startswith("|") or st.startswith("!["):
+        allw += WORD.findall(st)
+        if is_table_line(st):
+            rows += 1
             continue
-        out += re.findall(r"[A-Za-z][A-Za-z'-]*", st)
-    return len(out)
+        if st.startswith("!["):
+            continue
+        prose += WORD.findall(st)
+    return len(prose), len(allw), rows
 
 
 def facts_numbers():
@@ -218,9 +259,50 @@ def facts_numbers():
         return {t for t in raw} | {t.replace(",", "") for t in raw}
 
 
+def facts_value(key):
+    """One named value out of report_facts.md, or None when it is not there."""
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        m = re.search(r"\|\s*`" + re.escape(key) + r"`\s*\|\s*([\d,]+)\s*\|",
+                      f.read())
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def table_rows(text, label):
+    """Data rows of the table whose caption names `label`, or None.
+
+    A caption may sit above or below its table, so the search runs both ways
+    from the caption line and takes whichever block it finds first.
+    """
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if label.lower() not in line.lower():
+            continue
+        for rng in (range(i + 1, min(i + 60, len(lines))),
+                    range(i - 1, max(i - 60, -1), -1)):
+            rows, seen = 0, False
+            for j in rng:
+                st = lines[j].strip()
+                if st.startswith("|"):
+                    seen = True
+                    if re.match(r"^\|[\s:+-]+\|$", st.replace("|", "|")):
+                        continue
+                    if set(st) <= set("|-: "):
+                        continue
+                    rows += 1
+                elif seen:
+                    break
+            if seen and rows >= 2:
+                return rows - 1          # the header row is not a data row
+    return None
+
+
 def check(text, strict):
     problems, notes = [], []
 
+    lines = text.splitlines()
     secs = sections(text)
     # A check that silently skips what it cannot match reports "no problem"
     # for a section it never looked at. That is how the first draft's section
@@ -236,16 +318,18 @@ def check(text, strict):
             continue
         for key, (target, cap) in BUDGET.items():
             if key in low:
-                n = words(body)
+                n, n_all, rows = words(body)
                 mark = "OVER" if n > cap else "ok"
-                notes.append(f"  {mark:5} {head[:38]:40} {n:>5} words "
-                             f"(target {target}, cap {cap})")
+                notes.append(f"  {mark:5} {head[:34]:36} {n:>5} prose "
+                             f"({n_all:>5} with tables, {rows:>3} table rows) "
+                             f"target {target}, cap {cap}")
                 checked += 1
                 if n > cap:
                     problems.append(
-                        f"section '{head}' is {n} words, over its {cap} cap. "
-                        f"Cut sentences and move the content into a table; do "
-                        f"not delete a table to keep prose.")
+                        f"section '{head}' is {n} words of prose, over its "
+                        f"{cap} cap ({n_all} words including its {rows} table "
+                        f"rows). Cut sentences and move the content into a "
+                        f"table; do not delete a table to keep prose.")
                 break
 
     low_text = text.lower()
@@ -293,25 +377,87 @@ def check(text, strict):
             f"in the method comparison, named as a position and not as a "
             f"candidate.")
 
-    # No run of bare concentrations in the prose. The first draft wrote
-    # "11.2 uM, 7.94, 39.8, 44.7, 50.1 ..." which no reader can hold; those
-    # records are fig_15 now (SKILL.md 5.1.3).
-    runs = re.compile(r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
-                      r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
-                      r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
-                      r"\d+(?:\.\d+)?")
+    # No run of values in the prose, of any kind: concentrations, docking
+    # scores, counts. The first version of this check required every value to
+    # be separated by a comma, so "7.94, 39.8, 44.7 and 50.1 uM" - the way
+    # English actually writes a list - slipped through, and so did every
+    # negative number because the pattern had no minus sign. Both are fixed
+    # here (SKILL.md 5.1.3, attempt_log.md row 41).
+    NUM = (r"(?<![A-Za-z0-9.])-?\d+(?:\.\d+)?(?![A-Za-z0-9])"
+           r"\s*(?:uM|µM|nM|kcal/mol|%)?")
+    SEP = r"\s*(?:,\s*(?:and\s+)?|\s+and\s+)"
+    runs = re.compile(NUM + r"(?:" + SEP + NUM + r"){3,}")
+    PRECISE = re.compile(r"\d+\.\d+|uM|µM|nM|kcal/mol|%")
     for m in runs.finditer(text):
         before = text[:m.start()]
-        if before.rstrip().endswith("|") or "\n|" in text[m.start():m.end()]:
-            continue                      # a table row is where numbers belong
         line = before.count("\n") + 1
-        if text.split("\n")[line - 1].lstrip().startswith("|"):
+        if lines[line - 1].lstrip().startswith("|"):
+            continue                      # a table row is where values belong
+        # a bare list of small integers is a cross-reference ("Figures 1, 2,
+        # 3 and 4"), not a run of measurements
+        if len(PRECISE.findall(m.group(0))) < 2:
             continue
         problems.append(
-            f"line {line}: '{m.group(0)[:40]}...' is a run of four or more "
-            f"values in prose. Concentrations go in "
-            f"fig_15_pxr_cyp_measurements_v1.png and the sentence says where "
-            f"to look (SKILL.md 5.1.3)")
+            f"line {line}: '{m.group(0)[:46]}' is a run of four or more "
+            f"values in prose. Values live in a figure or a table and the "
+            f"sentence says where to look; a value already in a table is "
+            f"never repeated in the prose (SKILL.md 5.1.3)")
+
+    # The database count is stated three times - title, abstract, section 2 -
+    # and the first draft said eleven while Table 1 listed thirteen. One
+    # derived number settles it: report_facts.md's n_databases
+    # (attempt_log.md row 43).
+    n_db = facts_value("n_databases")
+    WORDNUM = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+               "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+               "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+    said = set()
+    for m in re.finditer(r"\b([a-z]+|\d{1,2})\s+(?:public\s+)?databases\b",
+                         text, re.IGNORECASE):
+        tok = m.group(1).lower()
+        v = WORDNUM.get(tok, int(tok) if tok.isdigit() else None)
+        if v is not None:
+            said.add(v)
+    if n_db is not None:
+        for v in sorted(said - {n_db}):
+            problems.append(
+                f"the report says {v} databases but report_facts.md's "
+                f"n_databases is {n_db}. The count is stated in the title, "
+                f"the abstract and section 2 and all three take it from that "
+                f"one fact (SKILL.md section 3.1.1)")
+        t1 = table_rows(text, "Table 1")
+        if t1 is not None and t1 != n_db:
+            problems.append(
+                f"Table 1 has {t1} data rows but n_databases is {n_db}. "
+                f"Table 1 is built from the 'Databases used' table in "
+                f"report_facts.md and has exactly as many rows "
+                f"(SKILL.md section 3.1.1)")
+
+    # CPIC gave allele frequencies. Allele function was never joined, so a
+    # phenotype frequency is a claim this project cannot make, and the draft
+    # made it two sentences after saying it could not (SKILL.md 3.1.2).
+    for m in re.finditer(r"phenotype\s+frequenc", text, re.IGNORECASE):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: 'phenotype frequency' - CPIC gave allele "
+            f"frequencies and allele function was not joined, so the "
+            f"phenotype is not known. Write allele frequency "
+            f"(SKILL.md section 3.1.2)")
+
+    # A reference with a bare PMID does not meet the brief's source
+    # requirement; the full records are in report_facts.md (SKILL.md 3.1.4).
+    for head, body in secs:
+        if not head.lower().startswith(("9.", "references")):
+            continue
+        for i, line in enumerate(body.splitlines()):
+            if not re.search(r"PMID\s*\d{6,8}", line, re.IGNORECASE):
+                continue
+            if not re.search(r"\b(19|20)\d{2}\b", line):
+                problems.append(
+                    f"reference '{line.strip()[:60]}' has a PMID but no "
+                    f"year. Copy the whole reference from the 'Full "
+                    f"citations' table in report_facts.md "
+                    f"(SKILL.md section 3.1.4)")
 
     # fig_07 pools inhibition records with gene-expression records in one
     # bar, which is the error attempt_log.md row 21 corrected. Using it as
@@ -387,11 +533,18 @@ def check(text, strict):
     notes.append(f"  budget applied to {checked} of {len(report_sections)} "
                  f"report sections (a section the budget cannot match is a "
                  f"section whose length was never checked)")
-    total = sum(words(b) for _, b in secs)
+    counts = [words(b) for _, b in secs]
+    total = sum(c[0] for c in counts)
+    total_all = sum(c[1] for c in counts)
+    total_rows = sum(c[2] for c in counts)
     notes.append(f"  total prose: {total} words "
-                 f"(target about 3,950; cap 5,520)")
-    if total > 5520:
-        problems.append(f"total is {total} words, over the 5,520 cap")
+                 f"(target about 4,200; cap 6,120)")
+    notes.append(f"  total with tables: {total_all} words in "
+                 f"{total_rows} table rows plus the prose - the cap is on "
+                 f"the prose, because a table is the place content is "
+                 f"supposed to go")
+    if total > 6120:
+        problems.append(f"total is {total} words, over the 6,120 cap")
 
     print("word budget")
     print("\n".join(notes))

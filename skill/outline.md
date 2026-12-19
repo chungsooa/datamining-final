@@ -51,8 +51,19 @@ one sentence at the end of the section. Do not review the literature here.
 ## 2. Databases and what was extracted (R1) + **Table 1** + **Figure 1** + **Figure 2**
 
 **Table 1**: one row per database, columns: database, what was extracted, number
-of records, identifier used, access route. Build it from the "Database contents
-retrieved" section of `report_facts.md`.
+of records, identifier used, access route. Build it from the **"Databases used"**
+table in `report_facts.md`, which is the one place the list lives. Table 1 has
+exactly as many rows as that table, and the count stated in the title, in the
+abstract and here is `n_databases` from the same file - one number, written in
+three places, taken from one source. `report/build_report.py` compares all three
+and refuses the conversion if they disagree.
+
+The AOP-Wiki row says the same thing the prose says: the gene match returned one
+row, that gene is **not** one of the 24 differentially expressed genes, and
+AOP-Wiki therefore holds no record for any of the 24. Its contribution is at the
+compound level, as a stressor listing. Writing "1 gene overlap row" in the table
+and "no record for any of the 24 genes" in the prose makes the report look as if
+it disagrees with itself.
 
 **Figure 1** is `fig_01_db_coverage.png`: which databases hold records for which
 genes. Say which genes are well covered and which are nearly invisible, and that
@@ -226,6 +237,13 @@ coverage, position under each of the three methods. The "shared genes" column is
 the human Entrez count from method 1; do not put a differently counted gene
 number in a column with that name.
 
+**Sort Table 2 alphabetically by compound A, then compound B.** Sorting it by
+assay coverage makes it read as a ranking, and this report withdrew every
+ranking. The caption's first sentence says so: *Pairs are listed
+alphabetically; the order carries no ranking.* Put **only** the proposed pair's
+row in bold, and say in the caption that the bold marks the pair the section
+proposes on mechanistic grounds, not a first place.
+
 **Then the five counter-examples**, from `SKILL.md` 5.1, in the same section:
 substrate status not measured; two shared human CTD genes; no method's top three
 positions; induction records on **both** sides; carboxylesterase may be the main
@@ -243,6 +261,12 @@ Prose: the associations cluster on a few genes rather than spreading across the
 set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
 ## 6. Interindividual variation (extra) + **Figure 12** + **Figure 13** + **Table 5**
+
+The word is **allele**, never phenotype. CPIC gave allele frequencies, allele
+function was not joined, and a phenotype frequency would be a claim this project
+cannot make. "The CPIC phenotype frequencies are available for CYP2B6" is wrong
+and contradicts the sentence above it; `report/build_report.py` refuses the
+phrase.
 
 **Figure 12** is `fig_03_variability.png`. **Figure 13** is `fig_13_cpic_populations_v1.png`:
 for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each
@@ -296,8 +320,13 @@ wants more room goes in the table.
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
-title, journal, year, PMID. Between 12 and 20 references. No reference that is
-not cited in the text.
+title, journal, year, PMID and DOI, **copied whole from the "Full citations"
+table in `report_facts.md`** - that table was fetched from Europe PMC and is the
+only source for a reference. A bare PMID is not a reference and does not meet the
+brief's source requirement; `report/build_report.py` refuses a reference line
+that carries a PMID and no year. An article that is not in that table was not
+checked and is not cited. Between 12 and 20 references, 250 to 600 words. No
+reference that is not cited in the text.
 
 ---
 

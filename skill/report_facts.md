@@ -17,6 +17,32 @@ Generated 2026-12-19 by `skill/build_report_facts.py`.
 | `deltamethrin_cas_canonical` | 52918-63-5 | `data/kegg_compound_ids_v2.csv` | the CAS this project treats as deltamethrin; PubChem CID 40585, InChIKey OWZREIFADZCYQD-NSHGMRRFSA-N, stereochemistry specified |
 | `deltamethrin_cas_alternate` | 52820-00-5 | `experiment/search_log.md` | the CAS CTD carries under the name decamethrin; PubChem CID 2982, InChIKey OWZREIFADZCYQD-UHFFFAOYSA-N, stereochemistry NOT specified. The two records were merged because CTD, MeSH C017180 and PubChem treat them as the same entry, which is a statement about database curation and not a statement that the two are chemically identical. This project did not check whether the stereoisomers differ in activity |
 
+## Databases used, and the count the report must state
+
+This is the list Table 1 of the report is built from. The number of rows here is `n_databases`, and the title, the abstract and section 2 all take their count from it. A database appears only if its extract file is in `data/`.
+
+| database | what was extracted | extract file |
+|---|---|---|
+| GEO (GSE251778) | differentially expressed genes from a major depressive disorder blood RNA-seq study | `data/gene_ids_v3.csv`, `data/GSE251778_sample_columns.csv` |
+| CTD | curated chemical-gene interaction records for the five study compounds | `data/ctd_gene_chemical_v4.csv`, `data/ctd_chemical_first_v4.csv` |
+| STRING v12.5 | protein interaction neighbourhoods of the seed genes | `data/string_ids_v1.csv` |
+| KEGG | pathway membership for the panel genes | `data/kegg_gene_pathways_v1.csv` |
+| Reactome | pathway membership and over-representation runs | `data/reactome_enrichment_geo_24_all_v1.csv`, `data/reactome_pathway_hierarchy_v1.csv` |
+| Open Targets Platform | gene-disease association scores | `data/opentargets_gene_disease_v1.csv` |
+| GWAS Catalog | reported gene-trait associations | `data/gwas_gene_associations_v1.csv` |
+| UniProt Proteins API | natural variants and population frequencies for the clearance proteins | `data/uniprot_variants_v1.csv`, `data/uniprot_variant_frequencies_v1.csv` |
+| ChEMBL | activity records, curated metabolism records and ATC class N drug-enzyme pairs | `data/chembl_pyrethroid_activities_v1.csv`, `data/chembl_cns_drug_cyp_v1.csv` |
+| PubChem BioAssay | ADME assay records, classified by endpoint | `data/pubchem_assay_roles_v1.csv`, `data/pubchem_assaysummary_v1.csv` |
+| Europe PMC | indexed article counts per claim, and the abstracts read for the substrate question | `data/europepmc_claim_hits_v1.csv`, `data/substrate_literature_v1.csv` |
+| CPIC | gene-drug pairs, phenotype recommendations and allele frequencies by population group | `data/cpic_gene_drug_pairs_v1.csv`, `data/cpic_allele_frequency_v1.csv` |
+| AOP-Wiki | adverse outcome pathways and their chemical stressors | `data/aopwiki_aops_v1.csv`, `data/aopwiki_stressors_v1.csv` |
+| Enrichr / LINCS | enrichment of the differentially expressed gene set against chemical perturbation libraries | `data/enrichr_results_v2.csv` |
+| RCSB PDB | the two crystal structures the docking ran against, 3NXU (CYP3A4) and 4GQS (CYP2C19) | `data/docking_inputs_v1.csv` |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `n_databases` | 15 | `this table` | the count the title, the abstract and section 2 must all use. Table 1 of the report has exactly this many rows |
+
 ## Database contents retrieved
 
 | fact | value | source file | note |
@@ -40,7 +66,8 @@ Generated 2026-12-19 by `skill/build_report_facts.py`.
 | `n_kegg_gene_pathway_links` | 44 | `data/kegg_gene_pathways_v1.csv` |  |
 | `n_europepmc_claims` | 122 | `data/europepmc_claim_hits_v1.csv` |  |
 | `n_europepmc_articles` | 940 | `data/europepmc_articles_v1.csv` |  |
-| `n_aop_gene_overlap_rows` | 1 | `data/aopwiki_geo_gene_overlap_v1.csv` |  |
+| `n_aop_gene_overlap_rows` | 1 | `data/aopwiki_geo_gene_overlap_v1.csv` | rows the gene match returned, over the whole study panel. SLC6A3 matched, by text in a key-event title |
+| `n_aop_genes_in_the_24` | 0 | `data/aopwiki_geo_gene_overlap_v1.csv` | of those rows, how many are one of the 24 differentially expressed genes. This is the number section 2 and Table 1 must both use; AOP-Wiki holds no record for any of the 24, and its contribution is at the compound level instead |
 | `n_cpic_gene_drug_pairs` | 218 | `data/cpic_gene_drug_pairs_v1.csv` |  |
 | `n_reactome_significant_all_24_genes` | 49 | `data/reactome_enrichment_geo_24_all_v1.csv` | sex-confound check, not method 3: pathways at FDR < 0.05 when all 24 differentially expressed genes are submitted |
 | `n_reactome_significant_17_non_y_genes` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` | the same check with the 7 Y-linked genes removed. The drop from the line above is the evidence that the enrichment was carried by sex-linked genes. Neither number is a shared-pathway count and neither may be used in the three-method comparison |
@@ -412,6 +439,22 @@ Source: `data/ctd_sensitivity_v1.csv`, written by `experiment/build_ctd_sensitiv
 Claims with no indexed paper at all: 10 (prallethrin is metabolised by CYP2C9; TMEM132A expression responds to pyrethroid exposure; UTS2 expression responds to pyrethroid exposure; SCGB3A1 expression responds to pyrethroid exposure; ENTPD3 expression responds to pyrethroid exposure; KLRF2 expression responds to pyrethroid exposure; RPL3L expression responds to pyrethroid exposure; ZFY expression responds to pyrethroid exposure; RPS4Y1 expression responds to pyrethroid exposure; EIF1AY expression responds to pyrethroid exposure).
 
 Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has been published, not whether the claim is correct.
+
+## Full citations - copy a reference from here, never a bare PMID
+
+Every article the report cites, as Europe PMC holds it. A reference with only a PMID does not meet the brief's source requirement, so each entry here carries authors, year, journal and DOI. Fetched by `experiment/query_citations_v1.py`.
+
+| PMID | reference |
+|---|---|
+| 9390115 | Donahue SR, Flockhart DA, Abernethy DR, Ko JW. Ticlopidine inhibition of phenytoin metabolism mediated by potent inhibition of CYP2C19. Clinical pharmacology and therapeutics. 1997;62: 572-577. PMID 9390115. DOI 10.1016/s0009-9236(97)90054-0. |
+| 10563513 | Wang JS, Wen X, Backman JT, Taavitsainen P, Neuvonen PJ, Kivistö KT. Midazolam alpha-hydroxylation by human liver microsomes in vitro: inhibition by calcium channel blockers, itraconazole and ketoconazole. Pharmacology & toxicology. 1999;85: 157-161. PMID 10563513. DOI 10.1111/j.1600-0773.1999.tb00085.x. |
+| 18948380 | Scollon EJ, Starr JM, Godin SJ, DeVito MJ, Hughes MF. In vitro metabolism of pyrethroid pesticides by rat and human hepatic microsomes and cytochrome p450 isoforms. Drug metabolism and disposition: the biological fate of chemicals. 2009;37: 221-228. PMID 18948380. DOI 10.1124/dmd.108.022343. |
+| 19249324 | Yang D, Wang X, Chen YT, Deng R, Yan B. Pyrethroid insecticides: isoform-dependent hydrolysis, induction of cytochrome P450 3A4 and evidence on the involvement of the pregnane X receptor. Toxicology and applied pharmacology. 2009;237: 49-58. PMID 19249324. DOI 10.1016/j.taap.2009.02.012. |
+| 24548679 | Lavado R, Li J, Rimoldi JM, Schlenk D. Evaluation of the stereoselective biotransformation of permethrin in human liver microsomes: contributions of cytochrome P450 monooxygenases to the formation of estrogenic metabolites. Toxicology letters. 2014;226: 192-197. PMID 24548679. DOI 10.1016/j.toxlet.2014.02.005. |
+| 29779438 | Hedges L, Brown S, MacLeod AK, Vardy A, Doyle E, Song G, Moreau M, Yoon M, Osimitz TG, Lake BG. Metabolism of deltamethrin and cis- and trans-permethrin by human expressed cytochrome P450 and carboxylesterase enzymes. Xenobiotica; the fate of foreign compounds in biological systems. 2019;49: 521-527. PMID 29779438. DOI 10.1080/00498254.2018.1474283. |
+| 29537356 | Hedges L, Brown S, Vardy A, Doyle E, Yoon M, Osimitz TG, Lake BG. Metabolism of deltamethrin and cis- and trans-permethrin by rat and human liver microsomes, liver cytosol and plasma preparations. Xenobiotica; the fate of foreign compounds in biological systems. 2019;49: 388-396. PMID 29537356. DOI 10.1080/00498254.2018.1451011. |
+
+`n_full_citations` = 7. A reference in the report that is not in this table has not been checked against Europe PMC and must not be cited.
 
 ## Caveats that the report must state
 

@@ -20,6 +20,48 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
+
+# (name, what was extracted, extract files). A database counts only when one
+# of its files is on disk, so the number cannot drift from the data.
+DATABASES = [
+    ("GEO (GSE251778)", "differentially expressed genes from a major "
+     "depressive disorder blood RNA-seq study",
+     ["gene_ids_v3.csv", "GSE251778_sample_columns.csv"]),
+    ("CTD", "curated chemical-gene interaction records for the five study "
+     "compounds", ["ctd_gene_chemical_v4.csv", "ctd_chemical_first_v4.csv"]),
+    ("STRING v12.5", "protein interaction neighbourhoods of the seed genes",
+     ["string_ids_v1.csv"]),
+    ("KEGG", "pathway membership for the panel genes",
+     ["kegg_gene_pathways_v1.csv"]),
+    ("Reactome", "pathway membership and over-representation runs",
+     ["reactome_enrichment_geo_24_all_v1.csv",
+      "reactome_pathway_hierarchy_v1.csv"]),
+    ("Open Targets Platform", "gene-disease association scores",
+     ["opentargets_gene_disease_v1.csv"]),
+    ("GWAS Catalog", "reported gene-trait associations",
+     ["gwas_gene_associations_v1.csv"]),
+    ("UniProt Proteins API", "natural variants and population frequencies "
+     "for the clearance proteins",
+     ["uniprot_variants_v1.csv", "uniprot_variant_frequencies_v1.csv"]),
+    ("ChEMBL", "activity records, curated metabolism records and ATC class N "
+     "drug-enzyme pairs",
+     ["chembl_pyrethroid_activities_v1.csv", "chembl_cns_drug_cyp_v1.csv"]),
+    ("PubChem BioAssay", "ADME assay records, classified by endpoint",
+     ["pubchem_assay_roles_v1.csv", "pubchem_assaysummary_v1.csv"]),
+    ("Europe PMC", "indexed article counts per claim, and the abstracts read "
+     "for the substrate question",
+     ["europepmc_claim_hits_v1.csv", "substrate_literature_v1.csv"]),
+    ("CPIC", "gene-drug pairs, phenotype recommendations and allele "
+     "frequencies by population group",
+     ["cpic_gene_drug_pairs_v1.csv", "cpic_allele_frequency_v1.csv"]),
+    ("AOP-Wiki", "adverse outcome pathways and their chemical stressors",
+     ["aopwiki_aops_v1.csv", "aopwiki_stressors_v1.csv"]),
+    ("Enrichr / LINCS", "enrichment of the differentially expressed gene set "
+     "against chemical perturbation libraries",
+     ["enrichr_results_v2.csv"]),
+    ("RCSB PDB", "the two crystal structures the docking ran against, "
+     "3NXU (CYP3A4) and 4GQS (CYP2C19)", ["docking_inputs_v1.csv"]),
+]
 EXP = os.path.join(HERE, "..", "experiment")
 
 GEO_24 = [
@@ -162,6 +204,39 @@ def main():
          "chemically identical. This project did not check whether the "
          "stereoisomers differ in activity")
 
+    # ------------------------------------------------ the databases, counted
+    # The number of databases is stated in the title, in the abstract and in
+    # section 2 of the report, and the first draft said eleven while Table 1
+    # listed thirteen. It is now one derived number: a database is on this
+    # list only when at least one of its extract files is present, and
+    # n_databases is the length of the list that survives that test
+    # (attempt_log.md row 43).
+    section("Databases used, and the count the report must state")
+    lines.append("This is the list Table 1 of the report is built from. The "
+                 "number of rows here is `n_databases`, and the title, the "
+                 "abstract and section 2 all take their count from it. A "
+                 "database appears only if its extract file is in `data/`.")
+    lines.append("")
+    lines.append("| database | what was extracted | extract file |")
+    lines.append("|---|---|---|")
+    db_present, db_missing = [], []
+    for name, what, files in DATABASES:
+        have = [f for f in files if os.path.exists(os.path.join(DATA, f))]
+        if not have:
+            db_missing.append(name)
+            continue
+        db_present.append(name)
+        lines.append(f"| {name} | {what} | "
+                     + ", ".join(f"`data/{f}`" for f in have) + " |")
+    lines.append("")
+    table_head()
+    fact("n_databases", len(db_present), "this table",
+         "the count the title, the abstract and section 2 must all use. "
+         "Table 1 of the report has exactly this many rows")
+    if db_missing:
+        fact("n_databases_with_no_extract_file", len(db_missing), "this table",
+             "named but not counted: " + ", ".join(db_missing))
+
     # --------------------------------------------------- database counts
     section("Database contents retrieved")
     table_head()
@@ -192,7 +267,25 @@ def main():
     fact("n_europepmc_claims", len(epmc_hits), "data/europepmc_claim_hits_v1.csv", "")
     fact("n_europepmc_articles", len(epmc_art), "data/europepmc_articles_v1.csv", "")
     if aop:
-        fact("n_aop_gene_overlap_rows", len(aop), "data/aopwiki_geo_gene_overlap_v1.csv", "")
+        # The overlap file has rows, and none of them is one of the 24. Saying
+        # "1 overlap row" in a table and "no record for any of the 24 genes"
+        # in the prose is the same fact written two ways, and the first draft
+        # printed both and looked inconsistent (attempt_log.md row 44).
+        in_set = sum(1 for r in aop
+                     if (r.get("in_gse251778_set") or "").strip().lower() == "yes")
+        syms = sorted({(r.get("gene_symbol") or "").strip() for r in aop
+                       if (r.get("gene_symbol") or "").strip()})
+        fact("n_aop_gene_overlap_rows", len(aop),
+             "data/aopwiki_geo_gene_overlap_v1.csv",
+             "rows the gene match returned, over the whole study panel. "
+             + ("none" if not syms else ", ".join(syms))
+             + " matched, by text in a key-event title")
+        fact("n_aop_genes_in_the_24", in_set,
+             "data/aopwiki_geo_gene_overlap_v1.csv",
+             "of those rows, how many are one of the 24 differentially "
+             "expressed genes. This is the number section 2 and Table 1 must "
+             "both use; AOP-Wiki holds no record for any of the 24, and its "
+             "contribution is at the compound level instead")
     if cpic_pairs:
         fact("n_cpic_gene_drug_pairs", len(cpic_pairs), "data/cpic_gene_drug_pairs_v1.csv", "")
     # Two Reactome numbers that are easy to confuse, so both are named and
@@ -652,6 +745,32 @@ def main():
             facts[f"epmc::{r['claim_id']}"] = inum(r["hit_count"], -1)
 
     # --------------------------------------------------- caveats
+    # ------------------------------------------------- the reference list
+    cites = read(DATA, "citations_v1.csv")
+    if cites:
+        section("Full citations - copy a reference from here, never a bare PMID")
+        lines.append("Every article the report cites, as Europe PMC holds it. "
+                     "A reference with only a PMID does not meet the brief's "
+                     "source requirement, so each entry here carries authors, "
+                     "year, journal and DOI. Fetched by "
+                     "`experiment/query_citations_v1.py`.")
+        lines.append("")
+        lines.append("| PMID | reference |")
+        lines.append("|---|---|")
+        for r in sorted(cites, key=lambda r: (r["year"], r["authors"])):
+            auth = r["authors"].rstrip(".")
+            vol = f" {r['volume']}" if r["volume"] else ""
+            pg = f": {r['pages']}" if r["pages"] else ""
+            doi = f" DOI {r['doi']}." if r["doi"] else ""
+            ref = (f"{auth}. {r['title'].rstrip('.')}. {r['journal']}. "
+                   f"{r['year']};{vol.strip()}{pg}. PMID {r['pmid']}.{doi}")
+            lines.append(f"| {r['pmid']} | {ref} |")
+        lines.append("")
+        facts["n_full_citations"] = len(cites)
+        lines.append(f"`n_full_citations` = {len(cites)}. A reference in the "
+                     f"report that is not in this table has not been checked "
+                     f"against Europe PMC and must not be cited.")
+
     section("Caveats that the report must state")
     lines.append("1. The PXR activation records come from two species. Both human and rat "
                  "PXR assays are on record; the counts per compound are in the PXR table "

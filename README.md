@@ -107,6 +107,11 @@ be rebuilt on newer data by rerunning them and then the build scripts above.
 `query_europepmc_v1.py` caches its answers in `europepmc_cache_v1.json`; delete
 that file to force a fresh fetch.
 
+`query_citations_v1.py` is the one to rerun after adding a paper to the
+analysis. It reads the PMIDs out of the files that cite them and writes the
+full bibliographic record of each to `data/citations_v1.csv`, which is where
+the report's reference list is copied from.
+
 ## What this project does not show
 
 The report's limitations section is the honest version, generated from the data.

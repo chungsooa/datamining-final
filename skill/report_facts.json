@@ -7,6 +7,7 @@
  "synergist": "piperonyl butoxide",
  "deltamethrin_cas_canonical": "52918-63-5",
  "deltamethrin_cas_alternate": "52820-00-5",
+ "n_databases": 15,
  "n_opentargets_rows": 18376,
  "n_opentargets_psychiatric_rows": 1410,
  "n_gwas_rows": 1707,
@@ -27,6 +28,7 @@
  "n_europepmc_claims": 122,
  "n_europepmc_articles": 940,
  "n_aop_gene_overlap_rows": 1,
+ "n_aop_genes_in_the_24": 0,
  "n_cpic_gene_drug_pairs": 218,
  "n_reactome_significant_all_24_genes": 49,
  "n_reactome_significant_17_non_y_genes": 5,
@@ -529,5 +531,6 @@
  "epmc::pgx::CYP2D6::variability": 8796,
  "epmc::pgx::CYP1A2::variability": 4823,
  "epmc::mie::pyrethroid::VGSC": 1163,
- "epmc::mie::SCN3B::sodium_channel": 594
+ "epmc::mie::SCN3B::sodium_channel": 594,
+ "n_full_citations": 7
 }

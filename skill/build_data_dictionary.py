@@ -18,6 +18,10 @@ DATA = os.path.join(HERE, "..", "data")
 EXP = os.path.join(HERE, "..", "experiment")
 
 DESCRIPTIONS = {
+    "citations_v1.csv":
+        "Full bibliographic records for every PMID the report cites, fetched "
+        "from Europe PMC by experiment/query_citations_v1.py. The reference "
+        "list is copied from here, never written from memory.",
     "ctd_sensitivity_v1.csv":
         "The three methods run twice: once with the chemical-to-gene link "
         "taken from CTD and once with it taken from PubChem BioAssay. Shows "
