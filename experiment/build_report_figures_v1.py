@@ -12,7 +12,7 @@ Figures produced (../data is read, figures are written next to this script):
   fig_01_db_coverage.png        24 genes x 10 databases - what each database saw
   fig_02_psychiatric_landscape.png  gene x neuro/psychiatric disease association
   fig_03_variability.png        variant load and population frequency per enzyme
-  fig_04_mechanism_chain.png    the measured steps of the proposed mechanism
+  fig_04_mechanism_chain.png    the psychotropic drugs on the shared route
   fig_05_integration_map.png    how the databases are joined, with real counts
   fig_06_literature_support.png Europe PMC support per claim group
   fig_07_combination_axes.png   candidate pairs x independent evidence axes
@@ -143,8 +143,7 @@ SOURCES = {
     "fig_03_variability.png":
         "UniProt Proteins API (natural variants and population frequencies).",
     "fig_04_mechanism_chain.png":
-        "ChEMBL curated activities and metabolism records; drug class from WHO "
-        "ATC class N.",
+        "ChEMBL curated metabolism records; drug class from WHO ATC class N.",
     "fig_05_integration_map.png":
         "ChEMBL, CTD, STRING v12.5, KEGG, Open Targets, GWAS Catalog, UniProt, "
         "Europe PMC.",
@@ -190,16 +189,18 @@ NOTES = {
         "and a variant with no reported frequency is NA, never zero.",
     ],
     "fig_04_mechanism_chain.png": [
-        "- **Shows:** the measured activity records behind each link of the "
-        "proposed chain - compound on PXR (NR1I2), PBO on CYP3A4, and the "
-        "ATC class N drugs that ChEMBL records as cleared by the same enzyme.",
-        "- **Is not:** a prediction of the mixture's net direction. PXR "
-        "activation raises CYP3A4 and PBO inhibits it, and nothing here "
-        "measures the two together.",
-        "- **Cannot show:** neurotoxicity. Every value in this figure is a "
-        "metabolism (PK) measurement. qHTS potency and IC50 are kept in "
-        "separate panels because they are not the same quantity and must not "
-        "be compared along one axis.",
+        "- **Shows:** which ATC class N drugs ChEMBL records as cleared by the "
+        "enzymes this report's clearance argument runs through, and how many "
+        "enzymes each drug has on record.",
+        "- **Cannot show:** neurotoxicity, or that any of these drugs is "
+        "affected by the compounds studied here. The bar is a count of curated "
+        "metabolism records, so a longer bar means more study, not more "
+        "exposure and not a larger effect.",
+        "- **Is not:** the whole chain any more. The two earlier steps, the "
+        "compounds on PXR and the synergist on CYP3A4, were summary panels "
+        "here and are now plotted record by record in "
+        "fig_15_pxr_cyp_measurements_v1.png; they were taken out so that the "
+        "same measurements are not shown twice.",
     ],
     "fig_05_integration_map.png": [
         "- **Shows:** how the databases were joined - which identifier carried "
@@ -219,6 +220,11 @@ NOTES = {
         "tested and refuted. The same article can be counted under two claims.",
     ],
     "fig_07_combination_axes.png": [
+        "- **Not used in the report.** The bar pools inhibition records with "
+        "gene-expression records, and pooling records that make different "
+        "claims is the error corrected in attempt_log.md row 21. The role "
+        "split is fig_12_assay_roles_v1.png. This figure and its script stay "
+        "here as the record of a step that was taken and then withdrawn.",
         "- **Shows:** how many distinct PubChem assays measured the clearance "
         "route each pair shares, with the pairs in alphabetical order.",
         "- **Is not:** a ranking. The count comes from PubChem alone, so it "
@@ -517,132 +523,63 @@ def fig_variability():
 
 # ---------------------------------------------------------------- figure 4
 def fig_mechanism_chain():
-    acts = read("chembl_pyrethroid_activities_v1.csv")
+    """The third step of the chain only.
+
+    This figure used to carry three panels. Panels 1 and 2 plotted the ChEMBL
+    PXR and CYP3A4 activity records as summary ranges, and
+    fig_15_pxr_cyp_measurements_v1.png now plots every one of those records
+    individually. Keeping both would have shown the same measurements twice,
+    once summarised and once in full, so the summary panels were removed and
+    the full version kept. Nothing was lost: every value that was in panels 1
+    and 2 is in fig_15.
+    """
     cns = read("chembl_cns_drug_cyp_v1.csv")
-    if not acts:
-        skipped.append(("fig_04_mechanism_chain.png", "chembl_pyrethroid_activities_v1.csv"))
+    if not cns:
+        skipped.append(("fig_04_mechanism_chain.png", "chembl_cns_drug_cyp_v1.csv"))
         return
 
-    # Every assay record is kept as its own point. Averaging them would hide that
-    # the same compound was measured several times, in two species, by two
-    # different kinds of assay.
-    pxr, cyp = [], []
-    for r in acts:
-        tgt = (r["target_pref_name"] or "") + " " + (r["assay_description"] or "")
-        val, unit = fnum(r["standard_value"], -1), r["standard_units"]
-        if val <= 0 or unit != "nM":
-            continue
-        um = val / 1000.0
-        if re.search(r"group I member 2|NR1I2|pregnane", tgt, re.I):
-            if re.search(r"rat pregnane|rPXR", tgt, re.I):
-                species = "rat"
-            elif re.search(r"human", tgt, re.I) or r["target_organism"] == "Homo sapiens":
-                species = "human"
-            else:
-                species = "unstated"
-            pxr.append((r["compound_name"], um, r["standard_type"], species))
-        elif re.search(r"cytochrome p450|CYP", tgt, re.I):
-            iso = "CYP3A4" if re.search(r"CYP ?3A4|P450 3A4", tgt, re.I) else "CYP"
-            cyp.append((r["compound_name"], um, r["standard_type"], iso))
-
-    fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.4),
-                             gridspec_kw={"width_ratios": [1.05, 0.85, 1.25]})
-
-    SPECIES_STYLE = {"human": (SERIES[0], "o", "human PXR / NR1I2"),
-                     "rat": ("#9dc8f7", "o", "rat PXR screen"),
-                     "unstated": ("#c9c9c9", "o", "species not stated")}
-    MEASURE_MARK = {"AC50": "D", "IC50": "s", "Potency": "o"}
-
-    # panel 1 - PXR activation, one point per assay record
-    ax = axes[0]
-    comps = sorted({c for c, *_ in pxr})
-    for i, c in enumerate(comps):
-        pts = [p for p in pxr if p[0] == c]
-        for _, um, measure, species in pts:
-            colour, _, _ = SPECIES_STYLE[species]
-            ax.plot(um, i, MEASURE_MARK.get(measure, "o"), markersize=5.2,
-                    color=colour, markeredgecolor=SURFACE, markeredgewidth=0.7,
-                    zorder=3)
-        lo, hi = min(p[1] for p in pts), max(p[1] for p in pts)
-        ax.plot([lo, hi], [i, i], color="#dcdcdc", linewidth=1.4, zorder=1)
-        ax.text(hi * 1.18, i, f"n={len(pts)}", va="center", fontsize=6.2,
-                color=TEXT_SECONDARY)
-    ax.set_yticks(range(len(comps)))
-    ax.set_yticklabels(comps)
-    ax.set_ylim(-0.6, len(comps) - 0.4)
-    ax.invert_yaxis()
-    ax.set_xscale("log")
-    ax.set_xlim(3, 160)
-    ax.set_xlabel("activating concentration (uM, log)")
-    ax.grid(axis="x")
-    ax.set_title("1. Pyrethroids activate PXR", loc="left", pad=8)
-    handles = [plt.Line2D([], [], marker="o", linestyle="", markersize=5,
-                          color=SPECIES_STYLE[k][0], label=SPECIES_STYLE[k][2])
-               for k in ("human", "rat", "unstated")
-               if any(p[3] == k for p in pxr)]
-    handles += [plt.Line2D([], [], marker=MEASURE_MARK[m], linestyle="", markersize=5,
-                           color=TEXT_SECONDARY, label=m)
-                for m in ("Potency", "AC50", "IC50")
-                if any(p[2] == m for p in pxr)]
-    ax.legend(handles=handles, loc="upper left", fontsize=6.2, handletextpad=0.4,
-              bbox_to_anchor=(0.0, -0.22), ncol=2, columnspacing=1.0)
-
-    # panel 2 - what the synergist does to CYP3A4
-    ax = axes[1]
-    keys = sorted({(c, m) for c, _, m, _ in cyp})
-    for i, (c, m) in enumerate(keys):
-        pts = [p for p in cyp if p[0] == c and p[2] == m]
-        for _, um, _, _ in pts:
-            ax.plot(um, i, MEASURE_MARK.get(m, "o"), markersize=5.6,
-                    color=SERIES[1], markeredgecolor=SURFACE, markeredgewidth=0.7,
-                    zorder=3)
-        v = pts[0][1]
-        ax.text(v * 1.25, i, f"{_sig3(v)} uM, n={len(pts)}", va="center", fontsize=6.3,
-                color=TEXT_SECONDARY)
-    ax.set_yticks(range(len(keys)))
-    ax.set_yticklabels([f"{c}\n{m}" for c, m in keys])
-    ax.set_ylim(-0.6, len(keys) - 0.4)
-    ax.invert_yaxis()
-    ax.set_xscale("log")
-    ax.set_xlim(0.25, 16)
-    ax.set_xlabel("concentration (uM, log)")
-    ax.grid(axis="x")
-    ax.set_title("2. The synergist acts on CYP3A4", loc="left", pad=8)
-
-    # panel 3 - the psychotropic drugs that share those enzymes
-    ax = axes[2]
     drugs = defaultdict(set)
-    for r in (cns or []):
+    for r in cns:
         d = (r.get("drug_pref_name") or "").title()
         iso = r.get("enzyme_name") or ""
         if d and iso and r.get("is_psychotropic") == "yes":
             drugs[d].add(iso)
     items = sorted(drugs.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:12]
-    if items:
-        ax.barh(range(len(items)), [len(v) for _, v in items], height=0.6,
-                color=SERIES[2])
-        for i, (d, v) in enumerate(items):
-            txt = ", ".join(sorted(v))
-            if len(txt) > 30:
-                txt = txt[:28].rsplit(",", 1)[0] + ", ..."
-            ax.text(len(v) + 0.12, i, txt, va="center", fontsize=6.2,
-                    color=TEXT_SECONDARY)
-        ax.set_yticks(range(len(items)))
-        ax.set_yticklabels([d for d, _ in items])
-        ax.invert_yaxis()
-        ax.set_xlim(0, max(len(v) for _, v in items) + 4.2)
-        ax.set_xlabel("metabolising enzymes on record")
-    ax.grid(axis="x")
-    ax.set_title("3. Psychotropic drugs on the same route", loc="left", pad=8)
+    if not items:
+        skipped.append(("fig_04_mechanism_chain.png", "no psychotropic rows"))
+        return
 
-    caption(fig, y=-0.20, text=
-            "Each panel is one measured step of the proposed mechanism, on its own axis "
-            "because the measures differ. Panels 1 and 2 plot every ChEMBL activity record "
-            "as a point rather than an average, so repeat measurements and the spread "
-            "between them stay visible; marker shape gives the kind of measurement and the "
-            "two kinds are not comparable point for point. Panel 1 separates human from rat "
-            "PXR assays: both species are on record for permethrin, deltamethrin and the "
-            "synergist. Panel 3 counts curated metabolism records, not concentrations.")
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    ax.barh(range(len(items)), [len(v) for _, v in items], height=0.6,
+            color=SERIES[2])
+    for i, (d, v) in enumerate(items):
+        txt = ", ".join(sorted(v))
+        if len(txt) > 42:
+            txt = txt[:40].rsplit(",", 1)[0] + ", ..."
+        ax.text(len(v) + 0.12, i, txt, va="center", fontsize=6.8,
+                color=TEXT_SECONDARY)
+    ax.set_yticks(range(len(items)))
+    ax.set_yticklabels([d for d, _ in items])
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(len(v) for _, v in items) + 5.0)
+    ax.set_xlabel("metabolising enzymes on record")
+    ax.grid(axis="x")
+    ax.set_title("The psychotropic drugs cleared by the same enzymes",
+                 loc="left", pad=8)
+
+    n_cyp3a4 = sum(1 for d, v in items if any("3A4" in e for e in v))
+    caption(fig, y=-0.10, text=
+            "The last step of the proposed chain: which ATC class N drugs ChEMBL "
+            "records as cleared by the enzymes this report runs through, and how "
+            f"many enzymes each one has on record. {n_cyp3a4} of the {len(items)} "
+            "drugs drawn here have CYP3A4 among them. The bar counts curated "
+            "metabolism records, not concentrations and not doses, so a longer bar "
+            "means the drug has been studied against more enzymes rather than that "
+            "it is more affected. The earlier steps of the chain - the compounds on "
+            "PXR and the synergist on CYP3A4 - are measured in concentrations and "
+            "are plotted record by record in fig_15_pxr_cyp_measurements_v1.png; "
+            "they were removed from this figure so that the same measurements are "
+            "not shown twice.")
     save(fig, "fig_04_mechanism_chain.png")
 
 
@@ -902,7 +839,7 @@ def main():
         f.write("- Magnitude is encoded with one blue hue, light to dark; identity uses the "
                 "categorical slots in fixed order.\n")
         f.write("- No figure carries two y-scales. Measures with different units are put in "
-                "separate panels (figure 4).\n")
+                "separate panels or separate figures.\n")
         f.write("- Absence is drawn, not dropped: a grey cell means the database holds no "
                 "record, and a zero bar stays in figure 6.\n")
         f.write("- Every figure is a static PNG for print, so there is no hover layer and "

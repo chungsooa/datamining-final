@@ -19,9 +19,9 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 
 ## fig_04_mechanism_chain.png
 
-- **Shows:** the measured activity records behind each link of the proposed chain - compound on PXR (NR1I2), PBO on CYP3A4, and the ATC class N drugs that ChEMBL records as cleared by the same enzyme.
-- **Is not:** a prediction of the mixture's net direction. PXR activation raises CYP3A4 and PBO inhibits it, and nothing here measures the two together.
-- **Cannot show:** neurotoxicity. Every value in this figure is a metabolism (PK) measurement. qHTS potency and IC50 are kept in separate panels because they are not the same quantity and must not be compared along one axis.
+- **Shows:** which ATC class N drugs ChEMBL records as cleared by the enzymes this report's clearance argument runs through, and how many enzymes each drug has on record.
+- **Cannot show:** neurotoxicity, or that any of these drugs is affected by the compounds studied here. The bar is a count of curated metabolism records, so a longer bar means more study, not more exposure and not a larger effect.
+- **Is not:** the whole chain any more. The two earlier steps, the compounds on PXR and the synergist on CYP3A4, were summary panels here and are now plotted record by record in fig_15_pxr_cyp_measurements_v1.png; they were taken out so that the same measurements are not shown twice.
 
 ## fig_05_integration_map.png
 
@@ -35,6 +35,7 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 
 ## fig_07_combination_axes.png
 
+- **Not used in the report.** The bar pools inhibition records with gene-expression records, and pooling records that make different claims is the error corrected in attempt_log.md row 21. The role split is fig_12_assay_roles_v1.png. This figure and its script stay here as the record of a step that was taken and then withdrawn.
 - **Shows:** how many distinct PubChem assays measured the clearance route each pair shares, with the pairs in alphabetical order.
 - **Is not:** a ranking. The count comes from PubChem alone, so it cannot be separated from PubChem's coverage; attempt_log.md records the earlier ranked version as withdrawn.
 - **Cannot show:** that any pair interacts, that the two compounds stand in the inhibitor-and-substrate relation the synergist mechanism needs, or whether a joint effect would be additive, synergistic or antagonistic. The bar pools inhibition records with gene-expression records, which are different claims; the split is in pubchem_role_summary_v1.csv. No mixture of these compounds was measured in any database used here.

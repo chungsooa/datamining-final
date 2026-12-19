@@ -21,6 +21,6 @@ None.
 ## Design rules applied
 
 - Magnitude is encoded with one blue hue, light to dark; identity uses the categorical slots in fixed order.
-- No figure carries two y-scales. Measures with different units are put in separate panels (figure 4).
+- No figure carries two y-scales. Measures with different units are put in separate panels or separate figures.
 - Absence is drawn, not dropped: a grey cell means the database holds no record, and a zero bar stays in figure 6.
 - Every figure is a static PNG for print, so there is no hover layer and one colour mode; axis and direct labels stand in for a table view.

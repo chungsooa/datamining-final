@@ -313,6 +313,19 @@ def check(text, strict):
             f"fig_15_pxr_cyp_measurements_v1.png and the sentence says where "
             f"to look (SKILL.md 5.1.3)")
 
+    # fig_07 pools inhibition records with gene-expression records in one
+    # bar, which is the error attempt_log.md row 21 corrected. Using it as
+    # evidence would put the report at odds with its own correction
+    # (SKILL.md section 3.1).
+    for m in re.finditer(r"fig_07_combination_axes", text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: fig_07_combination_axes.png is not used in the "
+            f"report. It counts inhibition records and gene-expression "
+            f"records in one bar, which is the error corrected in "
+            f"attempt_log.md row 21. The role split is "
+            f"fig_12_assay_roles_v1.png (SKILL.md section 3.1)")
+
     # Caption numbers run in order of appearance (SKILL.md section 3.1).
     caps = [int(n) for n in re.findall(r"(?:\*\*)?Figure (\d+)\.", text)]
     if caps != sorted(set(caps)) or (caps and caps[0] != 1):
