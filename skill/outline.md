@@ -1,8 +1,12 @@
 # Report outline and word budget
 
-Total target: **about 3,950 words of prose**, 10 figures, 7 tables. That lands at
-roughly 14 pages. The cap is 20 pages; being well under it is worth marks, so
-treat the targets as ceilings and not as quotas to fill.
+Total target: **about 2,545 words of prose**, 15 figures, 7 tables. Measured
+with `report/estimate_pages.py`, that lands at **15 pages**. The cap is 20, and
+being well under it is worth marks, so treat the targets as ceilings and not as
+quotas to fill. The target was cut from 3,950 on 2026-12-19: every section whose
+content a table or a figure already carries was shortened, and the combination
+section and the limitations were not. **A counter-example, an absence or a
+limit is never cut for length.**
 
 Words in a table cell and words in a figure do not count against the budget, and
 `report/build_report.py --check` does not count them. When a section runs long,
@@ -208,6 +212,35 @@ enzyme, ligand, role, mean score over three runs, spread between runs. Give
 the re-docking RMSD per enzyme in the table caption, not in a second table.
 
 ## 5. The proposed combination and its limits (R3) + **Figure 10** to **Figure 12** + **Table 2**
+
+**The first paragraph of this section is the verdict, and it is written before
+anything is qualified.** A reader who stops after three sentences must still
+have the answer. Open with these three statements, in this order and in your
+own prose:
+
+1. the proposed combination is permethrin + piperonyl butoxide;
+2. piperonyl butoxide is a measured inhibitor of CYP3A4 (active on every
+   inhibition endpoint tested, over the concentration range the fact sheet
+   gives) and permethrin has no inhibition record at that enzyme, which puts
+   it on the substrate side, where the measured biotransformation work places
+   it as well;
+3. the two are used on people together, in registered trials, so the shared
+   enzyme is not only a shared route on paper;
+
+and then, in one sentence, that a combined exposure through that shared
+enzyme could therefore change clearance, with the direction and size not
+measured here. Different roles plus real co-exposure is the whole answer to
+"why synergy is plausible"; that is what the course asks for in required
+content 3.
+
+No hedge, no counter-example and no limitation goes in front of those three.
+They start in the paragraph that follows, in this order, and **none of them is
+shortened or softened** - only moved: the two shared human genes, the
+combination's position under all three methods, PXR activation not telling the
+five compounds apart, the enzymes being unmeasured in the trials, net exposure
+being skin contact, the carboxylesterase route, and induction records on both
+sides. `report/build_report.py` refuses a section 5 whose first paragraph
+does not name both compounds.
 
 This section chooses, from the measurements in section 4, and then says what
 the choice does not rest on. Nothing new is measured here: a number already
@@ -434,6 +467,7 @@ before delivering.
 
 The conversion step inserts every figure at 4.5 inches wide, about three
 quarters of the body width, so that one figure does not take a whole page, and
-it prints the measured page count of the pdf. If that count is over 20, do not
-shrink the figures or the type: look first for two figures that make the same
+it prints the measured page count of the pdf. The target is 15 pages. If that
+count is over 20, do not shrink the figures or the type: move prose into the
+section's table first, and only then look for two figures that make the same
 comparison and say which one you would drop.

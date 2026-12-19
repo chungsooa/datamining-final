@@ -1394,6 +1394,16 @@ def main():
                  "from a cypermethrin net is a wrong count, and this is how it was "
                  "caught (attempt_log.md).")
 
+    lines.append("36. **PXR activation does not tell the five compounds apart.** Every "
+                 "one of them is active at the human PXR reporter, so \"both activate "
+                 "PXR\" is true of any pair that could be formed here and is not a "
+                 "reason to choose one. The induction evidence did get stronger - it "
+                 "is measured now rather than cited - and it lost its power to "
+                 "discriminate at the same time. Write both facts in the same "
+                 "paragraph. The combination is chosen on the split of roles "
+                 "(measured inhibitor against literature substrate) and on real human "
+                 "co-exposure, never on PXR.")
+
     # --------------------------------------------------- not collected
     if absent:
         section("Data not available at generation time")

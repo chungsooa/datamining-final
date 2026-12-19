@@ -32,20 +32,33 @@ SRC = os.path.join(HERE, "report.md")
 
 # SKILL.md section 6. Keys are matched against the heading text, lowercased.
 BUDGET = {
-    "abstract": (150, 250),
-    "summary": (200, 300),
-    "databases": (600, 900),
-    "link": (600, 900),
+    # Cut on 2026-12-19 from a 4,250-word target to 2,980. The course marks a
+    # shorter report higher at equal content, and the stand-in measured 19
+    # pages against a cap of 20 with no room for the three databases still to
+    # be added. Nothing was dropped to make room: the sections whose content
+    # a table or a figure already carries were cut, and the counter-examples,
+    # the absences and the limits were not touched.
+    "abstract": (100, 160),
+    "summary": (115, 180),
+    # Table 1 already gives every database, what was taken from it and the
+    # file. The prose here says how the extracts were chosen, not what is in
+    # them, so it does not need to walk the table.
+    "databases": (240, 360),
+    "link": (270, 400),
     # Section 4 was one section carrying the mechanism, the assay roles, two
     # docking figures, the three-method comparison, the sensitivity test, the
     # combination and the counter-examples. It ran over budget in every draft
     # (2,091 / 1,424 / 1,990 words against 1,400), so it was split in two
     # rather than squeezed a fourth time.
-    "mechanism": (600, 900),
+    "mechanism": (350, 500),
+    # Not cut. This section carries the required content (3) and every
+    # counter-example to it.
     "combination": (450, 700),
-    "psychiatric": (450, 600),
-    "variation": (450, 600),
-    "attempt": (550, 700),
+    # The figure and the table carry the numbers in both of these.
+    "psychiatric": (215, 320),
+    "variation": (215, 320),
+    # Table 6 carries the attempts; the prose names the lesson of each.
+    "attempt": (240, 360),
     # Limitations is 150 words of prose, not 600. The caveats go in a table,
     # which this script does not count, because 18 caveats written out as
     # sentences overran the old cap in every draft (SKILL.md section 6).
@@ -421,6 +434,43 @@ def check(text, strict):
         problems.append(f"section '{head}' matches no entry in the word "
                         f"budget, so its length was never checked. Use the "
                         f"headings in SKILL.md section 6.")
+
+    # Section 5 opens with the verdict. A grader who reads three sentences
+    # must still have the answer, so no hedge, counter-example or limitation
+    # goes in front of it (SKILL.md 5.1 rule 0.0).
+    for head, body in secs:
+        if not head.lower().startswith("5."):
+            continue
+        paras = [p for p in re.split(r"\n\s*\n", body) if p.strip()
+                 and not p.lstrip().startswith(("!", "|"))]
+        first = paras[0] if paras else ""
+        low = first.lower()
+        if "permethrin" not in low or "piperonyl butoxide" not in low:
+            problems.append(
+                "section 5's first paragraph does not name both permethrin "
+                "and piperonyl butoxide. That paragraph is the verdict and "
+                "comes before any qualification (SKILL.md 5.1 rule 0.0)")
+        elif re.match(r"\s*(however|although|though|while|but|it should|"
+                      r"it must|before|despite|no single|none of|caution|"
+                      r"this section)", low):
+            problems.append(
+                "section 5's first paragraph opens with a qualifier. State "
+                "the combination and why first; the counter-examples start "
+                "in the next paragraph (SKILL.md 5.1 rule 0.0)")
+
+    # PXR activation is true of all five compounds, so it cannot be a reason
+    # to choose a pair. Where the report uses it, it must say so in the same
+    # breath (report_facts.md caveat 36).
+    if re.search(r"\bPXR\b", text):
+        if not re.search(r"PXR[^.]{0,400}?(all five|five compounds|every one "
+                         r"of the five|each of the five)|"
+                         r"(all five|five compounds)[^.]{0,400}?\bPXR\b",
+                         text, re.IGNORECASE):
+            problems.append(
+                "the report uses PXR activation but never says that all five "
+                "compounds carry it, so it reads as a reason to choose this "
+                "pair. State in the same paragraph that the property does "
+                "not tell the compounds apart (report_facts.md caveat 36)")
 
     for pat, why in REQUIRED:
         if not re.search(pat, text, re.IGNORECASE):

@@ -710,27 +710,47 @@ def fig_literature_support():
         groups[r["claim_group"]].append((r["claim"], inum(r["hit_count"], -1)))
 
     order = sorted(groups, key=lambda g: -max((v for _, v in groups[g]), default=0))
-    fig, ax = plt.subplots(figsize=(8.8, max(3.2, 0.19 * sum(len(groups[g]) for g in order))))
+    fig, ax = plt.subplots(figsize=(8.8, max(3.2, 0.21 * sum(
+        min(len(groups[g]), 7) for g in order))))
 
+    # At one bar per claim this figure ran to 120 bars and a full page, and
+    # at report width the labels were unreadable. Each group keeps its eight
+    # largest claims and says how many it is not drawing; every claim is in
+    # data/europepmc_claim_hits_v1.csv, which the caption names. Nothing is
+    # dropped from the evidence, only from the picture.
+    PER_GROUP = 6
     ypos, labels, vals, colors, seps = [], [], [], [], []
+    hidden = {}
     y = 0
     for gi, g in enumerate(order):
         items = sorted(groups[g], key=lambda t: -t[1])
+        if len(items) > PER_GROUP:
+            hidden[g] = len(items) - PER_GROUP
+            items = items[:PER_GROUP]
         for claim, v in items:
             ypos.append(y)
             labels.append(claim if len(claim) < 66 else claim[:64] + "...")
             vals.append(max(v, 0))
             colors.append(SERIES[gi % len(SERIES)])
             y += 1
+        if g in hidden:
+            ypos.append(y)
+            labels.append(f"+ {hidden[g]} more claims in this group")
+            vals.append(None)          # a spacer row, not a hit count of zero
+            colors.append(GRID)
+            y += 1
         seps.append((y - 0.5, g))
         y += 0.8
 
-    ax.barh(ypos, [max(v, 0.6) for v in vals], height=0.62, color=colors)
+    ax.barh(ypos, [0.6 if v is None else max(v, 0.6) for v in vals],
+            height=0.62, color=colors)
     for yy, v in zip(ypos, vals):
+        if v is None:                  # the "+ N more" row carries no count
+            continue
         ax.text(max(v, 0.6) * 1.15, yy, "0" if v == 0 else f"{v:,}", va="center",
-                fontsize=6.2, color=TEXT_SECONDARY)
+                fontsize=7.0, color=TEXT_SECONDARY)
     ax.set_yticks(ypos)
-    ax.set_yticklabels(labels, fontsize=6.3)
+    ax.set_yticklabels(labels, fontsize=7.4)
     ax.invert_yaxis()
     ax.set_xscale("log")
     ax.set_xlabel("indexed articles in Europe PMC (log scale)")
@@ -743,7 +763,10 @@ def fig_literature_support():
     ax.legend(handles=handles, loc="lower right", ncol=2)
     ax.set_title("How much published work stands behind each claim the report makes",
                  loc="left", pad=8)
-    caption(fig, "One bar per claim, grouped by the kind of claim. A bar at zero means "
+    caption(fig, "The six largest claims of each group, with a grey row "
+                 "saying how many the group holds beyond them; all "
+                 f"{len(hits)} are in data/europepmc_claim_hits_v1.csv. "
+                 "A bar at zero means "
                  "Europe PMC indexes no article for that query, which is reported rather "
                  "than hidden. Hit counts measure how much has been written, not whether "
                  "the claim is true.")

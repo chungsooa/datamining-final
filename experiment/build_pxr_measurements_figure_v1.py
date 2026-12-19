@@ -184,7 +184,7 @@ def main():
         print("FAIL: no records matched; not writing a figure")
         return 1
 
-    fig, ax = plt.subplots(figsize=(10.6, 8.4))
+    fig, ax = plt.subplots(figsize=(10.6, 7.0))
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
 
