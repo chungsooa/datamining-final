@@ -96,3 +96,10 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - **Shows:** every concentration ChEMBL holds for these compounds on PXR (NR1I2) and on CYP3A4, as one marker per record, with the species of the receptor in the marker shape and the kind of measurement in the colour.
 - **Cannot show:** which compound acts at a lower concentration than another. The three kinds of measurement on this axis are different experiments and are not calibrated against each other; the axis is shared for reading, not for ranking. It also cannot show potency in people: the rat records are rat, and a human qHTS potency is a cell assay, not a dose.
 - **Is not:** a dose-response curve. Each marker is one summary value already fitted by the depositor, so the spread inside a compound is between experiments, not inside one.
+
+## fig_16_gene_set_overlap_v1.png
+
+- 14 combinations present, largest 14 drawn; 469 distinct human genes over the five compounds; retrieved 2026-12-17
+- **Shows:** how the five compounds' human gene sets overlap, how much of each set is private to one compound, and which pairs share nothing at all.
+- **Cannot show:** that a larger intersection is a stronger relationship. Set size follows CTD's coverage of each compound, and the smallest set here has 6 genes against the largest 385.
+- **Is not:** a count of records. One shared gene can rest on a single publication; `shared_genes_resting_on_one_pmid` in pair_shared_nodes_v1.csv carries that, and this figure does not.

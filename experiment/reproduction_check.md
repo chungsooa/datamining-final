@@ -20,6 +20,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `build_assay_roles_figure_v1.py` | ok |
 | `build_cpic_population_figure_v1.py` | ok |
 | `build_y_confound_figure_v1.py` | ok |
+| `build_upset_figure_v1.py` | ok |
 | `build_docking_figure_v1.py` | ok |
 | `build_docking_size_figure_v1.py` | ok |
 | `build_pxr_measurements_figure_v1.py` | ok |
@@ -54,6 +55,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `fig_12_assay_roles_v1.png` | identical |
 | `fig_13_cpic_populations_v1.png` | identical |
 | `fig_14_y_confound_v1.png` | identical |
+| `fig_16_gene_set_overlap_v1.png` | identical |
 | `fig_10_docking_two_enzymes_v1.png` | identical |
 | `fig_11_docking_score_vs_size_v1.png` | identical |
 | `fig_15_pxr_cyp_measurements_v1.png` | identical |

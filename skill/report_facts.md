@@ -492,9 +492,9 @@ Every article the report cites, as Europe PMC holds it. A reference with only a 
 
 | fact | value | source file | note |
 |---|---|---|---|
-| `n_build_steps_rerun` | 17 | `experiment/reproduction_check.md` | build scripts the check reran |
-| `n_build_steps_ok` | 17 | `experiment/reproduction_check.md` |  |
-| `n_tracked_outputs_identical` | 28 | `experiment/reproduction_check.md` | outputs that came back byte for byte the same |
+| `n_build_steps_rerun` | 18 | `experiment/reproduction_check.md` | build scripts the check reran |
+| `n_build_steps_ok` | 18 | `experiment/reproduction_check.md` |  |
+| `n_tracked_outputs_identical` | 29 | `experiment/reproduction_check.md` | outputs that came back byte for byte the same |
 | `n_tracked_outputs_changed` | 0 | `experiment/reproduction_check.md` |  |
 
 Docking is deliberately outside this check: it calls an external binary whose output depends on the build and the processor. The procedure is fixed and written down in `experiment/docking_log_v1.md`; the bytes are not promised. **No other QC identifier exists.** A sentence naming one, or giving any count other than the four above, is invented.
@@ -524,3 +524,5 @@ Docking is deliberately outside this check: it calls an external binary whose ou
 21. **The haem iron is treated as an ordinary atom.** Azole inhibitors such as ketoconazole bind CYP3A4 by coordinating that iron, and this scoring function does not model the coordination, so the positive control is being scored for shape and contact rather than for the bond that makes it potent. Read its score with that in mind.
 22. **Three runs measure the search, not the chemistry.** The spread between seeds says how stable the number is under a stochastic search. It is not an experimental error bar and no statistical test is run on it. One decoy, D-glucose, is a weak negative control, and the re-docking RMSD per enzyme says how far the procedure can be trusted at that enzyme.
 23. **Removing CTD does not leave a second measurement of the same thing.** When the chemical-to-gene link is taken from PubChem BioAssay instead, every pair ties under all three methods and the gene counts collapse (permethrin from 385 genes to 10). The two node sets differ in size and in purpose, so this is a test of whether the ordering depends on one database, and the answer is that it does. A pair that rises to a shared first position has not been promoted.
+24. **The INCB substance count (373) was read by hand, not extracted.** The Green and Yellow Lists are PDFs, and the substances were transcribed into the PubChem cross-table by a person; `experiment/chembl_log_v1.md` is the only record of the count. Every other number in this sheet is counted from a machine-readable file by `skill/build_report_facts.py`, so this one is weaker evidence than its neighbours and the report says so where it uses it.
+25. **`experiment/figure_notes_v1.md` is wording, not data.** The sentence under each figure saying what the figure cannot show is taken from that file, which is the one file outside `skill/` the writing step may read. Any number in it is a repeat of a number in this sheet; if the two ever disagree, this sheet is right.

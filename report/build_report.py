@@ -135,6 +135,10 @@ REQUIRED = [
     (r"[Ii]nactive",
      "R3: the Inactive records are counter-evidence and must be reported "
      "beside the Active ones (SKILL.md 5.1 rule 3)"),
+    (r"fig_16_gene_set_overlap_v1",
+     "R3: the gene-set overlap figure carries the shared-gene counts, so the "
+     "prose does not have to. It goes first in section 5, before the method "
+     "comparison (SKILL.md section 3.1, Figure 10)"),
     (r"fig_08_method_comparison_v1",
      "R3: the three-method comparison figure is missing. It is half of the "
      "required content and belongs in section 5, right after the combination "
@@ -150,7 +154,7 @@ REQUIRED = [
      "project ran itself and belongs in section 4 (SKILL.md 5.1.2)"),
     (r"fig_09_ctd_sensitivity_v1",
      "section 5: the sensitivity test that removes CTD has a figure and it "
-     "belongs with the combination's limits (SKILL.md section 3.1, Figure 11)"),
+     "belongs with the combination's limits (SKILL.md section 3.1, Figure 12)"),
     (r"fig_11_docking_score_vs_size_v1",
      "R3: the score-versus-size figure is the evidence that a docking score "
      "may not be used as an ordering, and it belongs right after the docking "
@@ -161,7 +165,7 @@ REQUIRED = [
      "inhibition, a gene-expression and a receptor assay (SKILL.md 5.1)"),
     (r"fig_13_cpic_populations_v1",
      "section 7: the CPIC population figure is the extra-credit evidence for "
-     "interindividual variation (SKILL.md section 3.1, Figure 14)"),
+     "interindividual variation (SKILL.md section 3.1, Figure 15)"),
     (r"alphabetical",
      "Table 2 is sorted alphabetically and its caption has to say so, "
      "because a table sorted by assay coverage reads as a ranking and every "

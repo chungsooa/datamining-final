@@ -1113,6 +1113,18 @@ def main():
                      "whether the ordering depends on one database, and the answer is "
                      "that it does. A pair that rises to a shared first position has "
                      "not been promoted.")
+    lines.append(f"24. **The INCB substance count ({INCB_SUBSTANCES_READ}) was read by "
+                 f"hand, not extracted.** The Green and Yellow Lists are PDFs, and the "
+                 f"substances were transcribed into the PubChem cross-table by a person; "
+                 f"`experiment/chembl_log_v1.md` is the only record of the count. Every "
+                 f"other number in this sheet is counted from a machine-readable file by "
+                 f"`skill/build_report_facts.py`, so this one is weaker evidence than "
+                 f"its neighbours and the report says so where it uses it.")
+    lines.append("25. **`experiment/figure_notes_v1.md` is wording, not data.** The "
+                 "sentence under each figure saying what the figure cannot show is "
+                 "taken from that file, which is the one file outside `skill/` the "
+                 "writing step may read. Any number in it is a repeat of a number in "
+                 "this sheet; if the two ever disagree, this sheet is right.")
 
     # --------------------------------------------------- not collected
     if absent:

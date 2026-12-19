@@ -38,7 +38,7 @@ SECTIONS = [
       "fig_12_assay_roles_v1.png", "fig_10_docking_two_enzymes_v1.png",
       "fig_11_docking_score_vs_size_v1.png"], 1),
     ("5. The proposed combination and its limits", "combination",
-     ["fig_08_method_comparison_v1.png",
+     ["fig_16_gene_set_overlap_v1.png", "fig_08_method_comparison_v1.png",
       "fig_09_ctd_sensitivity_v1.png"], 1),
     ("6. Psychiatric association", "psychiatric",
      ["fig_02_psychiatric_landscape.png"], 1),

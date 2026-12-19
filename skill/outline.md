@@ -207,7 +207,7 @@ wins. The trend line is a trend line and not a prediction; say so in the caption
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
 the re-docking RMSD per enzyme in the table caption, not in a second table.
 
-## 5. The proposed combination and its limits (R3) + **Figure 10** + **Figure 11** + **Table 2**
+## 5. The proposed combination and its limits (R3) + **Figure 10** to **Figure 12** + **Table 2**
 
 This section chooses, from the measurements in section 4, and then says what
 the choice does not rest on. Nothing new is measured here: a number already
@@ -231,7 +231,17 @@ Using that figure as evidence would put the report at odds with its own
 correction, and a caveat in the caption does not fix it. The role split is
 Figure 7's job. The file stays in `experiment/`; it does not go in the report.
 
-Figure 10 is `fig_08_method_comparison_v1.png`, and it goes immediately after the
+**Figure 10** is `fig_16_gene_set_overlap_v1.png`, the overlap of the five
+compounds' human gene sets, and it comes first of the three figures here,
+before the method comparison. It carries the shared-gene counts, so the prose
+does not: write one sentence saying the sets overlap very little and that the
+proposed pair's own column is among the smallest, one sentence saying what the
+figure cannot show - set size follows CTD's coverage, so an intersection size
+is not the strength of a relationship, and the two pairs with no shared gene
+are a gap in the records - and no numbers at all. The exact counts are in the
+figure and in Table 2.
+
+Figure 11 is `fig_08_method_comparison_v1.png`, and it goes immediately after the
 combination paragraph and before the counter-examples. Three sentences of prose
 go with it and all three facts are required:
 
@@ -281,7 +291,7 @@ alphabetically; the order carries no ranking.* Put **only** the proposed pair's
 row in bold, and say in the caption that the bold marks the pair the section
 proposes on mechanistic grounds, not a first place.
 
-**Figure 11** is `fig_09_ctd_sensitivity_v1.png`, and it closes this section
+**Figure 12** is `fig_09_ctd_sensitivity_v1.png`, and it closes this section
 because it is the limit under all three methods at once: every method takes its
 chemical-to-gene link from CTD, so the link was rebuilt from PubChem BioAssay
 and the comparison run again. Take the numbers from `data/ctd_sensitivity_v1.csv`
@@ -304,16 +314,16 @@ human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
 antagonistic classification was made.
 
-## 6. Psychiatric association (extra) + **Figure 12** + **Table 4**
+## 6. Psychiatric association (extra) + **Figure 13** + **Table 4**
 
-**Figure 12** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
+**Figure 13** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
 gene-disease associations, from `opentargets_psychiatric_v1.csv` and
 `gwas_psychiatric_associations_v1.csv`.
 
 Prose: the associations cluster on a few genes rather than spreading across the
 set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
-## 7. Interindividual variation (extra) + **Figure 13** + **Figure 14** + **Table 5**
+## 7. Interindividual variation (extra) + **Figure 14** + **Figure 15** + **Table 5**
 
 The word in every sentence of this section is **allele**. CPIC gave allele
 frequencies; allele function was not joined, so what fraction of people are slow
@@ -322,7 +332,7 @@ metaboliser group. `report/build_report.py` refuses the other word beside
 "frequency", and this instruction does not spell the wrong sentence out, because
 four drafts in a row copied the example instead of the rule.
 
-**Figure 13** is `fig_03_variability.png`. **Figure 14** is `fig_13_cpic_populations_v1.png`:
+**Figure 14** is `fig_03_variability.png`. **Figure 15** is `fig_13_cpic_populations_v1.png`:
 for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each
 of nine population groups. Say that allele function could not be joined (the CPIC
 export pairs function labels with diplotypes ambiguously), so the figure counts
@@ -395,12 +405,14 @@ steps without 17, or byte-identical outputs without 28, stops the conversion.
 
 ## Figure placement rules
 
-- **Caption numbers run in order of appearance, Figure 1 to Figure 14.** The
+- **Caption numbers run in order of appearance, Figure 1 to Figure 15.** The
   number in the file name is the order the figures were built, not the order they
   are read. Keep the file names; number the captions as above. Refer to a figure
   in the text by its caption number.
 - Every figure is referenced in the text before it appears, and no figure appears
-  without being discussed.
+  without being discussed. **In the text a figure is called "in Figure N", never
+  "Figure N." at the start of a sentence**: the caption and the sentence under it
+  then both look like captions, and a draft came out numbered 1, 1, 2, 2.
 - Caption format: **Figure N.** One sentence saying what the figure shows, then
   one sentence saying what to conclude. The longer explanatory caption burned
   into the image stays as it is; do not repeat it.

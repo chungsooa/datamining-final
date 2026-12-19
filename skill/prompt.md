@@ -58,8 +58,11 @@ Follow `SKILL.md` as your instructions and `outline.md` as your structure. The
 word cap on each section is binding.
 
 **Read only these files: `skill/SKILL.md`, `skill/outline.md`,
-`skill/report_facts.md`, `skill/style.md`, `skill/data_dictionary.md`, and the
-figure images named in `SKILL.md` section 3.1.** The logs under `experiment/`
+`skill/report_facts.md`, `skill/style.md`, `skill/data_dictionary.md`,
+`experiment/figure_notes_v1.md`, and the figure images named in `SKILL.md`
+section 3.1.** `figure_notes_v1.md` is there for one purpose: the sentence
+under each figure saying what the figure cannot show is taken from it, not
+invented. Take wording from it and numbers from `report_facts.md`. The logs under `experiment/`
 are not a source for the report: the fifth draft read `attempt_log.md`,
 `docking_log_v1.md`, `search_log.md` and `method_notes_v1.md` and took numbers
 out of them that the fact sheet had never checked. Every number the report may
