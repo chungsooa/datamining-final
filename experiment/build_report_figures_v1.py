@@ -862,7 +862,8 @@ def main():
     fig_literature_support()
     fig_combination_axes()
 
-    with open("report_figures_log_v1.md", "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "report_figures_log_v1.md"), "w",
+              encoding="utf-8") as f:
         f.write("# Report figures log v1\n\n")
         f.write(f"- date: {date.today().isoformat()}\n")
         f.write(f"- matplotlib: {matplotlib.__version__}\n")
