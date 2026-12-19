@@ -19,17 +19,21 @@ list of abbreviations, or acknowledgements.
 
 | heading | target | cap |
 |---|---|---|
-| `## Abstract` | 200 | 250 |
-| `## 1. Summary` | 200 | 300 |
-| `## 2. Databases and what was extracted` | 600 | 900 |
-| `## 3. How the data were linked` | 600 | 900 |
-| `## 4. Mechanism and measurements` | 600 | 900 |
+| `## Abstract` | 100 | 160 |
+| `## 1. Summary` | 115 | 180 |
+| `## 2. Databases and what was extracted` | 240 | 360 |
+| `## 3. How the data were linked` | 270 | 400 |
+| `## 4. Mechanism and measurements` | 350 | 500 |
 | `## 5. The proposed combination and its limits` | 450 | 700 |
-| `## 6. Psychiatric association` | 450 | 600 |
-| `## 7. Interindividual variation` | 450 | 600 |
-| `## 8. Attempts and corrections` | 550 | 700 |
+| `## 6. Psychiatric association` | 215 | 320 |
+| `## 7. Interindividual variation` | 215 | 320 |
+| `## 8. Attempts and corrections` | 240 | 360 |
 | `## 9. Limitations` | 100 | **150** |
-| `## 10. References` | — | — |
+| `## 10. References` | 250 | 600 |
+
+These are the caps `report/build_report.py` enforces, and that script is the
+authority: if this table and the script ever disagree, the script wins and this
+table is the stale one.
 
 ---
 
@@ -381,9 +385,11 @@ in people whose enzymes are already slow. Give the CPIC allele frequencies.
 
 ## 8. Attempts and corrections + **Table 6**
 
-**Table 6**: from `experiment/attempt_log.md`. Columns: what was tried, what came
-out, what changed because of it. Take the rows where the result changed a
-conclusion, not every row.
+**Table 6**: from the "Corrections that changed an answer" section of
+`report_facts.md`. Columns: what was tried, what came out, what changed because
+of it. One row per correction listed there, and none of your own.
+(`experiment/attempt_log.md` is the full record, in Korean, and it is outside
+the reading list: the English rows you need were moved into the fact sheet.)
 
 Prose: name the corrections that changed an answer - the assay-role split, the
 withdrawal of the ranking, the recount of the shared genes on the human join -
@@ -396,7 +402,10 @@ checked, so write it as a record and not as an apology.
 
 **Table 7 carries the caveats, and the prose is capped at 150 words.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
-`report_facts.md`, keep its number, cut it to one sentence, and do not soften it.
+`report_facts.md`, cut it to one sentence, and do not soften it. **Write the
+number in the `#` column as `C1`, `C2` and so on, not bare.** A bare integer in
+that column is read as a quantity by the number check, and the caveat numbers
+are not values in the fact sheet, so the conversion stops.
 The `what it affects` cell names the section or claim it shakes.
 
 Under the table: two or three sentences reading the table, and one sentence on
@@ -422,17 +431,22 @@ reference that is not cited in the text.
 
 ## Numbers are written as digits
 
-Never a quantity as a word: **15 public databases**, not *eleven public
-databases*; **17 build steps**, not *seven of eight build steps*. Every number
+Never a quantity as a word: **11 samples**, not *eleven samples*. The number in
+that example is not one of this project's: the database count, the build-step
+count and the byte-identical output count all come from `report_facts.md`
+(`n_databases`, `n_build_steps_rerun`, `n_tracked_outputs_identical`). Copying a
+number out of an instruction file is how a stale value reaches a report. Every number
 in the report is checked against `report_facts.md`, and a number written as a
 word slips past that check - which is how two invented numbers reached an
 earlier draft. `build_report.py` stops the conversion on three to twenty,
 thirty, forty, fifty, sixty, seventy, eighty, ninety, hundred and thousand
 anywhere but the reference list and the headings.
 
-The reproduction numbers are 17 build steps re-run and 28 tracked outputs
-byte-identical, and they appear only in section 9. A sentence that names build
-steps without 17, or byte-identical outputs without 28, stops the conversion.
+The reproduction numbers are `n_build_steps_rerun` build steps re-run and
+`n_tracked_outputs_identical` tracked outputs byte-identical, both taken from
+`report_facts.md`, and they appear only in section 9. A sentence that names
+build steps or byte-identical outputs without the fact sheet's value stops the
+conversion.
 
 ---
 

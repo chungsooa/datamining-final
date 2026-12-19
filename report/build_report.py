@@ -462,9 +462,12 @@ def check(text, strict):
     # to choose a pair. Where the report uses it, it must say so in the same
     # breath (report_facts.md caveat 36).
     if re.search(r"\bPXR\b", text):
-        if not re.search(r"PXR[^.]{0,400}?(all five|five compounds|every one "
-                         r"of the five|each of the five)|"
-                         r"(all five|five compounds)[^.]{0,400}?\bPXR\b",
+        # The digits rule bans quantities written as words, so this accepts
+        # "all 5" as readily as "all five" - a rule that can only be met by
+        # breaking another rule is a trap, not a rule.
+        five = r"(all (five|5)|(five|5) compounds|(every one|each) of the (five|5))"
+        if not re.search(r"PXR[^.]{0,400}?" + five + r"|"
+                         + five + r"[^.]{0,400}?\bPXR\b",
                          text, re.IGNORECASE):
             problems.append(
                 "the report uses PXR activation but never says that all five "
@@ -678,14 +681,17 @@ def check(text, strict):
     total = sum(c[0] for c in counts)
     total_all = sum(c[1] for c in counts)
     total_rows = sum(c[2] for c in counts)
+    target_total = sum(lo for lo, _ in BUDGET.values())
+    cap_total = sum(hi for _, hi in BUDGET.values())
     notes.append(f"  total prose: {total} words "
-                 f"(target about 4,250; cap 6,350)")
+                 f"(target about {target_total:,}; cap {cap_total:,})")
     notes.append(f"  total with tables: {total_all} words in "
                  f"{total_rows} table rows plus the prose - the cap is on "
                  f"the prose, because a table is the place content is "
                  f"supposed to go")
-    if total > 6350:
-        problems.append(f"total is {total} words, over the 6,350 cap")
+    if total > cap_total:
+        problems.append(f"total is {total} words, over the "
+                        f"{cap_total:,} cap")
 
     # Each citation has to be the Europe PMC wording, character for character.
     cites = facts_citations()

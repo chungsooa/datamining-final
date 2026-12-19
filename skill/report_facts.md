@@ -569,6 +569,23 @@ Every article the report cites, as Europe PMC holds it. A reference with only a 
 
 Docking is deliberately outside this check: it calls an external binary whose output depends on the build and the processor. The procedure is fixed and written down in `experiment/docking_log_v1.md`; the bytes are not promised. **No other QC identifier exists.** A sentence naming one, or giving any count other than the four above, is invented.
 
+## Corrections that changed an answer
+
+Section 8 and Table 6 are built from this list and from nothing else. One row each; do not add corrections of your own and do not leave one out because it is unflattering.
+
+| what was tried | what came out | what changed because of it |
+|---|---|---|
+| Counting every PubChem record marked Active for a compound as one kind of evidence. | The same word covered inhibition of an enzyme, a change in how much enzyme a cell makes, and receptor activation. | The records were split by endpoint role and the proposed pair changed, because the pair that looked best had two inhibitors in it and no substrate. |
+| Ranking the ten pairs by how much evidence each had. | All three methods route a compound to its genes through CTD alone, so all three measure CTD's coverage as much as the pair. | Every rank was withdrawn. The three methods are reported as positions, and the combination is chosen on mechanism instead. |
+| Counting shared genes on gene symbols. | Symbols pool species, and the count for the proposed pair fell from 7 to 2 when the join was redone on human Entrez identifiers. | All ten pairs were recounted, and the shared-gene count moved from the evidence for the pair to the evidence against it. |
+| Reading the enrichment of the differentially expressed genes as a result about depression. | Seven of the 24 genes are Y-linked, and the enrichment mostly disappeared when they were removed. | The Y-linked genes are reported separately throughout, as a marker of sex rather than of exposure. |
+| Matching the INCB controlled-substance lists to the metabolism tables. | Three substances of 373 matched, because one list is narcotics and the other is approved medicines. | The drug panel was rebuilt from WHO ATC class N, and the failed match is reported rather than dropped. |
+| Searching the trial registry for the compound names. | "permethrin" matched inside "alpha-cypermethrin", so nets carrying a different pyrethroid were counted as permethrin trials. | Compound matching is bounded on both sides, and the human co-exposure counts were recounted. |
+| Treating a trial registry search as a search for the chemicals. | Nets are registered under a product name, with the chemicals inside the intervention description, so the proposed pair looked as though it had no human co-exposure record at all. | A second pass searches product names and quotes the registry's own sentence, and the proposed pair's co-exposure trials were found. |
+| Scoring the docking of both enzymes. | Re-docking the crystal ligand reproduced the pose for CYP2C19 but not for CYP3A4. | The CYP3A4 scores were withdrawn from the argument and the failure is reported as a limit of the method. |
+| Reading PXR activation as support for the proposed pair. | Every one of the five compounds is active at the human PXR reporter. | The evidence is reported as measured rather than cited, and in the same breath as not telling the compounds apart. |
+
+
 ## Caveats that the report must state
 
 1. The PXR activation records come from two species. Both human and rat PXR assays are on record; the counts per compound are in the PXR table above and must be reported as they are.

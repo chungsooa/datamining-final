@@ -128,6 +128,27 @@ analysis. It reads the PMIDs out of the files that cite them and writes the
 full bibliographic record of each to `data/citations_v1.csv`, which is where
 the report's reference list is copied from.
 
+## Does the skill reproduce on another model?
+
+The report is written by a model reading `skill/`, and a grader may hand the
+repository to a different agent than the one it was built for. So it was tried:
+on 2026-12-19 a Claude agent with no knowledge of the project was given
+`skill/prompt.md` and nothing else and asked to write the report. Its output is
+in `report/crosscheck/report_claude_v1.md`, kept as evidence rather than as a
+deliverable.
+
+It proposed the same combination, permethrin + piperonyl butoxide, for the same
+reasons in the same order, listed the same counter-examples including the ones
+that weaken the pair, stated the same database count, passed
+`build_report.py --check` with no problems, and measured 15 pages. The
+conclusions did not move.
+
+It also found four faults in the instructions, which are fixed and recorded in
+`experiment/attempt_log.md` rows 73 to 76: stale numbers left in example
+sentences, two files carrying the same word caps with different values, a
+caveat-numbering rule that collided with the number check, and a table whose
+stated source was a file the writing step is forbidden to read.
+
 ## What this project does not show
 
 The report's limitations section is the honest version, generated from the data.

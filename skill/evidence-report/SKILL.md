@@ -280,9 +280,13 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 
 ### 3.1.6 숫자는 전부 숫자로 씁니다
 
-**수량을 영어 단어로 쓰지 않습니다.** *eleven public databases* 가 아니라
-**15 public databases**, *seven of eight build steps* 가 아니라
-**17 build steps** 입니다. 이유는 문체가 아니라 검사입니다 — 보고서의 모든
+**수량을 영어 단어로 쓰지 않습니다.** *eleven samples* 가 아니라
+**11 samples** 입니다. 예시의 숫자 자체는 이 프로젝트의 값이 아닙니다 —
+**데이터베이스 개수, 빌드 단계 수, 바이트 동일 산출물 수는 모두
+`report_facts.md` 에서 가져옵니다** (`n_databases`,
+`n_build_steps_rerun`, `n_tracked_outputs_identical`). 지시서 안의 숫자를
+베껴 쓰면 그 숫자가 옛 값일 때 보고서가 틀립니다 (attempt_log 60번과 같은
+실패입니다). 이유는 문체가 아니라 검사입니다 — 보고서의 모든
 숫자는 `report_facts.md` 에 있는지 기계적으로 대조되는데, 단어로 쓴 수량은
 그 대조를 통과하지 못하고 그냥 빠져나갑니다. 실제로 지어낸 숫자 두 개가
 이렇게 빠져나갔습니다.
@@ -394,7 +398,7 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 | §5 (R3) | `clinicaltrials_product_studies_v1.csv`, `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
 | §6 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
 | §7 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv`, `clinpgx_evidence_v1.csv` |
-| §8 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
+| §8 | `report_facts.md` 의 "Corrections that changed an answer" 절 (attempt_log 는 읽기 범위 밖입니다), `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
 | §9 | `experiment/reproduction_check.md`, 각 로그의 "Caveats" 절 |
 | §10 (R4) | `report/references.md` (`europepmc_articles_v1.csv` 에서 생성) |
 

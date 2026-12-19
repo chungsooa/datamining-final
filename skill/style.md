@@ -82,8 +82,14 @@ or antagonistic classification was made" is required by section 5.1, and
   log-scale curve fit, not out of the assay, and writing them claims a precision
   the measurement does not have. `report_facts.md` is already rounded this way,
   so copying what it says is enough; do not go back to a csv for more digits.
-- **Every quantity is written as a digit, never as a word.** 15 databases, not
-  eleven databases. 3 runs, not three runs. 10 pairs, not ten pairs. This is
+- **Every quantity is written as a digit, never as a word.** 11 samples, not
+  eleven samples. 3 runs, not three runs. 10 pairs, not ten pairs. The example
+  numbers here are not this project's values; take those from
+  `report_facts.md`.
+  **"one" and "two" stay words**, because they read as grammar rather than as
+  measurements and the checker allows them: write "the two compounds", not
+  "the 2 compounds", and "one of the pairs", not "1 of the pairs". A count that
+  comes from the fact sheet is still a digit even when it is 1 or 2. This is
   not a matter of taste: every number in the report is checked against
   `report_facts.md`, and a number spelled as a word slips past that check,
   which is how two invented numbers reached an earlier draft.

@@ -79,7 +79,7 @@ screening study) alongside this project's `report_facts.md`. This report is
 about pyrethroid insecticides and CYP-mediated clearance; a file about another
 target or another technique is not this project's.
 
-Four rules override anything else:
+These rules override anything else:
 
 1. **Every number you write must appear in `report_facts.md`.** Do not compute,
    estimate, round or recall any other number. If a number you need is not there,
