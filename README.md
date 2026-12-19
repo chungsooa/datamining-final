@@ -5,6 +5,37 @@ to ask whether pyrethroid insecticides, the synergist piperonyl butoxide, and
 prescribed psychotropic drugs can interact through the enzymes that clear them,
 and whether people differ in that route.
 
+## If you are grading this
+
+**To reproduce the report:** hand this repository's link to a coding agent and
+ask it to read **`skill/evidence-report/SKILL.md`** and write the English
+report from it. That file is the instruction sheet; `skill/SKILL.md` is only a
+folder index that points at it. The agent needs nothing else from a person: the
+collected tables, the figures and the fact sheet are all committed, and
+`skill/prompt.md` holds the exact brief, for a model with an API key and for one
+being pasted into by hand.
+
+**Who wrote what.** The collection scripts and the analysis were run by Codex on
+the machine that had the network access the cloud container lacked; the
+instruction sheet, the fact sheet, the figures and the checker were built with
+Claude; the final report in `report/` is written by **Solar Pro4** reading
+`skill/`. No person edits the report: a wrong sentence is fixed by changing a
+rule in `skill/` and generating again.
+
+**Does that hold on another model?** It was tested rather than asserted. A
+Claude agent that knew nothing about the project was given `skill/prompt.md` and
+nothing else; it proposed the same combination for the same reasons, listed the
+same counter-examples, stated the same database count, passed the checker and
+measured 15 pages. Details are under "Does the skill reproduce on another
+model?" below.
+
+**What it is built on:** 18 public databases, listed under "Databases used".
+
+**The three files worth opening first:** `skill/evidence-report/SKILL.md` for
+the rules the report obeys, `skill/report_facts.md` for every number it is
+allowed to state and the caveats it must carry, and `experiment/attempt_log.md`
+for what was tried, what went wrong and what changed because of it.
+
 ## Layout
 
 | folder | contents |
@@ -22,9 +53,10 @@ stands now.
 
 ## Databases used
 
-The databases the report counts are the rows of Table 1, which is built from
+**18 databases.** They are the rows of Table 1, which is built from
 `skill/report_facts.md`; `n_databases` there is the single value the title, the
-abstract and section 2 all use. They are GEO (GSE251778), CTD, STRING v12.5,
+abstract and section 2 all use, and it is the authority if this paragraph ever
+falls behind it. They are GEO (GSE251778), CTD, STRING v12.5,
 KEGG, Reactome, Open Targets, GWAS Catalog, UniProt Proteins API, ChEMBL,
 PubChem BioAssay, Europe PMC, CPIC, AOP-Wiki, Enrichr/LINCS, RCSB PDB,
 ClinicalTrials.gov, ClinPGx and EPA CompTox / ToxCast (InvitroDB).

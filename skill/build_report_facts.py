@@ -1246,6 +1246,14 @@ def main():
          "not for CYP3A4.",
          "The CYP3A4 scores were withdrawn from the argument and the failure "
          "is reported as a limit of the method."),
+        ("Naming a file as the source of a table that the writing step is "
+         "forbidden to read.",
+         "The model did not stop. It filled the table from what it could "
+         "reach and the rows happened to be right, which is worse than "
+         "wrong, because nothing checked them.",
+         "The rows were moved into this fact sheet, inside the reading list. "
+         "A source a model cannot open is not a source: it is an invitation "
+         "to invent, and the invention is fluent."),
         ("Reading PXR activation as support for the proposed pair.",
          "Every one of the five compounds is active at the human PXR "
          "reporter.",
