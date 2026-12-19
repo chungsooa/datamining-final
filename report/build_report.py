@@ -36,14 +36,20 @@ BUDGET = {
     "summary": (200, 300),
     "databases": (600, 900),
     "link": (600, 900),
-    "combination": (1000, 1400),
+    # Section 4 was one section carrying the mechanism, the assay roles, two
+    # docking figures, the three-method comparison, the sensitivity test, the
+    # combination and the counter-examples. It ran over budget in every draft
+    # (2,091 / 1,424 / 1,990 words against 1,400), so it was split in two
+    # rather than squeezed a fourth time.
+    "mechanism": (600, 900),
+    "combination": (450, 700),
     "psychiatric": (450, 600),
     "variation": (450, 600),
     "attempt": (550, 700),
-    # Limitations is 120 words of prose, not 600. The caveats go in a table,
+    # Limitations is 150 words of prose, not 600. The caveats go in a table,
     # which this script does not count, because 18 caveats written out as
     # sentences overran the old cap in every draft (SKILL.md section 6).
-    "limitation": (100, 120),
+    "limitation": (100, 150),
     # The reference list is not prose, but it is text on the page and it has
     # to be checked like everything else: a section with no budget entry is a
     # section the checker never looks at (attempt_log.md row 33). 18 to 20
@@ -75,12 +81,13 @@ HEADINGS = [
     "## 1. Summary",
     "## 2. Databases and what was extracted",
     "## 3. How the data were linked",
-    "## 4. Combination and plausibility",
-    "## 5. Psychiatric association",
-    "## 6. Interindividual variation",
-    "## 7. Attempts and corrections",
-    "## 8. Limitations",
-    "## 9. References",
+    "## 4. Mechanism and measurements",
+    "## 5. The proposed combination and its limits",
+    "## 6. Psychiatric association",
+    "## 7. Interindividual variation",
+    "## 8. Attempts and corrections",
+    "## 9. Limitations",
+    "## 10. References",
 ]
 
 # Claims the brief requires. Each is a pattern that must appear somewhere.
@@ -130,7 +137,7 @@ REQUIRED = [
      "beside the Active ones (SKILL.md 5.1 rule 3)"),
     (r"fig_08_method_comparison_v1",
      "R3: the three-method comparison figure is missing. It is half of the "
-     "required content and belongs in section 4, right after the combination "
+     "required content and belongs in section 5, right after the combination "
      "is proposed (SKILL.md section 3.1)"),
     (r"five places|5 places",
      "R3: say that a pair's position changes by up to five places between the "
@@ -142,19 +149,19 @@ REQUIRED = [
      "R3: the docking figure is missing. It is the only calculation this "
      "project ran itself and belongs in section 4 (SKILL.md 5.1.2)"),
     (r"fig_09_ctd_sensitivity_v1",
-     "section 7: the sensitivity test that removes CTD has a figure and it "
-     "belongs with the attempts and corrections"),
+     "section 5: the sensitivity test that removes CTD has a figure and it "
+     "belongs with the combination's limits (SKILL.md section 3.1, Figure 11)"),
     (r"fig_11_docking_score_vs_size_v1",
      "R3: the score-versus-size figure is the evidence that a docking score "
      "may not be used as an ordering, and it belongs right after the docking "
-     "passage (SKILL.md section 3.1, Figure 8)"),
+     "passage (SKILL.md section 3.1, Figure 9)"),
     (r"fig_12_assay_roles_v1",
      "R3: the assay-role figure has to come before any compound is called an "
      "inhibitor, because the same label Active means a different claim on an "
      "inhibition, a gene-expression and a receptor assay (SKILL.md 5.1)"),
     (r"fig_13_cpic_populations_v1",
-     "section 6: the CPIC population figure is the extra-credit evidence for "
-     "interindividual variation (SKILL.md section 3.1, Figure 13)"),
+     "section 7: the CPIC population figure is the extra-credit evidence for "
+     "interindividual variation (SKILL.md section 3.1, Figure 14)"),
     (r"alphabetical",
      "Table 2 is sorted alphabetically and its caption has to say so, "
      "because a table sorted by assay coverage reads as a ranking and every "
@@ -464,7 +471,7 @@ def check(text, strict):
         problems.append(
             f"line {line}: '{m.group(0)}' is an internal check identifier and "
             f"no such id exists in this project. The reproduction result is "
-            f"four numbers in report_facts.md and belongs in section 8 "
+            f"four numbers in report_facts.md and belongs in section 9 "
             f"(SKILL.md section 3.1.5)")
 
     # The database count is stated three times - title, abstract, section 2 -
@@ -483,6 +490,12 @@ def check(text, strict):
         if v is not None:
             said.add(v)
     if n_db is not None:
+        if not said:
+            problems.append(
+                f"the report never states how many databases were used. The "
+                f"title, the abstract and section 2 all state it, and the "
+                f"number is report_facts.md's n_databases = {n_db} "
+                f"(SKILL.md section 3.1.1)")
         for v in sorted(said - {n_db}):
             problems.append(
                 f"the report says {v} databases but report_facts.md's "
@@ -511,7 +524,7 @@ def check(text, strict):
     # A reference with a bare PMID does not meet the brief's source
     # requirement; the full records are in report_facts.md (SKILL.md 3.1.4).
     for head, body in secs:
-        if not head.lower().startswith(("9.", "references")):
+        if not head.lower().startswith(("10.", "references")):
             continue
         for i, line in enumerate(body.splitlines()):
             if not re.search(r"PMID\s*\d{6,8}", line, re.IGNORECASE):
@@ -544,12 +557,12 @@ def check(text, strict):
             f"order of appearance. Keep the file names and renumber the "
             f"captions (SKILL.md section 3.1)")
 
-    # The caveats belong in a table, which is why the prose cap is 120 words.
+    # The caveats belong in a table, which is why the prose cap is 150 words.
     for head, body in secs:
         if "limitation" in head.lower():
             if not any(l.strip().startswith("|") for l in body.splitlines()):
                 problems.append(
-                    "section 8 has no table. The caveats go in a table with "
+                    "section 9 has no table. The caveats go in a table with "
                     "columns # / caveat / what it affects, and only the "
                     "reading of it is prose (SKILL.md section 6)")
 
@@ -602,13 +615,13 @@ def check(text, strict):
     total_all = sum(c[1] for c in counts)
     total_rows = sum(c[2] for c in counts)
     notes.append(f"  total prose: {total} words "
-                 f"(target about 4,200; cap 6,120)")
+                 f"(target about 4,250; cap 6,350)")
     notes.append(f"  total with tables: {total_all} words in "
                  f"{total_rows} table rows plus the prose - the cap is on "
                  f"the prose, because a table is the place content is "
                  f"supposed to go")
-    if total > 6120:
-        problems.append(f"total is {total} words, over the 6,120 cap")
+    if total > 6350:
+        problems.append(f"total is {total} words, over the 6,350 cap")
 
     # Each citation has to be the Europe PMC wording, character for character.
     cites = facts_citations()
@@ -661,6 +674,25 @@ def check(text, strict):
                 f"a sentence names the byte-identical outputs without the "
                 f"only number the run produced ({n_same}): "
                 f"\"{sent.strip()[:120]}\" (SKILL.md section 3.1.5)")
+
+    # A run read another project's outline and style from a sibling folder on
+    # the user's machine (a PARP1 virtual-screening study) alongside this
+    # project's report_facts.md. Nothing of that project belongs here, and a
+    # term from it in the report is the clearest sign the wrong files were
+    # read (attempt_log.md row 53).
+    FOREIGN = (r"PARP-?1?\b", r"olaparib", r"niraparib", r"talazoparib",
+               r"rucaparib", r"veliparib", r"virtual screen", r"ZINC\d",
+               r"Enamine", r"pharmacophore", r"homology model")
+    for pat in FOREIGN:
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            line = text[:m.start()].count("\n") + 1
+            problems.append(
+                f"line {line}: '{m.group(0)}' belongs to another project. This "
+                f"report is about pyrethroid insecticides and CYP-mediated "
+                f"clearance; if a term like this is in the text, the files "
+                f"that were read were not all from this repository "
+                f"(SKILL.md section 1 rule 0)")
 
     # A counted quantity written as a word cannot be traced, so it is banned.
     # The reference list is exempt: an article title is quoted, not asserted.

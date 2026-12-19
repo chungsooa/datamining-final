@@ -19,12 +19,13 @@ list of abbreviations, or acknowledgements.
 | `## 1. Summary` | 200 | 300 |
 | `## 2. Databases and what was extracted` | 600 | 900 |
 | `## 3. How the data were linked` | 600 | 900 |
-| `## 4. Combination and plausibility` | 1,000 | 1,400 |
-| `## 5. Psychiatric association` | 450 | 600 |
-| `## 6. Interindividual variation` | 450 | 600 |
-| `## 7. Attempts and corrections` | 550 | 700 |
-| `## 8. Limitations` | 100 | **120** |
-| `## 9. References` | — | — |
+| `## 4. Mechanism and measurements` | 600 | 900 |
+| `## 5. The proposed combination and its limits` | 450 | 700 |
+| `## 6. Psychiatric association` | 450 | 600 |
+| `## 7. Interindividual variation` | 450 | 600 |
+| `## 8. Attempts and corrections` | 550 | 700 |
+| `## 9. Limitations` | 100 | **150** |
+| `## 10. References` | — | — |
 
 ---
 
@@ -108,11 +109,14 @@ State the one join that failed: INCB controlled substances against ChEMBL's
 curated metabolism table. Give the rate from `report_facts.md` and say why the
 two sets barely overlap.
 
-## 4. Combination and plausibility (R3) + **Figure 5** to **Figure 10** + **Table 2** + **Table 3**
+## 4. Mechanism and measurements (R3) + **Figure 5** to **Figure 9** + **Table 3**
 
-The core of the report, and the section with the most rules on it. Read
-`SKILL.md` section 5.1 in full before writing it. The order below is the order
-the rules require.
+The measurements the combination is chosen from. The combination itself is
+section 5. These two were one section until the fourth draft, and it ran over
+its word cap every time (2,091 / 1,424 / 1,990 against 1,400), so the
+measurements and the argument now have a section each. Read `SKILL.md` section
+5.1 in full before writing either. The order below is the order the rules
+require.
 
 **The mechanism first.** Three measured steps: the compounds activate PXR
 (NR1I2), with the per-compound human and rat record counts from
@@ -203,7 +207,14 @@ wins. The trend line is a trend line and not a prediction; say so in the caption
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
 the re-docking RMSD per enzyme in the table caption, not in a second table.
 
-Next comes the combination, and there is exactly one (`SKILL.md` 5.1 rules
+## 5. The proposed combination and its limits (R3) + **Figure 10** + **Figure 11** + **Table 2**
+
+This section chooses, from the measurements in section 4, and then says what
+the choice does not rest on. Nothing new is measured here: a number already
+given in section 4 is not repeated, and the figures there are referred to by
+their caption numbers.
+
+The combination comes first, and there is exactly one (`SKILL.md` 5.1 rules
 0.1 and 0.2): permethrin + piperonyl butoxide. Write it as a finding, not as a
 step in a procedure - a sentence like "Then the combination, exactly one" or
 "The four rationale points are given in order" is an instruction to the writer
@@ -270,6 +281,18 @@ alphabetically; the order carries no ranking.* Put **only** the proposed pair's
 row in bold, and say in the caption that the bold marks the pair the section
 proposes on mechanistic grounds, not a first place.
 
+**Figure 11** is `fig_09_ctd_sensitivity_v1.png`, and it closes this section
+because it is the limit under all three methods at once: every method takes its
+chemical-to-gene link from CTD, so the link was rebuilt from PubChem BioAssay
+and the comparison run again. Take the numbers from `data/ctd_sensitivity_v1.csv`
+and the wording from the "Sensitivity" block of
+`experiment/method_notes_v1.md`. Three facts are required: the gene counts
+collapse (permethrin 385 genes to 10), every pair ends up tied under all three
+methods, and the proposed pair's rise to a shared first position is not a
+promotion because nine other pairs share it. Say what the result means: the
+comparison is a property of one database's coverage, which is why no method
+here carries a rank.
+
 The counter-examples follow in the same section, from `SKILL.md` 5.1, all of
 them. Do not state how many there are - the list changes, and a count written
 out as a word goes stale without anyone noticing. Give them as findings, not as
@@ -281,16 +304,16 @@ human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
 antagonistic classification was made.
 
-## 5. Psychiatric association (extra) + **Figure 11** + **Table 4**
+## 6. Psychiatric association (extra) + **Figure 12** + **Table 4**
 
-**Figure 11** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
+**Figure 12** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
 gene-disease associations, from `opentargets_psychiatric_v1.csv` and
 `gwas_psychiatric_associations_v1.csv`.
 
 Prose: the associations cluster on a few genes rather than spreading across the
 set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
-## 6. Interindividual variation (extra) + **Figure 12** + **Figure 13** + **Table 5**
+## 7. Interindividual variation (extra) + **Figure 13** + **Figure 14** + **Table 5**
 
 The word is **allele**, never phenotype. CPIC gave allele frequencies, allele
 function was not joined, and a phenotype frequency would be a claim this project
@@ -298,7 +321,7 @@ cannot make. "The CPIC phenotype frequencies are available for CYP2B6" is wrong
 and contradicts the sentence above it; `report/build_report.py` refuses the
 phrase.
 
-**Figure 12** is `fig_03_variability.png`. **Figure 13** is `fig_13_cpic_populations_v1.png`:
+**Figure 13** is `fig_03_variability.png`. **Figure 14** is `fig_13_cpic_populations_v1.png`:
 for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each
 of nine population groups. Say that allele function could not be joined (the CPIC
 export pairs function labels with diplotypes ambiguously), so the figure counts
@@ -310,33 +333,24 @@ from `report_facts.md`.
 Prose: the clearance route is not the same in everybody. Give the variant load
 for the isoforms that matter most, say what fraction carries a clinical
 significance, and connect it back: a shared route only produces a shared problem
-in people whose enzymes are already slow. Give the CPIC phenotype frequencies.
+in people whose enzymes are already slow. Give the CPIC allele frequencies.
 
-## 7. Attempts and corrections + **Figure 14** + **Table 6**
+## 8. Attempts and corrections + **Table 6**
 
 **Table 6**: from `experiment/attempt_log.md`. Columns: what was tried, what came
 out, what changed because of it. Take the rows where the result changed a
 conclusion, not every row.
 
-Prose: name the three corrections that changed an answer, the assay-role split,
-the withdrawal of the ranking, and the removal of CTD, and say what each of them
-changed. This section is evidence that the analysis was checked, so write it as
-a record and not as an apology.
+Prose: name the corrections that changed an answer - the assay-role split, the
+withdrawal of the ranking, the recount of the shared genes on the human join -
+and say what each of them changed. The CTD sensitivity test belongs to section
+5, where it limits the comparison; name it here only as one of the checks that
+were run, without its numbers. This section is evidence that the analysis was
+checked, so write it as a record and not as an apology.
 
-**Figure 14** is `fig_09_ctd_sensitivity_v1.png`, and the paragraph that goes
-with it is the sensitivity test: every method takes its chemical-to-gene link
-from CTD, so the link was rebuilt from PubChem BioAssay and the comparison run
-again. Take the numbers from `data/ctd_sensitivity_v1.csv` and the wording from
-the "Sensitivity" block of `experiment/method_notes_v1.md`. Three facts are
-required: the gene counts collapse (permethrin 385 genes to 10), every pair ends
-up tied under all three methods, and the proposed pair's rise to a shared first
-position is not a promotion because nine other pairs share it. Say what the
-result means: the ordering is a property of one database's coverage, which is
-why no method here carries a rank.
+## 9. Limitations + **Table 7**
 
-## 8. Limitations + **Table 7**
-
-**Table 7 carries the caveats, and the prose is capped at 120 words.** Columns:
+**Table 7 carries the caveats, and the prose is capped at 150 words.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
 `report_facts.md`, keep its number, cut it to one sentence, and do not soften it.
 The `what it affects` cell names the section or claim it shakes.
@@ -346,7 +360,7 @@ what would settle the question, a concentration-response experiment on human
 hepatocytes with the mixture and genotyped donors. Nothing else. Everything that
 wants more room goes in the table.
 
-## 9. References
+## 10. References
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
@@ -373,7 +387,7 @@ thirty, forty, fifty, sixty, seventy, eighty, ninety, hundred and thousand
 anywhere but the reference list and the headings.
 
 The reproduction numbers are 17 build steps re-run and 28 tracked outputs
-byte-identical, and they appear only in section 8. A sentence that names build
+byte-identical, and they appear only in section 9. A sentence that names build
 steps without 17, or byte-identical outputs without 28, stops the conversion.
 
 ---

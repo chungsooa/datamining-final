@@ -10,6 +10,23 @@
 
 ## 1. 저장소 파악
 
+**0. 읽는 범위는 이 저장소 폴더 안으로 한정합니다.** 이 저장소 최상위
+(`data/ experiment/ skill/ report/ README.md requirements.txt`) 바깥의 파일은
+어떤 이유로도 읽지 않습니다. 사용자 홈 디렉터리의 다른 프로젝트 폴더, 상위
+폴더, 다른 과제의 `skill/` 은 전부 범위 밖입니다.
+
+- **`skill/` 또는 `outline.md`·`style.md`·`report_facts.md` 가 두 군데 이상에서
+  발견되면 즉시 멈추고, 찾은 경로를 전부 적어 보고합니다.** 고르지 않습니다.
+  어느 쪽이 이 프로젝트의 것인지는 파일을 읽어서 판단할 수 없고, 잘못 고르면
+  다른 프로젝트의 주제·어조·수치가 보고서에 섞여 들어갑니다. 실제로 4차
+  실행에서 다른 프로젝트(PARP1 가상 스크리닝)의 outline·style 을 이 프로젝트의
+  `report_facts.md` 와 함께 읽은 일이 있었습니다.
+- 작업을 시작하기 전에 읽을 파일의 경로를 전부 출력하고, 모두 같은 저장소
+  최상위 아래인지 확인합니다. 아니면 멈춥니다.
+- 이 보고서의 주제는 **피레스로이드계 살충제와 CYP 매개 청소 경로**입니다.
+  읽은 파일에 다른 표적(예: PARP1), 다른 기법(예: 가상 스크리닝 라이브러리),
+  다른 질환이 나오면 그 파일은 이 프로젝트의 것이 아닙니다.
+
 순서대로 합니다. 건너뛰지 않습니다.
 
 1. 저장소 최상위 `README.md` 의 구성표를 읽습니다. 폴더는 `data/`, `experiment/`,
@@ -151,11 +168,11 @@ Figure 7(`fig_12_assay_roles_v1.png`)이 담당합니다. 파일과 생성 스�
 | Figure 7 | `fig_12_assay_roles_v1.png` | §4 (R3) | assay 종점별 역할 분류(억제 126 / 유도 88 / 수용체 작용 62). 같은 "Active" 가 다른 주장임을 보임 |
 | Figure 8 | `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음**. CYP3A4 는 §5.1.2 규칙 2.1 대로 방법의 한계로만 씀 |
 | Figure 9 | `fig_11_docking_score_vs_size_v1.png` | §4 (R3) | 도킹 점수가 분자 크기를 따라감 (r = −0.89 / −0.84). **도킹 점수를 순위로 쓰면 안 되는 이유** |
-| Figure 10 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
-| Figure 11 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
-| Figure 12 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
-| Figure 13 | `fig_13_cpic_populations_v1.png` | §6 (추가) | CPIC 집단별 비-*1 대립유전자 비율. 기록 없는 칸 3개는 표시함 |
-| Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
+| Figure 10 | `fig_08_method_comparison_v1.png` | §5 (R3) | **세 방법 비교 — R3 에 필수** |
+| Figure 11 | `fig_09_ctd_sensitivity_v1.png` | §5 (R3) | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 (조합의 한계) |
+| Figure 12 | `fig_02_psychiatric_landscape.png` | §6 (추가) | 정신질환 연관 |
+| Figure 13 | `fig_03_variability.png` | §7 (추가) | 개인별 변이 |
+| Figure 14 | `fig_13_cpic_populations_v1.png` | §7 (추가) | CPIC 집단별 비-*1 대립유전자 비율. 기록 없는 칸 3개는 표시함 |
 
 `fig_*_v3.png`, `fig_*_v5.png` 는 수업 중 만든 옛 그림입니다. **보고서에 쓰지
 않습니다.**
@@ -182,17 +199,17 @@ Figure 7(`fig_12_assay_roles_v1.png`)이 담당합니다. 파일과 생성 스�
   | Figure 7 | `fig_12_assay_roles_v1.png` | §4 |
   | Figure 8 | `fig_10_docking_two_enzymes_v1.png` | §4 |
   | Figure 9 | `fig_11_docking_score_vs_size_v1.png` | §4 |
-  | Figure 10 | `fig_08_method_comparison_v1.png` | §4 |
-  | Figure 11 | `fig_02_psychiatric_landscape.png` | §5 |
-  | Figure 12 | `fig_03_variability.png` | §6 |
-  | Figure 13 | `fig_13_cpic_populations_v1.png` | §6 |
-  | Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 |
+  | Figure 10 | `fig_08_method_comparison_v1.png` | §5 |
+  | Figure 11 | `fig_09_ctd_sensitivity_v1.png` | §5 |
+  | Figure 12 | `fig_02_psychiatric_landscape.png` | §6 |
+  | Figure 13 | `fig_03_variability.png` | §7 |
+  | Figure 14 | `fig_13_cpic_populations_v1.png` | §7 |
 
   본문에서 그림을 가리킬 때도 이 번호로 부릅니다. 파일 이름의 번호로 부르지
   않습니다.
 - **`fig_08_method_comparison_v1.png` 은 빠뜨리면 안 됩니다.** 세 방법 비교는
   필수 내용 (3) 의 절반이고, 그림 없이 결론 한 줄로 끝내면 그 절은 미완입니다.
-  §4 의 조합 제시 문단 **바로 뒤**, 반례 목록 앞에 둡니다.
+  §5 의 조합 제시 문단 **바로 뒤**, 반례 목록 앞에 둡니다.
   `report/build_report.py` 가 이 파일 이름을 찾지 못하면 변환하지 않습니다.
 - 캡션은 `Figure N.` 으로 시작하고 영문 한 문장입니다.
 - 그림마다 **바로 아래에 해석 1–2문장**을 둡니다. 그림이 이미 말하는 것을
@@ -229,7 +246,7 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 **표에 들어간 숫자는 산문에서 다시 쓰지 않습니다.** 표는 내용을 옮겨 두는
 자리이고, 옮긴 다음 본문에 그대로 남겨 두면 분량만 두 배가 됩니다.
 
-### 3.1.5 §7 의 표와 재현 결과
+### 3.1.5 §8 의 표와 재현 결과
 
 **Table 6 에는 `experiment/attempt_log.md` 의 행만 들어갑니다.** 결론을 바꾼
 시도를 고르고, 열은 **무엇을 했는가 / 무엇이 나왔는가 / 무엇이 바뀌었는가**
@@ -238,7 +255,7 @@ order carries no ranking." 제안 조합(permethrin + piperonyl butoxide) 행만
 아니므로 표에 넣지 않습니다. `report/build_report.py` 가 `QC-숫자` 꼴을 찾으면
 거부합니다.
 
-**재현 결과는 §8 마지막 문단에만 쓰고, 숫자는 네 개뿐입니다.**
+**재현 결과는 §9 마지막 문단에만 쓰고, 숫자는 네 개뿐입니다.**
 `report_facts.md` 의 "The reproduction run" 절에서 가져옵니다 —
 `n_build_steps_rerun`, `n_build_steps_ok`, `n_tracked_outputs_identical`,
 `n_tracked_outputs_changed`. "seven of eight build steps" 같은 문장은
@@ -309,12 +326,13 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 |---|---|
 | §2 (R1) | `gene_evidence_db_coverage_v3.csv`, 각 DB 의 `experiment/*_log_v1.md` |
 | §3 (R2) | `gene_evidence_table_v3.csv`, `chemical_node_sets_v1.csv`, `compound_enzyme_links_v1.csv` |
-| §4 (R3) | `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`**, `docking_summary_v1.csv`, `docking_redock_validation_v1.csv`, `docking_inputs_v1.csv` |
-| §5 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
-| §6 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv` |
-| §7 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md`, `ctd_sensitivity_v1.csv` |
-| §8 | `experiment/reproduction_check.md`, 각 로그의 "Caveats" 절 |
-| §9 (R4) | `report/references.md` (`europepmc_articles_v1.csv` 에서 생성) |
+| §4 (R3) | **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`**, `chembl_pyrethroid_activities_v1.csv`, `chembl_cns_drug_cyp_v1.csv`, `docking_summary_v1.csv`, `docking_redock_validation_v1.csv`, `docking_inputs_v1.csv` |
+| §5 (R3) | `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
+| §6 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
+| §7 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv` |
+| §8 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
+| §9 | `experiment/reproduction_check.md`, 각 로그의 "Caveats" 절 |
+| §10 (R4) | `report/references.md` (`europepmc_articles_v1.csv` 에서 생성) |
 
 추가 점수 항목은 각각 **그림 1장 + 표 1개**로 요약합니다.
 
@@ -325,7 +343,7 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 
 **수행하지 않은 항목은 하지 않았다고 씁니다.** 빈약한 근거로 채우지 않습니다.
 
-§4 에서 `pubchem_activity_summary_v1.csv` 를 쓰지 않습니다. 그 표는 역할을 구분하지
+§4·§5 에서 `pubchem_activity_summary_v1.csv` 를 쓰지 않습니다. 그 표는 역할을 구분하지
 않고 Active 를 합산해서, 억제 기록과 유전자 발현(유도) 기록이 한 칸에 섞여
 있습니다. 조합 논증에는 역할별로 나뉜 `pubchem_role_summary_v1.csv` 를 씁니다.
 
@@ -625,7 +643,7 @@ CYP2C19 **r = -0.84** 입니다. 그리고 CYP2C19 의 실측 억제제인 티�
 
 ### 5.1.3 농도 수치는 문장에 나열하지 않습니다
 
-1차 생성본의 §4 는 "11.2 uM, 7.94, 39.8, 44.7, 50.1 ..." 처럼 값을 줄줄이
+1차 생성본의 §4(당시 구성) 는 "11.2 uM, 7.94, 39.8, 44.7, 50.1 ..." 처럼 값을 줄줄이
 이어 썼습니다. 읽는 사람이 머리에 담을 수 없는 문장이고, 그 자리에서 100단어
 가까이를 씁니다.
 
@@ -722,12 +740,13 @@ PXR 활성화와 CYP3A4 억제의 개별 농도는 `fig_15_pxr_cyp_measurements_
 | 1 | Summary | 1 (0.5) |
 | 2 | Databases and what was extracted (R1) | 3 (2) |
 | 3 | How the data were linked (R2) | 3 (2) |
-| 4 | Combination and plausibility (R3) | 4 (3.5) |
-| 5 | Psychiatric association (추가) | 2 (1.5) |
-| 6 | Interindividual variation (추가) | 2 (1.5) |
-| 7 | Attempts and corrections | 2 (1.5) |
-| 8 | Limitations | 1 (0.5) |
-| 9 | References (R4) | 1 (0.5) |
+| 4 | Mechanism and measurements (R3) | 2 (1.5) |
+| 5 | The proposed combination and its limits (R3) | 2 (1.5) |
+| 6 | Psychiatric association (추가) | 2 (1.5) |
+| 7 | Interindividual variation (추가) | 2 (1.5) |
+| 8 | Attempts and corrections | 2 (1.5) |
+| 9 | Limitations | 1 (0.5) |
+| 10 | References (R4) | 1 (0.5) |
 | | **합계** | **19 (13)** |
 
 쪽수는 쓰는 중에 셀 수 없으므로 **단어 수로 통제합니다.** 본문 1쪽 ≈ 450 단어,
@@ -738,13 +757,14 @@ PXR 활성화와 CYP3A4 억제의 개별 농도는 `fig_15_pxr_cyp_measurements_
 | 1 Summary | 200 | 300 |
 | 2 Databases (R1) | 600 | 900 |
 | 3 Linking (R2) | 600 | 900 |
-| 4 Combination (R3) | 1,000 | 1,400 |
-| 5 Psychiatric | 450 | 600 |
-| 6 Variation | 450 | 600 |
-| 7 Attempts | 550 | 700 |
-| 8 Limitations | 100 | **120** |
-| 9 References | 250 | 600 |
-| **합계** | **4,200** | **6,120** |
+| 4 Mechanism and measurements (R3) | 600 | 900 |
+| 5 Combination and its limits (R3) | 450 | 700 |
+| 6 Psychiatric | 450 | 600 |
+| 7 Variation | 450 | 600 |
+| 8 Attempts | 550 | 700 |
+| 9 Limitations | 100 | **150** |
+| 10 References | 250 | 600 |
+| **합계** | **4,250** | **6,350** |
 
 `python3 report/build_report.py --check` 가 절별 단어 수를 세어 상한과 비교합니다.
 상한을 넘으면 그 절을 고치기 전에는 변환하지 않습니다.
@@ -759,11 +779,19 @@ PXR 활성화와 CYP3A4 억제의 개별 농도는 `fig_15_pxr_cyp_measurements_
 뜻입니다. 상한에 걸리면 문장을 표로 옮기는 것이 정답이고, 표를 지워 글을 남기는
 것은 반대로 가는 것입니다.
 
-**§8 Limitations 는 120 단어입니다. 이것은 산문의 상한이고, 주의사항 자체는 표로
+**§4 와 §5 는 원래 한 절이었고, 네 번 연속 상한을 넘겨서 쪼갠 것입니다.**
+한 절에 기전·assay 역할·도킹 두 장·세 방법 비교·민감도·조합·반례가 모두
+들어 있었고, 생성본마다 2,091 → 1,424 → 1,990 단어가 나왔습니다(상한 1,400).
+모델을 조여서 될 일이 아니었습니다. 이제 **§4 는 측정값**(PXR·억제/유도·
+assay 역할·도킹), **§5 는 그 측정값으로 고른 조합과 그 한계**(조합 제시,
+세 방법 비교, CTD 민감도, 반례)입니다. 어느 쪽이 길어지면 그 절 안에서
+문장을 표나 그림으로 옮기고, 절 경계를 넘겨 옮기지 않습니다.
+
+**§9 Limitations 는 150 단어입니다. 이것은 산문의 상한이고, 주의사항 자체는 표로
 씁니다.** 450 단어 상한은 지킬 수 없는 규칙이었습니다 — 주의사항이 18개인데
 산문으로 풀면 어느 모델이 써도 넘깁니다. 구조를 바꿉니다.
 
-| §8 의 구성 | 분량 |
+| §9 의 구성 | 분량 |
 |---|---|
 | 주의사항 표 (`report_facts.md` 끝의 목록 전부) | 단어 수에 들어가지 않음 |
 | 표 아래 해석 2–3문장 | 약 80 단어 |
@@ -772,7 +800,7 @@ PXR 활성화와 CYP3A4 억제의 개별 농도는 `fig_15_pxr_cyp_measurements_
 표의 열은 **`#` / `caveat` / `what it affects`** 입니다. `#` 는
 `report_facts.md` 의 주의사항 번호를 그대로 씁니다. `caveat` 는 한 문장으로
 줄이고, 누그러뜨리지 않습니다. `what it affects` 는 그 주의사항이 흔드는 절이나
-주장을 적습니다 (예: *the substrate leg of the combination*, *§4 position
+주장을 적습니다 (예: *the substrate leg of the combination*, *§5 position
 comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이지 항목 수가
 아닙니다.
 
@@ -854,7 +882,7 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] 수량을 영어 단어로 쓴 곳이 없다 (전부 숫자, §3.1.6)
 [ ] 참고문헌 각 항목이 report_facts.md 의 Full citations 행과 글자까지
     같다 (저널명·제목을 바꾸지 않았다, §3.1.4)
-[ ] 재현 숫자가 빌드 17단계 / 바이트 동일 28개뿐이고 §8 에만 있다 (§3.1.5)
+[ ] 재현 숫자가 빌드 17단계 / 바이트 동일 28개뿐이고 §9 에만 있다 (§3.1.5)
 [ ] R3 제안 쌍의 사람 공통 유전자를 2개(CYP1A1, CYP1A2)로 썼고, 그중
     하나가 단일 PMID 에 기댄다는 것과 다른 피레스로이드 쌍보다 적다는
     것을 같은 절에 썼다 (§5.1 반례 2)
@@ -871,8 +899,8 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
     결합 방식(포즈)을 주장하지 않았다
 [ ] R3 양성·음성 대조의 점수와 그 근거(PMID)를 같이 썼다
 [ ] R3 도킹 값에 *measured* 가 아니라 *predicted* 를 썼다
-[ ] §7 CTD 를 뺀 민감도 분석 결과를 썼다 (순서가 바뀌고 전부 동점이 됨)
-[ ] 그림 14장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
+[ ] §5 CTD 를 뺀 민감도 분석 결과를 썼다 (순서가 바뀌고 전부 동점이 됨)
+[ ] 그림 14장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §5 조합
     제시 문단 뒤에 있다
 [ ] 캡션 번호가 **등장 순서대로** Figure 1–14 이다
 [ ] `fig_07_combination_axes.png` 를 쓰지 않았다 (역할을 섞어 센 그림, §3.1)
@@ -888,9 +916,13 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] R3 `fig_12_assay_roles_v1.png` 이 어떤 화합물을 억제제라고 부르기 **전에**
     나온다
 [ ] §2 `fig_14_y_confound_v1.png` 으로 Y 유전자 제외 근거를 보였다 (49 → 5)
-[ ] §6 `fig_13_cpic_populations_v1.png` 을 넣고, 대립유전자 기능을 조인하지
+[ ] §7 `fig_13_cpic_populations_v1.png` 을 넣고, 대립유전자 기능을 조인하지
     못했다는 한계를 같이 썼다
-[ ] §8 주의사항이 표로 들어갔고, 산문이 120 단어 이하다
+[ ] §9 주의사항이 표로 들어갔고, 산문이 150 단어 이하다
+[ ] §4 는 측정값, §5 는 조합과 그 한계로 나뉘어 있고, §4 의 숫자를 §5 에서
+    반복하지 않았다 (§6)
+[ ] 읽은 파일이 전부 이 저장소 폴더 안이고, 다른 프로젝트 용어(PARP1 등)가
+    없다 (§1 규칙 0)
 [ ] 제목·초록·§2 의 데이터베이스 개수가 모두 `n_databases` 와 같고, Table 1 의
     행 수도 같다 (§3.1.1)
 [ ] Table 2 가 알파벳 순이고, 캡션에 정렬 기준이 있으며, 제안 조합 행만
