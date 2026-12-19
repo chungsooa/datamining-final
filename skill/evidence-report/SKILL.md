@@ -115,11 +115,11 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 
 ### 3.1 어느 그림을 어디에 쓰는가
 
-보고서가 쓸 그림은 아래 14장입니다. 전부 `experiment/` 에 있고 README 의 빌드
+보고서가 쓸 그림은 아래 15장입니다. 전부 `experiment/` 에 있고 README 의 빌드
 명령 목록에 있는 스크립트들이 생성합니다. **새 그림을 그리지
 않습니다.** 필요하면 생성 스크립트를 고치고 다시 돌립니다.
 
-표의 순서가 곧 보고서 등장 순서이고, 캡션 번호 Figure 1~14 는 이 순서입니다.
+표의 순서가 곧 보고서 등장 순서이고, 캡션 번호 Figure 1~15 는 이 순서입니다.
 
 | 캡션 | 파일 | 쓰는 절 | 무엇을 보이는가 |
 |---|---|---|---|
@@ -128,15 +128,16 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 | Figure 3 | `fig_05_integration_map.png` | §3 (R2) | DB 간 연결 지도. 실선/점선 구분 |
 | Figure 4 | `fig_06_literature_support.png` | §3 (R2) | 주장별 색인 논문 수 |
 | Figure 5 | `fig_04_mechanism_chain.png` | §4 (R3) | 측정값으로 본 기전 사슬 |
-| Figure 6 | `fig_12_assay_roles_v1.png` | §4 (R3) | assay 종점별 역할 분류(억제 126 / 유도 88 / 수용체 작용 62). 같은 "Active" 가 다른 주장임을 보임 |
-| Figure 7 | `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음**. CYP3A4 는 §5.1.2 규칙 2.1 대로 방법의 한계로만 씀 |
-| Figure 8 | `fig_11_docking_score_vs_size_v1.png` | §4 (R3) | 도킹 점수가 분자 크기를 따라감 (r = −0.89 / −0.84). **도킹 점수를 순위로 쓰면 안 되는 이유** |
-| Figure 9 | `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
-| Figure 10 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
-| Figure 11 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
-| Figure 12 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
-| Figure 13 | `fig_13_cpic_populations_v1.png` | §6 (추가) | CPIC 집단별 비-*1 대립유전자 비율. 기록 없는 칸 3개는 표시함 |
-| Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
+| Figure 6 | `fig_15_pxr_cyp_measurements_v1.png` | §4 (R3) | PXR 활성화·CYP3A4 억제 **측정 농도 전건**. 본문의 숫자 나열을 대체함 (§5.1.3) |
+| Figure 7 | `fig_12_assay_roles_v1.png` | §4 (R3) | assay 종점별 역할 분류(억제 126 / 유도 88 / 수용체 작용 62). 같은 "Active" 가 다른 주장임을 보임 |
+| Figure 8 | `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음**. CYP3A4 는 §5.1.2 규칙 2.1 대로 방법의 한계로만 씀 |
+| Figure 9 | `fig_11_docking_score_vs_size_v1.png` | §4 (R3) | 도킹 점수가 분자 크기를 따라감 (r = −0.89 / −0.84). **도킹 점수를 순위로 쓰면 안 되는 이유** |
+| Figure 10 | `fig_07_combination_axes.png` | §4 (R3) | 쌍별 공유 경로의 **assay 커버리지**. 알파벳 순이며 순위가 아님 |
+| Figure 11 | `fig_08_method_comparison_v1.png` | §4 (R3) | **세 방법 비교 — R3 에 필수** |
+| Figure 12 | `fig_02_psychiatric_landscape.png` | §5 (추가) | 정신질환 연관 |
+| Figure 13 | `fig_03_variability.png` | §6 (추가) | 개인별 변이 |
+| Figure 14 | `fig_13_cpic_populations_v1.png` | §6 (추가) | CPIC 집단별 비-*1 대립유전자 비율. 기록 없는 칸 3개는 표시함 |
+| Figure 15 | `fig_09_ctd_sensitivity_v1.png` | §7 | CTD 를 뺐을 때 쌍 비교가 어떻게 되는가 |
 
 `fig_*_v3.png`, `fig_*_v5.png` 는 수업 중 만든 옛 그림입니다. **보고서에 쓰지
 않습니다.**
@@ -145,7 +146,7 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
 기준이고, `report/build_report.py` 가 변환할 때 찾아냅니다.
 
 ```markdown
-![Figure 10. Candidate combinations under three methods.](experiment/fig_08_method_comparison_v1.png)
+![Figure 11. Candidate combinations under three methods.](experiment/fig_08_method_comparison_v1.png)
 ```
 
 - **번호는 등장 순서대로 매깁니다.** 파일 이름의 번호(`fig_05`, `fig_07`)는
@@ -159,15 +160,16 @@ R1 절에 아래 두 줄을 반드시 넣습니다. 빠진 물질을 말없이 �
   | Figure 3 | `fig_05_integration_map.png` | §3 |
   | Figure 4 | `fig_06_literature_support.png` | §3 |
   | Figure 5 | `fig_04_mechanism_chain.png` | §4 |
-  | Figure 6 | `fig_12_assay_roles_v1.png` | §4 |
-  | Figure 7 | `fig_10_docking_two_enzymes_v1.png` | §4 |
-  | Figure 8 | `fig_11_docking_score_vs_size_v1.png` | §4 |
-  | Figure 9 | `fig_07_combination_axes.png` | §4 |
-  | Figure 10 | `fig_08_method_comparison_v1.png` | §4 |
-  | Figure 11 | `fig_02_psychiatric_landscape.png` | §5 |
-  | Figure 12 | `fig_03_variability.png` | §6 |
-  | Figure 13 | `fig_13_cpic_populations_v1.png` | §6 |
-  | Figure 14 | `fig_09_ctd_sensitivity_v1.png` | §7 |
+  | Figure 6 | `fig_15_pxr_cyp_measurements_v1.png` | §4 |
+  | Figure 7 | `fig_12_assay_roles_v1.png` | §4 |
+  | Figure 8 | `fig_10_docking_two_enzymes_v1.png` | §4 |
+  | Figure 9 | `fig_11_docking_score_vs_size_v1.png` | §4 |
+  | Figure 10 | `fig_07_combination_axes.png` | §4 |
+  | Figure 11 | `fig_08_method_comparison_v1.png` | §4 |
+  | Figure 12 | `fig_02_psychiatric_landscape.png` | §5 |
+  | Figure 13 | `fig_03_variability.png` | §6 |
+  | Figure 14 | `fig_13_cpic_populations_v1.png` | §6 |
+  | Figure 15 | `fig_09_ctd_sensitivity_v1.png` | §7 |
 
   본문에서 그림을 가리킬 때도 이 번호로 부릅니다. 파일 이름의 번호로 부르지
   않습니다.
@@ -487,6 +489,29 @@ CYP2C19 **r = -0.84** 입니다. 그리고 CYP2C19 의 실측 억제제인 티�
 있고, 그 근거는 역할 기준 기전 근거입니다. 도킹은 그 논증을 **시험**하는
 것이지 고르는 수단이 아닙니다. 도킹 결과가 조합과 어긋나면 어긋난 대로 씁니다.
 
+### 5.1.3 농도 수치는 문장에 나열하지 않습니다
+
+1차 생성본의 §4 는 "11.2 uM, 7.94, 39.8, 44.7, 50.1 ..." 처럼 값을 줄줄이
+이어 썼습니다. 읽는 사람이 머리에 담을 수 없는 문장이고, 그 자리에서 100단어
+가까이를 씁니다.
+
+**규칙**: PXR 활성화와 CYP3A4 억제의 개별 농도는 `fig_15_pxr_cyp_measurements_v1.png`
+(Figure 6)에 전부 들어 있습니다. 본문은 **값을 나열하지 않고** 다음 형태로
+한 줄만 씁니다.
+
+> The individual concentrations, with the species and the kind of measurement
+> for each record, are in Figure 6.
+
+- 본문에 **연달아 네 개 이상의 수치**를 쉼표로 잇지 않습니다.
+  `report/build_report.py` 가 이 꼴을 찾으면 거부합니다. 표 안의 숫자는
+  예외입니다.
+- 범위를 말할 필요가 있으면 **양 끝 두 값만** 씁니다 (예: 6.31–50.1 uM).
+  유효숫자 3자리 규칙(§6)은 그대로 적용됩니다.
+- 논증에 꼭 필요한 **단일 값 하나**(예: PBO 의 CYP3A4 IC50 3 uM)는 문장에
+  써도 됩니다. 금지되는 것은 목록이지 수치 자체가 아닙니다.
+- 그림 아래 해석 문장은 두 개를 넘지 않습니다. 하나는 무엇이 보이는가,
+  하나는 **세 종류의 측정이 서로 비교되지 않는다**는 제한입니다.
+
 ### 5.2 공통 근거 규칙
 
 1. 공통 노드가 많을수록 상호작용 가능성이 높다고 **읽되**, 그것은 가설이지
@@ -688,9 +713,12 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] R3 양성·음성 대조의 점수와 그 근거(PMID)를 같이 썼다
 [ ] R3 도킹 값에 *measured* 가 아니라 *predicted* 를 썼다
 [ ] §7 CTD 를 뺀 민감도 분석 결과를 썼다 (순서가 바뀌고 전부 동점이 됨)
-[ ] 그림 14장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
+[ ] 그림 15장이 전부 들어갔고, `fig_08_method_comparison_v1.png` 이 §4 조합
     제시 문단 뒤에 있다
-[ ] 캡션 번호가 **등장 순서대로** Figure 1–14 이다
+[ ] 캡션 번호가 **등장 순서대로** Figure 1–15 이다
+[ ] R3 농도 수치를 문장에 나열하지 않고 `fig_15_pxr_cyp_measurements_v1.png`
+    으로 옮겼다 (§5.1.3)
+[ ] 변환 후 실제 쪽수가 20쪽 이하다 (`build_report.py` 가 출력함)
 [ ] R3 CYP3A4 도킹 점수로 화합물을 비교하거나 선별하지 않았고, 재도킹 실패를
     방법의 한계로 기술했다 (§5.1.2 규칙 2.1)
 [ ] R3 결합 가능성 문장이 CYP2C19 에만 있고, "이 구조와 이 설정에서 활성

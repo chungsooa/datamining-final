@@ -150,6 +150,10 @@ REQUIRED = [
     (r"fig_13_cpic_populations_v1",
      "section 6: the CPIC population figure is the extra-credit evidence for "
      "interindividual variation (SKILL.md section 3.1, Figure 13)"),
+    (r"fig_15_pxr_cyp_measurements_v1",
+     "R3: the PXR and CYP3A4 concentrations belong in a figure, not in a "
+     "sentence. Insert it where the mechanism is described and write 'the "
+     "values are in Figure N' (SKILL.md 5.1.3)"),
     (r"fig_14_y_confound_v1",
      "section 2: the Y-linked confound check has a figure, and the reason the "
      "seven Y genes are set aside has to be shown, not asserted"),
@@ -289,6 +293,26 @@ def check(text, strict):
             f"in the method comparison, named as a position and not as a "
             f"candidate.")
 
+    # No run of bare concentrations in the prose. The first draft wrote
+    # "11.2 uM, 7.94, 39.8, 44.7, 50.1 ..." which no reader can hold; those
+    # records are fig_15 now (SKILL.md 5.1.3).
+    runs = re.compile(r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
+                      r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
+                      r"\d+(?:\.\d+)?\s*(?:uM|µM)?\s*,\s*"
+                      r"\d+(?:\.\d+)?")
+    for m in runs.finditer(text):
+        before = text[:m.start()]
+        if before.rstrip().endswith("|") or "\n|" in text[m.start():m.end()]:
+            continue                      # a table row is where numbers belong
+        line = before.count("\n") + 1
+        if text.split("\n")[line - 1].lstrip().startswith("|"):
+            continue
+        problems.append(
+            f"line {line}: '{m.group(0)[:40]}...' is a run of four or more "
+            f"values in prose. Concentrations go in "
+            f"fig_15_pxr_cyp_measurements_v1.png and the sentence says where "
+            f"to look (SKILL.md 5.1.3)")
+
     # Caption numbers run in order of appearance (SKILL.md section 3.1).
     caps = [int(n) for n in re.findall(r"(?:\*\*)?Figure (\d+)\.", text)]
     if caps != sorted(set(caps)) or (caps and caps[0] != 1):
@@ -367,18 +391,62 @@ def check(text, strict):
     return problems
 
 
-def convert():
+# A figure at full body width eats most of a page, and the brief gives a
+# tie-break to the shorter report. Every image is therefore inserted at
+# FIG_WIDTH_IN inches, about three quarters of the 6.3 inch body width of a
+# default A4 page with 1 inch margins. Captions stay full width.
+FIG_WIDTH_IN = 4.5
+PAGE_CAP = 20
+
+IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")
+
+
+def size_images(text):
+    """Give every image an explicit width, keeping one it already has."""
+    n = [0]
+
+    def sub(m):
+        attr = m.group(2)
+        if attr and "width" in attr:
+            return m.group(0)
+        n[0] += 1
+        if attr:
+            return m.group(1) + attr[:-1] + f" width={FIG_WIDTH_IN}in}}"
+        return m.group(1) + f"{{width={FIG_WIDTH_IN}in}}"
+
+    out = IMG.sub(sub, text)
+    return out, n[0]
+
+
+def page_count(pdf):
+    """Pages in a pdf, or None when pdfinfo is not installed."""
+    if not shutil.which("pdfinfo"):
+        return None
+    r = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True)
+    m = re.search(r"^Pages:\s+(\d+)", r.stdout, re.M)
+    return int(m.group(1)) if m else None
+
+
+def convert(src=SRC, stem="report"):
     if not shutil.which("pandoc"):
         print("pandoc not found; cannot convert. Install pandoc or convert "
               "report.md by hand.")
         return 1
-    docx = os.path.join(HERE, "report.docx")
-    pdf = os.path.join(HERE, "report.pdf")
-    base = ["pandoc", SRC, "--resource-path",
+    with open(src, encoding="utf-8") as f:
+        sized, n_sized = size_images(f.read())
+    tmp = os.path.join(HERE, f".{stem}.sized.md")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(sized)
+    print(f"figures given an explicit width of {FIG_WIDTH_IN} in: {n_sized}")
+
+    docx = os.path.join(HERE, f"{stem}.docx")
+    pdf = os.path.join(HERE, f"{stem}.pdf")
+    base = ["pandoc", tmp, "--resource-path",
             os.pathsep.join([HERE, os.path.join(ROOT, "experiment")]),
             "--toc", "--toc-depth=2"]
     subprocess.run(base + ["-o", docx], check=True, cwd=ROOT)
     print(f"wrote {os.path.relpath(docx, ROOT)}")
+    os.remove(tmp)
     # LibreOffice gives a pdf that matches the docx, which is what gets read
     if shutil.which("soffice"):
         subprocess.run(["soffice", "--headless", "--convert-to", "pdf",
@@ -386,6 +454,17 @@ def convert():
                        check=False, stdout=subprocess.DEVNULL)
         if os.path.exists(pdf):
             print(f"wrote {os.path.relpath(pdf, ROOT)}")
+            pages = page_count(pdf)
+            if pages is None:
+                print("pdfinfo not installed; page count not measured")
+            else:
+                print(f"pages: {pages} (cap {PAGE_CAP})")
+                if pages > PAGE_CAP:
+                    print(f"OVER: the report is {pages - PAGE_CAP} page(s) "
+                          "over the cap. Do not shrink the figures or the "
+                          "type. Look first for two figures that show the "
+                          "same comparison and drop one (SKILL.md section "
+                          "3.1), then move prose into a table.")
     return 0
 
 

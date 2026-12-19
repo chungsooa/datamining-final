@@ -45,6 +45,7 @@ BUILD_STEPS = [
     (HERE, "build_y_confound_figure_v1.py", ["--overwrite"]),
     (HERE, "build_docking_figure_v1.py", ["--overwrite"]),
     (HERE, "build_docking_size_figure_v1.py", ["--overwrite"]),
+    (HERE, "build_pxr_measurements_figure_v1.py", ["--overwrite"]),
     (SKILL, "build_report_facts.py", []),
     (SKILL, "build_data_dictionary.py", []),
 ]
@@ -90,6 +91,7 @@ TRACKED = [
     (HERE, "fig_14_y_confound_v1.png"),
     (HERE, "fig_10_docking_two_enzymes_v1.png"),
     (HERE, "fig_11_docking_score_vs_size_v1.png"),
+    (HERE, "fig_15_pxr_cyp_measurements_v1.png"),
     (SKILL, "report_facts.md"),
 ]
 

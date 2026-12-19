@@ -22,6 +22,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `build_y_confound_figure_v1.py` | ok |
 | `build_docking_figure_v1.py` | ok |
 | `build_docking_size_figure_v1.py` | ok |
+| `build_pxr_measurements_figure_v1.py` | ok |
 | `build_report_facts.py` | ok |
 | `build_data_dictionary.py` | ok |
 
@@ -55,6 +56,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `fig_14_y_confound_v1.png` | identical |
 | `fig_10_docking_two_enzymes_v1.png` | identical |
 | `fig_11_docking_score_vs_size_v1.png` | identical |
+| `fig_15_pxr_cyp_measurements_v1.png` | identical |
 | `report_facts.md` | identical |
 
 ## Self-checks reported by each log

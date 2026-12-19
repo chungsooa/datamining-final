@@ -88,3 +88,10 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - **Shows:** which enriched pathways depend on the seven Y-linked genes and which do not, by rerunning the same test without them.
 - **Cannot show:** that the surviving pathways are caused by depression. Over-representation is a statement about the gene list, and GSE251778 measured no chemical exposure.
 - **Is not:** a comparison of effect sizes. The axis is an FDR, so a line that moves right became more surprising, not larger.
+
+## fig_15_pxr_cyp_measurements_v1.png
+
+- 18 records, 3 of 5 compounds; retrieved 2026-12-17
+- **Shows:** every concentration ChEMBL holds for these compounds on PXR (NR1I2) and on CYP3A4, as one marker per record, with the species of the receptor in the marker shape and the kind of measurement in the colour.
+- **Cannot show:** which compound acts at a lower concentration than another. The three kinds of measurement on this axis are different experiments and are not calibrated against each other; the axis is shared for reading, not for ranking. It also cannot show potency in people: the rat records are rat, and a human qHTS potency is a cell assay, not a dose.
+- **Is not:** a dose-response curve. Each marker is one summary value already fitted by the depositor, so the spread inside a compound is between experiments, not inside one.

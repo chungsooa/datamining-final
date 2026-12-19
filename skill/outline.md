@@ -97,7 +97,7 @@ State the one join that failed: INCB controlled substances against ChEMBL's
 curated metabolism table. Give the rate from `report_facts.md` and say why the
 two sets barely overlap.
 
-## 4. Combination and plausibility (R3) + **Figure 5** to **Figure 10** + **Table 2** + **Table 3**
+## 4. Combination and plausibility (R3) + **Figure 5** to **Figure 11** + **Table 2** + **Table 3**
 
 The core of the report, and the section with the most rules on it. Read
 `SKILL.md` section 5.1 in full before writing it. The order below is the order
@@ -113,7 +113,20 @@ short paragraph: induction raises CYP3A4 and inhibition lowers it, the
 concentration ranges overlap, and the net direction of a mixture is not predicted
 by this analysis. Do not smooth this over.
 
-**Then the roles behind the word "Active", with Figure 6**
+**The concentrations go in Figure 6**, `fig_15_pxr_cyp_measurements_v1.png`,
+not in the sentences. Every PXR and CYP3A4 record ChEMBL holds for these
+compounds is a marker there, with the species in the marker shape and the kind
+of measurement in the colour. The prose says one line - the individual
+concentrations, with the species and the kind of measurement for each record,
+are in Figure 6 - and then says only what the figure cannot: a qHTS potency, a
+binding AC50 and an enzyme IC50 are three different experiments on one axis, so
+a value further left is not a stronger effect than a value further right in
+another colour. Four or more values in a row, separated by commas, are refused
+by `report/build_report.py`; a range may be given as its two end values and a
+single decisive number may be stated (SKILL.md 5.1.3). Two compounds have no
+record in this source and their lanes are marked NA, which is not zero.
+
+**Then the roles behind the word "Active", with Figure 7**
 (`fig_12_assay_roles_v1.png`). Before any compound is called an inhibitor, show
 that the 292 PubChem ADME records split by endpoint into 126 inhibition, 88
 gene-expression and 62 receptor records, and that the same label "Active" means a
@@ -123,7 +136,7 @@ their roles different; bifenthrin's CYP3A4 Actives are mostly induction, not
 inhibition. Say in the caption sentence that the panels pool all target genes, so
 a bar is larger than the CYP3A4-only count quoted in the prose.
 
-**Then the docking experiment, with Figure 7**
+**Then the docking experiment, with Figure 8**
 (`fig_10_docking_two_enzymes_v1.png`). This is the one calculation this
 project ran itself, so say what it is before saying what it found: eight
 ligands, the five study compounds and three controls, docked into human
@@ -157,7 +170,7 @@ In the caption, and again in the prose: **the two panels may not be compared
 with each other.** Different structures, different boxes, uncalibrated score.
 Compare compounds inside one enzyme and stop there.
 
-**Figure 8** is `fig_11_docking_score_vs_size_v1.png`, and it belongs
+**Figure 9** is `fig_11_docking_score_vs_size_v1.png`, and it belongs
 immediately after the docking passage because it is the evidence for the limit
 just stated: the docking score tracks the number of heavy atoms (r = -0.89 at
 CYP3A4, r = -0.84 at CYP2C19), and the three compounds with measured inhibition
@@ -176,11 +189,11 @@ given there, on the separation of roles, and do not name a second candidate pair
 anywhere in this paragraph. Where the shared enzyme is named, use the sentence
 `SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
 
-**Figure 9** is `fig_07_combination_axes.png`: assay coverage per pair,
+**Figure 10** is `fig_07_combination_axes.png`: assay coverage per pair,
 alphabetical. Say in the sentence below it that it is coverage and not an
 ordering.
 
-**Then Figure 10**, `fig_08_method_comparison_v1.png`, immediately after the
+**Then Figure 11**, `fig_08_method_comparison_v1.png`, immediately after the
 combination paragraph and before the counter-examples. Three sentences of prose
 go with it and all three facts are required:
 
@@ -208,18 +221,18 @@ human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
 antagonistic classification was made.
 
-## 5. Psychiatric association (extra) + **Figure 11** + **Table 4**
+## 5. Psychiatric association (extra) + **Figure 12** + **Table 4**
 
-**Figure 11** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
+**Figure 12** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
 gene-disease associations, from `opentargets_psychiatric_v1.csv` and
 `gwas_psychiatric_associations_v1.csv`.
 
 Prose: the associations cluster on a few genes rather than spreading across the
 set. Note where GWAS Catalog agrees with Open Targets and where it does not.
 
-## 6. Interindividual variation (extra) + **Figure 12** + **Figure 13** + **Table 5**
+## 6. Interindividual variation (extra) + **Figure 13** + **Figure 14** + **Table 5**
 
-**Figure 12** is `fig_03_variability.png`. **Figure 13** is `fig_13_cpic_populations_v1.png`:
+**Figure 13** is `fig_03_variability.png`. **Figure 14** is `fig_13_cpic_populations_v1.png`:
 for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each
 of nine population groups. Say that allele function could not be joined (the CPIC
 export pairs function labels with diplotypes ambiguously), so the figure counts
@@ -233,7 +246,7 @@ for the isoforms that matter most, say what fraction carries a clinical
 significance, and connect it back: a shared route only produces a shared problem
 in people whose enzymes are already slow. Give the CPIC phenotype frequencies.
 
-## 7. Attempts and corrections + **Figure 14** + **Table 6**
+## 7. Attempts and corrections + **Figure 15** + **Table 6**
 
 **Table 6**: from `experiment/attempt_log.md`. Columns: what was tried, what came
 out, what changed because of it. Take the rows where the result changed a
@@ -244,7 +257,7 @@ the withdrawal of the ranking, and the removal of CTD, and say what each of them
 changed. This section is evidence that the analysis was checked, so write it as
 a record and not as an apology.
 
-**Figure 14** is `fig_09_ctd_sensitivity_v1.png`, and the paragraph that goes
+**Figure 15** is `fig_09_ctd_sensitivity_v1.png`, and the paragraph that goes
 with it is the sensitivity test: every method takes its chemical-to-gene link
 from CTD, so the link was rebuilt from PubChem BioAssay and the comparison run
 again. Take the numbers from `data/ctd_sensitivity_v1.csv` and the wording from
@@ -278,7 +291,7 @@ not cited in the text.
 
 ## Figure placement rules
 
-- **Caption numbers run in order of appearance, Figure 1 to Figure 14.** The
+- **Caption numbers run in order of appearance, Figure 1 to Figure 15.** The
   number in the file name is the order the figures were built, not the order they
   are read. Keep the file names; number the captions as above. Refer to a figure
   in the text by its caption number.
@@ -298,5 +311,13 @@ against the table above, refuses a section over its cap, refuses a missing
 heading, and refuses a report that does not reference
 `fig_08_method_comparison_v1.png`, `fig_09_ctd_sensitivity_v1.png`,
 `fig_10_docking_two_enzymes_v1.png`, `fig_11_docking_score_vs_size_v1.png`,
-`fig_12_assay_roles_v1.png`, `fig_13_cpic_populations_v1.png` and
-`fig_14_y_confound_v1.png`. Fix what it reports before delivering.
+`fig_12_assay_roles_v1.png`, `fig_13_cpic_populations_v1.png`,
+`fig_14_y_confound_v1.png` and `fig_15_pxr_cyp_measurements_v1.png`. It also
+refuses a run of four or more values written out in prose. Fix what it reports
+before delivering.
+
+The conversion step inserts every figure at 4.5 inches wide, about three
+quarters of the body width, so that one figure does not take a whole page, and
+it prints the measured page count of the pdf. If that count is over 20, do not
+shrink the figures or the type: look first for two figures that make the same
+comparison and say which one you would drop.

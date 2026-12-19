@@ -60,6 +60,7 @@ python3 build_ctd_sensitivity_figure_v1.py
 python3 build_assay_roles_figure_v1.py      # inhibition / induction / receptor
 python3 build_cpic_population_figure_v1.py  # CPIC allele frequencies by group
 python3 build_y_confound_figure_v1.py       # Reactome with and without Y genes
+python3 build_pxr_measurements_figure_v1.py # every PXR and CYP3A4 concentration
 python3 build_docking_figure_v1.py          # needs the docking outputs below
 python3 build_docking_size_figure_v1.py     # score against molecular size
 
