@@ -37,11 +37,13 @@ This is the list Table 1 of the report is built from. The number of rows here is
 | CPIC | gene-drug pairs, dosing recommendations by metaboliser group and allele frequencies by population group | `data/cpic_gene_drug_pairs_v1.csv`, `data/cpic_allele_frequency_v1.csv` |
 | AOP-Wiki | adverse outcome pathways and their chemical stressors | `data/aopwiki_aops_v1.csv`, `data/aopwiki_stressors_v1.csv` |
 | Enrichr / LINCS | enrichment of the differentially expressed gene set against chemical perturbation libraries | `data/enrichr_results_v2.csv` |
+| ClinicalTrials.gov | registered human trials that name one of the five compounds as an intervention | `data/clinicaltrials_search_v1.csv`, `data/clinicaltrials_studies_v1.csv` |
+| ClinPGx | pharmacogenomic chemical records and the clinical annotations held for CYP3A4 | `data/clinpgx_chemical_search_v1.csv`, `data/clinpgx_evidence_v1.csv` |
 | RCSB PDB | the two crystal structures the docking ran against, 3NXU (CYP3A4) and 4GQS (CYP2C19) | `data/docking_inputs_v1.csv` |
 
 | fact | value | source file | note |
 |---|---|---|---|
-| `n_databases` | 15 | `this table` | the count the title, the abstract and section 2 must all use. Table 1 of the report has exactly this many rows |
+| `n_databases` | 17 | `this table` | the count the title, the abstract and section 2 must all use. Table 1 of the report has exactly this many rows |
 
 ## Database contents retrieved
 
@@ -71,6 +73,36 @@ This is the list Table 1 of the report is built from. The number of rows here is
 | `n_cpic_gene_drug_pairs` | 218 | `data/cpic_gene_drug_pairs_v1.csv` |  |
 | `n_reactome_significant_all_24_genes` | 49 | `data/reactome_enrichment_geo_24_all_v1.csv` | sex-confound check, not method 3: pathways at FDR < 0.05 when all 24 differentially expressed genes are submitted |
 | `n_reactome_significant_17_non_y_genes` | 5 | `data/reactome_enrichment_geo_17_nonY_v1.csv` | the same check with the 7 Y-linked genes removed. The drop from the line above is the evidence that the enrichment was carried by sex-linked genes. Neither number is a shared-pathway count and neither may be used in the three-method comparison |
+| `n_clinicaltrials_hits::permethrin` | 69 | `data/clinicaltrials_search_v1.csv` | studies the search returned for this compound. A search hit is not a trial of the compound: the API also matches the name anywhere in the record |
+| `n_clinicaltrials_intervention_matches::permethrin` | 46 | `data/clinicaltrials_search_v1.csv` | of those, the ones whose own intervention list names the compound. This is the number to quote as trials of it |
+| `n_clinicaltrials_text_only_matches::permethrin` | 23 | `data/clinicaltrials_search_v1.csv` | hits where the name appears only in the text, so they are excluded from the trial count |
+| `n_clinicaltrials_hits::deltamethrin` | 13 | `data/clinicaltrials_search_v1.csv` | studies the search returned for this compound. A search hit is not a trial of the compound: the API also matches the name anywhere in the record |
+| `n_clinicaltrials_intervention_matches::deltamethrin` | 3 | `data/clinicaltrials_search_v1.csv` | of those, the ones whose own intervention list names the compound. This is the number to quote as trials of it |
+| `n_clinicaltrials_text_only_matches::deltamethrin` | 10 | `data/clinicaltrials_search_v1.csv` | hits where the name appears only in the text, so they are excluded from the trial count |
+| `n_clinicaltrials_hits::bifenthrin` | 0 | `data/clinicaltrials_search_v1.csv` | studies the search returned for this compound. A search hit is not a trial of the compound: the API also matches the name anywhere in the record |
+| `n_clinicaltrials_intervention_matches::bifenthrin` | 0 | `data/clinicaltrials_search_v1.csv` | of those, the ones whose own intervention list names the compound. This is the number to quote as trials of it |
+| `n_clinicaltrials_text_only_matches::bifenthrin` | 0 | `data/clinicaltrials_search_v1.csv` | hits where the name appears only in the text, so they are excluded from the trial count |
+| `n_clinicaltrials_hits::prallethrin` | 1 | `data/clinicaltrials_search_v1.csv` | studies the search returned for this compound. A search hit is not a trial of the compound: the API also matches the name anywhere in the record |
+| `n_clinicaltrials_intervention_matches::prallethrin` | 0 | `data/clinicaltrials_search_v1.csv` | of those, the ones whose own intervention list names the compound. This is the number to quote as trials of it |
+| `n_clinicaltrials_text_only_matches::prallethrin` | 1 | `data/clinicaltrials_search_v1.csv` | hits where the name appears only in the text, so they are excluded from the trial count |
+| `n_clinicaltrials_hits::piperonyl_butoxide` | 12 | `data/clinicaltrials_search_v1.csv` | studies the search returned for this compound. A search hit is not a trial of the compound: the API also matches the name anywhere in the record |
+| `n_clinicaltrials_intervention_matches::piperonyl_butoxide` | 5 | `data/clinicaltrials_search_v1.csv` | of those, the ones whose own intervention list names the compound. This is the number to quote as trials of it |
+| `n_clinicaltrials_text_only_matches::piperonyl_butoxide` | 7 | `data/clinicaltrials_search_v1.csv` | hits where the name appears only in the text, so they are excluded from the trial count |
+| `n_clinicaltrials_studies_retrieved` | 95 | `data/clinicaltrials_studies_v1.csv` | study records written, over all five compounds |
+| `n_clinicaltrials_completed_studies` | 67 | `data/clinicaltrials_studies_v1.csv` |  |
+| `n_clinicaltrials_completed_with_results` | 16 | `data/clinicaltrials_studies_v1.csv` | completed is a status, not a publication: this is how many of the completed studies have posted results |
+| `n_clinicaltrials_pyrethroid_with_synergist_studies` | 1 | `data/clinicaltrials_studies_v1.csv` | registered trials whose own intervention list names both a pyrethroid and piperonyl butoxide |
+| `clinicaltrials_co_exposure_trial::nct_id` | NCT04566510 | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::title` | LLIN Evaluation in Uganda Project | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::condition` | Malaria | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::design` | PARALLEL | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::allocation` | RANDOMIZED | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::enrolment` | 32895 | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::primary_outcome` | Malaria Incidence | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::overall_status` | COMPLETED | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `clinicaltrials_co_exposure_trial::has_results` | true | `data/clinicaltrials_studies_v1.csv` | the co-exposure trial recorded in full. Its outcome is malaria incidence, so it shows the pair is deployed together on people and measures nothing about the clearance enzymes |
+| `n_clinpgx_compounds_with_a_record` | 1 | `data/clinpgx_chemical_search_v1.csv` | of the five compounds. bifenthrin, deltamethrin, piperonyl butoxide, prallethrin returned no entry. A chemical record means catalogued, not associated with an outcome |
+| `n_clinpgx_cyp3a4_clinical_annotations` | 69 | `data/clinpgx_evidence_v1.csv` | clinical annotations ClinPGx holds for CYP3A4 (gene record PA130). One of them is kept in full as the evidence row: PA166209441, level 1A, for quetiapine. CPIC and ClinPGx are not independent sources: they share curators and primary literature |
 | `n_pubchem_assay_records` | 9735 | `data/pubchem_assaysummary_v1.csv` | every assay record returned for the five compounds, before the ADME panel was selected from it |
 | `n_aopwiki_aops` | 598 | `data/aopwiki_aops_v1.csv` | adverse outcome pathways retrieved |
 | `n_aopwiki_stressors` | 884 | `data/aopwiki_stressors_v1.csv` | chemical stressors retrieved |
@@ -85,6 +117,10 @@ This is the list Table 1 of the report is built from. The number of rows here is
 
 | database | genes with at least one record | of |
 |---|---|---|
+| PubChem BioAssay (compound level) | 0 | 24 |
+| CPIC (compound level) | 0 | 24 |
+| ClinicalTrials.gov (compound level) | 0 | 24 |
+| ClinPGx (compound level) | 0 | 24 |
 | GEO (GSE251778) | 24 | 24 |
 | CTD | 15 | 24 |
 | STRING | 12 | 24 |
@@ -526,3 +562,8 @@ Docking is deliberately outside this check: it calls an external binary whose ou
 23. **Removing CTD does not leave a second measurement of the same thing.** When the chemical-to-gene link is taken from PubChem BioAssay instead, every pair ties under all three methods and the gene counts collapse (permethrin from 385 genes to 10). The two node sets differ in size and in purpose, so this is a test of whether the ordering depends on one database, and the answer is that it does. A pair that rises to a shared first position has not been promoted.
 24. **The INCB substance count (373) was read by hand, not extracted.** The Green and Yellow Lists are PDFs, and the substances were transcribed into the PubChem cross-table by a person; `experiment/chembl_log_v1.md` is the only record of the count. Every other number in this sheet is counted from a machine-readable file by `skill/build_report_facts.py`, so this one is weaker evidence than its neighbours and the report says so where it uses it.
 25. **`experiment/figure_notes_v1.md` is wording, not data.** The sentence under each figure saying what the figure cannot show is taken from that file, which is the one file outside `skill/` the writing step may read. Any number in it is a repeat of a number in this sheet; if the two ever disagree, this sheet is right.
+26. **A search hit is not a trial of the compound.** The ClinicalTrials.gov search matches the name anywhere in the record, so every hit was opened and split into trials whose own intervention list names the compound and trials where the name appears only in the text. Quote the intervention count, never the hit count.
+27. **`COMPLETED` is a status, not a publication.** A completed study has reached its end date; whether any result exists is the separate `has_results` field, and most completed studies here have none.
+28. **No registered trial is not no risk.** Three of the five compounds have no trial that names them as an intervention. They are pesticides, not medicines, so nobody would register a trial of them; absence here measures what is studied in people, not what is safe.
+29. **CPIC and ClinPGx are not independent.** They share curators and primary literature, so agreement between them is not a second observation. Count them as one line of evidence even though they are two rows of Table 1.
+30. **Two databases covered in the course were not used here.** Expression Atlas and TCGA/GDC/cBioPortal were read early in the project and dropped: Expression Atlas gives baseline tissue expression rather than a chemical link, and TCGA is tumour tissue, which does not speak to a blood transcriptome in depression. The report says they were not used; it does not claim they held nothing.

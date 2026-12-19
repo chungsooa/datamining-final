@@ -9,7 +9,7 @@ Colour follows the job, not taste:
   * no dual axes anywhere; measures with different units get separate panels
 
 Figures produced (../data is read, figures are written next to this script):
-  fig_01_db_coverage.png        24 genes x 10 databases - what each database saw
+  fig_01_db_coverage.png        24 genes x 14 databases - what each database saw
   fig_02_psychiatric_landscape.png  gene x neuro/psychiatric disease association
   fig_03_variability.png        variant load and population frequency per enzyme
   fig_04_mechanism_chain.png    the psychotropic drugs on the shared route
@@ -125,6 +125,14 @@ def inum(x, d=0):
 # date.today(), because a figure that carries today's date changes its bytes
 # every day and the reproduction check would read that as a silent change.
 RETRIEVED = "2026-12-17"
+# Figures whose sources were not all retrieved on one day. The value replaces
+# the date alone, so the word "Retrieved" is still written once by save().
+# These are fixed constants for the same reason RETRIEVED is: a date computed
+# at render time would change the file's bytes every day.
+RETRIEVED_PARTS = {
+    "fig_01_db_coverage.png":
+        "2026-12-17, ClinicalTrials.gov and ClinPGx 2026-12-19",
+}
 
 
 def _sig3(v):
@@ -137,7 +145,8 @@ def _sig3(v):
 SOURCES = {
     "fig_01_db_coverage.png":
         "GEO GSE251778, CTD, STRING v12.5, KEGG, Open Targets, GWAS Catalog, "
-        "UniProt, Europe PMC, AOP-Wiki, Reactome.",
+        "UniProt, Europe PMC, AOP-Wiki, Reactome, PubChem BioAssay, CPIC, "
+        "ClinicalTrials.gov, ClinPGx.",
     "fig_02_psychiatric_landscape.png":
         "Open Targets Platform, GWAS Catalog.",
     "fig_03_variability.png":
@@ -282,7 +291,8 @@ def save(fig, name):
         # one 6.8 pt line, 1.45 line spacing, expressed as a figure fraction
         lh = (6.8 * 1.45 / 72) / fig.get_size_inches()[1]
         fig.text(0.02, y - (nlines + 0.7) * lh,
-                 f"Source: {src} Retrieved {RETRIEVED}.", ha="left", va="top",
+                 f"Source: {src} Retrieved {RETRIEVED_PARTS.get(name, RETRIEVED)}.",
+                 ha="left", va="top",
                  fontsize=6.4, style="italic", color=TEXT_SECONDARY)
     _caption_box = None
     path = os.path.join(HERE, name)
@@ -315,7 +325,11 @@ def fig_db_coverage():
     if not cov:
         skipped.append(("fig_01_db_coverage.png", "gene_evidence_db_coverage_v3.csv"))
         return
-    dbs = list(dict.fromkeys(r["database"] for r in cov))
+    all_dbs = list(dict.fromkeys(r["database"] for r in cov))
+    # gene-level databases first; the ones asked at compound level sit at the
+    # bottom as rows that are empty on purpose
+    dbs = ([d for d in all_dbs if "(compound level)" not in d]
+           + [d for d in all_dbs if "(compound level)" in d])
     genes = [g for g in GEO_24 if any(r["symbol"] == g for r in cov)]
     val = {(r["symbol"], r["database"]): r for r in cov}
 
@@ -336,7 +350,7 @@ def fig_db_coverage():
         for j, n in enumerate(raw):
             mat[i, j] = (n / m) if n else np.nan
 
-    fig, ax = plt.subplots(figsize=(10.2, 3.9))
+    fig, ax = plt.subplots(figsize=(10.2, 4.9))
     masked = np.ma.masked_invalid(mat)
     cmap = BLUE_CMAP.copy()
     cmap.set_bad(EMPTY_FILL)
@@ -355,6 +369,9 @@ def fig_db_coverage():
             lbl.set_color(SERIES[1])
     ax.set_yticks(range(len(dbs)))
     ax.set_yticklabels(dbs)
+    for k, lbl in enumerate(ax.get_yticklabels()):
+        if "(compound level)" in dbs[k]:
+            lbl.set_color(TEXT_SECONDARY)
     ax.set_xticks(np.arange(-0.5, len(genes), 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(dbs), 1), minor=True)
     ax.grid(which="minor", color=SURFACE, linewidth=1.6)
@@ -363,17 +380,18 @@ def fig_db_coverage():
         s.set_visible(False)
     ax.set_title("Which database holds evidence for which differentially expressed gene",
                  loc="left", pad=10)
-    caption(fig, y=-0.17, text=
+    caption(fig, y=-0.16, text=
             "Cell shows the count of records that database holds for that gene; shading is "
             "scaled within each row, grey means no record. Gene names in orange are "
             "Y-linked and are reported separately because they track sex, not exposure. "
             "This figure asks one question of every database \u2014 what does it hold about "
             "this gene \u2014 so a database that contributes at another level has an empty "
-            "row here and is not thereby unused. AOP-Wiki names eight of this project's "
-            "compounds as stressors but carries no gene field, so its contribution is to "
-            "the compound side of the argument. CPIC and PubChem are absent from this "
-            "figure for the same reason: CPIC covers the clearance enzymes rather than "
-            "these 24 genes, and PubChem covers compounds. Their evidence is in the "
+            "row here and is not thereby unused. The four rows in grey type were asked at "
+            "compound level and are empty here on purpose: PubChem BioAssay and "
+            "ClinicalTrials.gov and ClinPGx hold records about the five compounds, and "
+            "CPIC covers the clearance enzymes rather than these 24 genes. AOP-Wiki names "
+            "eight of this project's compounds as stressors but carries no gene field, so "
+            "its contribution is also to the compound side. Their evidence is in the "
             "mechanism and variability figures.")
     save(fig, "fig_01_db_coverage.png")
 

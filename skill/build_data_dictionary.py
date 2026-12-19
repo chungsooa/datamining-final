@@ -61,6 +61,10 @@ DESCRIPTIONS = {
     # --- AOP-Wiki
     "aopwiki_aops_v1.csv": "Every adverse outcome pathway in AOP-Wiki, with the ones touching the nervous system marked.",
     "aopwiki_key_events_v1.csv": "Key events of those pathways with their level of biological organisation.",
+    "clinicaltrials_search_v1.csv": "ClinicalTrials.gov search result per compound: hits returned, and the split into trials whose own intervention list names the compound and trials matched on text alone. Quote the intervention count, not the hit count.",
+    "clinicaltrials_studies_v1.csv": "One row per study returned, with design, condition, primary outcome, status and whether results are posted. why_not_intervention says where the name was found when the study is text-only.",
+    "clinpgx_chemical_search_v1.csv": "ClinPGx chemical lookup for the five compounds. A record means catalogued, not associated with an outcome; no_entry means asked and not found.",
+    "clinpgx_evidence_v1.csv": "The CYP3A4 gene record (PA130) with one clinical annotation kept in full, and the number of annotations the query returned.",
     "aopwiki_stressors_v1.csv": "AOP-Wiki stressors; eight of this project's compounds appear here.",
     "aopwiki_pyrethroid_match_v1.csv": "Which of the five compounds AOP-Wiki lists as a stressor. Gene mapping is by text match, not curated annotation, so it is near zero and must be reported as a limitation.",
     "reactome_enrichment_string_neighbour_v1.csv": "Reactome over-representation for the STRING neighbours of the seed genes.",

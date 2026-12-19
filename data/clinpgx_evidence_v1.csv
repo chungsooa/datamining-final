@@ -1,0 +1,2 @@
+gene_pa,gene_symbol,variant_pa_or_rs,drug,annotation_id,raw_level_of_evidence,pmid,record_url,n_annotations_returned,query_url,retrieved
+PA130,CYP3A4,"CYP3A4*1, CYP3A4*20, CYP3A4*22",quetiapine,PA166209441,1A,NA,https://www.clinpgx.org/clinicalAnnotation/PA166209441,69,https://api.clinpgx.org/v1/data/clinicalAnnotation?location.genes.symbol=CYP3A4&view=base,2026-12-19

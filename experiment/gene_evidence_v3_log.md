@@ -19,6 +19,15 @@
 | AOP-Wiki | 0 | 24 |
 | Reactome | 12 | 24 |
 
+## Databases asked at compound level
+
+These hold records about the five compounds, not about single genes. They are in the coverage matrix as rows that are empty on purpose: asked, holds nothing at gene level.
+
+- PubChem BioAssay — assay records per compound
+- CPIC — allele frequencies for the clearance enzymes
+- ClinicalTrials.gov — registered trials per compound
+- ClinPGx — chemical records per compound
+
 ## Sources not yet collected
 
 None; every source file was present.
@@ -29,4 +38,4 @@ None; every source file was present.
 |---|---|---|
 | one row per gene, no duplicates | PASS | 24 rows, 0 duplicates |
 | every row has a symbol | PASS | 0 missing |
-| coverage rows = genes x databases | PASS | 240 vs 240 |
+| coverage rows = genes x (gene-level + compound-level databases) | PASS | 336 vs 336 |

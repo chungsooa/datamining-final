@@ -218,8 +218,23 @@ def main():
         "AOP-Wiki": ["aopwiki_event_count"],
         "Reactome": ["reactome_pathway_count"],
     }
+    # Databases that answer about compounds, not genes. They are in this
+    # matrix as explicitly empty rows rather than left out: an empty row says
+    # "asked, holds nothing at this level", and leaving them out would say
+    # nothing at all. Their evidence is in the mechanism figures instead.
+    COMPOUND_LEVEL = {
+        "PubChem BioAssay": "assay records per compound",
+        "CPIC": "allele frequencies for the clearance enzymes",
+        "ClinicalTrials.gov": "registered trials per compound",
+        "ClinPGx": "chemical records per compound",
+    }
     cov_rows = []
     for r in rows:
+        for db, what in COMPOUND_LEVEL.items():
+            cov_rows.append({"symbol": r["symbol"],
+                             "database": f"{db} (compound level)",
+                             "has_evidence": "no",
+                             "value": f"not asked per gene; holds {what}"})
         for db, cols in DB_COLS.items():
             has = any(str(r.get(c, "")).strip() not in ("", "0", "0.0") for c in cols)
             cov_rows.append({"symbol": r["symbol"], "database": db,
@@ -234,7 +249,8 @@ def main():
     # ---- log --------------------------------------------------------------
     per_db = {db: sum(1 for c in cov_rows if c["database"] == db and c["has_evidence"] == "yes")
               for db in DB_COLS}
-    with open("gene_evidence_v3_log.md", "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "gene_evidence_v3_log.md"), "w",
+              encoding="utf-8") as f:
         f.write("# Gene evidence table v3 log\n\n")
         f.write(f"- date: {date.today().isoformat()}\n")
         f.write(f"- genes: {len(rows)} (the 24 differentially expressed genes from GSE251778)\n")
@@ -243,6 +259,12 @@ def main():
         f.write("| Database | Genes with evidence | of |\n|---|---|---|\n")
         for db, n in per_db.items():
             f.write(f"| {db} | {n} | {len(rows)} |\n")
+        f.write("\n## Databases asked at compound level\n\n")
+        f.write("These hold records about the five compounds, not about single "
+                "genes. They are in the coverage matrix as rows that are empty "
+                "on purpose: asked, holds nothing at gene level.\n\n")
+        for db, what in COMPOUND_LEVEL.items():
+            f.write(f"- {db} — {what}\n")
         f.write("\n## Sources not yet collected\n\n")
         if missing_sources:
             for m in sorted(set(missing_sources)):
@@ -256,9 +278,10 @@ def main():
                 f"{len(rows)} rows, {dup} duplicates |\n")
         f.write(f"| every row has a symbol | {'PASS' if not no_sym else 'FAIL'} | "
                 f"{len(no_sym)} missing |\n")
-        f.write(f"| coverage rows = genes x databases | "
-                f"{'PASS' if len(cov_rows) == len(rows) * len(DB_COLS) else 'FAIL'} | "
-                f"{len(cov_rows)} vs {len(rows) * len(DB_COLS)} |\n")
+        expect_cov = len(rows) * (len(DB_COLS) + len(COMPOUND_LEVEL))
+        f.write(f"| coverage rows = genes x (gene-level + compound-level databases) | "
+                f"{'PASS' if len(cov_rows) == expect_cov else 'FAIL'} | "
+                f"{len(cov_rows)} vs {expect_cov} |\n")
 
     print(f"genes={len(rows)} columns={len(header)} "
           f"missing_sources={len(set(missing_sources))}")

@@ -60,6 +60,12 @@ DATABASES = [
     ("Enrichr / LINCS", "enrichment of the differentially expressed gene set "
      "against chemical perturbation libraries",
      ["enrichr_results_v2.csv"]),
+    ("ClinicalTrials.gov", "registered human trials that name one of the five "
+     "compounds as an intervention",
+     ["clinicaltrials_search_v1.csv", "clinicaltrials_studies_v1.csv"]),
+    ("ClinPGx", "pharmacogenomic chemical records and the clinical "
+     "annotations held for CYP3A4",
+     ["clinpgx_chemical_search_v1.csv", "clinpgx_evidence_v1.csv"]),
     ("RCSB PDB", "the two crystal structures the docking ran against, "
      "3NXU (CYP3A4) and 4GQS (CYP2C19)", ["docking_inputs_v1.csv"]),
 ]
@@ -315,6 +321,98 @@ def main():
              "the line above is the evidence that the enrichment was carried "
              "by sex-linked genes. Neither number is a shared-pathway count "
              "and neither may be used in the three-method comparison")
+
+    # ClinicalTrials.gov and ClinPGx, added on 2026-12-19. Both answer about
+    # compounds, not about the 24 genes, so their rows in the coverage matrix
+    # are empty on purpose and their numbers live here instead.
+    ct_search = read(DATA, "clinicaltrials_search_v1.csv")
+    ct_studies = read(DATA, "clinicaltrials_studies_v1.csv")
+    if ct_search:
+        for r in ct_search:
+            c = r["compound"].replace(" ", "_")
+            hits = r["hit_count"]
+            fact(f"n_clinicaltrials_hits::{c}", hits,
+                 "data/clinicaltrials_search_v1.csv",
+                 "studies the search returned for this compound. A search hit "
+                 "is not a trial of the compound: the API also matches the "
+                 "name anywhere in the record")
+            fact(f"n_clinicaltrials_intervention_matches::{c}",
+                 r["intervention_matches"],
+                 "data/clinicaltrials_search_v1.csv",
+                 "of those, the ones whose own intervention list names the "
+                 "compound. This is the number to quote as trials of it")
+            fact(f"n_clinicaltrials_text_only_matches::{c}",
+                 r["text_only_matches"],
+                 "data/clinicaltrials_search_v1.csv",
+                 "hits where the name appears only in the text, so they are "
+                 "excluded from the trial count")
+    if ct_studies:
+        done = [r for r in ct_studies
+                if (r.get("overall_status") or "").upper() == "COMPLETED"]
+        with_res = [r for r in done
+                    if str(r.get("has_results")).strip().lower() == "true"]
+        fact("n_clinicaltrials_studies_retrieved", len(ct_studies),
+             "data/clinicaltrials_studies_v1.csv",
+             "study records written, over all five compounds")
+        fact("n_clinicaltrials_completed_studies", len(done),
+             "data/clinicaltrials_studies_v1.csv", "")
+        fact("n_clinicaltrials_completed_with_results", len(with_res),
+             "data/clinicaltrials_studies_v1.csv",
+             "completed is a status, not a publication: this is how many of "
+             "the completed studies have posted results")
+        # The one registered trial in which a pyrethroid and the synergist are
+        # given together. It is the only human co-exposure record this project
+        # found, and it measures malaria, not metabolism, so it supports the
+        # claim that the pair is used together and nothing about the enzymes.
+        PYR = ("permethrin", "deltamethrin", "bifenthrin", "prallethrin",
+               "cypermethrin")
+        both = [r for r in ct_studies
+                if r["match_kind"] == "intervention"
+                and "piperonyl butoxide" in r["interventions"].lower()
+                and any(p in r["interventions"].lower() for p in PYR)]
+        fact("n_clinicaltrials_pyrethroid_with_synergist_studies",
+             len({r["nct_id"] for r in both}),
+             "data/clinicaltrials_studies_v1.csv",
+             "registered trials whose own intervention list names both a "
+             "pyrethroid and piperonyl butoxide")
+        for r in both[:1]:
+            for key, col in (("nct_id", "nct_id"),
+                             ("title", "brief_title"),
+                             ("condition", "conditions"),
+                             ("design", "intervention_model"),
+                             ("allocation", "allocation"),
+                             ("enrolment", "enrollment"),
+                             ("primary_outcome", "primary_outcome"),
+                             ("overall_status", "overall_status"),
+                             ("has_results", "has_results")):
+                fact(f"clinicaltrials_co_exposure_trial::{key}", r[col],
+                     "data/clinicaltrials_studies_v1.csv",
+                     "the co-exposure trial recorded in full. Its outcome is "
+                     "malaria incidence, so it shows the pair is deployed "
+                     "together on people and measures nothing about the "
+                     "clearance enzymes")
+
+    clinpgx_chem = read(DATA, "clinpgx_chemical_search_v1.csv")
+    clinpgx_ev = read(DATA, "clinpgx_evidence_v1.csv")
+    if clinpgx_chem:
+        found = [r for r in clinpgx_chem if r["status"] == "ok"]
+        none = [r["compound"] for r in clinpgx_chem if r["status"] == "no_entry"]
+        fact("n_clinpgx_compounds_with_a_record", len(found),
+             "data/clinpgx_chemical_search_v1.csv",
+             "of the five compounds. " + (", ".join(sorted(none)) +
+             " returned no entry" if none else "")
+             + ". A chemical record means catalogued, not associated with an "
+               "outcome")
+    if clinpgx_ev:
+        fact("n_clinpgx_cyp3a4_clinical_annotations",
+             clinpgx_ev[0].get("n_annotations_returned", "NA"),
+             "data/clinpgx_evidence_v1.csv",
+             "clinical annotations ClinPGx holds for CYP3A4 (gene record "
+             "PA130). One of them is kept in full as the evidence row: "
+             f"{clinpgx_ev[0]['annotation_id']}, level "
+             f"{clinpgx_ev[0]['raw_level_of_evidence']}, for "
+             f"{clinpgx_ev[0]['drug']}. CPIC and ClinPGx are not independent "
+             "sources: they share curators and primary literature")
 
     # Numbers the fifth draft took straight out of experiment/*.md because
     # they were nowhere here: the model read the logs when the fact sheet had
@@ -1125,6 +1223,29 @@ def main():
                  "taken from that file, which is the one file outside `skill/` the "
                  "writing step may read. Any number in it is a repeat of a number in "
                  "this sheet; if the two ever disagree, this sheet is right.")
+
+    lines.append("26. **A search hit is not a trial of the compound.** The "
+                 "ClinicalTrials.gov search matches the name anywhere in the record, so "
+                 "every hit was opened and split into trials whose own intervention list "
+                 "names the compound and trials where the name appears only in the text. "
+                 "Quote the intervention count, never the hit count.")
+    lines.append("27. **`COMPLETED` is a status, not a publication.** A completed study "
+                 "has reached its end date; whether any result exists is the separate "
+                 "`has_results` field, and most completed studies here have none.")
+    lines.append("28. **No registered trial is not no risk.** Three of the five compounds "
+                 "have no trial that names them as an intervention. They are pesticides, "
+                 "not medicines, so nobody would register a trial of them; absence here "
+                 "measures what is studied in people, not what is safe.")
+    lines.append("29. **CPIC and ClinPGx are not independent.** They share curators and "
+                 "primary literature, so agreement between them is not a second "
+                 "observation. Count them as one line of evidence even though they are "
+                 "two rows of Table 1.")
+    lines.append("30. **Two databases covered in the course were not used here.** "
+                 "Expression Atlas and TCGA/GDC/cBioPortal were read early in the "
+                 "project and dropped: Expression Atlas gives baseline tissue "
+                 "expression rather than a chemical link, and TCGA is tumour tissue, "
+                 "which does not speak to a blood transcriptome in depression. The "
+                 "report says they were not used; it does not claim they held nothing.")
 
     # --------------------------------------------------- not collected
     if absent:

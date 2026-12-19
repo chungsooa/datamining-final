@@ -154,14 +154,30 @@ def main():
 
     x = range(len(drawn))
     heights = [len(combos[k]) for k in drawn]
-    colours = [SERIES[1] if k == prop else SERIES[0] for k in drawn]
+    # Every column that holds a gene of the proposed pair is highlighted, not
+    # only the column that is exactly the pair: the pair's 2 shared genes sit
+    # in 2 different columns, and a reader comparing the figure with Table 2
+    # would otherwise read 1 against 2 as a contradiction.
+    holds_pair = [k for k in drawn if prop <= k]
+    colours = [SERIES[1] if prop <= k else SERIES[0] for k in drawn]
     for xi, h, col in zip(x, heights, colours):
         ax_bar.bar(xi, h, width=0.62, color=col, zorder=3)
         ax_bar.text(xi, h + max(heights) * 0.025, str(h), ha="center",
                     va="bottom", fontsize=7.0,
                     color=TEXT_PRIMARY if col == SERIES[1]
                     else TEXT_SECONDARY)
-    ax_bar.set_ylim(0, max(heights) * 1.16)
+    ax_bar.set_ylim(0, max(heights) * 1.26)
+    if holds_pair:
+        xs = [i for i, k in enumerate(drawn) if prop <= k]
+        n_pair = sum(len(combos[k]) for k in holds_pair)
+        ax_bar.annotate(
+            f"permethrin + piperonyl butoxide: {n_pair} genes, split across "
+            f"{len(holds_pair)} bars",
+            xy=(sum(xs) / len(xs), max(heights) * 0.21),
+            xytext=(len(drawn) * 0.46, max(heights) * 0.34),
+            fontsize=7.2, color=SERIES[1], ha="left", va="bottom",
+            arrowprops=dict(arrowstyle="-", color=SERIES[1], linewidth=1.0,
+                            shrinkA=2, shrinkB=2))
     ax_bar.set_ylabel("genes in this combination\nand no other", fontsize=7.6,
                       color=TEXT_SECONDARY)
     ax_bar.tick_params(length=0, labelsize=7.2, labelbottom=False)
@@ -175,7 +191,7 @@ def main():
             ax_dot.axhspan(i - 0.5, i + 0.5, color="#f7f6f5", zorder=0)
     for xi, k in zip(x, drawn):
         ys = sorted(rows_y[c] for c in k)
-        col = SERIES[1] if k == prop else SERIES[0]
+        col = SERIES[1] if prop <= k else SERIES[0]
         if len(ys) > 1:
             ax_dot.plot([xi, xi], [min(ys), max(ys)], color=col,
                         linewidth=1.8, zorder=2)
@@ -214,7 +230,7 @@ def main():
                    markersize=7, label="combination of compounds"),
         plt.Line2D([], [], marker="s", color=SERIES[1], linestyle="none",
                    markersize=7,
-                   label="permethrin + piperonyl butoxide, the proposed pair"),
+                   label="holds a gene of the proposed pair"),
         plt.Line2D([], [], marker="s", color=GREY, linestyle="none",
                    markersize=7, label="size of one compound's own set"),
     ]

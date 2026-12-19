@@ -22,10 +22,20 @@ stands now.
 
 ## Databases used
 
-GEO (GSE251778), CTD, STRING v12.5, KEGG, PubChem, Enrichr, INCB Green and
-Yellow lists, Expression Atlas, ChEMBL, Open Targets, GWAS Catalog, UniProt,
-Europe PMC, and — where the separate collection step has been run — CPIC,
-PharmGKB, AOP-Wiki and Reactome.
+The databases the report counts are the rows of Table 1, which is built from
+`skill/report_facts.md`; `n_databases` there is the single value the title, the
+abstract and section 2 all use. They are GEO (GSE251778), CTD, STRING v12.5,
+KEGG, Reactome, Open Targets, GWAS Catalog, UniProt Proteins API, ChEMBL,
+PubChem BioAssay, Europe PMC, CPIC, AOP-Wiki, Enrichr/LINCS, RCSB PDB,
+ClinicalTrials.gov and ClinPGx.
+
+Two further sources are used but not counted as databases: the INCB Green and
+Yellow lists, which are PDFs read by hand, and the figure and log files in
+`experiment/`. Expression Atlas and TCGA/GDC/cBioPortal were read early and
+dropped — baseline tissue expression and tumour tissue do not speak to a blood
+transcriptome in depression — and the report says so rather than implying they
+held nothing. PharmGKB is no longer a separate source: it is now ClinPGx, and
+`api.pharmgkb.org` no longer answers.
 
 Access dates and the identifier used for each join are in
 `experiment/search_log.md` and the per-database logs beside it. Row counts are in
@@ -107,6 +117,9 @@ rate-limited, log their failures, and write the same filenames, so the report ca
 be rebuilt on newer data by rerunning them and then the build scripts above.
 `query_europepmc_v1.py` caches its answers in `europepmc_cache_v1.json`; delete
 that file to force a fresh fetch.
+
+`query_clinicaltrials_v1.py` and `query_clinpgx_v1.py` are the two added last;
+both are stdlib-only and write their logs beside themselves.
 
 `query_citations_v1.py` is the one to rerun after adding a paper to the
 analysis. It reads the PMIDs out of the files that cite them and writes the

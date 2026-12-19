@@ -1,4 +1,8 @@
 ﻿symbol,database,has_evidence,value
+TMEM132A,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+TMEM132A,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+TMEM132A,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+TMEM132A,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 TMEM132A,GEO (GSE251778),yes,group_only
 TMEM132A,CTD,yes,1; 1
 TMEM132A,STRING,no,0
@@ -9,6 +13,10 @@ TMEM132A,UniProt,yes,1500
 TMEM132A,Europe PMC,yes,0; 21
 TMEM132A,AOP-Wiki,no,0
 TMEM132A,Reactome,no,0
+UTS2,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+UTS2,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+UTS2,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+UTS2,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 UTS2,GEO (GSE251778),yes,both
 UTS2,CTD,no,0; 0
 UTS2,STRING,no,0
@@ -19,6 +27,10 @@ UTS2,UniProt,yes,168
 UTS2,Europe PMC,yes,0; 38
 UTS2,AOP-Wiki,no,0
 UTS2,Reactome,no,0
+G0S2,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+G0S2,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+G0S2,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+G0S2,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 G0S2,GEO (GSE251778),yes,both
 G0S2,CTD,yes,1; 3
 G0S2,STRING,no,0
@@ -29,6 +41,10 @@ G0S2,UniProt,yes,136
 G0S2,Europe PMC,yes,2; 98
 G0S2,AOP-Wiki,no,0
 G0S2,Reactome,no,0
+SLC12A5,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+SLC12A5,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+SLC12A5,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+SLC12A5,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 SLC12A5,GEO (GSE251778),yes,group_only
 SLC12A5,CTD,yes,1; 3
 SLC12A5,STRING,no,0
@@ -39,6 +55,10 @@ SLC12A5,UniProt,yes,1178
 SLC12A5,Europe PMC,yes,3; 250
 SLC12A5,AOP-Wiki,no,0
 SLC12A5,Reactome,yes,1
+FOSB,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+FOSB,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+FOSB,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+FOSB,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 FOSB,GEO (GSE251778),yes,both
 FOSB,CTD,yes,1; 7
 FOSB,STRING,yes,3
@@ -49,6 +69,10 @@ FOSB,UniProt,yes,364
 FOSB,Europe PMC,yes,5; 1444
 FOSB,AOP-Wiki,no,0
 FOSB,Reactome,yes,10
+ID1,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+ID1,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+ID1,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+ID1,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 ID1,GEO (GSE251778),yes,both
 ID1,CTD,yes,1; 2
 ID1,STRING,no,0
@@ -59,6 +83,10 @@ ID1,UniProt,yes,300
 ID1,Europe PMC,yes,11; 688
 ID1,AOP-Wiki,no,0
 ID1,Reactome,yes,11
+KCNJ1,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+KCNJ1,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+KCNJ1,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+KCNJ1,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 KCNJ1,GEO (GSE251778),yes,both
 KCNJ1,CTD,yes,1; 2
 KCNJ1,STRING,no,0
@@ -69,6 +97,10 @@ KCNJ1,UniProt,yes,176
 KCNJ1,Europe PMC,yes,2; 101
 KCNJ1,AOP-Wiki,no,0
 KCNJ1,Reactome,yes,1
+NR4A2,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+NR4A2,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+NR4A2,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+NR4A2,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 NR4A2,GEO (GSE251778),yes,both
 NR4A2,CTD,yes,3; 4
 NR4A2,STRING,yes,1
@@ -79,6 +111,10 @@ NR4A2,UniProt,yes,776
 NR4A2,Europe PMC,yes,25; 798
 NR4A2,AOP-Wiki,no,0
 NR4A2,Reactome,no,0
+SCGB3A1,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+SCGB3A1,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+SCGB3A1,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+SCGB3A1,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 SCGB3A1,GEO (GSE251778),yes,group_only
 SCGB3A1,CTD,no,0; 0
 SCGB3A1,STRING,no,0
@@ -89,6 +125,10 @@ SCGB3A1,UniProt,yes,126
 SCGB3A1,Europe PMC,yes,0; 36
 SCGB3A1,AOP-Wiki,no,0
 SCGB3A1,Reactome,no,0
+SCN3B,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+SCN3B,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+SCN3B,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+SCN3B,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 SCN3B,GEO (GSE251778),yes,group_only
 SCN3B,CTD,yes,1; 1
 SCN3B,STRING,no,0
@@ -99,6 +139,10 @@ SCN3B,UniProt,yes,353
 SCN3B,Europe PMC,yes,5; 156
 SCN3B,AOP-Wiki,no,0
 SCN3B,Reactome,yes,2
+SEMA6B,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+SEMA6B,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+SEMA6B,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+SEMA6B,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 SEMA6B,GEO (GSE251778),yes,group_only
 SEMA6B,CTD,yes,2; 2
 SEMA6B,STRING,no,0
@@ -109,6 +153,10 @@ SEMA6B,UniProt,yes,1113
 SEMA6B,Europe PMC,yes,2; 52
 SEMA6B,AOP-Wiki,no,0
 SEMA6B,Reactome,no,0
+ENTPD3,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+ENTPD3,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+ENTPD3,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+ENTPD3,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 ENTPD3,GEO (GSE251778),yes,group_only
 ENTPD3,CTD,yes,1; 4
 ENTPD3,STRING,no,0
@@ -119,6 +167,10 @@ ENTPD3,UniProt,yes,694
 ENTPD3,Europe PMC,yes,0; 35
 ENTPD3,AOP-Wiki,no,0
 ENTPD3,Reactome,no,0
+FOSL1,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+FOSL1,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+FOSL1,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+FOSL1,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 FOSL1,GEO (GSE251778),yes,both
 FOSL1,CTD,yes,0; 3
 FOSL1,STRING,yes,1
@@ -129,6 +181,10 @@ FOSL1,UniProt,yes,325
 FOSL1,Europe PMC,yes,3; 247
 FOSL1,AOP-Wiki,no,0
 FOSL1,Reactome,yes,10
+EGR3,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+EGR3,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+EGR3,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+EGR3,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 EGR3,GEO (GSE251778),yes,both
 EGR3,CTD,yes,1; 2
 EGR3,STRING,yes,1
@@ -139,6 +195,10 @@ EGR3,UniProt,yes,364
 EGR3,Europe PMC,yes,5; 384
 EGR3,AOP-Wiki,no,0
 EGR3,Reactome,yes,10
+DDN,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+DDN,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+DDN,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+DDN,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 DDN,GEO (GSE251778),yes,group_only
 DDN,CTD,yes,1; 1
 DDN,STRING,no,0
@@ -149,6 +209,10 @@ DDN,UniProt,yes,890
 DDN,Europe PMC,yes,8; 203
 DDN,AOP-Wiki,no,0
 DDN,Reactome,no,0
+KLRF2,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+KLRF2,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+KLRF2,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+KLRF2,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 KLRF2,GEO (GSE251778),yes,group_only
 KLRF2,CTD,no,0; 0
 KLRF2,STRING,no,0
@@ -159,6 +223,10 @@ KLRF2,UniProt,yes,241
 KLRF2,Europe PMC,yes,0; 2
 KLRF2,AOP-Wiki,no,0
 KLRF2,Reactome,no,0
+RPL3L,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+RPL3L,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+RPL3L,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+RPL3L,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 RPL3L,GEO (GSE251778),yes,platform_only
 RPL3L,CTD,no,0; 0
 RPL3L,STRING,yes,1
@@ -169,6 +237,10 @@ RPL3L,UniProt,yes,618
 RPL3L,Europe PMC,yes,0; 27
 RPL3L,AOP-Wiki,no,0
 RPL3L,Reactome,yes,31
+KDM5D,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+KDM5D,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+KDM5D,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+KDM5D,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 KDM5D,GEO (GSE251778),yes,platform_only
 KDM5D,CTD,no,0; 0
 KDM5D,STRING,yes,6
@@ -179,6 +251,10 @@ KDM5D,UniProt,yes,409
 KDM5D,Europe PMC,yes,3; 148
 KDM5D,AOP-Wiki,no,0
 KDM5D,Reactome,yes,1
+DDX3Y,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+DDX3Y,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+DDX3Y,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+DDX3Y,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 DDX3Y,GEO (GSE251778),yes,platform_only
 DDX3Y,CTD,yes,1; 1
 DDX3Y,STRING,yes,6
@@ -189,6 +265,10 @@ DDX3Y,UniProt,yes,189
 DDX3Y,Europe PMC,yes,3; 140
 DDX3Y,AOP-Wiki,no,0
 DDX3Y,Reactome,no,0
+ZFY,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+ZFY,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+ZFY,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+ZFY,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 ZFY,GEO (GSE251778),yes,platform_only
 ZFY,CTD,no,0; 0
 ZFY,STRING,yes,6
@@ -199,6 +279,10 @@ ZFY,UniProt,yes,218
 ZFY,Europe PMC,yes,0; 128
 ZFY,AOP-Wiki,no,0
 ZFY,Reactome,no,0
+USP9Y,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+USP9Y,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+USP9Y,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+USP9Y,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 USP9Y,GEO (GSE251778),yes,platform_only
 USP9Y,CTD,no,0; 0
 USP9Y,STRING,yes,6
@@ -209,6 +293,10 @@ USP9Y,UniProt,yes,688
 USP9Y,Europe PMC,yes,1; 82
 USP9Y,AOP-Wiki,no,0
 USP9Y,Reactome,no,0
+RPS4Y1,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+RPS4Y1,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+RPS4Y1,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+RPS4Y1,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 RPS4Y1,GEO (GSE251778),yes,platform_only
 RPS4Y1,CTD,no,0; 0
 RPS4Y1,STRING,yes,7
@@ -219,6 +307,10 @@ RPS4Y1,UniProt,yes,48
 RPS4Y1,Europe PMC,yes,0; 82
 RPS4Y1,AOP-Wiki,no,0
 RPS4Y1,Reactome,yes,40
+UTY,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+UTY,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+UTY,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+UTY,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 UTY,GEO (GSE251778),yes,platform_only
 UTY,CTD,no,0; 0
 UTY,STRING,yes,6
@@ -229,6 +321,10 @@ UTY,UniProt,yes,426
 UTY,Europe PMC,yes,2; 177
 UTY,AOP-Wiki,no,0
 UTY,Reactome,yes,1
+EIF1AY,PubChem BioAssay (compound level),no,not asked per gene; holds assay records per compound
+EIF1AY,CPIC (compound level),no,not asked per gene; holds allele frequencies for the clearance enzymes
+EIF1AY,ClinicalTrials.gov (compound level),no,not asked per gene; holds registered trials per compound
+EIF1AY,ClinPGx (compound level),no,not asked per gene; holds chemical records per compound
 EIF1AY,GEO (GSE251778),yes,platform_only
 EIF1AY,CTD,yes,0; 1
 EIF1AY,STRING,yes,6

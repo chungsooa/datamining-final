@@ -323,6 +323,36 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 - AOP-Wiki 의 기여는 유전자 층위가 아니라 **화합물 층위**(stressor 등재)
   입니다. Figure 1 에서 이 행이 비어 있는 이유도 그것입니다.
 
+### 3.1.3-1 ClinicalTrials.gov 와 ClinPGx 를 읽는 규칙
+
+두 DB 는 유전자가 아니라 **화합물**에 대해 답합니다. Figure 1 에서 두 행이
+비어 있는 것은 "조회했고 유전자 층위에는 없음"이라는 뜻이며, 쓰지 않았다는
+뜻이 아닙니다. 수치는 `report_facts.md` 에만 있습니다.
+
+- **검색 히트는 그 시험이 해당 물질의 시험이라는 뜻이 아닙니다.** 검색은
+  기록 어디에든 이름이 있으면 걸립니다. 각 히트를 열어서 시험 자신의
+  intervention 목록에 이름이 있는 것(`intervention`)과 본문 텍스트에만 있는
+  것(`text_only`)으로 나누어 두었습니다. 본문에는 **intervention 쪽 수치만**
+  씁니다. 예: permethrin 은 히트 69 중 intervention 46 입니다.
+- **`COMPLETED` 는 결과 게시가 아닙니다.** 완료는 종료일에 도달했다는 상태일
+  뿐이고, 결과가 있는지는 `has_results` 라는 별도 필드입니다. 완료 67건 중
+  결과가 올라온 것은 16건입니다. "completed, so results exist" 라고 쓰면
+  틀립니다.
+- **시험이 없다는 것은 위험이 없다는 뜻이 아닙니다.** bifenthrin·prallethrin
+  처럼 intervention 시험이 0건인 물질은 의약품이 아니라 살충제이므로 애초에
+  사람 대상 시험을 등록할 이유가 없습니다. 0 은 **연구되지 않았다**는 뜻이지
+  안전하다는 뜻이 아닙니다. 이 문장을 0 을 쓰는 자리 바로 옆에 씁니다.
+- 사람에게 **피레스로이드와 공력제를 함께** 투여한 등록 시험은
+  `clinicaltrials_co_exposure_trial::*` 한 건뿐입니다. 1차 결과 지표가
+  말라리아 발생률이므로, 이 시험은 **둘이 사람에게 함께 쓰인다는 사실**만
+  보여주고 효소에 대해서는 아무것도 측정하지 않습니다. 이 한계를 같은
+  문단에 씁니다.
+- ClinPGx 에 화합물 레코드가 있다는 것은 **목록에 있다**는 뜻이지 어떤
+  결과와 연관이 있다는 뜻이 아닙니다. 5개 중 레코드가 있는 것은 permethrin
+  하나이고 나머지 넷은 `no_entry` 입니다.
+- **CPIC 과 ClinPGx 는 독립된 출처가 아닙니다.** 큐레이터와 1차 문헌을
+  공유합니다. Table 1 에서는 두 행이지만 근거로는 한 줄기로 셉니다.
+
 ### 3.1.4 참고문헌
 
 - 참고문헌은 **PMID 만으로 적지 않습니다.** 저자, 연도, 저널, 제목, DOI 를
@@ -343,12 +373,12 @@ sixty, seventy, eighty, ninety, hundred, thousand 를 찾으면 변환을 막습
 
 | 절 | 근거 파일 |
 |---|---|
-| §2 (R1) | `gene_evidence_db_coverage_v3.csv`, 각 DB 의 `experiment/*_log_v1.md` |
+| §2 (R1) | `gene_evidence_db_coverage_v3.csv`, `clinicaltrials_search_v1.csv`, `clinpgx_chemical_search_v1.csv`, 각 DB 의 `experiment/*_log_v1.md` |
 | §3 (R2) | `gene_evidence_table_v3.csv`, `chemical_node_sets_v1.csv`, `compound_enzyme_links_v1.csv` |
 | §4 (R3) | **`pubchem_role_summary_v1.csv`**, **`substrate_literature_v1.csv`**, `chembl_pyrethroid_activities_v1.csv`, `chembl_cns_drug_cyp_v1.csv`, `docking_summary_v1.csv`, `docking_redock_validation_v1.csv`, `docking_inputs_v1.csv` |
-| §5 (R3) | `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
+| §5 (R3) | `clinicaltrials_studies_v1.csv`, `method_comparison_v1.csv`, `pair_shared_nodes_v1.csv`, `combination_candidates_v1.csv`, `ctd_sensitivity_v1.csv`, **`substrate_literature_v1.csv`** |
 | §6 | `opentargets_psychiatric_v1.csv`, `gwas_psychiatric_associations_v1.csv` |
-| §7 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv` |
+| §7 | `cpic_allele_frequency_v1.csv`, `cpic_phenotype_recommendation_v1.csv`, `uniprot_variant_frequencies_v1.csv`, `clinpgx_evidence_v1.csv` |
 | §8 | `experiment/attempt_log.md`, `method_notes_v1.md`, `assay_roles_log_v1.md`, `substrate_literature_log_v1.md` |
 | §9 | `experiment/reproduction_check.md`, 각 로그의 "Caveats" 절 |
 | §10 (R4) | `report/references.md` (`europepmc_articles_v1.csv` 에서 생성) |
@@ -951,6 +981,15 @@ comparison*). 주의사항을 빼지 않습니다 — 줄이는 것은 문장이
 [ ] 표에 있는 숫자를 본문에서 반복하지 않았다 (§5.1.3 규칙 A)
 [ ] CPIC 수치를 allele frequency 라고 불렀다 (phenotype 아님, §3.1.2)
 [ ] AOP-Wiki 를 Table 1 과 본문에서 같은 말로 썼다 — 24개 중 0개 (§3.1.3)
+[ ] ClinicalTrials.gov 수치가 intervention 쪽이고, 히트 수를 시험 수로 쓰지
+    않았다 (§3.1.3-1)
+[ ] completed 를 결과 게시로 쓰지 않았고, 시험 0건을 위험 없음으로 쓰지
+    않았다 (§3.1.3-1)
+[ ] 공동 노출 시험을 썼다면 1차 결과 지표가 말라리아 발생률이라는 한계를 같은
+    문단에 썼다 (§3.1.3-1)
+[ ] CPIC 과 ClinPGx 를 서로 독립된 확인으로 쓰지 않았다 (§3.1.3-1)
+[ ] 수업에서 다뤘으나 쓰지 않은 DB(Expression Atlas, TCGA/GDC/cBioPortal)를
+    한계 절에 한 줄씩 적었다 (report_facts 주의사항 30)
 [ ] 참고문헌 전부에 저자·연도·저널이 있고 `report_facts.md` 의 Full citations
     표에서 가져왔다 (§3.1.4)
 [ ] 농도가 유효숫자 3자리로 적혀 있다
