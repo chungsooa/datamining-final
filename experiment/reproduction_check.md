@@ -87,7 +87,7 @@ No network calls. Collection scripts were not run; the committed tables in `data
 ## Instruction files against the scripts that enforce them
 
 ```
-checked 2 cap tables and 3 derived facts across 5 files the report reads
+checked 15 image lines, 2 cap tables and 3 derived facts across 5 files the report reads
 
 all clear - the instruction files agree with build_report.py and report_facts.md
 ```

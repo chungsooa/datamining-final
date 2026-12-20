@@ -29,12 +29,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 
-def load_budget():
+def _build_report():
     spec = importlib.util.spec_from_file_location(
         "build_report", os.path.join(ROOT, "report", "build_report.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.BUDGET
+    return mod
+
+
+def load_budget():
+    return _build_report().BUDGET
+
+
+def load_required():
+    return _build_report().REQUIRED
 
 
 # Heading text in each table -> BUDGET key. Both tables name the same eleven
@@ -122,12 +130,22 @@ def main():
     WORDNUM = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
                "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
                "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+    # Korean puts the counter after the number, so "빌드 17단계" and "바이트
+    # 동일 28개" carry a count in a shape none of the first patterns matched.
+    # Both were stale in the SKILL.md checklist - in the very line that tells
+    # the model which reproduction numbers it may write (attempt_log.md row
+    # 101). A phrase list per key, not one pattern, is what caught them.
     PHRASE = {
-        "n_databases": r"(\d{1,3}|" + "|".join(WORDNUM) +
-                       r")\s*(?:개의?\s*)?(?:public\s+)?(?:데이터베이스|databases)",
-        "n_build_steps_rerun": r"(\d{1,3})\s*(?:개의?\s*)?(?:빌드 단계|build steps)",
-        "n_tracked_outputs_identical":
+        "n_databases": [r"(\d{1,3}|" + "|".join(WORDNUM) +
+                        r")\s*(?:개의?\s*)?(?:public\s+)?"
+                        r"(?:데이터베이스|databases)"],
+        "n_build_steps_rerun": [
+            r"(\d{1,3})\s*(?:개의?\s*)?(?:빌드 단계|build steps)",
+            r"빌드\s*(\d{1,3})\s*단계"],
+        "n_tracked_outputs_identical": [
             r"(\d{1,3})\s*(?:개의?\s*)?(?:추적 산출물|tracked outputs)",
+            r"바이트\s*동일(?:한)?\s*(?:산출물\s*)?(\d{1,3})\s*개",
+            r"(\d{1,3})\s*개(?:의)?\s*산출물이?\s*바이트"],
     }
     # figure_notes_v1.md is in the reading list and the report is told to take
     # the wording of each figure's limit from it, so a stale count there
@@ -148,14 +166,15 @@ def main():
         for key in watched:
             if key not in facts:
                 continue
-            for m in re.finditer(PHRASE[key], prose, re.IGNORECASE):
+            for m in re.finditer("|".join(PHRASE[key]), prose,
+                                 re.IGNORECASE):
                 before = prose[max(0, m.start() - 2):m.start()]
                 after = prose[m.end():m.end() + 2]
                 if ('"' in before or "\u201c" in before) and \
                         ('"' in after or "\u201d" in after or
                          '"' in prose[m.end():m.end() + 30]):
                     continue
-                tok = m.group(1).lower()
+                tok = next(g for g in m.groups() if g).lower()
                 if tok in WORDNUM:
                     # A style-rule example deliberately spells a number out to
                     # show what not to do. Those sit beside the word "not".
@@ -201,7 +220,71 @@ def main():
                 f"notes and numbers from the fact sheet, so a number here "
                 f"that is not there cannot legally be written down")
 
-    print(f"checked {len(checks)} cap tables and "
+    # outline.md now carries each section's target as an instruction with the
+    # number in it, and each figure's image line in full. Both are copies of
+    # something else - the target of BUDGET, the file name of a file on disk -
+    # so both can go stale, which is the failure this script exists for
+    # (attempt_log.md row 100).
+    out_path = os.path.join(ROOT, "skill", "outline.md")
+    out_text = io.open(out_path, encoding="utf-8").read()
+
+    HEADS = {"## Abstract": "abstract", "## 1.": "summary", "## 2.": "databases",
+             "## 3.": "link", "## 4.": "mechanism", "## 5.": "combination",
+             "## 6.": "psychiatric", "## 7.": "variation", "## 8.": "attempt",
+             "## 9.": "limitation", "## 10.": "reference"}
+    cur, seen = None, {}
+    figs = []
+    for raw in out_text.splitlines():
+        st = raw.strip()
+        if st.startswith("## "):
+            cur = None
+            for pre, key in HEADS.items():
+                if st.startswith(pre):
+                    cur = key
+                    break
+        m = re.match(r"\*\*Write this section in ([\d,]+) words", st)
+        if m:
+            if cur is None:
+                problems.append(f"skill/outline.md: a word-target line sits "
+                                f"outside a numbered section: '{st[:60]}'")
+            else:
+                seen[cur] = int(m.group(1).replace(",", ""))
+        m = re.match(r"`!\[Figure (\d+)\. CAPTION\]\(([^)]+)\)`$", st)
+        if m:
+            figs.append((int(m.group(1)), m.group(2)))
+    for key in KEYS:
+        if key not in seen:
+            problems.append(f"skill/outline.md: section '{key}' has no "
+                            f"'Write this section in N words' line. The "
+                            f"target in the table alone reads as background")
+        elif seen[key] != budget[key][0]:
+            problems.append(
+                f"skill/outline.md: section '{key}' is told to write "
+                f"{seen[key]} words; BUDGET's target is {budget[key][0]}")
+
+    nums = [n for n, _ in figs]
+    if nums != list(range(1, len(nums) + 1)):
+        problems.append(f"skill/outline.md: the image lines are numbered "
+                        f"{nums}, not 1 to {len(nums)} in the order they "
+                        f"appear")
+    for _, rel in figs:
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            problems.append(f"skill/outline.md: the image line points at "
+                            f"{rel}, which is not in the repository")
+    given = {os.path.basename(rel) for _, rel in figs}
+    needed = set()
+    for pat, _why in load_required():
+        needed |= {f"{n}.png" for n in re.findall(r"fig_[a-z0-9_]+", pat)}
+    for name in sorted(needed - given):
+        problems.append(f"skill/outline.md: build_report.py refuses a report "
+                        f"without {name}, and no image line in the outline "
+                        f"prints it")
+    if "fig_07_combination_axes.png" in given:
+        problems.append("skill/outline.md: an image line prints "
+                        "fig_07_combination_axes.png, which build_report.py "
+                        "refuses (attempt_log.md row 21)")
+
+    print(f"checked {len(figs)} image lines, {len(checks)} cap tables and "
           f"{len(watched)} derived facts across {len(SCANNED)} files the report reads")
     if problems:
         for p in problems:
