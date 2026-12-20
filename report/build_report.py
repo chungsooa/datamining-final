@@ -1622,16 +1622,16 @@ def reference_sizes():
             half = re.search(r'<w:sz w:val="(\d+)"', m.group(0))
             if half:
                 out[label] = int(half.group(1)) / 2
-    m = re.search(r'<w:pgSz[^>]*w:w="(\d+)"[^>]*w:h="(\d+)"', document)
-    if m:
-        w_cm = round(int(m.group(1)) / 567, 1)
-        h_cm = round(int(m.group(2)) / 567, 1)
+    page = xml_attrs(document, "w:pgSz")
+    if "w:w" in page and "w:h" in page:
+        w_cm = round(page["w:w"] / 567, 1)
+        h_cm = round(page["w:h"] / 567, 1)
         name = {(21.0, 29.7): "A4", (21.6, 27.9): "Letter"}.get((w_cm, h_cm))
         out["paper"] = f"{w_cm} x {h_cm} cm" + (f" ({name})" if name else "")
-    m = re.search(r'<w:pgMar[^>]*w:top="(\d+)"', document)
-    if m:
+    mar = xml_attrs(document, "w:pgMar")
+    if "w:top" in mar:
         # a twip is a twentieth of a point, and a centimetre is 567 of them
-        out["margin_cm"] = round(int(m.group(1)) / 567, 1)
+        out["margin_cm"] = round(mar["w:top"] / 567, 1)
     m = re.search(r'<w:style [^>]*w:styleId="Normal"[ >].*?</w:style>',
                   styles, re.S)
     if m:
@@ -1653,6 +1653,26 @@ CELL_PAD_TWIPS = 240     # the cell's own left and right margins
 # twip is a twentieth of a point, so one character costs about 10 twips per
 # point of type. Measured against the converted report, not assumed.
 TWIPS_PER_CHAR_PT = 11.5
+
+
+class TableFitError(Exception):
+    """The table fit could not run, which is a failure and not a note."""
+
+
+def xml_attrs(xml, tag):
+    """The numeric attributes of the first <tag ...> in xml, by name.
+
+    XML does not promise an attribute order, and two pandoc builds do not
+    agree on one: the version here writes <w:pgSz w:h=".." w:w=".."> and the
+    version on the author's machine writes w:w first, so a pattern that
+    spells the order out silently matched nothing and every table was left
+    as pandoc had it (attempt_log.md row 116).
+    """
+    m = re.search(rf"<{tag}\b[^>]*>", xml)
+    if not m:
+        return {}
+    return {k: int(v)
+            for k, v in re.findall(r'([\w:]+)="(\d+)"', m.group(0))}
 
 
 def _cell_texts(tbl_xml):
@@ -1753,13 +1773,18 @@ def fit_tables(docx):
         names = z.namelist()
         parts = {n: z.read(n) for n in names}
     xml = parts["word/document.xml"].decode("utf-8")
-    sec = re.search(r"<w:pgSz w:h=\"(\d+)\" w:w=\"(\d+)\"[^>]*/>", xml)
-    mar = re.search(r"<w:pgMar [^>]*w:left=\"(\d+)\"[^>]*w:right=\"(\d+)\"[^>]*/>",
-                    xml)
-    if not sec or not mar:
-        return ["table fit: the page size is not in the docx; left as pandoc "
-                "wrote it"]
-    available = int(sec.group(2)) - int(mar.group(1)) - int(mar.group(2))
+    page = xml_attrs(xml, "w:pgSz")
+    mar = xml_attrs(xml, "w:pgMar")
+    if "w:w" not in page or "w:left" not in mar or "w:right" not in mar:
+        # Returning quietly here is how a report with broken words reached a
+        # pdf: the fit did nothing and the log said so in one line among
+        # twenty. This stops the conversion instead.
+        raise TableFitError(
+            "the page size or the margins are not in the docx, so no column "
+            "width could be worked out and every table was left at pandoc's "
+            "equal widths. The words in a wide table will break in the "
+            "middle. Check <w:pgSz> and <w:pgMar> in word/document.xml")
+    available = page["w:w"] - mar["w:left"] - mar["w:right"]
     notes, out, last = [], [], 0
     for m in re.finditer(r"<w:tbl>.*?</w:tbl>", xml, re.S):
         tbl = m.group(0)
@@ -1839,8 +1864,12 @@ def convert(src=SRC, stem="report"):
     # pandoc gives every column the same width; the fit is done here, on the
     # file it just wrote, so a report does not have to be regenerated to stop
     # its table breaking words in the middle (attempt_log.md row 115).
-    for note in fit_tables(docx):
-        print("  " + note)
+    try:
+        for note in fit_tables(docx):
+            print("  " + note)
+    except TableFitError as exc:
+        print(f"FAIL: table fit: {exc}")
+        return 1
     print(f"wrote {os.path.relpath(docx, ROOT)}")
     print(f"styled from {os.path.relpath(REFERENCE_DOCX, ROOT)}: paper "
           f"{sizes.get('paper')}, body "
