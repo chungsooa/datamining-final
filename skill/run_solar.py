@@ -17,12 +17,14 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPORT_DIR = os.path.join(HERE, "..", "report")
+ROOT = os.path.dirname(HERE)
+REPORT_DIR = os.path.join(ROOT, "report")
 ENDPOINT = "https://api.upstage.ai/v1/chat/completions"
 # Upstage chat-completions alias, from console.upstage.ai/docs/capabilities/generate/chat
 # (checked 2026-12-17). The alias currently points at solar-pro4-260806. Pin the
@@ -77,16 +79,19 @@ def build_prompt():
     return "\n\n".join(parts) + "\n\n===== INSTRUCTION =====\n" + INSTRUCTION
 
 
-def call_api(prompt, key):
+SYSTEM = ("You write scientific reports. You follow the supplied "
+          "instructions exactly and never state a number that is "
+          "not in the supplied facts file.")
+
+
+def call_api(prompt, key, history=None):
+    """One turn. history is the earlier turns, so a repair round keeps them."""
+    messages = [{"role": "system", "content": SYSTEM}]
+    messages += history or []
+    messages.append({"role": "user", "content": prompt})
     body = json.dumps({
         "model": MODEL,
-        "messages": [
-            {"role": "system",
-             "content": "You write scientific reports. You follow the supplied "
-                        "instructions exactly and never state a number that is "
-                        "not in the supplied facts file."},
-            {"role": "user", "content": prompt},
-        ],
+        "messages": messages,
         "temperature": 0.2,
         "max_tokens": 16000,
     }).encode("utf-8")
@@ -97,6 +102,39 @@ def call_api(prompt, key):
     with urllib.request.urlopen(req, timeout=600) as r:
         data = json.loads(r.read().decode("utf-8"))
     return data["choices"][0]["message"]["content"]
+
+
+def checker_problems(path):
+    """(problem lines, whole output) from report/build_report.py --check.
+
+    The checker is the same one the conversion runs, so a draft that satisfies
+    it here satisfies it there. Only problems come back: warnings are house
+    style and a repair round spent on them is a round not spent on the report
+    (attempt_log.md row 96).
+    """
+    script = os.path.join(ROOT, "report", "build_report.py")
+    r = subprocess.run([sys.executable, "-I", script, "--check", path],
+                       capture_output=True, text=True, cwd=ROOT)
+    out = r.stdout + r.stderr
+    problems = [ln.strip()[2:].strip() for ln in out.splitlines()
+                if ln.strip().startswith("- ")]
+    return problems, out
+
+
+def repair_round(problems):
+    """The message that sends a round of problems back to the model."""
+    numbered = "\n".join(f"{i + 1}. {p}" for i, p in enumerate(problems))
+    return (
+        f"report/build_report.py --check reported {len(problems)} problem(s) "
+        f"against the report you just wrote. Each one stops the conversion, "
+        f"so the report is not finished until the checker reports none.\n\n"
+        f"{numbered}\n\n"
+        f"Write the complete report again with every one of these fixed, in "
+        f"the same format and under the same rules. Output the report alone "
+        f"and nothing else. Do not fix a problem by deleting a "
+        f"counter-example, an absence or a limit. If one of these problems "
+        f"contradicts the instructions you were given, do not write around "
+        f"it: say which instruction and which problem, quote both, and stop.")
 
 
 def section_word_counts(text):
@@ -131,6 +169,9 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="word-count an existing draft against outline.md")
     ap.add_argument("--out", default=os.path.join(REPORT_DIR, "report_draft.md"))
+    ap.add_argument("--rounds", type=int, default=4,
+                    help="how many times to send the checker's problems back "
+                         "(default 4; the run that passed took four by hand)")
     args = ap.parse_args()
 
     if args.check:
@@ -164,13 +205,40 @@ def main():
         sys.exit("UPSTAGE_API_KEY is not set. Either export it, or follow route A "
                  "in prompt.md and paste the files into the Solar Pro4 playground.")
 
-    text = call_api(prompt, key)
+    # Generate, check, send the problems back, check again - until the
+    # checker reports none. One pass has never been enough: the run that
+    # passed was a person doing this loop by hand four times, and a loop that
+    # lives in a person's head is not in the folder being graded
+    # (attempt_log.md row 106).
     os.makedirs(REPORT_DIR, exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote {args.out} ({len(text.split()):,} words)")
+    history, text = [], None
+    message = prompt
+    for attempt in range(1, args.rounds + 1):
+        text = call_api(message, key, history)
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(text)
+        print(f"round {attempt}: wrote {args.out} "
+              f"({len(text.split()):,} words)")
+        problems, _ = checker_problems(args.out)
+        if not problems:
+            print(f"round {attempt}: the checker reports no problems")
+            break
+        print(f"round {attempt}: {len(problems)} problem(s) to fix")
+        for p in problems:
+            print("  - " + p)
+        if attempt == args.rounds:
+            print(f"stopping after {args.rounds} rounds with "
+                  f"{len(problems)} problem(s) left. A problem that survives "
+                  f"this many rounds is usually a contradiction between an "
+                  f"instruction and the checker, not a fault in the writing: "
+                  f"read the list above against SKILL.md before asking for "
+                  f"another round.")
+            break
+        history += [{"role": "user", "content": message},
+                    {"role": "assistant", "content": text}]
+        message = repair_round(problems)
     print(f"generated {date.today().isoformat()} with model {MODEL}")
-    print("now run:  python3 run_solar.py --check")
+    print(f"now run:  python3 report/build_report.py --check {args.out}")
 
 
 if __name__ == "__main__":

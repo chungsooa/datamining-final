@@ -19,6 +19,7 @@ Usage:
 """
 
 import argparse
+import math
 import os
 import re
 import shutil
@@ -1020,9 +1021,53 @@ def check(text, strict):
                           for d, h, n, tg in over[:4]) or "no single section"
         problems.append(
             f"total is {total} words of prose, over the {cap_total:,} cap by "
-            f"{total - cap_total}. Cut from the longest sections first: "
-            f"{where}. Move sentences into that section's table rather than "
-            f"deleting a counter-example, an absence or a limit.")
+            f"{total - cap_total}. The target is {target_total:,}, and the "
+            f"target is what to write to: a report at the cap converts to "
+            f"more pages than the brief allows. Cut from the longest "
+            f"sections first: {where}. Shorten the sentences; do not move "
+            f"them into a table, which costs more paper than the sentence "
+            f"did, and never delete a counter-example, an absence or a "
+            f"limit.")
+
+    # The page limit is the brief's, and a grader who does not convert the
+    # report would otherwise never meet it. So it is estimated here too,
+    # from the measured layout, and an estimate over the cap stops the run
+    # (attempt_log.md row 106).
+    est, parts = estimated_pages(text)
+    notes.append(
+        f"  estimated pages: about {est} (cap {PAGE_CAP}) - "
+        f"{parts['prose words']} words of prose about "
+        f"{parts['prose']:.1f}, {parts['figure count']} figures about "
+        f"{parts['figures']:.1f}, {parts['table rows']} table rows about "
+        f"{parts['tables']:.1f}. Estimated from a converted report, so it "
+        f"is good to about a page; `python3 report/estimate_pages.py` "
+        f"converts and counts")
+    # What the prose may be, with this report's figures and tables already
+    # on the paper. This is the number that binds, and it is usually well
+    # under the sum of the section caps: a section cap says where length may
+    # sit when the other sections are under, not what may all be spent.
+    fits = int((PAGE_CAP - parts["figures"] - parts["tables"])
+               * WORDS_PER_PAGE)
+    if est > PAGE_CAP:
+        problems.append(
+            f"the report is estimated at about {est} pages against a cap of "
+            f"{PAGE_CAP}. The paper is sitting in: prose "
+            f"{parts['prose']:.1f}, figures {parts['figures']:.1f}, tables "
+            f"{parts['tables']:.1f} pages. With these "
+            f"{parts['figure count']} figures and {parts['table rows']} "
+            f"table rows, about {fits:,} words of prose fit in "
+            f"{PAGE_CAP} pages and the report has {parts['prose words']:,}, "
+            f"so about {parts['prose words'] - fits:,} words have to go. "
+            f"Write towards the {target_total:,}-word target, which is what "
+            f"the targets were set from; do not shrink the figures or the "
+            f"type, and do not move prose into a table, which takes more "
+            f"paper than the sentence it replaces (SKILL.md section 6)")
+    elif est == PAGE_CAP:
+        warnings.append(
+            f"the report is estimated at about {PAGE_CAP} pages, which is "
+            f"the cap exactly. The estimate is good to about a page, so "
+            f"this one may convert over it; writing to the "
+            f"{target_total:,}-word target leaves the margin")
 
     # Each citation has to be the Europe PMC wording, character for character.
     cites = facts_citations()
@@ -1150,6 +1195,65 @@ def check(text, strict):
 # together take three quarters of a page less (attempt_log.md row 94).
 FIG_WIDTH_IN = 4.0
 PAGE_CAP = 20
+
+# The page count without converting anything.
+#
+# A grader who never runs pandoc never learns that the report is over the
+# limit, and the limit is the brief's. So --check carries a model of the
+# layout, fitted to the one report that has been converted on the project
+# owner's machine with reference.docx applied: 21 pages at 2,715 words of
+# prose, 15 figures and 101 table rows; 20 pages at 2,654 words, the same
+# figures and tables. Removing the figures from that report left 16 pages
+# and removing the tables left 16, which puts the figures at about 5 pages
+# and the tables at about 5 of the 21 once the rest reflows.
+#
+# Solving those three measurements for the three parts gives the constants
+# below. They are a straight line through measured points, so the estimate
+# is good to about a page and is printed as a range, never as a fact; a
+# converted page count always wins over it.
+#
+# Figure width is not in the model because it was measured not to matter:
+# 4.0, 3.6, 3.4 and 3.2 inches all converted to the same page count
+# (attempt_log.md rows 102 and 106).
+#
+# The fit is deliberately the stricter of the two machines this template has
+# been converted on. The project owner's Windows machine put the written
+# report at 21 pages; this project's Linux container converts the
+# cross-model report, which is longer, to 19. The difference is the
+# machine - font substitution and paper size - not the content, and a
+# grader converting on a machine with the real fonts is closer to the
+# first. An estimate that runs a page or two pessimistic costs a writer
+# some words; one that runs optimistic costs the submission its page
+# limit.
+WORDS_PER_PAGE = 266.0           # prose and its captions
+PAGES_PER_FIGURE = 1.0 / 3.0     # 15 figures, about 5 pages
+PAGES_PER_TABLE_ROW = 0.0495     # 101 rows, about 5 pages
+
+
+def estimated_pages(text):
+    """(pages, parts) for a report, without converting it.
+
+    pages is rounded up, as paper is. parts says where the paper goes, which
+    is the part a writer can act on: the advice for a long report depends on
+    whether the prose, the figures or the tables are carrying it.
+    """
+    prose = rows = figs = 0
+    for _, body in sections(text):
+        p, _all, r = words(body)
+        prose += p
+        rows += r
+    figs = len(IMG.findall(text))
+    parts = {
+        "prose": prose / WORDS_PER_PAGE,
+        "figures": figs * PAGES_PER_FIGURE,
+        "tables": rows * PAGES_PER_TABLE_ROW,
+    }
+    parts["prose words"] = prose
+    parts["figure count"] = figs
+    parts["table rows"] = rows
+    total = parts["prose"] + parts["figures"] + parts["tables"]
+    return math.ceil(total - 1e-9), parts
+
 
 IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")
 
