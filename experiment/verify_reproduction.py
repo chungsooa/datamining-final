@@ -18,6 +18,7 @@ It makes no network calls. Collection scripts (`query_*.py`) are not run.
 import argparse
 import hashlib
 import io
+import importlib.metadata
 import os
 import re
 import subprocess
@@ -147,6 +148,45 @@ def sha(path):
     return h.hexdigest()
 
 
+# The pinned versions, read from requirements.txt so there is one copy of
+# them, and the versions actually installed. A figure rebuilt by another
+# matplotlib differs by a byte or two in its metadata and compression while
+# showing the same thing, so a version mismatch is the first thing to say
+# when a png comes back CHANGED: a grader on matplotlib 3.10.9 saw
+# "PROBLEMS: 16" and the explanation was eight lines down in the README
+# (attempt_log.md row 111).
+def versions():
+    """({package: pinned}, {package: installed or None}) for the two pins."""
+    pinned, installed = {}, {}
+    req = os.path.join(HERE, "..", "requirements.txt")
+    if os.path.exists(req):
+        for line in open(req, encoding="utf-8"):
+            m = re.match(r"^([A-Za-z0-9_.-]+)==([0-9][^\s#]*)", line.strip())
+            if m and m.group(1).lower() in ("matplotlib", "numpy"):
+                pinned[m.group(1).lower()] = m.group(2)
+    for name in pinned:
+        try:
+            installed[name] = importlib.metadata.version(name)
+        except Exception:
+            installed[name] = None
+    return pinned, installed
+
+
+def version_note(pinned, installed):
+    """One line naming what is installed against what is pinned."""
+    parts = []
+    for name, want in sorted(pinned.items()):
+        have = installed.get(name)
+        mark = "" if have == want else "  <- not the pinned version"
+        parts.append(f"{name} {have or 'not installed'} "
+                     f"(pinned {want}){mark}")
+    return "; ".join(parts)
+
+
+def off_pin(pinned, installed):
+    return [n for n, want in pinned.items() if installed.get(n) != want]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-build", action="store_true")
@@ -157,6 +197,14 @@ def main():
              f"Run {date.today().isoformat()} by `experiment/verify_reproduction.py`.",
              "", "No network calls. Collection scripts were not run; the committed "
              "tables in `data/` are the inputs.", ""]
+
+    pinned, installed = versions()
+    note = version_note(pinned, installed)
+    stale = off_pin(pinned, installed)
+    print(note)
+    if stale:
+        print("the figure step is pinned to those versions; png rows below "
+              "may read CHANGED for that reason alone")
 
     before = {(d, n): sha(os.path.join(d, n)) for d, n in TRACKED}
 
@@ -180,6 +228,7 @@ def main():
             print(f"{'ok  ' if ok else 'FAIL'} {script}")
 
         lines.append("\n## Byte-level comparison of rebuilt outputs\n")
+        lines.append(f"Running under {note}.\n")
         lines.append("| output | status |")
         lines.append("|---|---|")
         for key in TRACKED:
@@ -195,7 +244,17 @@ def main():
                 status = "identical"
             else:
                 status = "CHANGED"
-                problems.append(f"{name} changed when rebuilt")
+                why = ""
+                if name.endswith(".png") and stale:
+                    why = (f" - expected on this machine: {note}. A figure "
+                           f"rebuilt by another matplotlib differs in its "
+                           f"metadata and compression while showing the same "
+                           f"thing. The tables and the fact sheet rebuild "
+                           f"byte for byte on the standard library alone, so "
+                           f"a run where only the png rows are CHANGED has "
+                           f"reproduced everything the report's numbers come "
+                           f"from")
+                problems.append(f"{name} changed when rebuilt{why}")
             lines.append(f"| `{name}` | {status} |")
             print(f"{status:>12}  {name}")
 
@@ -245,6 +304,17 @@ def main():
 
     with open(os.path.join(HERE, "reproduction_check.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+    pngs = [p for p in problems if ".png changed when rebuilt" in p]
+    if problems and stale and len(pngs) == len(problems):
+        tail = (f"\nEvery one of them is a figure, and this machine is not on "
+                f"the pinned versions: {note}. Install them "
+                f"(`pip install -r requirements.txt`) to compare the figures "
+                f"byte for byte. Everything the report's numbers come from - "
+                f"the tables and the fact sheet - rebuilt identically here "
+                f"without them.")
+        lines.append(tail)
+        print(tail)
 
     print(f"\n{'PROBLEMS: ' + str(len(problems)) if problems else 'all clear'}"
           f" - written to experiment/reproduction_check.md")
