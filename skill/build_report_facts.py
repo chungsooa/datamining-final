@@ -272,10 +272,19 @@ def main():
     fact("n_uniprot_clinsig_variants",
          sum(1 for r in up_var if r["clinical_significances"]),
          "data/uniprot_variants_v1.csv", "")
-    fact("n_uniprot_frequency_rows", len(up_freq), "data/uniprot_variant_frequencies_v1.csv", "")
+    # Two numbers under one idea. A figure says one and a sentence can say
+    # the other, and without these notes they read as a contradiction.
+    fact("n_uniprot_frequency_rows", len(up_freq),
+         "data/uniprot_variant_frequencies_v1.csv",
+         "frequency ROWS, not variants: a variant carries one row per "
+         "reference panel that reports it (1000 Genomes, ExAC, TOPMed, "
+         "gnomAD), so this is larger than the count of variants")
     fact("n_uniprot_variants_with_frequency",
          len({r["variant_id"] for r in up_freq}),
-         "data/uniprot_variant_frequencies_v1.csv", "")
+         "data/uniprot_variant_frequencies_v1.csv",
+         "distinct VARIANTS that have at least one reported frequency. This "
+         "is the number Figure 3 uses; the row count above is the same data "
+         "counted per panel")
     fact("n_chembl_activity_rows", len(acts), "data/chembl_pyrethroid_activities_v1.csv", "")
     fact("n_chembl_metabolism_rows", len(met), "data/chembl_metabolism_v1.csv", "")
     fact("n_chembl_cyp_metabolism_rows", len(cyp_met), "data/chembl_cyp_metabolism_v1.csv", "")
@@ -783,7 +792,16 @@ def main():
                      "a genome-wide significant (p <= 1e-8) psychiatric or "
                      "neurological association for that gene. The score is "
                      "Open Targets' own aggregate of its evidence types; it "
-                     "is not an effect size and not a probability.")
+                     "is not an effect size and not a probability. **This "
+                     "table and Figure 13 are two different cuts of the same "
+                     "extract and will not hold the same diseases.** The "
+                     "figure draws the fourteen disease names that occur most "
+                     "often across the gene set, so a rare disease with a very "
+                     "high score is not among its rows; this table takes the "
+                     "highest scores wherever they fall. Say that the table "
+                     "gives the strongest associations and the figure gives "
+                     "the most frequent diseases, rather than treating a "
+                     "disease in one and not the other as a discrepancy.")
         lines.append("")
         lines.append("| gene | disease | Open Targets overall score | "
                      "GWAS Catalog genome-wide significant | one PubMed ID |")

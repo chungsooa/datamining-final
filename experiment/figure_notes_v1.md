@@ -61,6 +61,7 @@ One entry per figure: what comparison it shows, and what it cannot be used to sa
 - **Cannot show:** which enzyme binds a compound more tightly. The two panels come from different structures and boxes and the score is not calibrated across targets, so no comparison runs between them.
 - **Also shows:** that the score is largely a function of molecular size (CYP3A4 r = -0.89; CYP2C19 r = -0.84), so a better score is not a prediction of stronger inhibition.
 - **Is not:** a measurement. Every number here is computed by a scoring function against a rigid receptor; the verb for it is *predicted*, and the re-docking result in the panel title says how far the procedure can be trusted at that enzyme.
+- **Not used to compare compounds at CYP3A4:** re-docking failed there in 3 of 3 runs, so that panel's scores are drawn to show what the check caught and are not used to order, filter or screen the compounds anywhere in the report.
 
 ## fig_11_docking_score_vs_size_v1.png
 

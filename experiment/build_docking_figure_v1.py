@@ -195,7 +195,11 @@ def main():
             "different crystal structures, different box volumes and different "
             "resolutions, and the Vina score is not calibrated between targets, so a "
             "number in one panel says nothing about a number in the other. Compare "
-            "compounds inside a panel only. The row order is fixed and is not an "
+            "compounds inside a panel only - and at CYP3A4, not even that: "
+            "re-docking failed there in 3 of 3 runs, so that panel is shown as "
+            "the result of a check that caught something, and its scores are "
+            "not used to order, filter or screen compounds anywhere in this "
+            "report. The row order is fixed and is not an "
             "ordering by score. These values are predicted, not measured: the receptor "
             "is rigid, the ligand conformer is built from the PubChem SMILES, and the "
             "haem iron is treated as an ordinary atom, so the coordination that makes "
@@ -226,6 +230,10 @@ def main():
         "scoring function against a rigid receptor; the verb for it is "
         "*predicted*, and the re-docking result in the panel title says how "
         "far the procedure can be trusted at that enzyme.",
+        "- **Not used to compare compounds at CYP3A4:** re-docking failed "
+        "there in 3 of 3 runs, so that panel's scores are drawn to show what "
+        "the check caught and are not used to order, filter or screen the "
+        "compounds anywhere in the report.",
     ])
     return 0
 

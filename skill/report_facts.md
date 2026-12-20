@@ -58,8 +58,8 @@ This is the list Table 1 of the report is built from. The number of rows here is
 | `n_uniprot_proteins` | 36 | `data/uniprot_proteins_v1.csv` |  |
 | `n_uniprot_variants` | 20963 | `data/uniprot_variants_v1.csv` |  |
 | `n_uniprot_clinsig_variants` | 2657 | `data/uniprot_variants_v1.csv` |  |
-| `n_uniprot_frequency_rows` | 11252 | `data/uniprot_variant_frequencies_v1.csv` |  |
-| `n_uniprot_variants_with_frequency` | 8428 | `data/uniprot_variant_frequencies_v1.csv` |  |
+| `n_uniprot_frequency_rows` | 11252 | `data/uniprot_variant_frequencies_v1.csv` | frequency ROWS, not variants: a variant carries one row per reference panel that reports it (1000 Genomes, ExAC, TOPMed, gnomAD), so this is larger than the count of variants |
+| `n_uniprot_variants_with_frequency` | 8428 | `data/uniprot_variant_frequencies_v1.csv` | distinct VARIANTS that have at least one reported frequency. This is the number Figure 3 uses; the row count above is the same data counted per panel |
 | `n_chembl_activity_rows` | 495 | `data/chembl_pyrethroid_activities_v1.csv` |  |
 | `n_chembl_metabolism_rows` | 2147 | `data/chembl_metabolism_v1.csv` |  |
 | `n_chembl_cyp_metabolism_rows` | 636 | `data/chembl_cyp_metabolism_v1.csv` |  |
@@ -351,7 +351,7 @@ Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification as ChEMBL reco
 
 ## Strongest psychiatric and neurological gene-disease associations
 
-This is the table section 6 is built from: the ten highest Open Targets overall association scores among the differentially expressed genes, with the GWAS Catalog column saying whether the catalogue also holds a genome-wide significant (p <= 1e-8) psychiatric or neurological association for that gene. The score is Open Targets' own aggregate of its evidence types; it is not an effect size and not a probability.
+This is the table section 6 is built from: the ten highest Open Targets overall association scores among the differentially expressed genes, with the GWAS Catalog column saying whether the catalogue also holds a genome-wide significant (p <= 1e-8) psychiatric or neurological association for that gene. The score is Open Targets' own aggregate of its evidence types; it is not an effect size and not a probability. **This table and Figure 13 are two different cuts of the same extract and will not hold the same diseases.** The figure draws the fourteen disease names that occur most often across the gene set, so a rare disease with a very high score is not among its rows; this table takes the highest scores wherever they fall. Say that the table gives the strongest associations and the figure gives the most frequent diseases, rather than treating a disease in one and not the other as a discrepancy.
 
 | gene | disease | Open Targets overall score | GWAS Catalog genome-wide significant | one PubMed ID |
 |---|---|---|---|---|

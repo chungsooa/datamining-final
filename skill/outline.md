@@ -359,7 +359,11 @@ antagonistic classification was made.
 own: gene, disease, Open Targets overall score, whether the GWAS Catalog holds
 a genome-wide significant association for that gene, and the one PubMed ID.
 Every number in it comes from that table, which is the only place they exist;
-the extract files are not in the reading list.
+the extract files are not in the reading list. **Table 4 and Figure 13 are two
+cuts of the same extract and do not hold the same diseases** - the figure draws
+the fourteen disease names that occur most often, the table takes the highest
+scores wherever they fall. Say which is which rather than presenting the
+difference as a discrepancy.
 
 Prose: the associations cluster on a few genes rather than spreading across the
 set - `n_genes_carrying_the_ten_strongest_associations` says how few. Note
