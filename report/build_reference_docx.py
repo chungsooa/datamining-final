@@ -12,6 +12,7 @@ What this file fixes, and why each value:
   Normal            11 pt, line spacing 1.15   the body size the brief wants
   Compact           10 pt                      table cells and tight lists
   Caption           10 pt                      figure and table captions
+  page size         A4, 21.0 x 29.7 cm         the standard here
   page margins      2.5 cm on all four sides
 
 2.5 cm and not less. 2.3 cm was tried, because it took the written
@@ -19,6 +20,11 @@ cross-model report from 21 pages to 20, and it was reverted: readability
 is a graded item and the pages were found elsewhere, in a table that was
 not required content (attempt_log.md row 103).
   heading sizes     16 / 13 / 11.5 pt          a visible hierarchy at 11 pt
+
+A4 and not Letter. pandoc's default template is Letter, 21.6 x 27.9 cm, and
+the same report converted on the project owner's machine came to one page
+less on A4: A4 is 1.8 cm taller, which is four or five lines of body text a
+page (attempt_log.md row 108).
 
 The starting point is pandoc's own default reference.docx, so every style
 pandoc writes into the document exists with the name pandoc expects; this
@@ -42,6 +48,9 @@ OUT = os.path.join(HERE, "reference.docx")
 BODY_PT = 11.0
 SMALL_PT = 10.0
 LINE_SPACING = 1.15
+# A4, the submission standard here. pandoc's template is Letter.
+PAGE_W_CM = 21.0
+PAGE_H_CM = 29.7
 MARGIN_CM = 2.5
 HEADINGS = {"Heading1": 16.0, "Heading2": 13.0, "Heading3": 11.5}
 
@@ -108,6 +117,8 @@ def main():
             by_id(doc, style_id).font.size = Pt(size)
 
         for section in doc.sections:
+            section.page_width = Cm(PAGE_W_CM)
+            section.page_height = Cm(PAGE_H_CM)
             section.top_margin = Cm(MARGIN_CM)
             section.bottom_margin = Cm(MARGIN_CM)
             section.left_margin = Cm(MARGIN_CM)
@@ -118,6 +129,7 @@ def main():
     print(f"wrote {os.path.relpath(OUT)}")
     print(f"  Normal {BODY_PT} pt, line spacing {LINE_SPACING}")
     print(f"  Compact (table cells) and captions {SMALL_PT} pt")
+    print(f"  page {PAGE_W_CM} x {PAGE_H_CM} cm (A4)")
     print(f"  margins {MARGIN_CM} cm")
     return 0
 
