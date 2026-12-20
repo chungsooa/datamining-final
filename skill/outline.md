@@ -41,8 +41,12 @@ table is the stale one.
 
 One line, stating the finding rather than the topic. Not "An analysis of...".
 
-Suggested form, adapt it: *A shared clearance route links pyrethroid insecticides
-to psychotropic drug metabolism: an integration of eleven public databases.*
+Suggested form, adapt it: *A shared clearance route links pyrethroid
+insecticides to psychotropic drug metabolism: an integration of
+`n_databases` public databases.* Put the figure from `report_facts.md` where
+that key stands - the number is not written out here, because a number written
+into an example goes stale the next time a database is added, and the title is
+the line most likely to be copied word for word (attempt_log.md rows 73 and 91).
 
 ## Abstract
 

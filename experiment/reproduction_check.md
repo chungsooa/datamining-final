@@ -84,6 +84,14 @@ No network calls. Collection scripts were not run; the committed tables in `data
 | `docking_inputs_log_v1.md` | 0 | 0 |
 | `docking_log_v1.md` | 0 | 0 |
 
+## Instruction files against the scripts that enforce them
+
+```
+checked 2 cap tables and 3 derived facts across 4 instruction files
+
+all clear - the instruction files agree with build_report.py and report_facts.md
+```
+
 ## Verdict
 
 Everything rebuilt from the committed data, byte for byte, and no self-check reported a failure.

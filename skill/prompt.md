@@ -90,8 +90,10 @@ These rules override anything else:
    this analysis proves, demonstrates, confirms or establishes anything.
 3. **Report what is absent.** Zero hits, failed matches and empty databases go in
    the report. Every caveat in the last section of `report_facts.md` has to
-   appear in section 9, as a row of the caveats table. Section 9 has at most
-   150 words of prose, so the table carries them, not the sentences.
+   appear in section 9, as a row of the caveats table. Section 9's prose cap
+   is small - the table in `SKILL.md` section 6 gives the figure, and
+   `report/build_report.py` is what enforces it - so the table carries the
+   caveats, not the sentences.
 4. **Follow `style.md`.** No banned phrasings, sentences of 25 words or fewer, no
    em dashes, numbers stated once.
 
