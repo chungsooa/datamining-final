@@ -575,6 +575,58 @@ WORDCOUNT_BLOCK = re.compile(
     re.IGNORECASE | re.DOTALL)
 
 
+# Lines that belong to the instruction files and never to the report. The
+# second cold run copied outline.md's length rule for section 2 into the body
+# of section 2 and then repeated it until the run ended: three sections, 203
+# words, no figures (attempt_log.md row 114). A word budget cannot see that
+# failure, because 203 words is under every cap, and the professor's own list
+# of faults has instruction text left in the report on it.
+LEAKED = [
+    (re.compile(r"write this section in", re.I),
+     "outline.md's length rule for a section"),
+    (re.compile(r"words of prose or fewer", re.I),
+     "outline.md's length rule for a section"),
+    (re.compile(r"this block is not part of the report", re.I),
+     "the marker on an instruction block"),
+    (re.compile(r"print the image lines below", re.I),
+     "outline.md's figure-placement rule"),
+    (re.compile(r"<!--"),
+     "an HTML comment, which the instruction files use for what is not printed"),
+]
+
+
+def leaked_instructions(text):
+    """(line number, matched text, what it is) for instruction text in the report."""
+    out = []
+    for i, raw in enumerate(text.splitlines(), 1):
+        st = raw.strip()
+        if not st or is_table_line(st):
+            continue
+        for pat, what in LEAKED:
+            m = pat.search(st)
+            if m:
+                out.append((i, m.group(0), what))
+                break
+    return out
+
+
+def repeated_lines(text):
+    """Lines of prose the report states three or more times.
+
+    A model that loses the thread repeats one line, and the repeat is the
+    only visible sign: every other check still passes.
+    """
+    seen = {}
+    for i, raw in enumerate(text.splitlines(), 1):
+        st = raw.strip()
+        if len(st) < 20 or st.startswith(("|", "!", "#", "<!--")):
+            continue
+        if is_table_line(st):
+            continue
+        seen.setdefault(st, []).append(i)
+    return {st: ln for st, ln in seen.items() if len(ln) >= 3}
+
+
 def strip_word_counts(text):
     """Remove a trailing per-section word-count block, if the model wrote one."""
     m = WORDCOUNT_BLOCK.search(text)
@@ -602,6 +654,22 @@ def check(text, strict):
 
     text = strip_word_counts(text)
     lines = text.splitlines()
+
+    leaked = leaked_instructions(text)
+    for line, hit, what in leaked[:6]:
+        problems.append(
+            f"line {line}: '{hit}' is {what}, not report text. The "
+            f"instruction files are read, not copied: delete the line and "
+            f"write the section")
+    if len(leaked) > 6:
+        problems.append(f"... and {len(leaked) - 6} more lines of instruction "
+                        f"text left in the report")
+    for st, where in sorted(repeated_lines(text).items(),
+                            key=lambda kv: kv[1][0])[:6]:
+        problems.append(
+            f"line {where[0]}: this line is written {len(where)} times "
+            f"(lines {', '.join(str(n) for n in where[:6])}): "
+            f"'{st[:60]}'. A repeated line is a run that lost the thread")
     secs = sections(text)
     # A check that silently skips what it cannot match reports "no problem"
     # for a section it never looked at. That is how the first draft's section

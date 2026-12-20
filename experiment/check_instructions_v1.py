@@ -253,16 +253,30 @@ def main():
              "## 9.": "limitation", "## 10.": "reference"}
     cur, seen = None, {}
     figs = []
+    in_comment = False
     for raw in out_text.splitlines():
         st = raw.strip()
+        was_comment = in_comment
+        if st.startswith("<!--"):
+            in_comment = True
+        if "-->" in st:
+            in_comment = False
+        was_comment = was_comment or st.startswith("<!--")
         if st.startswith("## "):
             cur = None
             for pre, key in HEADS.items():
                 if st.startswith(pre):
                     cur = key
                     break
-        m = re.match(r"\*\*Write this section in ([\d,]+) words", st)
+        m = re.match(r"Write this section in ([\d,]+) words", st)
         if m:
+            if not was_comment:
+                problems.append(
+                    f"skill/outline.md: the length rule '{st[:40]}' is not "
+                    f"inside an HTML comment. A bold declarative sentence in "
+                    f"the body of a section reads as report prose, and Solar "
+                    f"has copied one into the report and looped on it "
+                    f"(attempt_log.md row 114)")
             if cur is None:
                 problems.append(f"skill/outline.md: a word-target line sits "
                                 f"outside a numbered section: '{st[:60]}'")

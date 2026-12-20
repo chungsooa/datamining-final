@@ -8,6 +8,12 @@ pasting into the playground are the same report.
     python3 run_solar.py                 # writes ../report/report_draft.md
     python3 run_solar.py --check         # word count per section vs outline.md
     python3 run_solar.py --dry-run       # print the assembled prompt, send nothing
+    python3 run_solar.py --rounds 6      # up to six repair rounds
+
+A round that comes back with fewer sections or fewer figures than the round
+before it is a collapse, not a repair: that draft is thrown away, the earlier
+one is kept, and the run stops. The draft left in report/ is the one with the
+fewest problems, not the last one written.
 
 Standard library only; no SDK to install. The API key is read from the
 environment and never written to disk or to the log.
@@ -62,7 +68,8 @@ figures referenced as ![Figure N](../experiment/fig_XX_name.png) at the point \
 outline.md places them, and a numbered reference list at the end.
 
 Before the report, output nothing and after it output nothing: the file holds \
-the report alone. Do not write the per-section word counts into the file - they \
+the report alone. Every `<!-- ... -->` block in outline.md is a rule addressed \
+to you and is never printed: write the section it governs, not the block. Do not write the per-section word counts into the file - they \
 are not facts from report_facts.md, so the number check flags every one of them \
 and the file cannot be made to pass. `--check` counts the sections for you."""
 
@@ -119,6 +126,20 @@ def checker_problems(path):
     problems = [ln.strip()[2:].strip() for ln in out.splitlines()
                 if ln.strip().startswith("- ")]
     return problems, out
+
+
+def shape(text):
+    """(sections, figures, prose words) - what a round must not lose.
+
+    A later round is allowed to be longer, shorter or differently worded. It
+    is not allowed to come back with fewer sections or fewer figures: that is
+    not a repair, it is a collapse. The second cold run answered round 5 with
+    three sections, no figures and 203 words, and the loop wrote it over a
+    draft that had one problem left (attempt_log.md row 114).
+    """
+    heads = [ln for ln in text.splitlines() if re.match(r"^#{1,3} ", ln)]
+    figs = [ln for ln in text.splitlines() if ln.strip().startswith("![")]
+    return len(heads), len(figs), len(text.split())
 
 
 def repair_round(problems):
@@ -213,17 +234,49 @@ def main():
     os.makedirs(REPORT_DIR, exist_ok=True)
     history, text = [], None
     message = prompt
+    kept = None          # the previous round: (text, shape, problem count)
+    best = None          # fewest problems so far: (text, shape, count, round)
+    candidate = args.out + ".round"
     for attempt in range(1, args.rounds + 1):
         text = call_api(message, key, history)
-        with open(args.out, "w", encoding="utf-8") as f:
+        with open(candidate, "w", encoding="utf-8") as f:
             f.write(text)
-        print(f"round {attempt}: wrote {args.out} "
-              f"({len(text.split()):,} words)")
-        problems, _ = checker_problems(args.out)
+        now = shape(text)
+        problems, _ = checker_problems(candidate)
+        print(f"round {attempt}: {now[2]:,} words, {now[0]} headings, "
+              f"{now[1]} figures, {len(problems)} problem(s)")
+        if kept is not None:
+            before, kept_problems = kept[1], kept[2]
+            lost = []
+            if now[0] < before[0]:
+                lost.append(f"headings {before[0]} to {now[0]}")
+            if now[1] < before[1]:
+                lost.append(f"figures {before[1]} to {now[1]}")
+            if not lost and len(problems) > 2 * max(kept_problems, 1):
+                lost.append(f"problems {kept_problems} to {len(problems)}")
+            if lost:
+                os.remove(candidate)
+                print(f"round {attempt} is worse than round {attempt - 1} "
+                      f"({'; '.join(lost)}). Keeping the earlier draft and "
+                      f"stopping: a round that loses a section or a figure is "
+                      f"a collapse, not a repair, and the draft it would "
+                      f"overwrite is the better one. Read the problems left "
+                      f"on the kept draft below.")
+                text, problems = kept[0], None
+                with open(args.out, "w", encoding="utf-8") as f:
+                    f.write(text)
+                problems, _ = checker_problems(args.out)
+                for p in problems:
+                    print("  - " + p)
+                break
+        os.replace(candidate, args.out)
+        if best is None or len(problems) < best[2]:
+            best = (text, now, len(problems), attempt)
+        kept = (text, now, len(problems))
+        print(f"round {attempt}: wrote {args.out}")
         if not problems:
             print(f"round {attempt}: the checker reports no problems")
             break
-        print(f"round {attempt}: {len(problems)} problem(s) to fix")
         for p in problems:
             print("  - " + p)
         if attempt == args.rounds:
@@ -237,6 +290,14 @@ def main():
         history += [{"role": "user", "content": message},
                     {"role": "assistant", "content": text}]
         message = repair_round(problems)
+    # A later round can fix two problems and introduce one. The draft that
+    # goes to report/ is the one with the fewest problems, not the last one
+    # the model happened to write.
+    if best is not None and best[0] != open(args.out, encoding="utf-8").read():
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(best[0])
+        print(f"round {best[3]} had the fewest problems ({best[2]}), so that "
+              f"draft is the one in {args.out}")
     print(f"generated {date.today().isoformat()} with model {MODEL}")
     print(f"now run:  python3 report/build_report.py --check {args.out}")
 

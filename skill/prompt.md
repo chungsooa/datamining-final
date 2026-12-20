@@ -157,7 +157,9 @@ figure with no image line counts as missing and the conversion stops.
 **problem** is something the course marks on: a number that disagrees with
 `report_facts.md`, a second proposed combination, a citation that does not
 match, Korean left in the text, a missing figure, a heading that is not one of
-the eleven, a caption of a single sentence, the total word cap, the page cap.
+the eleven, a caption of a single sentence, a line of the instruction files
+copied into the report, a line written three times over, the total word cap,
+the page cap.
 Fix every one of those. A
 **warning** is this project's own house style - a quantity written as a word, a
 section over its own target, four values in one sentence, a phrase that matches
@@ -186,7 +188,7 @@ problem with both quotes rather than editing the report further: the
 contradiction is in this folder and cannot be written around.
 
 **The cap is not the goal - the target is.** Each section of `outline.md`
-opens with its target, and the checker prints the target beside the cap. A
+opens with an HTML comment holding its target, and the checker prints the target beside the cap. A
 section written up to its cap is not a section that passed; the caps cannot
 all be spent at once, because the report at the sum of the caps runs over the
 page limit. Writing to the targets is what leaves the report inside it.
@@ -208,7 +210,12 @@ a report actually wrote, so a cap that cannot be met is more likely to be the
 thing that is wrong than the report is.
 
 Before the report, output nothing. The file holds the report and nothing else:
-no word counts, no notes to the reader, no commentary. If you want to report
+no word counts, no notes to the reader, no commentary. Every `<!-- ... -->`
+block in `outline.md` is a rule addressed to you and is never printed: write
+the section it governs, not the block. A length rule copied into the body of a
+section is a problem the checker stops the conversion for, and in one run the
+model that copied it then wrote the same line over and over until the report
+was three sections long. If you want to report
 the per-section word counts so the caps can be checked, say them in your reply
 after the file is written, never inside it - they are not facts from
 `report_facts.md`, so written into the file they are flagged by the number
