@@ -158,8 +158,9 @@ figure with no image line counts as missing and the conversion stops.
 `report_facts.md`, a second proposed combination, a citation that does not
 match, Korean left in the text, a missing figure, a heading that is not one of
 the eleven, a caption of a single sentence, a line of the instruction files
-copied into the report, a line written three times over, the total word cap,
-the page cap.
+copied into the report, a line written three times over, a sentence of Korean,
+an image line pointing at a file that is not in the repository, the total word
+cap, the page cap.
 Fix every one of those. A
 **warning** is this project's own house style - a quantity written as a word, a
 section over its own target, four values in one sentence, a phrase that matches

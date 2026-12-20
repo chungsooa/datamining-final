@@ -808,6 +808,38 @@ def check(text, strict):
                 "pair. State in the same paragraph that the property does "
                 "not tell the compounds apart (report_facts.md caveat 36)")
 
+    # The brief asks for the report in English. A sentence of Korean in it
+    # is the thinking left in the file - it has happened once, in a list of
+    # Enrichr libraries - and the grader reads it as a draft. The check
+    # covers the whole file, references included: a planted Korean paragraph
+    # after section 10 passed every other check (attempt_log.md row 117).
+    korean = [(i, ln.strip()) for i, ln in enumerate(text.splitlines(), 1)
+              if HANGUL.search(ln)]
+    for line, body in korean[:6]:
+        problems.append(
+            f"line {line}: Korean in an English report: \"{body[:60]}\". The "
+            f"report is written in English (required content R5); the "
+            f"instruction files are the Korean ones")
+    if len(korean) > 6:
+        problems.append(f"... and {len(korean) - 6} more lines with Korean "
+                        f"in them")
+
+    # An image line that points at a file which is not there converts to
+    # nothing at all: pandoc warns and the figure is simply absent from the
+    # pdf. One changed character is enough, and the caption numbering still
+    # looks right, so nothing else here would notice.
+    for line, rel in image_paths(text):
+        # a path may be written from the repository root or from report/,
+        # which is where the file itself sits; both convert
+        if not any(os.path.exists(os.path.join(base, rel))
+                   for base in (ROOT, HERE)):
+            problems.append(
+                f"line {line}: the image line points at {rel}, which is not "
+                f"in the repository. The conversion drops a figure it cannot "
+                f"find without failing, so the figure would be missing from "
+                f"the pdf with nothing to show for it. The paths are in "
+                f"outline.md and are not to be edited")
+
     for pat, why in REQUIRED:
         if not re.search(pat, text, re.IGNORECASE):
             problems.append(f"missing required content - {why}")
@@ -1548,6 +1580,21 @@ def estimated_pages(text):
 
 
 IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")
+# Hangul syllables, plus the jamo blocks, so a stray single letter counts
+HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+
+
+def image_paths(text):
+    """(line number, path as written) for every image line in the report."""
+    out = []
+    for i, line in enumerate(text.splitlines(), 1):
+        for m in IMG.finditer(line):
+            # the path is the trailing ](...) - a caption has brackets of
+            # its own, and the first pair in the line is usually in the text
+            rel = re.search(r"\]\(([^)]+)\)$", m.group(1))
+            if rel:
+                out.append((i, rel.group(1).strip()))
+    return out
 
 
 # One figure is a list of 22 labelled lanes, so its labels are the smallest
