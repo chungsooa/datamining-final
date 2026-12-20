@@ -64,8 +64,8 @@ somewhere in your own words.
 dashes, numbers stated once.
 
 Write the complete report in Markdown, with the section headings from outline.md, \
-figures referenced as ![Figure N](../experiment/fig_XX_name.png) at the point \
-outline.md places them, and a numbered reference list at the end.
+figures referenced with the image lines outline.md prints inside each \
+section, copied exactly, path and figure number included, and a numbered reference list at the end.
 
 Before the report, output nothing and after it output nothing: the file holds \
 the report alone. Every `<!-- ... -->` block in outline.md is a rule addressed \
