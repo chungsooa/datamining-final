@@ -1,6 +1,6 @@
 # CTD pair shared genes log v3
 
-- date: 2026-12-19
+- date: 2026-12-20
 - source: `ctd_chemical_first_v4.csv` (14234 rows)
 - pairs: 10  |  pair x shared panel gene rows: 39
 - study panel size: 45 genes; GSE251778 DE genes: 59

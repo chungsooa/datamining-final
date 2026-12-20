@@ -1,6 +1,6 @@
 # Data dictionary
 
-Generated 2026-12-19 by `skill/build_data_dictionary.py`.
+Generated 2026-12-20 by `skill/build_data_dictionary.py`.
 
 Every table the report can draw on. Row counts are what is committed in this repository. A file listed as *not collected* means the step that produces it has not been run; say so in the report rather than working around it.
 

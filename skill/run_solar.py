@@ -59,8 +59,10 @@ Write the complete report in Markdown, with the section headings from outline.md
 figures referenced as ![Figure N](../experiment/fig_XX_name.png) at the point \
 outline.md places them, and a numbered reference list at the end.
 
-Before the report, output nothing. After the report, output one line giving the \
-word count of each section, so the caps can be checked."""
+Before the report, output nothing and after it output nothing: the file holds \
+the report alone. Do not write the per-section word counts into the file - they \
+are not facts from report_facts.md, so the number check flags every one of them \
+and the file cannot be made to pass. `--check` counts the sections for you."""
 
 
 def build_prompt():

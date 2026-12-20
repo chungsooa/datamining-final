@@ -1,6 +1,6 @@
 # Gene evidence table v3 log
 
-- date: 2026-12-19
+- date: 2026-12-20
 - genes: 24 (the 24 differentially expressed genes from GSE251778)
 - columns: 36
 

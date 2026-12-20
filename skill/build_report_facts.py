@@ -746,6 +746,69 @@ def main():
                      "as ChEMBL records it).")
         facts["n_psychotropic_drugs_sharing_cyp"] = len(drugs)
 
+    # --------------------------------------------------- psychiatric
+    # Section 6 of the report carries a table of the strongest gene-disease
+    # associations, and until now this file held only the row counts. A rule
+    # that says every number comes from here, beside a table whose numbers
+    # were only in the extracts, is a contradiction the writing step cannot
+    # resolve: one run spent an hour on it (attempt_log.md row 81). The table
+    # is built here, from the same selection the figure uses, so the report
+    # and Figure 13 cannot disagree.
+    if ot_psy:
+        section("Strongest psychiatric and neurological gene-disease associations")
+        panel = set(GEO_24)
+        best = {}
+        for r in ot_psy:
+            g = r["query_symbol"]
+            if g not in panel:
+                continue
+            v = fnum(r["association_score_overall"])
+            k = (g, r["disease_name"])
+            if v > best.get(k, -1.0):
+                best[k] = v
+        top = sorted(best.items(), key=lambda kv: -kv[1])[:10]
+        # GWAS Catalog is the second opinion: a gene is marked when the
+        # catalogue holds a genome-wide significant psychiatric or
+        # neurological association for it, with one PubMed ID as the handle.
+        gw_sig = {}
+        for r in (gw_psy or []):
+            e = str(r.get("p_value_exponent", "")).lstrip("-")
+            if not e.isdigit() or int(e) < 8:
+                continue
+            gw_sig.setdefault(r["query"], r.get("pubmed_id", ""))
+        lines.append("This is the table section 6 is built from: the ten "
+                     "highest Open Targets overall association scores among "
+                     "the differentially expressed genes, with the GWAS "
+                     "Catalog column saying whether the catalogue also holds "
+                     "a genome-wide significant (p <= 1e-8) psychiatric or "
+                     "neurological association for that gene. The score is "
+                     "Open Targets' own aggregate of its evidence types; it "
+                     "is not an effect size and not a probability.")
+        lines.append("")
+        lines.append("| gene | disease | Open Targets overall score | "
+                     "GWAS Catalog genome-wide significant | one PubMed ID |")
+        lines.append("|---|---|---|---|---|")
+        for (g, d), v in top:
+            pmid = gw_sig.get(g, "")
+            lines.append(f"| {g} | {d} | {v:.3f} | "
+                         f"{'yes' if g in gw_sig else 'no record'} | "
+                         f"{pmid if pmid else NA_TEXT} |")
+            facts[f"psychiatric_association::{g}::{d}"] = f"{v:.3f}"
+        lines.append("")
+        lines.append("Source: `data/opentargets_psychiatric_v1.csv`, "
+                     "`data/gwas_psychiatric_associations_v1.csv`.")
+        genes_in_top = {g for (g, _), _ in top}
+        fact("n_genes_carrying_the_ten_strongest_associations", len(genes_in_top),
+             "data/opentargets_psychiatric_v1.csv",
+             "the ten strongest associations sit on this many genes, which is "
+             "the clustering section 6 describes")
+        fact("n_psychiatric_genes_with_a_genomewide_significant_gwas_hit",
+             len([g for g in panel if g in gw_sig]),
+             "data/gwas_psychiatric_associations_v1.csv",
+             "of the differentially expressed genes, how many the GWAS "
+             "Catalog also links to a psychiatric or neurological trait at "
+             "p <= 1e-8")
+
     # --------------------------------------------------- variability
     section("Interindividual variability of the clearance route")
     lines.append("| protein | annotated variants | with clinical significance | "
@@ -770,6 +833,57 @@ def main():
         lines.append("")
         lines.append(f"CPIC allele-frequency rows available: {len(cpic_freq):,} "
                      "(`data/cpic_allele_frequency_v1.csv`).")
+        lines.append("")
+        # Section 7 is told to give the CPIC allele frequencies, and the
+        # numbers behind Figure 15 were only in the figure. The same
+        # computation runs here so the prose and the figure carry one set of
+        # values (attempt_log.md row 81).
+        lines.append("### Share of catalogued alleles that are not *1, "
+                     "by population group")
+        lines.append("")
+        lines.append("One minus the catalogued frequency of the reference "
+                     "allele *1. These are **allele** frequencies. Allele "
+                     "function was not joined, so no number here says what "
+                     "fraction of a population metabolises a drug slowly, and "
+                     "a non-*1 allele is not by itself a reduced-function "
+                     "allele. This is the table behind Figure 15.")
+        lines.append("")
+        CPIC_GENES = ["CYP2C19", "CYP2D6", "CYP3A5", "CYP2C9", "CYP2B6"]
+        CPIC_POPS = ["African American/Afro-Caribbean", "Sub-Saharan African",
+                     "European", "Near Eastern", "Central/South Asian",
+                     "East Asian", "Latino", "American", "Oceanian"]
+        star1 = {}
+        for r in cpic_freq:
+            if r.get("allele_name") != "*1":
+                continue
+            v = fnum(r.get("frequency"), -1.0)
+            if v >= 0:
+                star1[(r.get("gene"), r.get("population_group"))] = v
+        lines.append("| population group | "
+                     + " | ".join(CPIC_GENES) + " |")
+        lines.append("|---" * (len(CPIC_GENES) + 1) + "|")
+        n_cells_present = 0
+        for pop in CPIC_POPS:
+            cells = []
+            for g in CPIC_GENES:
+                v = star1.get((g, pop))
+                if v is None:
+                    cells.append(NA_TEXT)
+                else:
+                    n_cells_present += 1
+                    cells.append(f"{1.0 - v:.3f}")
+                    facts[f"cpic_non_star1_share::{g}::{pop}"] = (
+                        f"{1.0 - v:.3f}")
+            lines.append(f"| {pop} | " + " | ".join(cells) + " |")
+        lines.append("")
+        lines.append(f"Source: `data/cpic_allele_frequency_v1.csv`. "
+                     f"{NA_TEXT} means CPIC holds no *1 frequency for that "
+                     f"pair; CYP3A4 is absent from this table because CPIC "
+                     f"holds no allele frequencies for it at all.")
+        fact("n_cpic_population_cells_with_a_frequency", n_cells_present,
+             "data/cpic_allele_frequency_v1.csv",
+             f"of {len(CPIC_GENES) * len(CPIC_POPS)} enzyme-by-population "
+             f"cells, how many CPIC holds a *1 frequency for")
 
     # --------------------------------------------------- candidates
     if cand:
