@@ -285,10 +285,28 @@ def _shingles(words, n=SHINGLE):
 
 
 def _english_words(text):
-    """Lowercase word list, with code, headings and table pipes dropped."""
+    """Lowercase word list of the prose alone.
+
+    Code, headings, quotes, image lines, table rows and a table's own caption
+    line are dropped on both sides of the comparison. A column heading that
+    reads the same in the outline and in the report is the same table, not
+    copied prose, and about half of one run's overlap findings were headings
+    and separator rules (attempt_log.md row 112). Rows without outer pipes
+    are dropped too, which the leading-pipe rule alone did not catch.
+    """
     text = re.sub(r"`[^`]*`", " ", text)
-    text = re.sub(r"^\s*[|#>].*$", " ", text, flags=re.MULTILINE)
-    return re.findall(r"[a-z][a-z'-]*", text.lower())
+    in_table = table_line_numbers(text)
+    kept = []
+    for i, line in enumerate(text.splitlines()):
+        st = line.strip()
+        if not st or st.startswith(("#", ">", "![")):
+            continue
+        if i in in_table or is_table_line(st):
+            continue
+        if TABLE_CAPTION.match(st.lstrip("*_ ")):
+            continue
+        kept.append(line)
+    return re.findall(r"[a-z][a-z'-]*", "\n".join(kept).lower())
 
 
 def copied_from_instructions(report_text):

@@ -174,9 +174,12 @@ each for the ones that carry the argument (GEO, CTD, ChEMBL, PubChem, Open
 Targets, UniProt, Europe PMC); group the rest. This section also carries the two
 curation statements required by `SKILL.md` section 3.0: the decamethrin merge,
 with both CAS numbers and the stereochemistry difference, and why cypermethrin is
-not a study compound (`no_entry` in one place, `NA` in the others). End with the
-access constraint, in your own words: one machine's network reached only the
-EBI-hosted services, so the rest of the collection ran elsewhere.
+not a study compound (`no_entry` in one place, `NA` in the others). End with the access constraint. Two facts
+belong in it and the sentence is yours: which services the container's network
+reached before 2026-12-17 (the EBI-hosted ones), and that the host list was
+widened on that date so every database was collected in the same container.
+Do not write that part of the collection ran on another machine - a plan for
+that exists in `experiment/codex_prompts/` and was never carried out.
 
 ## 3. How the data were linked
 
@@ -200,8 +203,8 @@ This section is worth as much as the results. Be concrete.
 
 **Figure 3** is `fig_05_integration_map.png`: the join map, solid and dotted
 edges distinguished. **Figure 4** is `fig_06_literature_support.png`: how much
-indexed work stands behind each claim group. Say in one sentence that a hit count
-measures attention, not truth, and that no number in this report leans on one.
+indexed work stands behind each claim group. In one sentence, say what a hit count
+measures and what it does not, and that no number in this report rests on one.
 
 Cover: the identifier used at each join (Entrez GeneID, Ensembl gene, UniProt
 accession, CAS number, PMID), what was done when identifiers disagreed, and why
@@ -251,30 +254,34 @@ require.
 3. piperonyl butoxide inhibits CYP3A4, the same isoform that clears the
    psychotropic drugs.
 
-Then the tension, in its own short paragraph. Three things have to be in it:
-which direction induction moves the enzyme, which direction inhibition moves
-it, and that the concentration ranges overlap so this analysis does not
-predict the net direction for a mixture. Do not smooth this over.
+Then the tension, in its own short paragraph. Put three things in it and word
+them yourself:
+
+- the direction induction moves the enzyme;
+- the direction inhibition moves it;
+- that the ranges overlap, and what follows for a mixture's net direction.
+
+Do not smooth this over.
 
 **The concentrations for the first two steps go in Figure 5**,
 `fig_15_pxr_cyp_measurements_v1.png`, not in the sentences. Every PXR and CYP3A4 record ChEMBL holds for these
 compounds is a marker there; marker shape encodes the species and colour the
 kind of measurement. The prose gives one line of its own that points the
 reader to Figure 5 for the individual concentrations and says that species and
-kind of measurement are recorded there per record. It then says only what the
-figure cannot settle: three kinds of experiment (a qHTS potency, a binding
-AC50, an enzyme IC50) share one axis, so position along that axis does not
-compare across colours. Four or more values in a row, separated by commas, are refused
+kind of measurement are recorded there per record. Then have it say only what the figure
+cannot settle: name the three kinds of experiment sharing the one axis (a qHTS
+potency, a binding AC50, an enzyme IC50) and what that forbids when reading
+positions across colours. Four or more values in a row, separated by commas, are refused
 by `report/build_report.py`; a range may be given as its two end values and a
-single decisive number may be stated (SKILL.md 5.1.3). Two compounds have no
-record in this source and their lanes are marked NA, which is not zero.
+single decisive number may be stated (SKILL.md 5.1.3). Two compounds have no record in this source:
+say what their NA lanes mean, and that it is not a zero.
 
 **Figure 6** is `fig_04_mechanism_chain.png`, the last step of the chain. It
 draws the ATC class N drugs that ChEMBL records as cleared by this argument's
 enzymes, and the number of enzymes on each drug's record. One sentence below
 it, whose second half carries the limit: say what the bar actually counts
 (curated metabolism records) and therefore what a long bar does and does not
-mean - how much the drug has been studied, not how much it is affected. This figure used to carry the PXR
+mean about the drug. This figure used to carry the PXR
 and CYP3A4 concentrations as two summary panels; they were removed because
 Figure 5 now holds the same records in full.
 
@@ -319,18 +326,18 @@ caption:
    be told that this one does.
 
 In the caption, and again in the prose, rule out comparing the two panels
-against each other, and give the reason - different structures, different
-search boxes, an uncalibrated score. The comparison that is allowed is between
-compounds inside one enzyme, and the sentence says so.
+against each other, and give the reason: different structures, different search
+boxes, a score that is not calibrated. Then name the comparison that is
+allowed - compounds within one enzyme - in a sentence of your own.
 
-**Figure 9** is `fig_11_docking_score_vs_size_v1.png`, and it belongs
-immediately after the docking passage because it is the evidence for the limit
-just stated: the docking score tracks the number of heavy atoms (r = -0.89 at
-CYP3A4, r = -0.84 at CYP2C19), and the three compounds with measured
-inhibition data - ketoconazole, ticlopidine, piperonyl butoxide - sit away
-from where their measured potency would place them. Two sentences below it;
-the second states, in your own words, which of the two sources of evidence
-settles a disagreement between a measured assay and a docking score. The trend line is a trend line and not a prediction; say so in the caption.
+**Figure 9** is `fig_11_docking_score_vs_size_v1.png`. Place it immediately
+after the docking passage: it carries the evidence for the limit just stated.
+Write two sentences below it, both yours. In the first, report what the score
+tracks (the heavy-atom count, with both correlation values from the fact
+sheet) and where the three compounds that have measured inhibition data sit
+against that trend. In the second, say which kind of evidence decides when a
+measured assay and a docking score disagree. In the caption, say what the
+trend line is not.
 
 **Table 3**: the docking summary, from `docking_summary_v1.csv`. Columns:
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
@@ -591,9 +598,9 @@ the reading list: the English rows you need were moved into the fact sheet.)
 
 Prose: name the corrections that changed an answer - the assay-role split, the
 withdrawal of the ranking, and the shared genes being recounted on the human
-join - and say, for each, what changed because of it. The CTD sensitivity test belongs to section
-5, where it limits the comparison; name it here only as one of the checks that
-were run, without its numbers. This section is evidence that the analysis was
+join - and say, for each, what changed because of it. Name the CTD sensitivity test here only as one
+of the checks that were run, without its numbers: it does its work in
+section 5. This section is evidence that the analysis was
 checked, so write it as a record and not as an apology.
 
 ## 9. Limitations
