@@ -1077,8 +1077,13 @@ def main():
                      "**symbol** with no species filter and then keeps only "
                      "the 45 genes this project studies. A symbol join pools "
                      "species, which is the join this project's own rule "
-                     "forbids, so that column may be reported only with those "
-                     "words beside it and never in a column called human.")
+                     "forbids, so it is never put in a column called human. "
+                     "Say which join it is **once**, in that column's heading "
+                     "or in the table's caption, and leave the cells holding "
+                     "the number alone: a qualifier repeated down ten rows "
+                     "costs the column the width its words need, and the "
+                     "compound names in the first column are then broken "
+                     "across lines (attempt_log.md row 115).")
         for r in (top or cand)[:15]:
             k = frozenset((r['compound_a'], r['compound_b']))
             a, b = r['compound_a'], r['compound_b']

@@ -72,6 +72,17 @@ KINDS = {
 }
 KIND_ORDER = ["pxr_potency", "pxr_ac50", "pxr_toxcast",
               "cyp_ic50", "cyp_potency", "cyp_toxcast"]
+# The lane label is read at a third of the size this figure is drawn at, so
+# the axis carries the short form and the legend carries the full name of the
+# same kind. Nothing is dropped: every long name is on the figure, once.
+SHORT = {
+    "pxr_potency": "PXR activation, qHTS",
+    "pxr_ac50": "PXR binding, AC50",
+    "cyp_ic50": "CYP3A4 inhibition, IC50",
+    "cyp_potency": "CYP3A4 inhibition, qHTS",
+    "pxr_toxcast": "PXR reporter, AC50",
+    "cyp_toxcast": "CYP3A4 expression, AC50",
+}
 TOXCAST_KINDS = {"pxr_toxcast", "cyp_toxcast"}
 
 SPECIES_MARKER = {"human": "o", "rat": "^", "mouse": "D",
@@ -189,7 +200,11 @@ def main():
         print("FAIL: no records matched; not writing a figure")
         return 1
 
-    fig, ax = plt.subplots(figsize=(10.6, 7.0))
+    # Drawn at about the size it is read at. The report inserts this figure
+    # 4.5 in wide, so a figure 10.6 in across arrived with its lane labels
+    # at about 3 pt (attempt_log.md rows 93 and 115). Same content, same
+    # lanes, laid out for the page it lands on.
+    fig, ax = plt.subplots(figsize=(5.9, 6.2))
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
 
@@ -210,7 +225,7 @@ def main():
         y = ypos[(comp, kind)]
         ax.axhline(y, color="#eeecea", linewidth=1, zorder=0)
         if kind is None:
-            ax.text(0.33, y, "NA - no record in this source", fontsize=9.5,
+            ax.text(0.33, y, "NA - no record in this source", fontsize=7.4,
                     color=TEXT_SECONDARY, style="italic",
                     va="center", ha="left")
             continue
@@ -226,7 +241,7 @@ def main():
                                       (1 if n % 2 else -1))
             hollow = kind in TOXCAST_KINDS
             ax.plot([um], [y + off], marker=SPECIES_MARKER[species],
-                    markersize=9,
+                    markersize=6.0,
                     markerfacecolor=SURFACE if hollow else colour,
                     markeredgecolor=colour if hollow else SURFACE,
                     markeredgewidth=1.8 if hollow else 1.6,
@@ -237,14 +252,14 @@ def main():
     ax.set_ylim(-0.9, len(lanes) - 0.1)
     ax.set_yticks(range(len(lanes)))
     ax.set_yticklabels(
-        [f"{c}\n{KINDS[k][0] if k else 'no record'}"
-         for c, k in lanes], fontsize=8.6, color=TEXT_PRIMARY)
+        [f"{c}\n{SHORT[k] if k else 'no record'}"
+         for c, k in lanes], fontsize=7.4, color=TEXT_PRIMARY)
     ax.set_xticks([0.5, 1, 3, 10, 30, 100])
-    ax.set_xticklabels(["0.5", "1", "3", "10", "30", "100"], fontsize=10,
+    ax.set_xticklabels(["0.5", "1", "3", "10", "30", "100"], fontsize=8,
                        color=TEXT_PRIMARY)
     ax.set_xlabel("concentration (uM), log scale - several different kinds of "
                   "measurement, not comparable with each other",
-                  fontsize=10.5, color=TEXT_SECONDARY, labelpad=9)
+                  fontsize=8, color=TEXT_SECONDARY, labelpad=7)
     ax.tick_params(axis="both", length=0)
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
@@ -253,7 +268,7 @@ def main():
     ax.set_axisbelow(True)
 
     ax.set_title("Every PXR and CYP3A4 concentration on record, one marker "
-                 "each", fontsize=14, fontweight="bold",
+                 "each", fontsize=9.6, fontweight="bold",
                  color=TEXT_PRIMARY, loc="left", pad=16)
 
     handles = [Line2D([], [], marker="o", linestyle="none", markersize=9,
@@ -262,9 +277,9 @@ def main():
                       markeredgecolor=(KINDS[k][1] if k in TOXCAST_KINDS
                                        else SURFACE),
                       markeredgewidth=1.8 if k in TOXCAST_KINDS else 1.6,
-                      label=KINDS[k][0] + (" (ToxCast, hollow)"
-                                           if k in TOXCAST_KINDS
-                                           else " (ChEMBL, filled)"))
+                      label=SHORT[k] + (" (ToxCast, hollow)"
+                                        if k in TOXCAST_KINDS
+                                        else " (ChEMBL, filled)"))
                for k in KIND_ORDER if any(r[2] == k for r in recs)]
     handles += [Line2D([], [], marker=SPECIES_MARKER[sp], linestyle="none",
                        markersize=9, markerfacecolor=GREY,
@@ -273,7 +288,7 @@ def main():
                 for sp in ("human", "rat", "mouse")
                 if any(r[1] == sp for r in recs)]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, -0.165),
-              ncol=3, frameon=False, fontsize=10, handletextpad=0.5,
+              ncol=2, frameon=False, fontsize=6.8, handletextpad=0.5,
               columnspacing=1.6, labelcolor=TEXT_PRIMARY)
 
     n_pxr = sum(1 for r in recs if r[2].startswith("pxr"))
@@ -306,10 +321,10 @@ def main():
         f"data/chembl_pyrethroid_activities_v1.csv, retrieved {RETRIEVED}; EPA "
         f"CompTox / ToxCast, data/toxcast_nr_cyp_v1.csv, retrieved "
         f"{TOXCAST_RETRIEVED}.")
-    fig.text(0.013, -0.02, caption, fontsize=9, color=TEXT_SECONDARY,
+    fig.text(0.013, -0.02, caption, fontsize=6.0, color=TEXT_SECONDARY,
              wrap=True, ha="left", va="top")
 
-    fig.subplots_adjust(left=0.33, right=0.985, top=0.88, bottom=0.26)
+    fig.subplots_adjust(left=0.295, right=0.985, top=0.88, bottom=0.26)
     fig.savefig(OUT, dpi=200, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
     print(f"wrote {OUT}")

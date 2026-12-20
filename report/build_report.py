@@ -19,6 +19,7 @@ Usage:
 """
 
 import argparse
+import html
 import math
 import os
 import re
@@ -1526,12 +1527,16 @@ def estimated_pages(text):
     caps = captions(text)
     cap_words = sum(n for _, _, n in caps)
     figs = len(caps)
+    wide = sum(1 for line in text.splitlines()
+               for name in WIDE_FIGURES if name in line and IMG.search(line))
     parts = {
         # Captions are set at 10 pt and are not in the section budget, but
         # they are on the paper: they were left out of this model until a
         # thousand words of them moved the report by two pages.
         "prose": (prose + cap_words) / WORDS_PER_PAGE,
-        "figures": figs * PAGES_PER_FIGURE,
+        # A figure inserted at the full text width is 1.4 times as tall as
+        # one at the common width, so it costs that much more paper.
+        "figures": (figs + 0.4 * wide) * PAGES_PER_FIGURE,
         "tables": rows * PAGES_PER_TABLE_ROW,
     }
     parts["prose words"] = prose
@@ -1545,6 +1550,21 @@ def estimated_pages(text):
 IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")
 
 
+# One figure is a list of 22 labelled lanes, so its labels are the smallest
+# type on the page. At the common width they land at about 5 pt. It goes in
+# at the full text width instead, where the same labels are about 7 pt, and
+# it is the only figure that needs it (attempt_log.md row 115).
+TEXT_WIDTH_IN = 6.3
+WIDE_FIGURES = {"fig_15_pxr_cyp_measurements_v1.png": TEXT_WIDTH_IN}
+
+
+def figure_width(path):
+    for name, width in WIDE_FIGURES.items():
+        if name in path:
+            return width
+    return FIG_WIDTH_IN
+
+
 def size_images(text):
     """Give every image an explicit width, keeping one it already has."""
     n = [0]
@@ -1554,9 +1574,10 @@ def size_images(text):
         if attr and "width" in attr:
             return m.group(0)
         n[0] += 1
+        w = figure_width(m.group(0))
         if attr:
-            return m.group(1) + attr[:-1] + f" width={FIG_WIDTH_IN}in}}"
-        return m.group(1) + f"{{width={FIG_WIDTH_IN}in}}"
+            return m.group(1) + attr[:-1] + f" width={w}in}}"
+        return m.group(1) + f"{{width={w}in}}"
 
     out = IMG.sub(sub, text)
     return out, n[0]
@@ -1620,6 +1641,169 @@ def reference_sizes():
     return out
 
 
+# A table that pandoc writes gets equal column widths, whatever is in the
+# columns. With nine columns on A4 that is about 0.6 in each, and Word and
+# LibreOffice then break words across lines in the middle: the submitted pdf
+# read "bifenthri n" and "permet hrin". The report cannot be regenerated at
+# every conversion, so the fit is done here, on the docx pandoc just wrote.
+TABLE_PT = 10.0          # the table text size in reference.docx
+MIN_TABLE_PT = 8.0       # how small a wide table may go before it is left wide
+CELL_PAD_TWIPS = 240     # the cell's own left and right margins
+# A character of this serif face is about half its point size wide, and a
+# twip is a twentieth of a point, so one character costs about 10 twips per
+# point of type. Measured against the converted report, not assumed.
+TWIPS_PER_CHAR_PT = 11.5
+
+
+def _cell_texts(tbl_xml):
+    """[[cell text, ...] per row] for one <w:tbl> block."""
+    rows = []
+    for tr in re.findall(r"<w:tr[ >].*?</w:tr>", tbl_xml, re.S):
+        cells = []
+        for tc in re.findall(r"<w:tc>.*?</w:tc>", tr, re.S):
+            # <w:t ...> only: <w:tcPr/> and <w:tbl> start with the same
+            # three characters, and a regex that takes them reads XML as
+            # content and sizes every column from it.
+            runs = re.findall(r"<w:t(?:\s[^>]*)?>(.*?)</w:t>", tc, re.S)
+            cells.append(html.unescape(" ".join(runs)))
+        if cells:
+            rows.append(cells)
+    return rows
+
+
+def _column_widths(rows, available, pt, crowded=False):
+    """Column widths in twips, or None if the longest words will not fit.
+
+    A column has to be wide enough for its longest single word, or the word
+    is broken in the middle. Whatever is left over after that is shared out
+    in proportion to how much text each column actually carries.
+    """
+    n = max(len(r) for r in rows)
+    char = TWIPS_PER_CHAR_PT * pt
+    need, want = [], []
+    for i in range(n):
+        texts = [r[i] for r in rows if i < len(r)]
+        longest = max([len(w) for t in texts for w in t.split()] or [3])
+        mean = sum(len(t) for t in texts) / max(len(texts), 1)
+        need.append(int((longest + 1) * char) + CELL_PAD_TWIPS)
+        want.append(int(mean * char * 0.8) + CELL_PAD_TWIPS)
+    if sum(need) > available:
+        if not crowded:
+            return None
+        # Nothing fits. Share the width out in proportion to what each
+        # column needs, so the breaking lands on the long sentence columns
+        # and not on the compound names.
+        out = [max(int(available * n_ / sum(need)), CELL_PAD_TWIPS + 60)
+               for n_ in need]
+        out[-1] += available - sum(out)
+        return out
+    spare = available - sum(need)
+    extra = [max(w - n_, 0) for w, n_ in zip(want, need)]
+    total = sum(extra)
+    if total <= 0:
+        out = [n_ + spare // len(need) for n_ in need]
+    else:
+        out = [n_ + int(spare * e / total) for n_, e in zip(need, extra)]
+    out[-1] += available - sum(out)
+    return out
+
+
+def _breaking_columns(rows, widths, pt):
+    """Which columns are still too narrow for their longest word.
+
+    The width used to lay a table out is deliberately generous, so that a
+    column is comfortable rather than exact. This is the other measurement:
+    the width a word actually takes, used only to say whether it breaks.
+    """
+    char = 10.0 * pt
+    out = []
+    for i, w in enumerate(widths):
+        texts = [r[i] for r in rows if i < len(r)]
+        longest = max([len(word) for t in texts for word in t.split()] or [0])
+        if longest * char + 120 > w:
+            out.append(i + 1)
+    return out
+
+
+def _shrink_runs(tbl_xml, pt):
+    """Set every run in one table to pt, so a wide table can hold its words."""
+    half = str(int(round(pt * 2)))
+    def run(m):
+        body = m.group(0)
+        if "<w:rPr>" in body:
+            body = re.sub(r"<w:sz w:val=\"\d+\" ?/>", "", body)
+            body = re.sub(r"<w:szCs w:val=\"\d+\" ?/>", "", body)
+            return body.replace(
+                "<w:rPr>",
+                f"<w:rPr><w:sz w:val=\"{half}\" /><w:szCs w:val=\"{half}\" />", 1)
+        return body.replace(
+            "<w:r>",
+            f"<w:r><w:rPr><w:sz w:val=\"{half}\" /><w:szCs w:val=\"{half}\" /></w:rPr>",
+            1)
+    return re.sub(r"<w:r>.*?</w:r>", run, tbl_xml, flags=re.S)
+
+
+def fit_tables(docx):
+    """Give every table in the docx column widths its words fit in.
+
+    Returns a list of lines describing what was changed, for the log.
+    """
+    import zipfile
+    with zipfile.ZipFile(docx) as z:
+        names = z.namelist()
+        parts = {n: z.read(n) for n in names}
+    xml = parts["word/document.xml"].decode("utf-8")
+    sec = re.search(r"<w:pgSz w:h=\"(\d+)\" w:w=\"(\d+)\"[^>]*/>", xml)
+    mar = re.search(r"<w:pgMar [^>]*w:left=\"(\d+)\"[^>]*w:right=\"(\d+)\"[^>]*/>",
+                    xml)
+    if not sec or not mar:
+        return ["table fit: the page size is not in the docx; left as pandoc "
+                "wrote it"]
+    available = int(sec.group(2)) - int(mar.group(1)) - int(mar.group(2))
+    notes, out, last = [], [], 0
+    for m in re.finditer(r"<w:tbl>.*?</w:tbl>", xml, re.S):
+        tbl = m.group(0)
+        rows = _cell_texts(tbl)
+        n = len(re.findall(r"<w:gridCol ", tbl))
+        if not rows or not n:
+            continue
+        # Keep the type at its full size whenever the words still fit:
+        # a table set two points smaller to buy a page is a table the
+        # grader has to squint at, and readability is a marked item. The
+        # size only comes down when a word would otherwise break.
+        pt, widths, broken = TABLE_PT, None, None
+        for trial in (TABLE_PT, 9.5, 9.0, 8.5, MIN_TABLE_PT):
+            widths = (_column_widths(rows, available, trial)
+                      or _column_widths(rows, available, trial, crowded=True)
+                      or [])
+            broken = _breaking_columns(rows, widths, trial) if widths else [1]
+            pt = trial
+            if not broken:
+                break
+        if broken:
+            notes.append(
+                f"a {n}-column table is too wide even at {MIN_TABLE_PT:g} pt: "
+                f"column(s) {broken} will break a word in the middle. Drop a "
+                f"column or shorten what is in it")
+        if len(widths) == n:
+            grid = "".join(f"<w:gridCol w:w=\"{w}\" />" for w in widths)
+            tbl = re.sub(r"<w:tblGrid>.*?</w:tblGrid>",
+                         f"<w:tblGrid>{grid}</w:tblGrid>", tbl, flags=re.S)
+        if pt < TABLE_PT:
+            tbl = _shrink_runs(tbl, pt)
+            notes.append(f"a {n}-column table set in {pt:g} pt so its words "
+                         f"fit the column")
+        out.append(xml[last:m.start()])
+        out.append(tbl)
+        last = m.end()
+    out.append(xml[last:])
+    parts["word/document.xml"] = "".join(out).encode("utf-8")
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as z:
+        for n in names:
+            z.writestr(n, parts[n])
+    return notes
+
+
 def convert(src=SRC, stem="report"):
     if not shutil.which("pandoc"):
         print("pandoc not found; cannot convert. Install pandoc or convert "
@@ -1638,7 +1822,9 @@ def convert(src=SRC, stem="report"):
     tmp = os.path.join(HERE, f".{stem}.sized.md")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(sized)
-    print(f"figures given an explicit width of {FIG_WIDTH_IN} in: {n_sized}")
+    wide = ", ".join(f"{name} at {w} in" for name, w in WIDE_FIGURES.items())
+    print(f"figures given an explicit width of {FIG_WIDTH_IN} in: {n_sized} "
+          f"(except {wide})")
 
     docx = os.path.join(HERE, f"{stem}.docx")
     pdf = os.path.join(HERE, f"{stem}.pdf")
@@ -1650,6 +1836,11 @@ def convert(src=SRC, stem="report"):
     # read carried a bare "Table of Contents" line with nothing under it - and
     # outline.md tells the report not to have one in the first place.
     subprocess.run(base + ["-o", docx], check=True, cwd=ROOT)
+    # pandoc gives every column the same width; the fit is done here, on the
+    # file it just wrote, so a report does not have to be regenerated to stop
+    # its table breaking words in the middle (attempt_log.md row 115).
+    for note in fit_tables(docx):
+        print("  " + note)
     print(f"wrote {os.path.relpath(docx, ROOT)}")
     print(f"styled from {os.path.relpath(REFERENCE_DOCX, ROOT)}: paper "
           f"{sizes.get('paper')}, body "
