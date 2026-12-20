@@ -44,11 +44,58 @@ GREY = "#b8b4b0"
 
 # Compounds with a measured inhibition value against one of the two enzymes.
 # The value is what makes the point worth marking, so it travels with it.
-MEASURED = {
+#
+# The two controls are literature values and stay hard-coded with their
+# citation. The study compounds are NOT: this map was written by hand and said
+# piperonyl butoxide was the only study compound with measured CYP3A4
+# inhibition, while the assay table holds Active inhibition records for
+# prallethrin and bifenthrin as well (attempt_log.md row 86). Marking a point
+# "no measured inhibition" when the project's own extract holds one is the
+# worst kind of error here, because the figure's whole argument is that the
+# assay outranks the prediction. It is read from the data now.
+CONTROLS = {
     "ketoconazole": "CYP3A4, IC50 0.12 uM",
     "ticlopidine": "CYP2C19, Ki 3.7 uM",
-    "piperonyl butoxide": "CYP3A4, 7 inhibition records, 0.0453-3 uM",
 }
+INHIBITION_CLASSES = ("enzyme_or_receptor_inhibition",
+                      "enzyme_activity_inhibition",
+                      "enzyme_inhibition_or_substrate_turnover")
+
+
+def measured_inhibitors(enzyme):
+    """{compound: 'n inhibition records, lo-hi uM'} read from the assay table.
+
+    Active records only, in an assay class that asked about inhibition. An
+    Inactive record is a result, but it is not a measured inhibition value.
+    """
+    out = {}
+    for r in read("pubchem_assay_roles_v1.csv"):
+        if (r["target_gene_symbol"] != enzyme
+                or r["assay_endpoint"] not in INHIBITION_CLASSES
+                or r["activity_outcome"] != "Active"):
+            continue
+        try:
+            v = float(r["activity_value"])
+        except (TypeError, ValueError):
+            continue
+        out.setdefault(r["compound_name"], []).append(v)
+    labels = {}
+    for comp, vals in out.items():
+        lo, hi = min(vals), max(vals)
+        n = len(vals)
+        span = f"{sig3(lo)}" if lo == hi else f"{sig3(lo)}-{sig3(hi)}"
+        labels[comp] = (f"{enzyme}, {n} inhibition record"
+                        f"{'' if n == 1 else 's'}, {span} uM")
+    return labels
+
+
+def sig3(v):
+    """Three significant figures, with no trailing zeros (style.md)."""
+    if v == 0:
+        return "0"
+    from decimal import Decimal
+    d = f"{v:.3g}"
+    return str(Decimal(d).normalize()).lower().replace("e+0", "e")
 
 
 def read(name):
@@ -110,8 +157,19 @@ def main():
     fig.patch.set_facecolor(SURFACE)
     fig.subplots_adjust(wspace=0.12)
 
+    measured_by_enzyme = {e: measured_inhibitors(e) for e in enzymes}
+    for e in enzymes:
+        found = measured_by_enzyme[e]
+        print(f"  {e}: compounds with a measured inhibition value "
+              f"{len(found) + sum(1 for c, lab in CONTROLS.items() if lab.startswith(e))}"
+              f" ({', '.join(sorted(found)) or 'none in the assay table'})")
+
     for ax, enz in zip(axes, enzymes):
         ax.set_facecolor(SURFACE)
+        MEASURED = dict(measured_by_enzyme[enz])
+        for comp, lab in CONTROLS.items():
+            if lab.startswith(enz):
+                MEASURED[comp] = lab
         rows = [r for r in summary if r["enzyme"] == enz]
         xs = [float(inputs[r["ligand"]]["heavy_atoms"]) for r in rows]
         ys = [float(r["mean_best_affinity_kcal_per_mol"]) for r in rows]
@@ -165,7 +223,8 @@ def main():
                    label="no measured inhibition of this enzyme"),
         plt.Line2D([], [], marker="D", color=SERIES[1], linestyle="none",
                    markersize=7, markeredgecolor=SURFACE,
-                   label="measured inhibitor (ketoconazole, ticlopidine, PBO)"),
+                   label="measured inhibitor of this enzyme "
+                         "(an Active inhibition record on file)"),
     ]
     axes[0].legend(handles=handles, loc="upper left",
                    bbox_to_anchor=(0.0, -0.26), ncol=2, frameon=False,
@@ -181,14 +240,17 @@ def main():
             "value should be read off it. What the panels show is that most of the "
             "variation in the score is accounted for by how many atoms the molecule "
             "has, which means an ordering built on these scores is largely an "
-            "ordering by size. The diamonds are the three compounds with a measured "
-            "inhibition value against one of these enzymes, and they do not sit at "
-            "the bottom of the plots: ticlopidine inhibits CYP2C19 with a Ki of "
-            "3.7 uM (PMID 9390115) and scores sixth of eight there, and piperonyl "
-            "butoxide, the one study compound with measured CYP3A4 inhibition "
-            "(7 inhibition records, 0.0453 to 3 uM), scores last of the five study "
-            "compounds. Where a prediction and an assay disagree, the assay is the "
-            "measurement. The two panels have their own structures and boxes and are "
+            "ordering by size. The diamonds are the compounds with a measured "
+            "inhibition value against the enzyme of their panel, read from the "
+            "PubChem assay table, and they do not sit at the bottom of the plots: "
+            "ticlopidine inhibits CYP2C19 with a Ki of 3.7 uM (PMID 9390115) and "
+            "scores sixth of eight there, and piperonyl butoxide, the strongest "
+            "measured CYP3A4 inhibitor of the study compounds by two orders of "
+            "magnitude, scores last of the five. Prallethrin and bifenthrin carry "
+            "Active CYP3A4 inhibition records too, at much higher concentrations, "
+            "and are marked here as measured rather than as untested: the per "
+            "compound counts and ranges are in the fact sheet. Where a prediction "
+            "and an assay disagree, the assay is the measurement. The two panels have their own structures and boxes and are "
             "not comparable with each other. AutoDock Vina 1.2.5, exhaustiveness 16, "
             f"seeds 1 to 3. Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.22, note, ha="left", va="top", fontsize=6.7,

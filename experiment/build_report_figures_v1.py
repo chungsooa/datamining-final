@@ -761,15 +761,25 @@ def fig_literature_support():
                           label=g.replace("_", " "))
                for i, g in enumerate(order)]
     ax.legend(handles=handles, loc="lower right", ncol=2)
-    ax.set_title("How much published work stands behind each claim the report makes",
+    # A row here is a Europe PMC query, not a claim the report makes. One of
+    # them is worded "pyrethroid mixtures show greater than additive
+    # toxicity" - exactly the statement SKILL.md 5.1 rule 0.3 forbids the
+    # report to make - and under the old title it read as though the report
+    # made it and had 3,282 papers behind it (attempt_log.md row 87).
+    ax.set_title("How much published work exists on each statement this project checked",
                  loc="left", pad=8)
-    caption(fig, "The six largest claims of each group, with a grey row "
+    caption(fig, "The six largest statements of each group, with a grey row "
                  "saying how many the group holds beyond them; all "
                  f"{len(hits)} are in data/europepmc_claim_hits_v1.csv. "
-                 "A bar at zero means "
+                 "Each row is a literature query this project ran, not a "
+                 "finding of this project and not a claim the report makes: "
+                 "the mixture-toxicity row counts papers on greater than "
+                 "additive toxicity, and this report makes no such claim, "
+                 "because no database here holds the compounds measured "
+                 "together. A bar at zero means "
                  "Europe PMC indexes no article for that query, which is reported rather "
                  "than hidden. Hit counts measure how much has been written, not whether "
-                 "the claim is true.")
+                 "the statement is true.")
     save(fig, "fig_06_literature_support.png")
 
 
