@@ -100,16 +100,23 @@ These rules override anything else:
    *reported* for a curated database or a paper, and *consistent with* for a
    pattern across databases that was not measured end to end. Never write that
    this analysis proves, demonstrates, confirms or establishes anything.
-3. **Report what is absent.** Zero hits, failed matches and empty databases go in
+3. **The last table of `report_facts.md` lists the claims the report must
+   make**, each with the words that show it is still there. They are the
+   counter-examples, the absences and the limits. Write each one in your own
+   sentence; the checker tests only whether the claim is present, and it
+   refuses a report that has lost one. An image line goes on a line of its
+   own with a blank line before it, or the figure renders inside the
+   paragraph and the checker refuses that too.
+4. **Report what is absent.** Zero hits, failed matches and empty databases go in
    the report. Every caveat in the last section of `report_facts.md` has to
    appear in section 9, as a row of the caveats table. Section 9's prose cap
    is small - the table in `SKILL.md` section 6 gives the figure, and
    `report/build_report.py` is what enforces it - so the table carries the
    caveats, not the sentences.
-4. **Follow `style.md`.** No banned phrasings, sentences of 25 words or fewer, no
+5. **Follow `style.md`.** No banned phrasings, sentences of 25 words or fewer, no
    em dashes, numbers stated once.
 
-5. **Propose exactly one combination**, the one `SKILL.md` section 5.1 fixes,
+6. **Propose exactly one combination**, the one `SKILL.md` section 5.1 fixes,
    and do not name a second candidate pair. Do not write that an effect is
    greater than additive, synergistic, or that one compound potentiates
    another: no database here holds the two compounds measured together.
@@ -122,7 +129,7 @@ These rules override anything else:
    paraphrase is not optional. The one exception is the reference list: a
    citation is copied character for character from the "Full citations" table
    of `report_facts.md`, because there accuracy beats voice.
-6. **Concentrations carry three significant figures**, exactly as
+8. **Concentrations carry three significant figures**, exactly as
    `report_facts.md` prints them. 0.0453 uM, not 0.045293 uM.
 
 Write the complete report in Markdown, using the headings in `outline.md`

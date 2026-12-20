@@ -471,6 +471,34 @@ def table_rows(text, label):
     return None
 
 
+def facts_must_say():
+    """[(claim, [pattern, ...])] from report_facts.md, or None if absent.
+
+    The claims live in the fact sheet because that is the only file the
+    report may take content from, and because one place per value is this
+    project's standing rule. A pattern is a set of alternatives written with
+    slashes in the table and read back as alternatives here.
+    """
+    path = os.path.join(SKILL, "report_facts.md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(r"\| # \| claim the report must make \| words that must "
+                  r"appear \|\n\|[-| ]+\|\n((?:\|.*\n)+)", text)
+    if not m:
+        return None
+    out = []
+    for row in m.group(1).strip().splitlines():
+        cells = [c.strip() for c in row.strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        pats = [c.strip("` ").replace(" / ", "|")
+                for c in cells[2].split(" + ")]
+        out.append((cells[1], [p for p in pats if p]))
+    return out or None
+
+
 def facts_citations():
     """{PMID: the one reference string report_facts.md allows}, or None.
 
@@ -1028,6 +1056,59 @@ def check(text, strict):
             f"them into a table, which costs more paper than the sentence "
             f"did, and never delete a counter-example, an absence or a "
             f"limit.")
+
+    # An image line has to start a line of its own with a blank line in
+    # front of it. Markdown folds an image that follows text straight into
+    # that paragraph, and the figure then renders inside the prose: it
+    # happened to one figure in a generated report and only the person who
+    # converted the file and looked at it caught it (attempt_log.md row 110).
+    for i, line in enumerate(lines, 1):
+        if not IMG.search(line):
+            continue
+        before = line[:IMG.search(line).start()].strip()
+        if before:
+            problems.append(
+                f"line {i}: the image line for this figure is on the end of a "
+                f"sentence ('...{before[-40:]}'). An image line starts its own "
+                f"line, or the figure is rendered inside the paragraph "
+                f"(outline.md, figure placement rules)")
+        elif i > 1 and lines[i - 2].strip():
+            problems.append(
+                f"line {i}: the image line has text on the line above it "
+                f"('{lines[i - 2].strip()[-40:]}'). Leave a blank line before "
+                f"it, or Markdown folds the figure into that paragraph "
+                f"(outline.md, figure placement rules)")
+        elif i < len(lines) and lines[i].strip() and not IMG.search(lines[i]):
+            warnings.append(
+                f"line {i}: the line after this image line is not blank. "
+                f"Leave one, so the sentence under the figure is its own "
+                f"paragraph")
+
+    # Every claim the fact sheet says the report has to carry. A rewrite or a
+    # shortened caption can take a counter-example out, and nothing noticed
+    # (attempt_log.md row 110).
+    must = facts_must_say()
+    if must is None:
+        notes.append("  note  no claims table in report_facts.md; the "
+                     "required-claim check was skipped")
+    else:
+        flat_low = flat(text).lower()
+        missing = 0
+        for claim, pats in must:
+            absent = [p for p in pats
+                      if not re.search(p, flat_low, re.IGNORECASE)]
+            if not absent:
+                continue
+            missing += 1
+            problems.append(
+                f"the report does not say: {claim}. Nothing matching "
+                + " or ".join(f"'{a}'" for a in absent[0].split("|")[:4])
+                + " is anywhere in it. Write the claim in your own words - it "
+                f"is a counter-example, an absence or a limit, and those are "
+                f"never cut for length (report_facts.md, claims the report "
+                f"must make)")
+        notes.append(f"  claims the report must make: {len(must)} checked, "
+                     f"{missing} missing")
 
     # Caption length. The caption is not in the section budget and was not
     # counted at all, which one run read as permission for 131-word captions

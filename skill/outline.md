@@ -673,6 +673,11 @@ conversion.
 
 ## Figure placement rules
 
+- **An image line stands on a line of its own, with a blank line before it
+  and a blank line after it.** Markdown folds an image that follows text
+  straight into that paragraph, and the figure is then rendered inside the
+  prose; it happened to one figure in a generated report and the checker
+  refuses it now.
 - **The image line is given in full in each section above. Reproduce it and
   write the caption into it.** Nothing in the line changes: not the path, not
   the figure number, not the order the lines are given in. The word CAPTION is
@@ -711,6 +716,13 @@ conversion.
 - Source and retrieval date are already inside the image. Do not repeat them.
 
 ## Length check before you finish
+
+**The claims in the last table of `report_facts.md` have to survive.** That
+table lists what the report may not lose - the counter-examples, the absences
+and the limits - with the words that show each one is still there. Write each
+claim in your own words; the checker asks only whether the claim is somewhere
+in the report, because one run shortened its captions and a counter-example
+went with them.
 
 Run `python3 report/build_report.py --check <your file>`. With no path it checks `report/report.md`, and `report/report_draft.md` while the report is still being written, so a draft under any other name is given to it as an argument. It counts prose per section
 against the table above, refuses a section over its cap, refuses a missing

@@ -180,6 +180,59 @@ N_CAVEATS = 36
 CAVEATS_THAT_CHANGED_AN_ANSWER = (3, 5, 8, 9, 10, 11, 12, 13, 17, 20, 23, 36)
 
 
+# The claims the report may not drop, with the words that show each one is
+# still there.
+#
+# SKILL.md says a counter-example, an absence or a limit is never cut for
+# length, and nothing checked it. One run shortened its captions and the
+# statement that two pairs share no human gene at all went with them; it was
+# in no caption and in no paragraph afterwards, and every mechanical check
+# passed (attempt_log.md row 110).
+#
+# What is fixed here is the claim, not the sentence. Each row gives patterns
+# that all have to appear somewhere in the report, each pattern being a set
+# of alternatives, so the model writes its own sentence and the checker only
+# asks whether the claim survived. A fixed sentence would be the thing the
+# course marks down.
+MUST_SAY = (
+    ("Pairs with no shared human gene are a gap in the records, not a "
+     "measured absence",
+     ("no shared gene|shares no gene|share no gene|no gene in common|"
+      "without a shared gene|no shared human gene",
+      "gap|coverage|not a measured absence|absence of evidence")),
+    ("Every study compound is Active at the human PXR reporter, so PXR "
+     "cannot tell the pairs apart",
+     ("pxr",
+      "all five|all 5|every compound|every one of the five|each of the five")),
+    ("None of the three comparison methods carries an ordering; a pair has a "
+     "position and not a rank",
+     ("position",
+      "no ranking|carries no order|carries no ranking|not a ranking|"
+      "no order|none of them carries an ordering|no rank")),
+    ("No database holds the compounds measured together, so nothing here is "
+     "called additive, synergistic or potentiating",
+     ("additive", "synerg",
+      "not measured|no database|measured together|no measurement")),
+    ("Piperonyl butoxide is the measured inhibitor and permethrin has no "
+     "measured inhibition at that enzyme",
+     ("piperonyl butoxide", "permethrin", "inhibit")),
+    ("The human co-exposure trial measured malaria incidence and not enzyme "
+     "activity",
+     ("malaria", "not measured|no enzyme|did not measure")),
+    ("The CYP3A4 re-docking did not reproduce the crystal pose, so those "
+     "scores order nothing",
+     ("re-dock|redock", "cyp3a4",
+      "fail|did not reproduce|orders nothing|order nothing|not used|"
+      "cannot be used")),
+    ("The step from shared clearance to a psychiatric effect is a hypothesis "
+     "and was not measured here",
+     ("hypothes", "clearance|metabolism|metabolis")),
+    ("Expression Atlas and the cancer atlases were covered in the course and "
+     "are not used here",
+     ("expression atlas", "not used|unused|no use|left out")),
+)
+
+
 def main():
     facts = {}
     lines = []
@@ -1784,6 +1837,29 @@ def main():
     fact("n_caveats_in_table_7", len(CAVEATS_THAT_CHANGED_AN_ANSWER),
          "skill/build_report_facts.py",
          "of those, the ones whose discovery changed an answer")
+
+    # --------------------------------------------------- must say
+    section("Claims the report must make")
+    lines.append("Each row is a claim the report has to carry somewhere. The "
+                 "wording is yours; `report/build_report.py` only checks that "
+                 "the words in the middle column are present, so a claim "
+                 "cannot be lost to a rewrite or to a caption being "
+                 "shortened. Within a cell, alternatives separated by ` / ` "
+                 "count as one requirement met, and every requirement in the "
+                 "row has to be met.")
+    lines.append("")
+    lines.append("| # | claim the report must make | words that must appear |")
+    lines.append("|---|---|---|")
+    for i, (claim, pats) in enumerate(MUST_SAY, 1):
+        # A pipe inside a cell would split the row, so alternatives are
+        # written with a slash here and read back as alternatives.
+        cell = " + ".join(f"`{p.replace('|', ' / ')}`" for p in pats)
+        lines.append(f"| M{i} | {claim} | {cell} |")
+    lines.append("")
+    table_head()
+    fact("n_claims_the_report_must_make", len(MUST_SAY),
+         "skill/build_report_facts.py",
+         "claims checked by report/build_report.py --check")
 
     # --------------------------------------------------- not collected
     if absent:
