@@ -96,9 +96,14 @@ the line most likely to be copied word for word (attempt_log.md rows 73 and 91).
 
 ## Abstract
 
-**Write this section in 100 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 100 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 Four sentences. What was asked, what was integrated, what was found, what it does
 not show. No citations, no figure references. State the number of databases and
@@ -106,9 +111,14 @@ the number of genes once each.
 
 ## 1. Summary
 
-**Write this section in 90 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 90 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 Why pyrethroids and psychotropic substances are worth looking at together.
 Three points, each in your own sentence: where both act, which enzyme family
@@ -124,9 +134,14 @@ one sentence at the end of the section. Do not review the literature here.
 
 *Required content R1. Carries Table 1, Figure 1 and Figure 2. This annotation is not part of the heading.*
 
-**Write this section in 275 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 275 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -185,9 +200,14 @@ that exists in `experiment/codex_prompts/` and was never carried out.
 
 *Required content R2. Carries Figure 3 and Figure 4. This annotation is not part of the heading.*
 
-**Write this section in 265 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 265 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -220,9 +240,14 @@ two sets barely overlap.
 
 *Required content R3. Carries Figure 5 to Figure 9 and Table 3. This annotation is not part of the heading.*
 
-**Write this section in 380 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 380 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -347,9 +372,14 @@ the re-docking RMSD per enzyme in the table caption, not in a second table.
 
 *Required content R3. Carries Figure 10 to Figure 12 and Table 2. This annotation is not part of the heading.*
 
-**Write this section in 545 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 545 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -505,9 +535,14 @@ antagonistic classification was made.
 
 *Extra credit. Carries Figure 13 and Table 4. This annotation is not part of the heading.*
 
-**Write this section in 95 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 95 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image line below exactly as written, each on a line of its own, at
 the point in this section where the figure is discussed.** The path and the
@@ -542,9 +577,14 @@ once.
 
 *Extra credit. Carries Figure 14, Figure 15 and Table 5. This annotation is not part of the heading.*
 
-**Write this section in 175 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 175 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -586,9 +626,14 @@ four cells from it rather than repeating the figure.
 
 *Carries Table 6. This annotation is not part of the heading.*
 
-**Write this section in 95 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 95 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Table 6**: from the "Corrections that changed an answer" section of
 `report_facts.md`. Columns: what was tried, what came out, what changed because
@@ -607,9 +652,14 @@ checked, so write it as a record and not as an apology.
 
 *Carries Table 7. This annotation is not part of the heading.*
 
-**Write this section in 95 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 95 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 **Table 7 carries the caveats that changed an answer, and the word limit above
 is all the prose this section gets.** Columns: `#`, `caveat`, `what it
@@ -639,9 +689,14 @@ wants more room goes in the table.
 
 ## 10. References
 
-**Write this section in 395 words of prose or fewer.** Words inside a table
-cell and words inside a figure caption are not counted against that number.
-A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
+<!-- LENGTH RULE FOR THIS SECTION - THIS BLOCK IS NOT PART OF THE REPORT.
+Do not print it, do not paraphrase it, do not state the number anywhere in
+the report.
+Write this section in 395 words of prose or fewer. Words inside a table cell
+and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words
+(figure placement rules at the end of this file).
+-->
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
