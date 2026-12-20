@@ -20,7 +20,7 @@ examine the relationship between X and Y" is not a sentence, it is a delay.
 |---|---|
 | It is important to note that the overlap was small. | The overlap was small. |
 | This analysis aims to investigate whether... | This report asks whether... |
-| A comprehensive and multifaceted approach was taken. | Eleven databases were used. |
+| A comprehensive and multifaceted approach was taken. | (name the databases, and give the count from `report_facts.md`) |
 | The results clearly demonstrate a strong relationship. | Four databases report the same link. |
 | Delve into / shed light on / underscore / highlight the importance of | examine / show / is / matters because |
 | It should be emphasized that limitations exist. | Three limitations affect this result. |
@@ -30,7 +30,7 @@ examine the relationship between X and Y" is not a sentence, it is a delay.
 | robust, novel, cutting-edge, significant (when not statistical) | (delete, or give the measurement) |
 | Furthermore, Moreover, Additionally (as a paragraph opener) | (delete, or join to the previous sentence) |
 | This finding suggests the possibility that there may be a potential link. | The databases point the same way. Nothing was measured end to end. |
-| a greater than additive effect is plausible | the two compounds act on the same enzyme, so a combined exposure could change clearance; the direction and size are not measured here |
+| a greater than additive effect is plausible | (say three things in your own words: the shared enzyme by name, that a combined exposure could change clearance through it, and that the direction and size were not measured here) |
 | more than additive / supra-additive / sub-additive | (same rewrite; no mixture was measured, so no combined effect can be sized) |
 | synergistic, synergism, synergise, synergize | (name the shared enzyme instead, then say the combined effect was not measured) |
 | potentiate, potentiates, potentiation, enhances the effect of | inhibits the enzyme that clears it; what that does to the combined effect was not measured |
@@ -39,14 +39,20 @@ examine the relationship between X and Y" is not a sentence, it is a delay.
 "Significant" is reserved for statistical significance with a p-value beside it.
 Anywhere else, delete it.
 
-## The one sentence to use instead of a synergy claim
+## What to say instead of a synergy claim
 
 The brief asks why synergy is plausible. No database in this project holds an
 observation of the two compounds measured **together**, so the report explains a
-shared route and stops there. Write this, and nothing stronger:
+shared route and stops there. Say these three things, in your own words, and
+nothing stronger:
 
-> The two compounds act on the same enzyme, so a combined exposure could change
-> clearance; the direction and size are not measured here.
+1. the two compounds act on the **same enzyme**, named;
+2. a **combined exposure could change clearance** through that enzyme;
+3. the **direction and size of that change were not measured** in this project.
+
+Do not copy a sentence out of this file or out of `SKILL.md`. These instruction
+files say what has to be said; the report says it in the report's own prose, and
+an instruction's sentence pasted into a report reads as one.
 
 The words in the table above are banned because each of them sizes an effect
 that was never measured. "Greater than additive" is a classification, and
@@ -120,19 +126,28 @@ uncertainty.
 Wrong: *These results may potentially suggest a possible mechanism that could
 conceivably contribute to increased risk.*
 
-Right: *This is consistent with a shared clearance route. No interaction was
-measured.*
+Right: *&lt;observation&gt; is consistent with &lt;the mechanism on record&gt;.
+&lt;What was not measured&gt; was not measured.* Two short sentences: the claim at
+the strength the evidence carries, then the limit. Fill the slots from the
+report's own content; the shape is the instruction, not the wording.
 
 ## What a figure paragraph looks like
 
-Three sentences, in this order: what to look at, what it means, the caveat.
+Three sentences, in this order, written from the report's own content:
 
-> Permethrin, deltamethrin and piperonyl butoxide each activate PXR, at
-> concentrations between 6 and 50 uM across nine, two and three assay records
-> (Figure 4, panel 1). Activation of this receptor is what links an insecticide
-> to the enzymes that clear psychotropic drugs. The records come from two
-> species, and the qHTS potency values are not comparable to the enzyme IC50 in
-> panel 2.
+1. **What to look at** - the compounds or genes the panel shows, the quantity on
+   the axis, and the figure and panel number in brackets. Values come from
+   `report_facts.md` only, and a range is written as its two ends.
+2. **What it means** - the one step of the mechanism this panel supports, in a
+   sentence that could be wrong if the panel said something else.
+3. **The caveat** - what the panel cannot settle: a species difference, two
+   kinds of measurement that are not comparable, a missing lane, or a count
+   that reflects coverage rather than biology. `experiment/figure_notes_v1.md`
+   has the caveat for each figure.
+
+No worked example is given here on purpose. A model copying an example sentence
+produces a report in the instruction file's voice, and the fixed numbers in an
+example go stale the moment the data changes.
 
 ## The last pass
 

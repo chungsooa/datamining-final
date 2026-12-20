@@ -12,6 +12,15 @@ Words in a table cell and words in a figure do not count against the budget, and
 `report/build_report.py --check` does not count them. When a section runs long,
 the fix is to move prose into a table, never to delete a table and keep prose.
 
+**This file says what each section has to contain, not how to word it.** Every
+sentence of the report is written by the model. `report/build_report.py` reads
+`SKILL.md`, this file, `style.md` and `prompt.md`, and refuses the conversion
+if any run of ten or more words appears both in one of them and in the report:
+an instruction pasted into a report reads as an instruction, and that costs
+marks. The reference list is the one exception - a citation is copied
+character for character from the "Full citations" table of `report_facts.md`,
+because that is an accuracy requirement, not a stylistic one.
+
 **The headings below are fixed.** Use them exactly, in this order, spelled this
 way. They are what the word budget is keyed on, and a heading that does not
 match leaves its section unchecked. Do not add sections, a table of contents, a
@@ -56,9 +65,10 @@ the number of genes once each.
 
 ## 1. Summary
 
-Why pyrethroids and psychotropic substances are worth looking at together: both
-reach the nervous system, both are cleared by the same enzyme family, and people
-differ in that family. Name the five study compounds here. State the question in
+Why pyrethroids and psychotropic substances are worth looking at together.
+Three points, each in your own sentence: where both act, which enzyme family
+clears both, and the fact that people differ in that family. Name the five
+study compounds here. State the question in
 one sentence at the end of the section. Do not review the literature here.
 
 ## 2. Databases and what was extracted (R1) + **Table 1** + **Figure 1** + **Figure 2**
@@ -85,13 +95,14 @@ they are kept separate from this point on.
 
 **Figure 2** is `fig_14_y_confound_v1.png`: the same Reactome over-representation
 run twice, once on all 24 differentially expressed genes and once on the 17 that
-are not Y-linked. The significant pathway count falls from 49 to 5. Say which
-pathways survive (the immediate-early ones carried by EGR3, FOSB, FOSL1, ID1,
-which get stronger) and which collapse (translation and ribosome pathways carried
-by EIF1AY and RPS4Y1). One sentence on what this licenses: the Y-linked genes
-separate men from women, not cases from controls, so they are excluded from every
-later step. A pathway marked "not returned" is absent from the second run's
-output, which is not the same as a non-significant FDR.
+are not Y-linked. The significant pathway count falls from 49 to 5. Name which
+pathways survive (the immediate-early ones; the genes carrying them are EGR3,
+FOSB, FOSL1 and ID1) and which collapse (the translation and ribosome ones,
+carried by EIF1AY and RPS4Y1). Then one sentence of your own on what this
+licenses - what the Y-linked genes separate, what they do not separate, and
+that they are therefore set aside from here on. Also state what a "not
+returned" marking means, and how it differs from an FDR that was tested and
+came out non-significant.
 
 Prose: name what each database contributed that no other one could. One sentence
 each for the ones that carry the argument (GEO, CTD, ChEMBL, PubChem, Open
@@ -99,8 +110,8 @@ Targets, UniProt, Europe PMC); group the rest. This section also carries the two
 curation statements required by `SKILL.md` section 3.0: the decamethrin merge,
 with both CAS numbers and the stereochemistry difference, and why cypermethrin is
 not a study compound (`no_entry` in one place, `NA` in the others). End with the
-access constraint: part of the collection ran on a machine whose network allowed
-only EBI-hosted services, and the rest was collected separately.
+access constraint, in your own words: one machine's network reached only the
+EBI-hosted services, so the rest of the collection ran elsewhere.
 
 ## 3. How the data were linked (R2) + **Figure 3** + **Figure 4**
 
@@ -130,46 +141,51 @@ measurements and the argument now have a section each. Read `SKILL.md` section
 5.1 in full before writing either. The order below is the order the rules
 require.
 
-**The mechanism first.** Three measured steps: the compounds activate PXR
-(NR1I2), with the per-compound human and rat record counts from
-`report_facts.md`; PXR induces CYP3A4, CYP2B6, CYP2C9 and ABCB1, a step that is
-**reported** from the STRING neighbourhood and the literature and not measured
-here; piperonyl butoxide inhibits CYP3A4, and psychotropic drugs are cleared by
-the same isoform. Then the tension, in its own short paragraph: induction raises
-CYP3A4 and inhibition lowers it, the concentration ranges overlap, and the net
-direction of a mixture is not predicted by this analysis. Do not smooth this
-over.
+**The mechanism first.** Three steps, each written as your own sentence:
+
+1. the compounds activate PXR (NR1I2) - per-compound human and rat record
+   counts from `report_facts.md`;
+2. what PXR induces - three enzymes and one transporter: CYP3A4, CYP2B6,
+   CYP2C9, ABCB1. Mark this step as **reported** (STRING neighbourhood and
+   literature), not measured here;
+3. piperonyl butoxide inhibits CYP3A4, the same isoform that clears the
+   psychotropic drugs.
+
+Then the tension, in its own short paragraph. Three things have to be in it:
+which direction induction moves the enzyme, which direction inhibition moves
+it, and that the concentration ranges overlap so this analysis does not
+predict the net direction for a mixture. Do not smooth this over.
 
 **The concentrations for the first two steps go in Figure 5**,
 `fig_15_pxr_cyp_measurements_v1.png`, not in the sentences. Every PXR and CYP3A4 record ChEMBL holds for these
-compounds is a marker there, with the species in the marker shape and the kind
-of measurement in the colour. The prose says one line - the individual
-concentrations, with the species and the kind of measurement for each record,
-are in Figure 5 - and then says only what the figure cannot: a qHTS potency, a
-binding AC50 and an enzyme IC50 are three different experiments on one axis, so
-a value further left is not a stronger effect than a value further right in
-another colour. Four or more values in a row, separated by commas, are refused
+compounds is a marker there; marker shape encodes the species and colour the
+kind of measurement. The prose gives one line of its own that points the
+reader to Figure 5 for the individual concentrations and says that species and
+kind of measurement are recorded there per record. It then says only what the
+figure cannot settle: three kinds of experiment (a qHTS potency, a binding
+AC50, an enzyme IC50) share one axis, so position along that axis does not
+compare across colours. Four or more values in a row, separated by commas, are refused
 by `report/build_report.py`; a range may be given as its two end values and a
 single decisive number may be stated (SKILL.md 5.1.3). Two compounds have no
 record in this source and their lanes are marked NA, which is not zero.
 
-**Figure 6** is `fig_04_mechanism_chain.png`, the last step of the chain: which
-ATC class N drugs ChEMBL records as cleared by the enzymes the argument runs
-through, and how many enzymes each drug has on record. One sentence below it,
-and the second half of that sentence is the limit: the bar counts curated
-metabolism records, so a longer bar means the drug has been studied against
-more enzymes, not that it is more affected. This figure used to carry the PXR
+**Figure 6** is `fig_04_mechanism_chain.png`, the last step of the chain. It
+draws the ATC class N drugs that ChEMBL records as cleared by this argument's
+enzymes, and the number of enzymes on each drug's record. One sentence below
+it, whose second half carries the limit: say what the bar actually counts
+(curated metabolism records) and therefore what a long bar does and does not
+mean - how much the drug has been studied, not how much it is affected. This figure used to carry the PXR
 and CYP3A4 concentrations as two summary panels; they were removed because
 Figure 5 now holds the same records in full.
 
 Figure 7 comes next, and with it the roles behind the word "Active"
-(`fig_12_assay_roles_v1.png`). Before any compound is called an inhibitor, show
-that the 292 PubChem ADME records split by endpoint into 126 inhibition, 88
-gene-expression and 62 receptor records, and that the same label "Active" means a
-different claim in each. Two sentences: piperonyl butoxide is Active in 7 of 7
-inhibition records against CYP3A4 and permethrin in 0 of 4, which is what makes
-their roles different; bifenthrin's CYP3A4 Actives are mostly induction, not
-inhibition. Say in the caption sentence that the panels pool all target genes, so
+(`fig_12_assay_roles_v1.png`). Before any compound is called an inhibitor, give the split of the 292 PubChem
+ADME records by endpoint (126 inhibition, 88 gene-expression, 62 receptor) and
+say what that does to the word "Active" - one label, a different claim under
+each endpoint. Then two sentences of your own: the CYP3A4 inhibition tallies
+for piperonyl butoxide (7 of 7 Active) and permethrin (0 of 4), and what that
+difference means for their roles; and which endpoint bifenthrin's CYP3A4
+Actives mostly come from. Say in the caption sentence that the panels pool all target genes, so
 a bar is larger than the CYP3A4-only count quoted in the prose.
 
 Figure 8 carries the docking experiment
@@ -184,10 +200,10 @@ number from `docking_summary_v1.csv` and
 Four things are required in this passage and a fifth is required in the
 caption:
 
-1. why CYP2C19 is here at all: Hedges et al., 2019 (Xenobiotica, PMID
-   29779438) measured the highest intrinsic clearance of permethrin and
-   deltamethrin at CYP2C19, not at CYP3A4, so the enzyme this report is built
-   around is not the one the literature calls the main route;
+1. why CYP2C19 is here at all. Cite Hedges et al., 2019 (Xenobiotica, PMID
+   29779438) and say what it measured, at which enzyme, and what that implies
+   for an argument built on CYP3A4 - the consequence is the point, so write it
+   yourself rather than lifting a clause from this file;
 2. the re-docking result for each enzyme, in angstroms, and what it licenses:
    CYP2C19 passed (0.69 A, 3 of 3) and CYP3A4 failed (5.79-5.81 A, 0 of 3).
    At CYP3A4 the scores are not interpreted at all - not as a ranking, not as
@@ -202,18 +218,19 @@ caption:
    this report does a number come out of a calculation, and the reader has to
    be told that this one does.
 
-In the caption, and again in the prose: **the two panels may not be compared
-with each other.** Different structures, different boxes, uncalibrated score.
-Compare compounds inside one enzyme and stop there.
+In the caption, and again in the prose, rule out comparing the two panels
+against each other, and give the reason - different structures, different
+search boxes, an uncalibrated score. The comparison that is allowed is between
+compounds inside one enzyme, and the sentence says so.
 
 **Figure 9** is `fig_11_docking_score_vs_size_v1.png`, and it belongs
 immediately after the docking passage because it is the evidence for the limit
 just stated: the docking score tracks the number of heavy atoms (r = -0.89 at
-CYP3A4, r = -0.84 at CYP2C19), and the three compounds with measured inhibition
-data - ketoconazole, ticlopidine, piperonyl butoxide - do not sit where their
-measured potency would put them. Two sentences below it, and the second one is
-the rule: where a measured assay and a docking score disagree, the measurement
-wins. The trend line is a trend line and not a prediction; say so in the caption.
+CYP3A4, r = -0.84 at CYP2C19), and the three compounds with measured
+inhibition data - ketoconazole, ticlopidine, piperonyl butoxide - sit away
+from where their measured potency would place them. Two sentences below it;
+the second states, in your own words, which of the two sources of evidence
+settles a disagreement between a measured assay and a docking score. The trend line is a trend line and not a prediction; say so in the caption.
 
 **Table 3**: the docking summary, from `docking_summary_v1.csv`. Columns:
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
@@ -226,17 +243,18 @@ anything is qualified.** A reader who stops after three sentences must still
 have the answer. Open with these three statements, in this order and in your
 own prose:
 
-1. the proposed combination is permethrin + piperonyl butoxide;
-2. piperonyl butoxide is a measured inhibitor of CYP3A4 (active on every
-   inhibition endpoint tested, over the concentration range the fact sheet
-   gives) and permethrin has no inhibition record at that enzyme, which puts
-   it on the substrate side, where the measured biotransformation work places
-   it as well;
-3. the two are used on people together, in registered trials, so the shared
-   enzyme is not only a shared route on paper;
+1. which combination is proposed - permethrin and piperonyl butoxide, both
+   named;
+2. the role each one holds at CYP3A4, and the measurement behind it: for
+   piperonyl butoxide, Active on every inhibition endpoint tested, over the
+   concentration range the fact sheet gives; for permethrin, no inhibition
+   record at that enzyme. Say which side that puts it on, and that the
+   measured biotransformation literature puts it on the same side;
+3. that the two are used on people together in registered trials, and what
+   that adds to a shared enzyme that only a paper route would not have;
 
-and then, in one sentence, that a combined exposure through that shared
-enzyme could therefore change clearance, with the direction and size not
+and then, in one sentence of your own, the consequence: a combined exposure
+through that shared enzyme could change clearance, with direction and size not
 measured here. Different roles plus real co-exposure is the whole answer to
 "why synergy is plausible"; that is what the course asks for in required
 content 3.
@@ -262,8 +280,10 @@ step in a procedure - a sentence like "Then the combination, exactly one" or
 and has no place in the report; `report/build_report.py` refuses those
 phrasings. Write the rationale points in the order
 given there, all of them, on the separation of roles, and do not name a second candidate pair
-anywhere in this paragraph. Where the shared enzyme is named, use the sentence
-`SKILL.md` 5.1 rule 0.3 fixes, not an effect-size claim.
+anywhere in this paragraph. Where the shared enzyme is named, say what
+`SKILL.md` 5.1 rule 0.3 requires - the shared enzyme, the possible change in
+clearance, and the fact that direction and size were not measured - in your own
+sentence, never an effect-size claim.
 
 `fig_07_combination_axes.png` is **not used**. It counts inhibition records
 and gene-expression records in one bar, and "do not pool records that make
@@ -275,24 +295,26 @@ Figure 7's job. The file stays in `experiment/`; it does not go in the report.
 **Figure 10** is `fig_16_gene_set_overlap_v1.png`, the overlap of the five
 compounds' human gene sets, and it comes first of the three figures here,
 before the method comparison. It carries the shared-gene counts, so the prose
-does not: write one sentence saying the sets overlap very little and that the
-proposed pair's own column is among the smallest, one sentence saying what the
-figure cannot show - set size follows CTD's coverage, so an intersection size
-is not the strength of a relationship, and the two pairs with no shared gene
-are a gap in the records - and no numbers at all. The exact counts are in the
-figure and in Table 2.
+does not: write one sentence saying how little the sets overlap and where the
+proposed pair's own column falls among them, and one sentence saying what the
+figure cannot show. That second sentence carries two things: what set size
+actually follows (CTD's coverage, so an intersection is not a relationship's
+strength), and how to read the two pairs with no shared gene. No numbers in
+either sentence - the counts are in the figure and in Table 2.
 
 Figure 11 is `fig_08_method_comparison_v1.png`, and it goes immediately after the
 combination paragraph and before the counter-examples. Three sentences of prose
 go with it and all three facts are required:
 
-1. the three methods are shared gene count, Jaccard similarity and shared pathway
-   count, and all three route the chemical to its nodes through CTD alone, so
-   none of them carries a rank;
-2. a pair's **position changes by up to five places** between the three methods;
-3. under method 3, **six of the ten pairs tie**, because the Reactome pathways
-   were collapsed to their top-level pathways; a tie is written as a tie and not
-   put in an order.
+1. name the three methods (shared gene count, Jaccard similarity, shared
+   pathway count), say what they have in common - every one of them reaches
+   the genes through CTD and nothing else - and draw the consequence for a
+   rank;
+2. how far a pair's **position** moves between the three methods (**up to five
+   places**);
+3. how many of the ten pairs **tie** under method 3 (**six**) and why (the
+   Reactome pathways were collapsed to their top-level pathways). Write a tie
+   as a tie, not as an order.
 
 Give the proposed pair's own three positions (7 / 8 / 4) here, and say that it is
 in no method's top three positions.
@@ -369,8 +391,9 @@ the fourteen disease names that occur most often, the table takes the highest
 scores wherever they fall. Say which is which rather than presenting the
 difference as a discrepancy.
 
-Prose: the associations cluster on a few genes rather than spreading across the
-set - `n_genes_carrying_the_ten_strongest_associations` says how few. Note
+Prose: say how the associations are distributed over the gene set - whether
+they concentrate or spread - and give the figure for it from
+`n_genes_carrying_the_ten_strongest_associations`. Note
 where GWAS Catalog agrees with Open Targets and where it does not, using the
 "no record" rows. The score is Open Targets' aggregate of its own evidence
 types: it is not an effect size and not a probability, and the report says so
@@ -385,19 +408,21 @@ metaboliser group. `report/build_report.py` refuses the other word beside
 "frequency", and this instruction does not spell the wrong sentence out, because
 four drafts in a row copied the example instead of the rule.
 
-**Figure 14** is `fig_03_variability.png`. **Figure 15** is `fig_13_cpic_populations_v1.png`:
-for five CYP enzymes, the share of CPIC-catalogued alleles that are not *1 in each
-of nine population groups. Say that allele function could not be joined (the CPIC
-export pairs function labels with diplotypes ambiguously), so the figure counts
-non-*1 alleles and not reduced-function ones, and that three cells have no record
-and are marked as such. **Table 5**: per enzyme, annotated
+**Figure 14** is `fig_03_variability.png`. **Figure 15** is
+`fig_13_cpic_populations_v1.png`, which draws, for five CYP enzymes across nine
+population groups, the share of CPIC-catalogued alleles that are not *1. Say
+three things in your own words: that allele function could not be joined, and
+why (the CPIC export pairs function labels with diplotypes ambiguously); what
+the figure therefore counts, and what it does not; and that three cells carry
+no record and are marked as such. **Table 5**: per enzyme, annotated
 variants / clinically significant variants / variants with a reported frequency,
 from `report_facts.md`.
 
-Prose: the clearance route is not the same in everybody. Give the variant load
-for the isoforms that matter most, say what fraction carries a clinical
-significance, and connect it back: a shared route only produces a shared problem
-in people whose enzymes are already slow. Give the CPIC allele frequencies from
+Prose: that the clearance route is not the same in everybody. Give the variant
+load for the isoforms that matter most, say what fraction carries a clinical
+significance, and then connect it back to section 5 in a sentence of your own -
+the point to make is that a shared route matters most where an enzyme is
+already slow. Give the CPIC allele frequencies from
 the "Share of catalogued alleles that are not *1, by population group" table of
 `report_facts.md` - that table is where those numbers live, and quote at most
 four cells from it rather than repeating the figure.
@@ -411,8 +436,8 @@ of it. One row per correction listed there, and none of your own.
 the reading list: the English rows you need were moved into the fact sheet.)
 
 Prose: name the corrections that changed an answer - the assay-role split, the
-withdrawal of the ranking, the recount of the shared genes on the human join -
-and say what each of them changed. The CTD sensitivity test belongs to section
+withdrawal of the ranking, and the shared genes being recounted on the human
+join - and say, for each, what changed because of it. The CTD sensitivity test belongs to section
 5, where it limits the comparison; name it here only as one of the checks that
 were run, without its numbers. This section is evidence that the analysis was
 checked, so write it as a record and not as an apology.
@@ -428,8 +453,9 @@ are not values in the fact sheet, so the conversion stops.
 The `what it affects` cell names the section or claim it shakes.
 
 Under the table: two or three sentences reading the table, and one sentence on
-what would settle the question, a concentration-response experiment on human
-hepatocytes with the mixture and genotyped donors. Nothing else. Everything that
+what would settle the question. That experiment has three features to name -
+a concentration-response design, human hepatocytes dosed with the mixture, and
+genotyped donors - and you write the sentence. Nothing else. Everything that
 wants more room goes in the table.
 
 ## 10. References
@@ -500,7 +526,7 @@ before delivering.
 
 The conversion step inserts every figure at 4.5 inches wide, about three
 quarters of the body width, so that one figure does not take a whole page, and
-it prints the measured page count of the pdf. The target is 15 pages. If that
+it prints the measured page count of the pdf. The target is 18 pages. If that
 count is over 20, do not shrink the figures or the type: move prose into the
 section's table first, and only then look for two figures that make the same
 comparison and say which one you would drop.
