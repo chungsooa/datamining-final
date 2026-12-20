@@ -15,15 +15,18 @@ collected tables, the figures and the fact sheet are all committed, and
 `skill/prompt.md` holds the exact brief, for a model with an API key and for one
 being pasted into by hand.
 
-**Who wrote what.** The repository starts from coursework collected on the
-project's own machine - the GEO, CTD, STRING, KEGG and Enrichr queries, in the
-commit of 2026-11-23. Everything from 2026-12-17 on - the rest of the
-collection scripts, the analysis, the instruction sheet, the fact sheet, the
-figures and the checker - was built with Claude in a cloud container, and
-`git log` on any file in `experiment/` says which of the two it belongs to.
-The final report in `report/` is written by **Solar Pro4** reading `skill/`. No
-person edits the report: a wrong sentence is fixed by changing a rule in
-`skill/` and generating again.
+**Who wrote what.** Two things can be checked and one is reported. `git log`
+shows one commit of 2026-11-23, authored under the project owner's own name,
+carrying the coursework collection - the GEO, CTD, STRING, KEGG and Enrichr
+queries - and it shows that everything from 2026-12-17 on was committed by
+Claude: the rest of the collection scripts, the analysis, the instruction
+sheet, the fact sheet, the figures and the checker, built in a cloud
+container. `git log` on any file in `experiment/` says which of the two it
+belongs to. What `git log` cannot show is which assistant sat at which machine;
+the project owner reports that the 2026-11-23 collection scripts were written
+with Codex, on a university machine. The final report in `report/` is written
+by **Solar Pro4** reading `skill/`. No person edits the report: a wrong
+sentence is fixed by changing a rule in `skill/` and generating again.
 
 **Does that hold on another model?** It was tested rather than asserted. A
 Claude agent that knew nothing about the project was given `skill/prompt.md` and

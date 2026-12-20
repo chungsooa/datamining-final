@@ -6,6 +6,9 @@
 > `query_pubchem_bioassay_v1.py`, `query_aopwiki_v1.py`, `query_reactome_v1.py`
 > (커밋 `9886f0b`). `data/` 의 어떤 표도 이 프롬프트에서 나오지 않았습니다.
 > 아래는 네트워크가 막혀 있던 동안 세웠던 계획의 기록으로 남겨 둡니다.
+> (Codex 가 이 프로젝트에서 아무것도 하지 않았다는 뜻은 아닙니다. 2026-11-23
+> 커밋의 수업 실습 수집 스크립트는 Codex 로 작성했다고 프로젝트 작성자가 진술합니다.
+> 다만 그 사실은 `git log` 로는 확인되지 않습니다.)
 
 
 이 프로젝트의 클라우드 환경은 `www.ebi.ac.uk`, `files.rcsb.org`, `huggingface.co` 외의
