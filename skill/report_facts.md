@@ -332,22 +332,26 @@ Source: `data/substrate_literature_v1.csv`; the queries that found them and the 
 
 ## Nervous-system drugs that share a metabolising enzyme
 
-| drug (ATC class N03/N05/N06/N07) | metabolising enzymes on record |
-|---|---|
-| Alprazolam | CYP3A4 |
-| Chlorpromazine | CYP1A2, CYP2D6 |
-| Dextromethorphan | CYP2D6, CYP3A4 |
-| Ethosuximide | CYP2E1, CYP3A |
-| Haloperidol | CYP2D6, CYP3A4 |
-| Methadone | Cytochrome P450s |
-| Modafinil | CYP3A4 |
-| Nicotine | CYP2A13, CYP2A6, Cytochrome P450s |
-| Olanzapine | CYP1A2, CYP2D6 |
-| Thioridazine | CYP1A2, CYP2D6, CYP3A4 |
-| Valproic Acid | CYP2A6, CYP2B6, CYP2C9 |
-| Vortioxetine | CYP2A6, CYP2C9, CYP2D6, CYP3A4/CYP3A5 |
+| drug (ATC class N03/N05/N06/N07) | metabolising enzymes on record | shares one with this report's enzymes |
+|---|---|---|
+| Alprazolam | CYP3A4 | yes |
+| Chlorpromazine | CYP1A2, CYP2D6 | yes |
+| Dextromethorphan | CYP2D6, CYP3A4 | yes |
+| Ethosuximide | CYP2E1, CYP3A | no |
+| Haloperidol | CYP2D6, CYP3A4 | yes |
+| Methadone | Cytochrome P450s | no - the record names no specific enzyme |
+| Modafinil | CYP3A4 | yes |
+| Nicotine | CYP2A13, CYP2A6, Cytochrome P450s | no |
+| Olanzapine | CYP1A2, CYP2D6 | yes |
+| Thioridazine | CYP1A2, CYP2D6, CYP3A4 | yes |
+| Valproic Acid | CYP2A6, CYP2B6, CYP2C9 | yes |
+| Vortioxetine | CYP2A6, CYP2C9, CYP2D6, CYP3A4/CYP3A5 | yes |
+
+
+**"Cytochrome P450s" is a label, not an enzyme.** ChEMBL uses it where the curated record does not name the isoform, so a row carrying only that label names no enzyme at all and cannot be counted as a shared route. Methadone is such a row. Do not write that every drug in this table shares an enzyme with the panel: 9 of 12 do.
 
 Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification as ChEMBL records it).
+| `n_psychotropic_drugs_sharing_cyp` | 9 | `data/chembl_cns_drug_cyp_v1.csv` | of the nervous-system drugs in the table, how many have at least one of this report's enzymes named on their record. The rest are in the table because they are ATC class N drugs with a curated metabolism record, not because they share a route |
 
 ## Strongest psychiatric and neurological gene-disease associations
 

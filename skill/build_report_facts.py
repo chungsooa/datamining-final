@@ -746,14 +746,46 @@ def main():
             d = (r.get("drug_pref_name") or "").title()
             if d and r.get("enzyme_name") and r.get("is_psychotropic") == "yes":
                 drugs[d].add(r["enzyme_name"])
-        lines.append("| drug (ATC class N03/N05/N06/N07) | metabolising enzymes on record |")
-        lines.append("|---|---|")
+        # Three of these drugs share none of the enzymes this report runs
+        # through, and two of them are in the table only because ChEMBL's
+        # record says "Cytochrome P450s", which is a label and not an enzyme.
+        # Under a heading that says they share one, a reader counts twelve
+        # (attempt_log.md row 90).
+        PANEL_PREFIX = ("CYP3A4", "CYP3A5", "CYP2B6", "CYP2C9", "CYP2C19",
+                        "CYP2D6", "CYP1A2")
+        GENERIC = ("Cytochrome P450s",)
+        lines.append("| drug (ATC class N03/N05/N06/N07) | metabolising "
+                     "enzymes on record | shares one with this report's "
+                     "enzymes |")
+        lines.append("|---|---|---|")
+        n_share = 0
         for d in sorted(drugs):
-            lines.append(f"| {d} | {', '.join(sorted(drugs[d]))} |")
+            named = sorted(drugs[d])
+            shares = any(e.startswith(PANEL_PREFIX) for e in named)
+            n_share += 1 if shares else 0
+            mark = "yes" if shares else "no"
+            if all(e in GENERIC for e in named):
+                mark = "no - the record names no specific enzyme"
+            lines.append(f"| {d} | {', '.join(named)} | {mark} |")
+        lines.append("")
+        lines.append("")
+        lines.append("**\"Cytochrome P450s\" is a label, not an enzyme.** "
+                     "ChEMBL uses it where the curated record does not name "
+                     "the isoform, so a row carrying only that label names no "
+                     "enzyme at all and cannot be counted as a shared route. "
+                     "Methadone is such a row. Do not write that every drug "
+                     "in this table shares an enzyme with the panel: "
+                     f"{n_share} of {len(drugs)} do.")
         lines.append("")
         lines.append("Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification "
                      "as ChEMBL records it).")
-        facts["n_psychotropic_drugs_sharing_cyp"] = len(drugs)
+        facts["n_psychotropic_drugs_in_the_metabolism_table"] = len(drugs)
+        fact("n_psychotropic_drugs_sharing_cyp", n_share,
+             "data/chembl_cns_drug_cyp_v1.csv",
+             "of the nervous-system drugs in the table, how many have at "
+             "least one of this report's enzymes named on their record. The "
+             "rest are in the table because they are ATC class N drugs with a "
+             "curated metabolism record, not because they share a route")
 
     # --------------------------------------------------- psychiatric
     # Section 6 of the report carries a table of the strongest gene-disease

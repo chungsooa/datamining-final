@@ -174,9 +174,9 @@ Figure 7(`fig_12_assay_roles_v1.png`)이 담당합니다. 파일과 생성 스�
 | Figure 1 | `fig_01_db_coverage.png` | §2 (R1) | DB × 유전자 커버리지. 빈 칸은 기록 없음 |
 | Figure 2 | `fig_14_y_confound_v1.png` | §2 (R1) | Y 유전자를 빼면 Reactome 농축 49개가 5개로 줄어듦 (성별 교란 점검) |
 | Figure 3 | `fig_05_integration_map.png` | §3 (R2) | DB 간 연결 지도. 실선/점선 구분 |
-| Figure 4 | `fig_06_literature_support.png` | §3 (R2) | 주장별 색인 논문 수 |
+| Figure 4 | `fig_06_literature_support.png` | §3 (R2) | **질의별** 색인 논문 수. 각 행은 이 프로젝트가 돌린 검색 질의이지 보고서의 주장이 아님 — 혼합물 행(3,282편)을 우리 주장으로 쓰지 말 것 |
 | Figure 5 | `fig_15_pxr_cyp_measurements_v1.png` | §4 (R3) | PXR 활성화·CYP3A4 억제 **측정 농도 전건**. 본문의 숫자 나열을 대체함 (§5.1.3) |
-| Figure 6 | `fig_04_mechanism_chain.png` | §4 (R3) | 사슬의 마지막 단계 — 같은 효소로 대사되는 ATC N 약물. 농도 패널 2개는 Figure 5 와 중복이라 제거됨 |
+| Figure 6 | `fig_04_mechanism_chain.png` | §4 (R3) | 사슬의 마지막 단계 — ChEMBL 대사 기록이 있는 ATC N 약물 12종 중 **9종**이 이 보고서의 효소를 공유(회색 막대 3종은 공유 안 함). 메타돈의 기록은 `Cytochrome P450s` 라는 **라벨이지 효소가 아님**. "12종이 같은 효소로 대사된다"고 쓰지 말 것. 농도 패널 2개는 Figure 5 와 중복이라 제거됨 |
 | Figure 7 | `fig_12_assay_roles_v1.png` | §4 (R3) | assay 종점별 역할 분류(억제 126 / 유도 88 / 수용체 작용 62). 같은 "Active" 가 다른 주장임을 보임 |
 | Figure 8 | `fig_10_docking_two_enzymes_v1.png` | §4 (R3) | CYP3A4 / CYP2C19 도킹. **두 패널을 가로질러 비교하지 않음**. CYP3A4 는 §5.1.2 규칙 2.1 대로 방법의 한계로만 씀 |
 | Figure 9 | `fig_11_docking_score_vs_size_v1.png` | §4 (R3) | 도킹 점수가 분자 크기를 따라감 (r = −0.89 / −0.84). **도킹 점수를 순위로 쓰면 안 되는 이유** |
