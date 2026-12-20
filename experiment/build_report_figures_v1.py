@@ -170,8 +170,12 @@ _caption_box = None
 # quietly claim more than the figure measured.
 NOTES = {
     "fig_01_db_coverage.png": [
-        "- **Shows:** which of the ten databases holds a record for each of the "
-        "24 differentially expressed genes, and how many records.",
+        "- **Shows:** which of the databases drawn here holds a record for "
+        "each of the 24 differentially expressed genes, and how many "
+        "records. The rows of this figure are not the project's database "
+        "count: it draws the ones that were asked at gene level, and the "
+        "number of databases the report states comes from n_databases in "
+        "report_facts.md and from nowhere else.",
         "- **Cannot show:** that a gene matters. A record count is a measure of "
         "how much a database has been curated for that gene, not of effect "
         "size or of exposure. A grey cell means no record, which is not "

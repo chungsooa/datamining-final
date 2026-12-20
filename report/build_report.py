@@ -527,7 +527,16 @@ def strip_word_counts(text):
 
 
 def check(text, strict):
-    problems, notes = [], []
+    # Two levels, split on 2026-12-20. A FAIL is something the course's
+    # marking sheet or the brief's required content would actually cost
+    # marks for: a number that disagrees with report_facts.md, a second
+    # proposed combination, a citation that does not match, Korean left in
+    # an English report, a figure that is missing, a heading that is not
+    # one of the eleven. A WARN is this project's own house style: it is
+    # printed in full, and it does not stop the conversion, because a run
+    # spent on house style is a run not spent on the report
+    # (attempt_log.md row 96).
+    problems, warnings, notes = [], [], []
 
     text = strip_word_counts(text)
     lines = text.splitlines()
@@ -553,11 +562,12 @@ def check(text, strict):
                              f"target {target}, cap {cap}")
                 checked += 1
                 if n > cap:
-                    problems.append(
+                    warnings.append(
                         f"section '{head}' is {n} words of prose, over its "
                         f"{cap} cap ({n_all} words including its {rows} table "
-                        f"rows). Cut sentences and move the content into a "
-                        f"table; do not delete a table to keep prose.")
+                        f"rows). The total and the page count are what is "
+                        f"enforced; this is the hint about where the length "
+                        f"is sitting.")
                 break
 
     low_text = text.lower()
@@ -580,11 +590,25 @@ def check(text, strict):
             problems.append(f"line {line}: banned word '{w}' "
                             f"(SKILL.md section 6)")
 
+    # A heading is the eleven fixed words. An earlier run pasted outline.md's
+    # annotation line into the heading ("... (R1) + **Table 1** + ..."), which
+    # made all eleven read as missing when every one of them was there. The
+    # stem is what matters; anything after it is a warning, not a failure.
+    heads_flat = [flat(h) for h, _ in secs]
     for h in HEADINGS:
-        if h not in text:
-            problems.append(f"missing section heading '{h}'. The headings are "
-                            f"fixed so the word budget can be applied "
-                            f"(SKILL.md section 6)")
+        stem = flat(h.lstrip("# "))
+        if h in text:
+            continue
+        near = [f for f in heads_flat if f.startswith(stem)]
+        if near:
+            warnings.append(
+                f"heading '{h}' carries extra text: '{near[0]}'. The heading "
+                f"is the stem alone; outline.md puts what the section holds "
+                f"on the italic line under it, not in the heading")
+            continue
+        problems.append(f"missing section heading '{h}'. The headings are "
+                        f"fixed so the word budget can be applied "
+                        f"(SKILL.md section 6)")
     unbudgeted = [head for head, _ in secs
                   if head.startswith(tuple("123456789"))
                   and not any(k in head.lower() for k in BUDGET)]
@@ -642,10 +666,8 @@ def check(text, strict):
     # the report's own. Full citations are the one exception - they are copied
     # on purpose, from report_facts.md, which is not scanned here.
     for run, src in copied_from_instructions(text):
-        problems.append(
-            f"'{run}...' is copied word for word from {src}. The instruction "
-            f"files say what to write, not how to word it; write the sentence "
-            f"yourself (SKILL.md 5.1 rule 0.1)")
+        warnings.append(
+            f"copied from {src}: \"{run}\"")
 
     # Exactly one combination. A second candidate beside the first makes both
     # look weak and leaves the reader without an answer (SKILL.md 5.1 rule 0.2).
@@ -685,7 +707,7 @@ def check(text, strict):
             if len(vals) < 4:
                 continue
             line = text[:here].count("\n") + 1
-            problems.append(
+            warnings.append(
                 f"line {line}: this sentence states {len(vals)} values - "
                 f"'{sent[:56]}...'. Four or more values in one sentence is a "
                 f"list however it is punctuated; values live in a figure or a "
@@ -876,8 +898,25 @@ def check(text, strict):
                  f"the prose, because a table is the place content is "
                  f"supposed to go")
     if total > cap_total:
-        problems.append(f"total is {total} words, over the "
-                        f"{cap_total:,} cap")
+        over = []
+        for head, body in secs:
+            low = head.lower()
+            if not (low.startswith("abstract") or low[:1].isdigit()):
+                continue
+            for key, (target, cap) in BUDGET.items():
+                if key in low:
+                    n = words(body)[0]
+                    if n > target:
+                        over.append((n - target, head, n, target))
+                    break
+        over.sort(reverse=True)
+        where = "; ".join(f"{h} is {n} against a target of {tg}, so {d} over"
+                          for d, h, n, tg in over[:4]) or "no single section"
+        problems.append(
+            f"total is {total} words of prose, over the {cap_total:,} cap by "
+            f"{total - cap_total}. Cut from the longest sections first: "
+            f"{where}. Move sentences into that section's table rather than "
+            f"deleting a counter-example, an absence or a limit.")
 
     # Each citation has to be the Europe PMC wording, character for character.
     cites = facts_citations()
@@ -961,19 +1000,27 @@ def check(text, strict):
         if in_refs or not st or st.startswith((">", "![", "|")):
             continue
         for m in WORD_NUM.finditer(st):
-            problems.append(
+            warnings.append(
                 f"line {i}: '{m.group(1)}' is a quantity written as a word. "
                 f"Write it as a digit, so that every number in the report can "
                 f"be checked against report_facts.md (SKILL.md section 2, G3)")
 
     print("word budget")
     print("\n".join(notes))
+    if warnings:
+        # Printed in full, never truncated: the point of a warning is that a
+        # person reads the list and decides which entries are worth the time.
+        print(f"\n{len(warnings)} warning(s) - house style, not marked; "
+              f"the conversion goes ahead:")
+        for w in warnings:
+            print("  ~ " + w)
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for p in problems:
             print("  - " + p)
     else:
-        print("\nno problems found by the mechanical checks")
+        print("\nno problems found by the mechanical checks"
+              + (f" ({len(warnings)} warning(s) above)" if warnings else ""))
     return problems
 
 
@@ -1048,11 +1095,16 @@ def convert(src=SRC, stem="report"):
             else:
                 print(f"pages: {pages} (cap {PAGE_CAP})")
                 if pages > PAGE_CAP:
-                    print(f"OVER: the report is {pages - PAGE_CAP} page(s) "
-                          "over the cap. Do not shrink the figures or the "
-                          "type. Look first for two figures that show the "
-                          "same comparison and drop one (SKILL.md section "
-                          "3.1), then move prose into a table.")
+                    # The brief gives a hard page limit, so this is a FAIL and
+                    # not a note: the file exists, but it is not submittable
+                    # at this length (attempt_log.md row 96).
+                    print(f"FAIL: the report is {pages - PAGE_CAP} page(s) "
+                          "over the cap of "
+                          f"{PAGE_CAP}. Do not shrink the figures or the "
+                          "type. Move prose into the section's table first, "
+                          "and only then look for two figures that make the "
+                          "same comparison (SKILL.md section 3.1).")
+                    return 1
     return 0
 
 

@@ -22,7 +22,10 @@ character for character from the "Full citations" table of `report_facts.md`,
 because that is an accuracy requirement, not a stylistic one.
 
 **The headings below are fixed.** Use them exactly, in this order, spelled this
-way. They are what the word budget is keyed on, and a heading that does not
+way, and copy them from the table below rather than from the section titles
+further down this file: those carry an italic annotation line underneath saying
+which tables and figures the section holds, and an earlier run pasted that
+annotation into the heading, which left every section unmatched by the budget. They are what the word budget is keyed on, and a heading that does not
 match leaves its section unchecked. Do not add sections, a table of contents, a
 list of abbreviations, or acknowledgements.
 
@@ -71,7 +74,9 @@ clears both, and the fact that people differ in that family. Name the five
 study compounds here. State the question in
 one sentence at the end of the section. Do not review the literature here.
 
-## 2. Databases and what was extracted (R1) + **Table 1** + **Figure 1** + **Figure 2**
+## 2. Databases and what was extracted
+
+*Required content R1. Carries Table 1, Figure 1 and Figure 2. This annotation is not part of the heading.*
 
 **Table 1**: one row per database, columns: database, what was extracted, number
 of records, identifier used, access route. Build it from the **"Databases used"**
@@ -113,7 +118,9 @@ not a study compound (`no_entry` in one place, `NA` in the others). End with the
 access constraint, in your own words: one machine's network reached only the
 EBI-hosted services, so the rest of the collection ran elsewhere.
 
-## 3. How the data were linked (R2) + **Figure 3** + **Figure 4**
+## 3. How the data were linked
+
+*Required content R2. Carries Figure 3 and Figure 4. This annotation is not part of the heading.*
 
 This section is worth as much as the results. Be concrete.
 
@@ -132,7 +139,9 @@ State the one join that failed: INCB controlled substances against ChEMBL's
 curated metabolism table. Give the rate from `report_facts.md` and say why the
 two sets barely overlap.
 
-## 4. Mechanism and measurements (R3) + **Figure 5** to **Figure 9** + **Table 3**
+## 4. Mechanism and measurements
+
+*Required content R3. Carries Figure 5 to Figure 9 and Table 3. This annotation is not part of the heading.*
 
 The measurements the combination is chosen from. The combination itself is
 section 5. These two were one section until the fourth draft, and it ran over
@@ -236,7 +245,9 @@ settles a disagreement between a measured assay and a docking score. The trend l
 enzyme, ligand, role, mean score over three runs, spread between runs. Give
 the re-docking RMSD per enzyme in the table caption, not in a second table.
 
-## 5. The proposed combination and its limits (R3) + **Figure 10** to **Figure 12** + **Table 2**
+## 5. The proposed combination and its limits
+
+*Required content R3. Carries Figure 10 to Figure 12 and Table 2. This annotation is not part of the heading.*
 
 **The first paragraph of this section is the verdict, and it is written before
 anything is qualified.** A reader who stops after three sentences must still
@@ -377,7 +388,9 @@ human route, with the cis/trans caveat. Close with the two sentences `SKILL.md`
 5.1 requires on PK versus neurotoxicity and on why no additive, synergistic or
 antagonistic classification was made.
 
-## 6. Psychiatric association (extra) + **Figure 13** + **Table 4**
+## 6. Psychiatric association
+
+*Extra credit. Carries Figure 13 and Table 4. This annotation is not part of the heading.*
 
 **Figure 13** is `fig_02_psychiatric_landscape.png`. **Table 4** is the
 "Strongest psychiatric and neurological gene-disease associations" table of
@@ -399,7 +412,9 @@ where GWAS Catalog agrees with Open Targets and where it does not, using the
 types: it is not an effect size and not a probability, and the report says so
 once.
 
-## 7. Interindividual variation (extra) + **Figure 14** + **Figure 15** + **Table 5**
+## 7. Interindividual variation
+
+*Extra credit. Carries Figure 14, Figure 15 and Table 5. This annotation is not part of the heading.*
 
 The word in every sentence of this section is **allele**. CPIC gave allele
 frequencies; allele function was not joined, so what fraction of people are slow
@@ -427,7 +442,9 @@ the "Share of catalogued alleles that are not *1, by population group" table of
 `report_facts.md` - that table is where those numbers live, and quote at most
 four cells from it rather than repeating the figure.
 
-## 8. Attempts and corrections + **Table 6**
+## 8. Attempts and corrections
+
+*Carries Table 6. This annotation is not part of the heading.*
 
 **Table 6**: from the "Corrections that changed an answer" section of
 `report_facts.md`. Columns: what was tried, what came out, what changed because
@@ -442,7 +459,9 @@ join - and say, for each, what changed because of it. The CTD sensitivity test b
 were run, without its numbers. This section is evidence that the analysis was
 checked, so write it as a record and not as an apology.
 
-## 9. Limitations + **Table 7**
+## 9. Limitations
+
+*Carries Table 7. This annotation is not part of the heading.*
 
 **Table 7 carries the caveats, and the prose is capped at 170 words.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
