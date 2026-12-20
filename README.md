@@ -15,12 +15,15 @@ collected tables, the figures and the fact sheet are all committed, and
 `skill/prompt.md` holds the exact brief, for a model with an API key and for one
 being pasted into by hand.
 
-**Who wrote what.** The collection scripts and the analysis were run by Codex on
-the machine that had the network access the cloud container lacked; the
-instruction sheet, the fact sheet, the figures and the checker were built with
-Claude; the final report in `report/` is written by **Solar Pro4** reading
-`skill/`. No person edits the report: a wrong sentence is fixed by changing a
-rule in `skill/` and generating again.
+**Who wrote what.** The repository starts from coursework collected on the
+project's own machine - the GEO, CTD, STRING, KEGG and Enrichr queries, in the
+commit of 2026-11-23. Everything from 2026-12-17 on - the rest of the
+collection scripts, the analysis, the instruction sheet, the fact sheet, the
+figures and the checker - was built with Claude in a cloud container, and
+`git log` on any file in `experiment/` says which of the two it belongs to.
+The final report in `report/` is written by **Solar Pro4** reading `skill/`. No
+person edits the report: a wrong sentence is fixed by changing a rule in
+`skill/` and generating again.
 
 **Does that hold on another model?** It was tested rather than asserted. A
 Claude agent that knew nothing about the project was given `skill/prompt.md` and
@@ -88,12 +91,20 @@ Access dates and the identifier used for each join are in
 
 ### A note on where the collection ran
 
-The analysis machine's network allowed only EBI-hosted services
-(`www.ebi.ac.uk`). Everything reachable from there — ChEMBL, Open Targets, GWAS
-Catalog, UniProt, Europe PMC — was collected by the scripts in `experiment/`.
-The rest was collected on a second machine using the prompts in
-`experiment/codex_prompts/`. Both write into `data/` with the same column
-schemas, so the analysis does not care which machine a table came from.
+Until 2026-12-17 the container's network allowed only EBI-hosted services
+(`www.ebi.ac.uk`), so ChEMBL, Open Targets, GWAS Catalog, UniProt and Europe
+PMC could be collected from it and CPIC, PubChem BioAssay, AOP-Wiki and
+Reactome could not. The four prompts in `experiment/codex_prompts/` were
+written to collect those four on a second machine, with the column schemas
+fixed in advance so that either machine's output would drop into `data/`
+unchanged.
+
+**They were not used.** The allowed-host list was extended on 2026-12-17 and
+the four were collected in the same container as everything else, by
+`query_cpic_v1.py`, `query_pubchem_bioassay_v1.py`, `query_aopwiki_v1.py` and
+`query_reactome_v1.py` (commit `9886f0b`). The prompts are kept as the record
+of a plan that the network change made unnecessary, and no table in `data/`
+comes from them.
 
 ## Reproducing the report
 

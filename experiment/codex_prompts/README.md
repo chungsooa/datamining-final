@@ -1,4 +1,12 @@
-# Codex 작업 분담
+# Codex 작업 분담 (실행되지 않음)
+
+> **이 분담은 쓰이지 않았습니다.** 2026-12-17 에 허용 호스트 목록이 넓어져서
+> 아래 네 가지(CPIC/PharmGKB, PubChem BioAssay, AOP-Wiki, Reactome)를 같은
+> 클라우드 환경에서 직접 수집했습니다 — `experiment/query_cpic_v1.py`,
+> `query_pubchem_bioassay_v1.py`, `query_aopwiki_v1.py`, `query_reactome_v1.py`
+> (커밋 `9886f0b`). `data/` 의 어떤 표도 이 프롬프트에서 나오지 않았습니다.
+> 아래는 네트워크가 막혀 있던 동안 세웠던 계획의 기록으로 남겨 둡니다.
+
 
 이 프로젝트의 클라우드 환경은 `www.ebi.ac.uk`, `files.rcsb.org`, `huggingface.co` 외의
 외부 호스트가 프록시에서 403으로 막혀 있다. 그래서 데이터베이스 수집을 두 쪽으로 나눈다.
