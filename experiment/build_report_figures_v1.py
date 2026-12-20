@@ -567,9 +567,22 @@ def fig_mechanism_chain():
         skipped.append(("fig_04_mechanism_chain.png", "no psychotropic rows"))
         return
 
+    # Which drugs share a route is the point of the figure, so it is drawn
+    # rather than left to the caption: a grey bar shares none of this
+    # report's enzymes (attempt_log.md row 90).
+    PANEL_PREFIX_ = ("CYP3A4", "CYP3A5", "CYP2B6", "CYP2C9", "CYP2C19",
+                     "CYP2D6", "CYP1A2")
+    shares_ = [any(str(e).startswith(PANEL_PREFIX_) for e in v)
+               for _, v in items]
     fig, ax = plt.subplots(figsize=(7.4, 3.4))
     ax.barh(range(len(items)), [len(v) for _, v in items], height=0.6,
-            color=SERIES[2])
+            color=[SERIES[2] if sh else "#b8b4b0" for sh in shares_])
+    ax.legend(handles=[
+        plt.Rectangle((0, 0), 1, 1, color=SERIES[2],
+                      label="shares an enzyme with this report's"),
+        plt.Rectangle((0, 0), 1, 1, color="#b8b4b0",
+                      label="shares none of them"),
+    ], loc="lower right", frameon=False, fontsize=7.2)
     for i, (d, v) in enumerate(items):
         txt = ", ".join(sorted(v))
         if len(txt) > 42:
@@ -579,18 +592,34 @@ def fig_mechanism_chain():
     ax.set_yticks(range(len(items)))
     ax.set_yticklabels([d for d, _ in items])
     ax.invert_yaxis()
-    ax.set_xlim(0, max(len(v) for _, v in items) + 5.0)
+    ax.set_xlim(0, max(len(v) for _, v in items) + 3.4)
     ax.set_xlabel("metabolising enzymes on record")
     ax.grid(axis="x")
-    ax.set_title("The psychotropic drugs cleared by the same enzymes",
+    # The old title said these drugs are "cleared by the same enzymes".
+    # Three of them are not: nicotine and ethosuximide carry none of this
+    # report's enzymes, and methadone's only record is the generic label
+    # "Cytochrome P450s", which names no enzyme at all (attempt_log.md row
+    # 90). The title is the first thing read, so it has to hold for every
+    # row under it.
+    PANEL_PREFIX = ("CYP3A4", "CYP3A5", "CYP2B6", "CYP2C9", "CYP2C19",
+                    "CYP2D6", "CYP1A2")
+    n_share = sum(1 for d, v in items
+                  if any(str(e).startswith(PANEL_PREFIX) for e in v))
+    ax.set_title("Nervous-system drugs and the enzymes on their record",
                  loc="left", pad=8)
 
     n_cyp3a4 = sum(1 for d, v in items if any("3A4" in e for e in v))
     caption(fig, y=-0.10, text=
-            "The last step of the proposed chain: which ATC class N drugs ChEMBL "
-            "records as cleared by the enzymes this report runs through, and how "
-            f"many enzymes each one has on record. {n_cyp3a4} of the {len(items)} "
-            "drugs drawn here have CYP3A4 among them. The bar counts curated "
+            "The last step of the proposed chain: the ATC class N drugs for "
+            "which ChEMBL holds a curated metabolism record, and the enzymes "
+            f"each record names. {n_share} of the {len(items)} share an "
+            f"enzyme with the ones this report runs through and {n_cyp3a4} "
+            "have CYP3A4 among them; the rest are drawn because they are in "
+            "the same extract, not because they share a route. Nicotine and "
+            "ethosuximide share none of them. Methadone's record names only "
+            "\"Cytochrome P450s\", which is ChEMBL's label for an "
+            "unidentified isoform and not an enzyme, so its bar counts a "
+            "label. The bar counts curated "
             "metabolism records, not concentrations and not doses, so a longer bar "
             "means the drug has been studied against more enzymes rather than that "
             "it is more affected. The earlier steps of the chain - the compounds on "
@@ -735,7 +764,7 @@ def fig_literature_support():
             y += 1
         if g in hidden:
             ypos.append(y)
-            labels.append(f"+ {hidden[g]} more claims in this group")
+            labels.append(f"+ {hidden[g]} more statements in this group")
             vals.append(None)          # a spacer row, not a hit count of zero
             colors.append(GRID)
             y += 1
