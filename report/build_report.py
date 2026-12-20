@@ -1029,6 +1029,45 @@ def check(text, strict):
             f"did, and never delete a counter-example, an absence or a "
             f"limit.")
 
+    # Caption length. The caption is not in the section budget and was not
+    # counted at all, which one run read as permission for 131-word captions
+    # (attempt_log.md row 107). It is counted now, and an over-long caption
+    # is a problem rather than a warning because it is what puts the report
+    # over the page limit, and because the fix is mechanical.
+    caps = captions(text)
+    if caps:
+        cap_total = sum(n for _, _, n in caps)
+        longest = max(n for _, _, n in caps)
+        notes.append(
+            f"  captions: {len(caps)}, {cap_total} words in all, "
+            f"{cap_total // len(caps)} on average, longest {longest} "
+            f"(cap {CAPTION_WORDS} each)")
+        over = [(label, n) for label, _body, n in caps if n > CAPTION_WORDS]
+        for label, n in over[:6]:
+            problems.append(
+                f"the caption of {label} is {n} words, over the "
+                f"{CAPTION_WORDS}-word cap. A caption is two sentences: what "
+                f"the figure shows, and what it cannot show. Keep the second "
+                f"one - it is the sentence from figure_notes_v1.md - and cut "
+                f"what the prose beside the figure already says "
+                f"(outline.md, figure placement rules)")
+        if len(over) > 6:
+            problems.append(f"... and {len(over) - 6} more captions over the "
+                            f"{CAPTION_WORDS}-word cap")
+        for label, body, n in caps:
+            k = sentences(body)
+            if n and k < 2:
+                warnings.append(
+                    f"the caption of {label} is one sentence. The second "
+                    f"sentence is what the figure cannot show, from "
+                    f"figure_notes_v1.md, and it is the one sentence a "
+                    f"caption may not drop")
+            elif k > 2:
+                warnings.append(
+                    f"the caption of {label} runs to {k} sentences against "
+                    f"two. What to conclude goes in the one sentence under "
+                    f"the figure, not in the caption")
+
     # The page limit is the brief's, and a grader who does not convert the
     # report would otherwise never meet it. So it is estimated here too,
     # from the measured layout, and an estimate over the cap stops the run
@@ -1036,7 +1075,8 @@ def check(text, strict):
     est, parts = estimated_pages(text)
     notes.append(
         f"  estimated pages: about {est} (cap {PAGE_CAP}) - "
-        f"{parts['prose words']} words of prose about "
+        f"{parts['prose words']} words of prose and "
+        f"{parts['caption words']} of caption about "
         f"{parts['prose']:.1f}, {parts['figure count']} figures about "
         f"{parts['figures']:.1f}, {parts['table rows']} table rows about "
         f"{parts['tables']:.1f}. Estimated from a converted report, so it "
@@ -1047,15 +1087,16 @@ def check(text, strict):
     # under the sum of the section caps: a section cap says where length may
     # sit when the other sections are under, not what may all be spent.
     fits = int((PAGE_CAP - parts["figures"] - parts["tables"])
-               * WORDS_PER_PAGE)
+               * WORDS_PER_PAGE) - parts["caption words"]
     if est > PAGE_CAP:
         problems.append(
             f"the report is estimated at about {est} pages against a cap of "
             f"{PAGE_CAP}. The paper is sitting in: prose "
             f"{parts['prose']:.1f}, figures {parts['figures']:.1f}, tables "
             f"{parts['tables']:.1f} pages. With these "
-            f"{parts['figure count']} figures and {parts['table rows']} "
-            f"table rows, about {fits:,} words of prose fit in "
+            f"{parts['figure count']} figures, {parts['table rows']} "
+            f"table rows and {parts['caption words']:,} words of caption, "
+            f"about {fits:,} words of prose fit in "
             f"{PAGE_CAP} pages and the report has {parts['prose words']:,}, "
             f"so about {parts['prose words'] - fits:,} words have to go. "
             f"Write towards the {target_total:,}-word target, which is what "
@@ -1212,6 +1253,13 @@ PAGE_CAP = 20
 # is good to about a page and is printed as a range, never as a fact; a
 # converted page count always wins over it.
 #
+# Refitted on 2026-12-21 to count caption words, which the first fit left
+# out: those two conversions carried 974 words of caption, and a third
+# conversion of the same report with 1,973 words of caption came to 23
+# pages. All three land where the constant below puts them - 20 at 3,628
+# words of text, 21 at 3,689, 23 at 4,586 - which is the only check this
+# model has had against a point it was not fitted to.
+#
 # Figure width is not in the model because it was measured not to matter:
 # 4.0, 3.6, 3.4 and 3.2 inches all converted to the same page count
 # (attempt_log.md rows 102 and 106).
@@ -1225,9 +1273,35 @@ PAGE_CAP = 20
 # first. An estimate that runs a page or two pessimistic costs a writer
 # some words; one that runs optimistic costs the submission its page
 # limit.
-WORDS_PER_PAGE = 266.0           # prose and its captions
+WORDS_PER_PAGE = 365.0           # body prose and caption words together
 PAGES_PER_FIGURE = 1.0 / 3.0     # 15 figures, about 5 pages
 PAGES_PER_TABLE_ROW = 0.0495     # 101 rows, about 5 pages
+
+
+# A caption is two sentences and at most CAPTION_WORDS words of them. It was
+# unbounded until 2026-12-21, and `--check` did not count caption words at
+# all, which read as permission: one run wrote fifteen captions averaging 131
+# words, 1,973 words in all, against 2,613 words of body prose. Most of it
+# repeated a sentence the prose already carried, so cutting the captions back
+# to 974 words lost nothing and took the report from 23 pages to 21
+# (attempt_log.md row 107).
+CAPTION_WORDS = 50
+
+
+def captions(text):
+    """[(figure label, caption text, word count)] for every image line."""
+    out = []
+    for m in IMG.finditer(text):
+        alt = re.match(r"!\[([^\]]*)\]", m.group(1)).group(1)
+        label = alt.split(".")[0].strip() if "." in alt else alt[:20]
+        body = alt.split(".", 1)[1] if "." in alt else alt
+        out.append((label, body.strip(), len(WORD.findall(body))))
+    return out
+
+
+def sentences(st):
+    """Rough sentence count: enough to tell one sentence from four."""
+    return len([p for p in re.split(r"(?<=[.!?])\s+", st.strip()) if p])
 
 
 def estimated_pages(text):
@@ -1242,13 +1316,19 @@ def estimated_pages(text):
         p, _all, r = words(body)
         prose += p
         rows += r
-    figs = len(IMG.findall(text))
+    caps = captions(text)
+    cap_words = sum(n for _, _, n in caps)
+    figs = len(caps)
     parts = {
-        "prose": prose / WORDS_PER_PAGE,
+        # Captions are set at 10 pt and are not in the section budget, but
+        # they are on the paper: they were left out of this model until a
+        # thousand words of them moved the report by two pages.
+        "prose": (prose + cap_words) / WORDS_PER_PAGE,
         "figures": figs * PAGES_PER_FIGURE,
         "tables": rows * PAGES_PER_TABLE_ROW,
     }
     parts["prose words"] = prose
+    parts["caption words"] = cap_words
     parts["figure count"] = figs
     parts["table rows"] = rows
     total = parts["prose"] + parts["figures"] + parts["tables"]

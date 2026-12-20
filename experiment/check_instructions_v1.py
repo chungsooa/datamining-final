@@ -303,7 +303,32 @@ def main():
                         "fig_07_combination_axes.png, which build_report.py "
                         "refuses (attempt_log.md row 21)")
 
-    print(f"checked {len(figs)} image lines, {len(checks)} cap tables and "
+    # The caption cap is one number in build_report.py and a sentence in
+    # three instruction files. Every other value this project wrote in two
+    # places ended up differing in one of them (attempt_log.md rows 74, 84,
+    # 91, 101), so it is compared here too.
+    cap = _build_report().CAPTION_WORDS
+    cap_pat = re.compile(r"(\d+)\s*(?:단어|words)[^.\n]{0,24}?"
+                         r"(?:이하|at the most|cap)|caption[^.\n]{0,60}?"
+                         r"(?:over|at most|이하)\s*(\d+)")
+    caption_seen = 0
+    for rel in SCANNED:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        for line in io.open(path, encoding="utf-8").read().splitlines():
+            if "캡션" not in line and "caption" not in line.lower():
+                continue
+            for m in cap_pat.finditer(line):
+                value = int(m.group(1) or m.group(2))
+                caption_seen += 1
+                if value != cap:
+                    problems.append(
+                        f"{rel}: a caption rule says {value} where "
+                        f"build_report.py caps a caption at {cap} words")
+
+    print(f"checked {caption_seen} caption-length statements, "
+          f"{len(figs)} image lines, {len(checks)} cap tables and "
           f"{len(watched)} derived facts across {len(SCANNED)} files the report reads")
     if problems:
         for p in problems:
