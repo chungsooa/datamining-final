@@ -101,7 +101,15 @@ These rules override anything else:
    and do not name a second candidate pair. Do not write that an effect is
    greater than additive, synergistic, or that one compound potentiates
    another: no database here holds the two compounds measured together.
-   `SKILL.md` 5.1 rule 0.3 gives the sentence to use instead.
+   `SKILL.md` 5.1 rule 0.3 names the three things to say instead, in your own
+   sentence.
+7. **Write every sentence yourself.** `SKILL.md`, `outline.md`, `style.md` and
+   this prompt say *what* has to appear in each section; they are not prose to
+   lift. `report/build_report.py` compares the report against those four files
+   and refuses any run of ten or more words that appears in both, so a
+   paraphrase is not optional. The one exception is the reference list: a
+   citation is copied character for character from the "Full citations" table
+   of `report_facts.md`, because there accuracy beats voice.
 6. **Concentrations carry three significant figures**, exactly as
    `report_facts.md` prints them. 0.0453 uM, not 0.045293 uM.
 

@@ -188,10 +188,10 @@ REQUIRED = [
      "R3: the three-method comparison figure is missing. It is half of the "
      "required content and belongs in section 5, right after the combination "
      "is proposed (SKILL.md section 3.1)"),
-    (r"five places|5 places",
+    (r"\b(five|5)\b[^.]{0,40}\bplaces?\b|\bplaces?\b[^.]{0,40}\b(five|5)\b",
      "R3: say that a pair's position changes by up to five places between the "
      "three methods (SKILL.md 5.1 rule 1)"),
-    (r"six of the ten|6 of the 10|six of ten",
+    (r"\b(six|6)\b[^.]{0,40}\b(ten|10)\b|\b(six|6)\b[^.]{0,30}\b(pairs|ties?|tied)\b",
      "R3: say that six of the ten pairs tie under method 3, and write a tie "
      "as a tie (SKILL.md 5.1 rule 1)"),
     (r"fig_10_docking_two_enzymes_v1",
@@ -217,8 +217,9 @@ REQUIRED = [
      "ranking in this report was withdrawn (SKILL.md section 3.1.1)"),
     (r"fig_15_pxr_cyp_measurements_v1",
      "R3: the PXR and CYP3A4 concentrations belong in a figure, not in a "
-     "sentence. Insert it where the mechanism is described and write 'the "
-     "values are in Figure N' (SKILL.md 5.1.3)"),
+     "sentence. Insert it where the mechanism is described and point to it "
+     "in one line of your own, saying that the per-record species and kind "
+     "of measurement are there too (SKILL.md 5.1.3)"),
     (r"fig_14_y_confound_v1",
      "section 2: the Y-linked confound check has a figure, and the reason the "
      "seven Y genes are set aside has to be shown, not asserted"),
@@ -245,6 +246,59 @@ REQUIRED = [
      "R1: the merge is a curation decision; the stereochemistry difference "
      "between the two CAS records must be stated"),
 ]
+
+
+# The files that tell the model what to say. Anything in them is an
+# instruction, never prose to lift. report_facts.md is deliberately absent:
+# its citation strings are meant to be copied character for character.
+INSTRUCTION_FILES = [
+    os.path.join(SKILL, "evidence-report", "SKILL.md"),
+    os.path.join(SKILL, "outline.md"),
+    os.path.join(SKILL, "style.md"),
+    os.path.join(SKILL, "prompt.md"),
+]
+SHINGLE = 10
+
+
+def _shingles(words, n=SHINGLE):
+    return {" ".join(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
+def _english_words(text):
+    """Lowercase word list, with code, headings and table pipes dropped."""
+    text = re.sub(r"`[^`]*`", " ", text)
+    text = re.sub(r"^\s*[|#>].*$", " ", text, flags=re.MULTILINE)
+    return re.findall(r"[a-z][a-z'-]*", text.lower())
+
+
+def copied_from_instructions(report_text):
+    """Runs of SHINGLE words the report shares with an instruction file."""
+    report = _english_words(report_text)
+    if len(report) < SHINGLE:
+        return []
+    hits, covered = [], set()
+    for path in INSTRUCTION_FILES:
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            src = _shingles(_english_words(fh.read()))
+        i = 0
+        while i <= len(report) - SHINGLE:
+            if " ".join(report[i:i + SHINGLE]) not in src:
+                i += 1
+                continue
+            # Grow the run as far as it still matches, then skip past it, so
+            # one copied sentence is reported once and not ten times.
+            end = i + SHINGLE
+            while (end < len(report)
+                   and " ".join(report[end - SHINGLE + 1:end + 1]) in src):
+                end += 1
+            if i not in covered:
+                covered.update(range(i, end))
+                hits.append((" ".join(report[i:end]),
+                             os.path.relpath(path, ROOT)))
+            i = end
+    return hits
 
 
 def sections(text):
@@ -578,6 +632,16 @@ def check(text, strict):
     for pat, why in REQUIRED:
         if not re.search(pat, text, re.IGNORECASE):
             problems.append(f"missing required content - {why}")
+
+    # A sentence lifted out of the instruction files is a sentence the report
+    # did not write. The instructions say what has to be said; the prose is
+    # the report's own. Full citations are the one exception - they are copied
+    # on purpose, from report_facts.md, which is not scanned here.
+    for run, src in copied_from_instructions(text):
+        problems.append(
+            f"'{run}...' is copied word for word from {src}. The instruction "
+            f"files say what to write, not how to word it; write the sentence "
+            f"yourself (SKILL.md 5.1 rule 0.1)")
 
     # Exactly one combination. A second candidate beside the first makes both
     # look weak and leaves the reader without an answer (SKILL.md 5.1 rule 0.2).
