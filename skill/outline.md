@@ -1,7 +1,7 @@
 # Report outline and word budget
 
-Total target: **about 2,545 words of prose**, 15 figures, 7 tables. Measured
-with `report/estimate_pages.py`, that lands at **15 pages**. The cap is 20, and
+Total target: **about 3,970 words of prose**, 15 figures, 7 tables. Measured
+with `report/estimate_pages.py`, that lands at **18 pages**. The cap is 20, and
 being well under it is worth marks, so treat the targets as ceilings and not as
 quotas to fill. The target was cut from 3,950 on 2026-12-19: every section whose
 content a table or a figure already carries was shortened, and the combination
@@ -19,17 +19,17 @@ list of abbreviations, or acknowledgements.
 
 | heading | target | cap |
 |---|---|---|
-| `## Abstract` | 100 | 160 |
-| `## 1. Summary` | 115 | 180 |
-| `## 2. Databases and what was extracted` | 240 | 410 |
-| `## 3. How the data were linked` | 270 | 400 |
-| `## 4. Mechanism and measurements` | 350 | 560 |
-| `## 5. The proposed combination and its limits` | 450 | 790 |
-| `## 6. Psychiatric association` | 215 | 320 |
-| `## 7. Interindividual variation` | 215 | 320 |
-| `## 8. Attempts and corrections` | 240 | 360 |
-| `## 9. Limitations` | 100 | **170** |
-| `## 10. References` | 250 | 600 |
+| `## Abstract` | 150 | 190 |
+| `## 1. Summary` | 70 | 120 |
+| `## 2. Databases and what was extracted` | 400 | 470 |
+| `## 3. How the data were linked` | 375 | 440 |
+| `## 4. Mechanism and measurements` | 760 | 890 |
+| `## 5. The proposed combination and its limits` | 1170 | 1370 |
+| `## 6. Psychiatric association` | 165 | 220 |
+| `## 7. Interindividual variation` | 310 | 370 |
+| `## 8. Attempts and corrections` | 175 | 240 |
+| `## 9. Limitations` | 135 | 170 |
+| `## 10. References` | 260 | 600 |
 
 These are the caps `report/build_report.py` enforces, and that script is the
 authority: if this table and the script ever disagree, the script wins and this
