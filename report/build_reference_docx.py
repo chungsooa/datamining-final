@@ -12,11 +12,12 @@ What this file fixes, and why each value:
   Normal            11 pt, line spacing 1.15   the body size the brief wants
   Compact           10 pt                      table cells and tight lists
   Caption           10 pt                      figure and table captions
-  page margins      2.3 cm on all four sides
+  page margins      2.5 cm on all four sides
 
-2.3 cm rather than 2.5: at 2.5 the written cross-model report converts
-to 21 pages against a cap of 20, and at 2.3 it converts to 20. The
-difference is 4 mm of white paper against a hard limit the brief sets.
+2.5 cm and not less. 2.3 cm was tried, because it took the written
+cross-model report from 21 pages to 20, and it was reverted: readability
+is a graded item and the pages were found elsewhere, in a table that was
+not required content (attempt_log.md row 103).
   heading sizes     16 / 13 / 11.5 pt          a visible hierarchy at 11 pt
 
 The starting point is pandoc's own default reference.docx, so every style
@@ -41,7 +42,7 @@ OUT = os.path.join(HERE, "reference.docx")
 BODY_PT = 11.0
 SMALL_PT = 10.0
 LINE_SPACING = 1.15
-MARGIN_CM = 2.3
+MARGIN_CM = 2.5
 HEADINGS = {"Heading1": 16.0, "Heading2": 13.0, "Heading3": 11.5}
 
 

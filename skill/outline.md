@@ -1,6 +1,6 @@
 # Report outline and word budget
 
-Total target: **about 3,745 words of prose**, 15 figures, 7 tables. The cap is
+Total target: **about 2,510 words of prose**, 15 figures, 7 tables. The cap is
 20 pages, and being well under it is worth marks, so treat the targets as
 ceilings and not as quotas to fill. `report/estimate_pages.py` prints the
 measured page count and is the only place to read it from; a page count
@@ -39,17 +39,17 @@ list of abbreviations, or acknowledgements.
 
 | heading | target | cap |
 |---|---|---|
-| `## Abstract` | 150 | 190 |
-| `## 1. Summary` | 70 | 120 |
-| `## 2. Databases and what was extracted` | 370 | 470 |
-| `## 3. How the data were linked` | 345 | 440 |
-| `## 4. Mechanism and measurements` | 685 | 890 |
-| `## 5. The proposed combination and its limits` | 1125 | 1370 |
-| `## 6. Psychiatric association` | 150 | 220 |
-| `## 7. Interindividual variation` | 280 | 370 |
-| `## 8. Attempts and corrections` | 175 | 240 |
-| `## 9. Limitations` | 135 | 170 |
-| `## 10. References` | 260 | 600 |
+| `## Abstract` | 100 | 120 |
+| `## 1. Summary` | 90 | 110 |
+| `## 2. Databases and what was extracted` | 275 | 330 |
+| `## 3. How the data were linked` | 265 | 320 |
+| `## 4. Mechanism and measurements` | 380 | 455 |
+| `## 5. The proposed combination and its limits` | 545 | 655 |
+| `## 6. Psychiatric association` | 95 | 115 |
+| `## 7. Interindividual variation` | 175 | 210 |
+| `## 8. Attempts and corrections` | 95 | 115 |
+| `## 9. Limitations` | 95 | 115 |
+| `## 10. References` | 395 | 475 |
 
 These are the caps `report/build_report.py` enforces, and that script is the
 authority: if this table and the script ever disagree, the script wins and this
@@ -86,7 +86,7 @@ the line most likely to be copied word for word (attempt_log.md rows 73 and 91).
 
 ## Abstract
 
-**Write this section in 150 words of prose or fewer.** Words inside a table
+**Write this section in 100 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 Four sentences. What was asked, what was integrated, what was found, what it does
@@ -95,7 +95,7 @@ the number of genes once each.
 
 ## 1. Summary
 
-**Write this section in 70 words of prose or fewer.** Words inside a table
+**Write this section in 90 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 Why pyrethroids and psychotropic substances are worth looking at together.
@@ -112,7 +112,7 @@ one sentence at the end of the section. Do not review the literature here.
 
 *Required content R1. Carries Table 1, Figure 1 and Figure 2. This annotation is not part of the heading.*
 
-**Write this section in 370 words of prose or fewer.** Words inside a table
+**Write this section in 275 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image lines below exactly as written, each on a line of its own,
@@ -169,7 +169,7 @@ EBI-hosted services, so the rest of the collection ran elsewhere.
 
 *Required content R2. Carries Figure 3 and Figure 4. This annotation is not part of the heading.*
 
-**Write this section in 345 words of prose or fewer.** Words inside a table
+**Write this section in 265 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image lines below exactly as written, each on a line of its own,
@@ -203,7 +203,7 @@ two sets barely overlap.
 
 *Required content R3. Carries Figure 5 to Figure 9 and Table 3. This annotation is not part of the heading.*
 
-**Write this section in 685 words of prose or fewer.** Words inside a table
+**Write this section in 380 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image lines below exactly as written, each on a line of its own,
@@ -325,7 +325,7 @@ the re-docking RMSD per enzyme in the table caption, not in a second table.
 
 *Required content R3. Carries Figure 10 to Figure 12 and Table 2. This annotation is not part of the heading.*
 
-**Write this section in 1125 words of prose or fewer.** Words inside a table
+**Write this section in 545 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image lines below exactly as written, each on a line of its own,
@@ -482,7 +482,7 @@ antagonistic classification was made.
 
 *Extra credit. Carries Figure 13 and Table 4. This annotation is not part of the heading.*
 
-**Write this section in 150 words of prose or fewer.** Words inside a table
+**Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image line below exactly as written, each on a line of its own, at
@@ -518,7 +518,7 @@ once.
 
 *Extra credit. Carries Figure 14, Figure 15 and Table 5. This annotation is not part of the heading.*
 
-**Write this section in 280 words of prose or fewer.** Words inside a table
+**Write this section in 175 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Print the image lines below exactly as written, each on a line of its own,
@@ -561,7 +561,7 @@ four cells from it rather than repeating the figure.
 
 *Carries Table 6. This annotation is not part of the heading.*
 
-**Write this section in 175 words of prose or fewer.** Words inside a table
+**Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 **Table 6**: from the "Corrections that changed an answer" section of
@@ -581,17 +581,28 @@ checked, so write it as a record and not as an apology.
 
 *Carries Table 7. This annotation is not part of the heading.*
 
-**Write this section in 135 words of prose or fewer.** Words inside a table
+**Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
-**Table 7 carries the caveats, and the word limit above is all the prose this
-section gets.** Columns:
-`#`, `caveat`, `what it affects`. Take every caveat from the end of
-`report_facts.md`, cut it to one sentence, and do not soften it. **Write the
-number in the `#` column as `C1`, `C2` and so on, not bare.** A bare integer in
-that column is read as a quantity by the number check, and the caveat numbers
-are not values in the fact sheet, so the conversion stops.
-The `what it affects` cell names the section or claim it shakes.
+**Table 7 carries the caveats that changed an answer, and the word limit above
+is all the prose this section gets.** Columns: `#`, `caveat`, `what it
+affects`. One row for each caveat the sentence under the caveat list in
+`report_facts.md` names, and no others - those are the ones whose discovery
+moved an answer this project had already written down. Cut each to one
+sentence and do not soften it. **Write the number in the `#` column as `C1`,
+`C2` and so on, keeping the number the fact sheet gives it, not bare and not
+renumbered from one.** A bare integer in that column is read as a quantity by
+the number check, and the caveat numbers are not values in the fact sheet, so
+the conversion stops. The `what it affects` cell names the section or claim it
+shakes.
+
+**The rest of the caveats are not dropped and not tabulated.** Write one
+sentence saying how many caveats the project records in all, that the table
+holds the ones that changed an answer, and that the others are standing
+cautions kept in `skill/report_facts.md` and `experiment/attempt_log.md`. Both
+counts come from the fact sheet. Every caveat was in this table until
+2026-12-21: 36 rows of sentences, which is not required content and cost about
+a page and a half of a 20-page limit.
 
 Under the table: two or three sentences reading the table, and one sentence on
 what would settle the question. That experiment has three features to name -
@@ -601,7 +612,7 @@ wants more room goes in the table.
 
 ## 10. References
 
-**Write this section in 260 words of prose or fewer.** Words inside a table
+**Write this section in 395 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
 
 Numbered, in the order first cited. Databases cited with their name, version or

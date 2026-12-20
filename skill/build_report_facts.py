@@ -153,6 +153,33 @@ def inum(x, d=0):
 
 
 
+# The caveats are numbered in the order they were written and the rest of this
+# file cites them by number, so a number is never reused and never shifts.
+N_CAVEATS = 36
+
+# The caveats whose discovery changed an answer this project had already
+# written down. Table 7 carries these and the report names the rest in one
+# sentence: 36 rows of sentences cost about a page and a half, and a register
+# of cautions is not what the brief asks for (attempt_log.md row 103).
+#   3  induction and inhibition run in opposite directions, so the net
+#      direction for a mixture is not predicted
+#   5  dropping the Y-linked genes took the enriched pathways from 49 to 5
+#   8  the shared-CYP axis turned out to rest on literature, not on assays
+#   9  gene counts and record counts had been used interchangeably
+#  10  joining on symbol instead of Entrez had merged species
+#  11  CTD coverage is uneven enough that an axis count is not a result
+#  12  collapsing nested Reactome pathways moved positions by up to 5 places
+#  13  "Active" means a different claim per endpoint - this changed which
+#      pair the report proposes
+#  17  induction records sit on both sides of the pair, not only the synergist
+#  20  the two docking panels cannot be compared, and CYP3A4 re-docking failed
+#  23  removing CTD ties every pair, so the comparison is one database's
+#      coverage
+#  36  every compound is active at the human PXR reporter, so PXR cannot
+#      choose between them
+CAVEATS_THAT_CHANGED_AN_ANSWER = (3, 5, 8, 9, 10, 11, 12, 13, 17, 20, 23, 36)
+
+
 def main():
     facts = {}
     lines = []
@@ -1727,6 +1754,36 @@ def main():
                  "paragraph. The combination is chosen on the split of roles "
                  "(measured inhibitor against literature substrate) and on real human "
                  "co-exposure, never on PXR.")
+    lines.append("")
+
+    # Table 7 used to carry every one of these, 36 rows of sentences, and the
+    # tables are about 8 of the report's 20 pages. None of this is required
+    # content - the brief asks for limitations, not for a register of them -
+    # so the table keeps the caveats whose discovery moved an answer in this
+    # project and the rest are named in one sentence (attempt_log.md row 103).
+    # The numbers never change when one is added: they are the numbers the
+    # rest of this file cites.
+    lines.append(f"**Table 7 carries the {len(CAVEATS_THAT_CHANGED_AN_ANSWER)} "
+                 f"caveats numbered "
+                 + ", ".join(str(n) for n
+                             in CAVEATS_THAT_CHANGED_AN_ANSWER[:-1])
+                 + f" and {CAVEATS_THAT_CHANGED_AN_ANSWER[-1]}.** Each of "
+                 f"those is a caveat whose discovery changed an answer this "
+                 f"project had already written down: the enrichment, a count, "
+                 f"the meaning of an axis, the choice of the pair, or what a "
+                 f"docking score may be used for. The other "
+                 f"{N_CAVEATS - len(CAVEATS_THAT_CHANGED_AN_ANSWER)} are "
+                 f"standing cautions that nothing in the report turns on. "
+                 f"They are not dropped: the report names them in one "
+                 f"sentence that points at this file and at "
+                 f"`experiment/attempt_log.md`, and they stay here in full.")
+    lines.append("")
+    table_head()
+    fact("n_caveats_total", N_CAVEATS, "skill/build_report_facts.py",
+         "caveats this file states")
+    fact("n_caveats_in_table_7", len(CAVEATS_THAT_CHANGED_AN_ANSWER),
+         "skill/build_report_facts.py",
+         "of those, the ones whose discovery changed an answer")
 
     # --------------------------------------------------- not collected
     if absent:

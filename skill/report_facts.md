@@ -823,3 +823,10 @@ Section 8 and Table 6 are built from this list and from nothing else. One row ea
 34. **A product name is not a composition.** A net is registered under its brand, so the chemicals were read out of the registry's own intervention description and the sentence is stored verbatim in `clinicaltrials_product_studies_v1.csv`. Quote that sentence; do not state a composition that the registry does not state. The product terms searched are a convenience sample of synergist nets, not a systematic search.
 35. **`permethrin` is a substring of `alpha-cypermethrin`.** Every compound match in the trial searches is bounded on both sides for that reason. A count that looks like permethrin evidence but comes from a cypermethrin net is a wrong count, and this is how it was caught (attempt_log.md).
 36. **PXR activation does not tell the five compounds apart.** Every one of them is active at the human PXR reporter, so "both activate PXR" is true of any pair that could be formed here and is not a reason to choose one. The induction evidence did get stronger - it is measured now rather than cited - and it lost its power to discriminate at the same time. Write both facts in the same paragraph. The combination is chosen on the split of roles (measured inhibitor against literature substrate) and on real human co-exposure, never on PXR.
+
+**Table 7 carries the 12 caveats numbered 3, 5, 8, 9, 10, 11, 12, 13, 17, 20, 23 and 36.** Each of those is a caveat whose discovery changed an answer this project had already written down: the enrichment, a count, the meaning of an axis, the choice of the pair, or what a docking score may be used for. The other 24 are standing cautions that nothing in the report turns on. They are not dropped: the report names them in one sentence that points at this file and at `experiment/attempt_log.md`, and they stay here in full.
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `n_caveats_total` | 36 | `skill/build_report_facts.py` | caveats this file states |
+| `n_caveats_in_table_7` | 12 | `skill/build_report_facts.py` | of those, the ones whose discovery changed an answer |

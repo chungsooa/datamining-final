@@ -16,6 +16,7 @@ Usage:
 """
 
 import os
+import re
 import subprocess
 import sys
 
@@ -57,8 +58,11 @@ SECTIONS = [
 # 17 pages for a report that converts to 26 (attempt_log.md row 102). A table
 # whose cells wrap over three lines costs three times a table whose cells do
 # not, and the tables are 8 of this report's pages.
+# The last entry is Table 7. It was 36 rows in the written report and is 12
+# now: the table keeps the caveats whose discovery changed an answer and the
+# rest are named in a sentence (attempt_log.md row 103).
 TABLES = [(18, 5, 151), (16, 5, 58), (10, 7, 115), (10, 3, 228),
-          (6, 3, 68), (11, 4, 32), (9, 3, 241), (36, 3, 148)]
+          (6, 3, 68), (11, 4, 32), (9, 3, 241), (12, 3, 148)]
 N_REFERENCES = 18
 CROSSCHECK = os.path.join(ROOT, "experiment", "crosscheck",
                           "report_claude_v1.md")
@@ -86,6 +90,31 @@ def table(shape, lead="column"):
     body = ["| " + " | ".join(cell for _ in range(n_cols)) + " |"
             for _ in range(n_rows)]
     return "\n".join([head, rule] + body)
+
+
+def current_caveat_rule(text):
+    """The report with Table 7 cut to the caveats the fact sheet allows.
+
+    The numbers come out of the sentence report_facts.md prints under the
+    caveat list, so this follows the rule rather than keeping a second copy
+    of which caveats are in the table (attempt_log.md row 103).
+    """
+    facts = os.path.join(ROOT, "skill", "report_facts.md")
+    if not os.path.exists(facts):
+        return text
+    with open(facts, encoding="utf-8") as fh:
+        m = re.search(r"\*\*Table 7 carries the \d+ caveats numbered "
+                      r"([\d,\s]+(?:and\s*\d+))", fh.read())
+    if not m:
+        return text
+    keep = {int(n) for n in re.findall(r"\d+", m.group(1))}
+    out = []
+    for line in text.splitlines():
+        row = re.match(r"^\|\s*C(\d+)\s*\|", line)
+        if row and int(row.group(1)) not in keep:
+            continue
+        out.append(line)
+    return "\n".join(out)
 
 
 def main():
@@ -149,8 +178,18 @@ def main():
     if os.path.exists(CROSSCHECK):
         print()
         print(f"the written cross-model report, measured the same way "
-              f"({os.path.relpath(CROSSCHECK, ROOT)}):")
-        rc2 = br.convert(src=CROSSCHECK, stem="report_crosscheck_sample")
+              f"({os.path.relpath(CROSSCHECK, ROOT)}), with its section 9 "
+              f"brought to the rule that holds now. It was generated on "
+              f"2026-12-20, when Table 7 took every caveat, and it is kept "
+              f"exactly as generated; the rows the current rule drops are "
+              f"left out here so that what is measured is the shape being "
+              f"asked for:")
+        src2 = os.path.join(HERE, "report_crosscheck_sample.md")
+        with open(src2, "w", encoding="utf-8") as fh:
+            fh.write(current_caveat_rule(
+                open(CROSSCHECK, encoding="utf-8").read()))
+        rc2 = br.convert(src=src2, stem="report_crosscheck_sample")
+        os.remove(src2)
         for ext in (".docx", ".pdf"):
             q = os.path.join(HERE, "report_crosscheck_sample" + ext)
             if os.path.exists(q):
