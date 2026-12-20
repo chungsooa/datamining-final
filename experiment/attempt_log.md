@@ -268,3 +268,42 @@ Figure 4 의 이미지 줄이 문장 끝에 붙어 있었고, 변환하니 **그
 
 **교훈: 실패 메시지는 그 실패를 보는 사람이 다음에 할 일을 적는 자리다.** 설명을
 README 에 두는 것은 "읽을 것"에 기대는 것이고, 실패 숫자는 읽기 전에 보인다.
+
+## 112. outline 에 남아 있던 산문 (2026-12-21)
+
+93번에서 outline 의 평서문 20군데를 명령형으로 고쳤는데, 작성자의 실행에서 겹침
+경고가 **19건** 나왔다. 절반쯤은 표 머리글이었고 나머지는 진짜 문장이었다.
+채점은 교수님이 직접 돌린 Solar 결과물로 하므로, 지금 outline 을 고치면 그
+실행에서 이 문장들이 사라진다.
+
+### 고친 자리
+- `the trend line is a trend line and not a prediction` / `settles a
+  disagreement between a measured assay and a docking score` / `sit away from
+  where their measured potency would place them` — Figure 9 문단 전체가 보고서
+  문체였다. "무엇을 보고하라 / 어느 근거가 이긴다고 말하라 / 캡션에 추세선이
+  아닌 것을 적어라" 로 분해
+- `so this analysis does not predict the net direction for a mixture` — 세
+  요소를 불릿 슬롯으로
+- `the comparison that is allowed is between compounds inside one enzyme` →
+  "허용되는 비교가 무엇인지 네 문장으로 써라"
+- `the ctd sensitivity test belongs to section 5` → 명령형
+- 덤으로 `measures attention, not truth` / `which is not zero` / `how much the
+  drug has been studied, not how much it is affected` / qHTS·AC50·IC50 한 축
+  문장도 같은 처리
+
+### 사실 오류 하나를 같이 잡음
+`one machine's network reached only the EBI-hosted services, so the rest of the
+collection ran elsewhere` — **지금은 틀린 문장이다.** 105번에서 확인했듯 허용
+호스트가 넓어진 뒤 전부 같은 컨테이너에서 수집했고 `codex_prompts/` 는 실행되지
+않았다. outline 이 모델에게 틀린 사실을 불러 주고 있었다. 이제 두 사실(2026-12-17
+이전 제한 / 그 날짜 이후 같은 컨테이너에서 전부 수집)을 적고 "다른 기계에서
+돌았다고 쓰지 말 것"을 명시한다.
+
+### 표 머리글은 검사에서 뺌
+`_english_words()` 가 이제 **표 줄 전체(블록 단위, 바깥 파이프 없는 표 포함),
+표 제목 줄, 그림 줄**을 양쪽에서 떨어낸다. 같은 표의 같은 열 머리글이 일치하는
+것은 베낀 산문이 아니다. 심어 넣은 문장은 여전히 검출된다.
+
+**교훈: 평서문은 한 번 쓸어서 끝나지 않는다.** 그리고 **지시서의 평서문은 틀린
+사실을 조용히 실어 나른다** — 같은 문장을 명령형으로 바꾸다가 레포가 이미
+정정한 사실이 거기 그대로 남아 있는 것을 발견했다.
