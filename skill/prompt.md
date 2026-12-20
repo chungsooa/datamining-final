@@ -111,6 +111,16 @@ places them, and a numbered reference list at the end. Every figure listed in
 the caption numbers run from 1 in order of appearance regardless of the numbers
 in the file names.
 
+**If a section will not fit its cap, stop and say so.** Do not shave single
+words to get under a cap: deleting an article or a connective makes the writing
+worse and uses the whole run. Move what the sentences carry into a table or a
+figure first - table cells are not counted, and a table's caption line is not
+counted either. If the section is still over, report which section is over by
+how many words and what it is carrying, and stop there. Never delete a
+counter-example, an absence or a limit to fit. The caps are measured from what
+a report actually wrote, so a cap that cannot be met is more likely to be the
+thing that is wrong than the report is.
+
 Before the report, output nothing. The file holds the report and nothing else:
 no word counts, no notes to the reader, no commentary. If you want to report
 the per-section word counts so the caps can be checked, say them in your reply
