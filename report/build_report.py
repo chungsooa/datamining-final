@@ -1696,10 +1696,7 @@ def reference_sizes():
 TABLE_PT = 10.0          # the table text size in reference.docx
 MIN_TABLE_PT = 8.0       # how small a wide table may go before it is left wide
 CELL_PAD_TWIPS = 240     # the cell's own left and right margins
-# A character of this serif face is about half its point size wide, and a
-# twip is a twentieth of a point, so one character costs about 10 twips per
-# point of type. Measured against the converted report, not assumed.
-TWIPS_PER_CHAR_PT = 11.5
+# Character widths are in CHAR_EM below, measured one character at a time.
 
 
 class TableFitError(Exception):
@@ -1738,6 +1735,52 @@ def _cell_texts(tbl_xml):
     return rows
 
 
+# The width of one character in em, measured from a converted pdf of this
+# project's own reference.docx (pdftotext -bbox, one line per character,
+# twenty of each). A flat 'characters times points' estimate was wrong by
+# a third between 'species' and 'compound', which is why a column looked
+# wide enough and LibreOffice broke the word anyway (attempt_log.md row
+# 118). An unknown character is charged the widest letter.
+CHAR_EM = {
+    ' ': 0.25, '%': 0.89, '(': 0.382, ')': 0.382, '+': 0.554, ',': 0.205,
+    '-': 0.33, '.': 0.25, '/': 0.49, '0': 0.517, '1': 0.362, '2': 0.472,
+    '3': 0.461, '4': 0.492, '5': 0.475, '6': 0.47, '7': 0.47, '8': 0.485,
+    '9': 0.478, ':': 0.264, ';': 0.264, 'A': 0.599, 'B': 0.579, 'C': 0.519,
+    'D': 0.625, 'E': 0.54, 'F': 0.509, 'G': 0.539, 'H': 0.696, 'I': 0.343,
+    'J': 0.304, 'K': 0.63, 'L': 0.501, 'M': 0.888, 'N': 0.693, 'O': 0.599,
+    'P': 0.533, 'Q': 0.599, 'R': 0.613, 'S': 0.453, 'T': 0.557, 'U': 0.687,
+    'V': 0.598, 'W': 0.889, 'X': 0.571, 'Y': 0.557, 'Z': 0.507, 'a': 0.47,
+    'b': 0.52, 'c': 0.421, 'd': 0.52, 'e': 0.441, 'f': 0.313, 'g': 0.459,
+    'h': 0.554, 'i': 0.277, 'j': 0.255, 'k': 0.525, 'l': 0.271, 'm': 0.813,
+    'n': 0.558, 'o': 0.48, 'p': 0.52, 'q': 0.501, 'r': 0.396, 's': 0.392,
+    't': 0.325, 'u': 0.546, 'v': 0.47, 'w': 0.72, 'x': 0.483, 'y': 0.482,
+    'z': 0.428,
+}
+WIDEST_EM = 0.89
+# Another machine may substitute the font, so leave a little room.
+FONT_SAFETY = 1.05
+
+
+def text_twips(text, pt):
+    """How wide a piece of text is at pt, in twips."""
+    em = sum(CHAR_EM.get(c, WIDEST_EM) for c in text)
+    return int(em * pt * 20 * FONT_SAFETY)
+
+
+def _tight_need(rows, i, pt):
+    """The width one column's longest word actually takes, and no more.
+
+    One number, used both to lay a column out and to say whether its word
+    breaks. Two numbers was the mistake: the layout thought a column was
+    wide enough and the test agreed, and LibreOffice broke the word anyway
+    (attempt_log.md row 118).
+    """
+    texts = [r[i] for r in rows if i < len(r)]
+    widest = max([text_twips(w, pt) for t in texts for w in t.split()]
+                 or [text_twips("abc", pt)])
+    return widest + CELL_PAD_TWIPS
+
+
 def _column_widths(rows, available, pt, crowded=False):
     """Column widths in twips, or None if the longest words will not fit.
 
@@ -1746,22 +1789,33 @@ def _column_widths(rows, available, pt, crowded=False):
     in proportion to how much text each column actually carries.
     """
     n = max(len(r) for r in rows)
-    char = TWIPS_PER_CHAR_PT * pt
     need, want = [], []
     for i in range(n):
         texts = [r[i] for r in rows if i < len(r)]
-        longest = max([len(w) for t in texts for w in t.split()] or [3])
-        mean = sum(len(t) for t in texts) / max(len(texts), 1)
-        need.append(int((longest + 1) * char) + CELL_PAD_TWIPS)
-        want.append(int(mean * char * 0.8) + CELL_PAD_TWIPS)
+        mean = (sum(text_twips(t, pt) for t in texts)
+                / max(len(texts), 1))
+        # comfortable: the longest word with a little air around it
+        need.append(int(_tight_need(rows, i, pt) * 1.12))
+        want.append(int(mean * 0.8) + CELL_PAD_TWIPS)
     if sum(need) > available:
         if not crowded:
             return None
-        # Nothing fits. Share the width out in proportion to what each
-        # column needs, so the breaking lands on the long sentence columns
-        # and not on the compound names.
-        out = [max(int(available * n_ / sum(need)), CELL_PAD_TWIPS + 60)
-               for n_ in need]
+        # The comfortable widths do not fit, so fall back to the tight ones:
+        # exactly what each column's longest word measures, and nothing
+        # spare. An unbroken word is worth more than a comfortable column,
+        # and this is what was missing when "pathway s" and "symbo l" still
+        # broke in a nine-column table (attempt_log.md row 118).
+        tight = [_tight_need(rows, i, pt) for i in range(n)]
+        if sum(tight) <= available:
+            spare = available - sum(tight)
+            weight = [max(w - t, 1) for w, t in zip(want, tight)]
+            out = [t + int(spare * e / sum(weight))
+                   for t, e in zip(tight, weight)]
+        else:
+            # Even the longest words cannot all fit. Share in proportion to
+            # them, so what breaks is the column with the longest word.
+            out = [max(int(available * t / sum(tight)), CELL_PAD_TWIPS)
+                   for t in tight]
         out[-1] += available - sum(out)
         return out
     spare = available - sum(need)
@@ -1782,14 +1836,8 @@ def _breaking_columns(rows, widths, pt):
     column is comfortable rather than exact. This is the other measurement:
     the width a word actually takes, used only to say whether it breaks.
     """
-    char = 10.0 * pt
-    out = []
-    for i, w in enumerate(widths):
-        texts = [r[i] for r in rows if i < len(r)]
-        longest = max([len(word) for t in texts for word in t.split()] or [0])
-        if longest * char + 120 > w:
-            out.append(i + 1)
-    return out
+    return [i + 1 for i, w in enumerate(widths)
+            if _tight_need(rows, i, pt) > w]
 
 
 def _shrink_runs(tbl_xml, pt):
