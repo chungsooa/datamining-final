@@ -830,3 +830,23 @@ Section 8 and Table 6 are built from this list and from nothing else. One row ea
 |---|---|---|---|
 | `n_caveats_total` | 36 | `skill/build_report_facts.py` | caveats this file states |
 | `n_caveats_in_table_7` | 12 | `skill/build_report_facts.py` | of those, the ones whose discovery changed an answer |
+
+## Claims the report must make
+
+Each row is a claim the report has to carry somewhere. The wording is yours; `report/build_report.py` only checks that the words in the middle column are present, so a claim cannot be lost to a rewrite or to a caption being shortened. Within a cell, alternatives separated by ` / ` count as one requirement met, and every requirement in the row has to be met.
+
+| # | claim the report must make | words that must appear |
+|---|---|---|
+| M1 | Pairs with no shared human gene are a gap in the records, not a measured absence | `no shared gene / shares no gene / share no gene / no gene in common / without a shared gene / no shared human gene` + `gap / coverage / not a measured absence / absence of evidence` |
+| M2 | Every study compound is Active at the human PXR reporter, so PXR cannot tell the pairs apart | `pxr` + `all five / all 5 / every compound / every one of the five / each of the five` |
+| M3 | None of the three comparison methods carries an ordering; a pair has a position and not a rank | `position` + `no ranking / carries no order / carries no ranking / not a ranking / no order / none of them carries an ordering / no rank` |
+| M4 | No database holds the compounds measured together, so nothing here is called additive, synergistic or potentiating | `additive` + `synerg` + `not measured / no database / measured together / no measurement` |
+| M5 | Piperonyl butoxide is the measured inhibitor and permethrin has no measured inhibition at that enzyme | `piperonyl butoxide` + `permethrin` + `inhibit` |
+| M6 | The human co-exposure trial measured malaria incidence and not enzyme activity | `malaria` + `not measured / no enzyme / did not measure` |
+| M7 | The CYP3A4 re-docking did not reproduce the crystal pose, so those scores order nothing | `re-dock / redock` + `cyp3a4` + `fail / did not reproduce / orders nothing / order nothing / not used / cannot be used` |
+| M8 | The step from shared clearance to a psychiatric effect is a hypothesis and was not measured here | `hypothes` + `clearance / metabolism / metabolis` |
+| M9 | Expression Atlas and the cancer atlases were covered in the course and are not used here | `expression atlas` + `not used / unused / no use / left out` |
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `n_claims_the_report_must_make` | 9 | `skill/build_report_facts.py` | claims checked by report/build_report.py --check |
