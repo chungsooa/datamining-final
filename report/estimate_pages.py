@@ -82,7 +82,10 @@ def main():
         out.append("")
         if key:
             lo, hi = br.BUDGET[key]
-            out.append(words(lo))
+            # --cap measures the worst case: every section at its cap. The
+            # caps were raised on 2026-12-20 and a cap that does not fit the
+            # page limit is not a cap (attempt_log.md row 82).
+            out.append(words(hi if "--cap" in sys.argv else lo))
             out.append("")
         for f in figs:
             fig_n += 1

@@ -1,6 +1,6 @@
 # Report facts
 
-Generated 2026-12-19 by `skill/build_report_facts.py`.
+Generated 2026-12-20 by `skill/build_report_facts.py`.
 
 **Every number in the report must come from this file.** If a number you want is not here, either it was not measured or the collection step that would produce it has not been run. Do not compute, estimate or round a value that is not listed. Do not carry a number from your own knowledge.
 
@@ -349,6 +349,27 @@ Source: `data/substrate_literature_v1.csv`; the queries that found them and the 
 
 Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification as ChEMBL records it).
 
+## Strongest psychiatric and neurological gene-disease associations
+
+This is the table section 6 is built from: the ten highest Open Targets overall association scores among the differentially expressed genes, with the GWAS Catalog column saying whether the catalogue also holds a genome-wide significant (p <= 1e-8) psychiatric or neurological association for that gene. The score is Open Targets' own aggregate of its evidence types; it is not an effect size and not a probability.
+
+| gene | disease | Open Targets overall score | GWAS Catalog genome-wide significant | one PubMed ID |
+|---|---|---|---|---|
+| NR4A2 | intellectual developmental disorder with language impairment and early-onset DOPA-responsive dystonia-parkinsonism | 0.758 | yes | 35396580 |
+| SLC12A5 | malignant migrating partial seizures of infancy | 0.704 | yes | 30718901 |
+| SEMA6B | epilepsy, progressive myoclonic, 11 | 0.691 | no record | NA |
+| SLC12A5 | idiopathic generalized epilepsy | 0.603 | yes | 30718901 |
+| ZFY | neurodegenerative disease | 0.516 | no record | NA |
+| FOSL1 | neurodegenerative disease | 0.516 | no record | NA |
+| SLC12A5 | developmental and epileptic encephalopathy, 34 | 0.474 | yes | 30718901 |
+| NR4A2 | neurodevelopmental disorder | 0.457 | yes | 35396580 |
+| NR4A2 | Parkinson disease | 0.447 | yes | 35396580 |
+| NR4A2 | complex neurodevelopmental disorder | 0.444 | yes | 35396580 |
+
+Source: `data/opentargets_psychiatric_v1.csv`, `data/gwas_psychiatric_associations_v1.csv`.
+| `n_genes_carrying_the_ten_strongest_associations` | 5 | `data/opentargets_psychiatric_v1.csv` | the ten strongest associations sit on this many genes, which is the clustering section 6 describes |
+| `n_psychiatric_genes_with_a_genomewide_significant_gwas_hit` | 10 | `data/gwas_psychiatric_associations_v1.csv` | of the differentially expressed genes, how many the GWAS Catalog also links to a psychiatric or neurological trait at p <= 1e-8 |
+
 ## Interindividual variability of the clearance route
 
 | protein | annotated variants | with clinical significance | with a reported frequency |
@@ -368,6 +389,25 @@ Source: `data/chembl_cns_drug_cyp_v1.csv` (WHO ATC classification as ChEMBL reco
 Source: `data/uniprot_variants_v1.csv`, `data/uniprot_variant_frequencies_v1.csv`.
 
 CPIC allele-frequency rows available: 2,876 (`data/cpic_allele_frequency_v1.csv`).
+
+### Share of catalogued alleles that are not *1, by population group
+
+One minus the catalogued frequency of the reference allele *1. These are **allele** frequencies. Allele function was not joined, so no number here says what fraction of a population metabolises a drug slowly, and a non-*1 allele is not by itself a reduced-function allele. This is the table behind Figure 15.
+
+| population group | CYP2C19 | CYP2D6 | CYP3A5 | CYP2C9 | CYP2B6 |
+|---|---|---|---|---|---|
+| African American/Afro-Caribbean | 0.453 | 0.789 | 0.547 | 0.129 | 0.587 |
+| Sub-Saharan African | 0.448 | 0.843 | 0.521 | 0.274 | 0.685 |
+| European | 0.375 | 0.715 | 0.926 | 0.207 | 0.509 |
+| Near Eastern | 0.328 | 0.751 | 0.878 | 0.218 | 0.524 |
+| Central/South Asian | 0.456 | 0.707 | 0.673 | 0.228 | 0.392 |
+| East Asian | 0.404 | 0.746 | 0.746 | 0.085 | 0.360 |
+| Latino | 0.283 | 0.635 | 0.827 | 0.138 | 0.503 |
+| American | 0.208 | 0.484 | NA | 0.088 | NA |
+| Oceanian | 0.813 | 0.383 | NA | 0.045 | 0.660 |
+
+Source: `data/cpic_allele_frequency_v1.csv`. NA means CPIC holds no *1 frequency for that pair; CYP3A4 is absent from this table because CPIC holds no allele frequencies for it at all.
+| `n_cpic_population_cells_with_a_frequency` | 42 | `data/cpic_allele_frequency_v1.csv` | of 45 enzyme-by-population cells, how many CPIC holds a *1 frequency for |
 
 ## Candidate combinations
 

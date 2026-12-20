@@ -111,9 +111,12 @@ places them, and a numbered reference list at the end. Every figure listed in
 the caption numbers run from 1 in order of appearance regardless of the numbers
 in the file names.
 
-Before the report, output nothing. After the report, output one line giving the
-word count of each section, so the caps can be checked, and then stop. That line
-will be deleted; do not refer to it in the text. Do not output your reasoning,
+Before the report, output nothing. The file holds the report and nothing else:
+no word counts, no notes to the reader, no commentary. If you want to report
+the per-section word counts so the caps can be checked, say them in your reply
+after the file is written, never inside it - they are not facts from
+`report_facts.md`, so written into the file they are flagged by the number
+check and cannot be made to pass. Do not output your reasoning,
 your drafts, or any commentary on the task before or after the report.
 
 ---

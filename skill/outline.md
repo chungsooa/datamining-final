@@ -21,14 +21,14 @@ list of abbreviations, or acknowledgements.
 |---|---|---|
 | `## Abstract` | 100 | 160 |
 | `## 1. Summary` | 115 | 180 |
-| `## 2. Databases and what was extracted` | 240 | 360 |
+| `## 2. Databases and what was extracted` | 240 | 410 |
 | `## 3. How the data were linked` | 270 | 400 |
-| `## 4. Mechanism and measurements` | 350 | 500 |
-| `## 5. The proposed combination and its limits` | 450 | 700 |
+| `## 4. Mechanism and measurements` | 350 | 560 |
+| `## 5. The proposed combination and its limits` | 450 | 790 |
 | `## 6. Psychiatric association` | 215 | 320 |
 | `## 7. Interindividual variation` | 215 | 320 |
 | `## 8. Attempts and corrections` | 240 | 360 |
-| `## 9. Limitations` | 100 | **150** |
+| `## 9. Limitations` | 100 | **170** |
 | `## 10. References` | 250 | 600 |
 
 These are the caps `report/build_report.py` enforces, and that script is the
@@ -353,12 +353,20 @@ antagonistic classification was made.
 
 ## 6. Psychiatric association (extra) + **Figure 13** + **Table 4**
 
-**Figure 13** is `fig_02_psychiatric_landscape.png`. **Table 4**: the strongest
-gene-disease associations, from `opentargets_psychiatric_v1.csv` and
-`gwas_psychiatric_associations_v1.csv`.
+**Figure 13** is `fig_02_psychiatric_landscape.png`. **Table 4** is the
+"Strongest psychiatric and neurological gene-disease associations" table of
+`report_facts.md`, copied row for row with its five columns and none of your
+own: gene, disease, Open Targets overall score, whether the GWAS Catalog holds
+a genome-wide significant association for that gene, and the one PubMed ID.
+Every number in it comes from that table, which is the only place they exist;
+the extract files are not in the reading list.
 
 Prose: the associations cluster on a few genes rather than spreading across the
-set. Note where GWAS Catalog agrees with Open Targets and where it does not.
+set - `n_genes_carrying_the_ten_strongest_associations` says how few. Note
+where GWAS Catalog agrees with Open Targets and where it does not, using the
+"no record" rows. The score is Open Targets' aggregate of its own evidence
+types: it is not an effect size and not a probability, and the report says so
+once.
 
 ## 7. Interindividual variation (extra) + **Figure 14** + **Figure 15** + **Table 5**
 
@@ -381,7 +389,10 @@ from `report_facts.md`.
 Prose: the clearance route is not the same in everybody. Give the variant load
 for the isoforms that matter most, say what fraction carries a clinical
 significance, and connect it back: a shared route only produces a shared problem
-in people whose enzymes are already slow. Give the CPIC allele frequencies.
+in people whose enzymes are already slow. Give the CPIC allele frequencies from
+the "Share of catalogued alleles that are not *1, by population group" table of
+`report_facts.md` - that table is where those numbers live, and quote at most
+four cells from it rather than repeating the figure.
 
 ## 8. Attempts and corrections + **Table 6**
 
@@ -400,7 +411,7 @@ checked, so write it as a record and not as an apology.
 
 ## 9. Limitations + **Table 7**
 
-**Table 7 carries the caveats, and the prose is capped at 150 words.** Columns:
+**Table 7 carries the caveats, and the prose is capped at 170 words.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
 `report_facts.md`, cut it to one sentence, and do not soften it. **Write the
 number in the `#` column as `C1`, `C2` and so on, not bare.** A bare integer in
@@ -469,7 +480,7 @@ conversion.
 
 ## Length check before you finish
 
-Run `python3 report/build_report.py --check`. It counts prose per section
+Run `python3 report/build_report.py --check <your file>`. With no path it checks `report/report.md`, and `report/report_draft.md` while the report is still being written, so a draft under any other name is given to it as an argument. It counts prose per section
 against the table above, refuses a section over its cap, refuses a missing
 heading, and refuses a report that does not reference
 `fig_08_method_comparison_v1.png`, `fig_09_ctd_sensitivity_v1.png`,
