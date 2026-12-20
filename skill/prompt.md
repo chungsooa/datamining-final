@@ -54,13 +54,17 @@ English, at most 20 pages, and will be graded on how well its figures and tables
 carry the argument, how clearly it explains the way separate databases were
 joined, and whether it stays short.
 
-Follow `SKILL.md` as your instructions and `outline.md` as your structure. The
-word cap on each section is binding.
+Follow `SKILL.md` as your instructions and `outline.md` as your structure.
+**Each section of `outline.md` opens with the number of words of prose it gets.
+Write to that number.** Keeping the whole report short is worth marks, and a
+section written up to its cap takes the room another section needs.
 
 **Read only these files: `skill/SKILL.md`, `skill/outline.md`,
-`skill/report_facts.md`, `skill/style.md`, `skill/data_dictionary.md`,
-`experiment/figure_notes_v1.md`, and the figure images named in `SKILL.md`
-section 3.1.** `figure_notes_v1.md` is there for one purpose: the sentence in each
+`skill/report_facts.md`, `skill/style.md`, `skill/data_dictionary.md` and
+`experiment/figure_notes_v1.md`.** The figure images themselves are not read
+and are not opened: `outline.md` writes out the image line for every figure,
+with the path and the number already in it, and `figure_notes_v1.md` says what
+each one shows, concludes and cannot show. `figure_notes_v1.md` is there for one purpose: the sentence in each
 figure's caption saying what the figure cannot show is taken from it, not
 invented. It goes in the caption, never also in the prose under the figure,
 which is one sentence long. Take wording from it and numbers from `report_facts.md`. The logs under `experiment/`
@@ -115,12 +119,15 @@ These rules override anything else:
    `report_facts.md` prints them. 0.0453 uM, not 0.045293 uM.
 
 Write the complete report in Markdown, using the headings in `outline.md`
-exactly as they are spelled there and in that order, figures referenced as
-`![Figure N. caption](experiment/fig_XX_name.png)` at the point `outline.md`
-places them, and a numbered reference list at the end. Every figure listed in
-`SKILL.md` section 3.1 appears, `fig_08_method_comparison_v1.png` included, and
-the caption numbers run from 1 in order of appearance regardless of the numbers
-in the file names.
+exactly as they are spelled there and in that order, and a numbered reference
+list at the end.
+
+**The figures are inserted by the image lines `outline.md` prints inside each
+section.** Reproduce each line where its section discusses the figure, and
+replace the word CAPTION with the caption you write. Do not shorten a path, do
+not renumber a figure, and do not work a file name out from a description: all
+15 lines are given, and a run that guessed left 9 figures out of the report. A
+figure with no image line counts as missing and the conversion stops.
 
 **The checker reports at two levels, and only one of them stops you.** A
 **problem** is something the course marks on: a number that disagrees with

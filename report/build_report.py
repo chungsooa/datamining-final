@@ -708,22 +708,56 @@ def check(text, strict):
     LIST_BEFORE = re.compile(
         r"(?:permethrin|deltamethrin|bifenthrin|prallethrin|"
         r"piperonyl butoxide)\s*,[^.]{0,80}$", re.IGNORECASE)
+    # The pair is only a second proposal if the sentence proposes it. The same
+    # two names also appear where the report has to name them: the registered
+    # co-exposure trials are a deltamethrin and piperonyl butoxide net, the
+    # method comparison lists every pair, and the counter-examples compare the
+    # proposed pair against the others. Those sentences are required content,
+    # and failing them sent a run looking for a violation that was not there
+    # (attempt_log.md row 101).
+    PROPOSING = re.compile(
+        r"propos|candidat|recommend|we (?:select|choose|chose|put forward)|"
+        r"combination of|as a combination|second combination|also combine",
+        re.IGNORECASE)
     for m in second.finditer(text):
+        line = text[:m.start()].count("\n") + 1
         if LIST_BEFORE.search(text[max(0, m.start() - 110):m.start()]):
             warnings.append(
-                f"line {text[:m.start()].count(chr(10)) + 1}: "
+                f"line {line}: "
                 f"'{m.group(0)}' is the tail of a list of the study "
                 f"compounds, so it is not read as a second combination - but "
                 f"it still looks like one. Naming piperonyl butoxide first, "
                 f"or ending the list on a pyrethroid, removes the ambiguity")
             continue
-        line = text[:m.start()].count("\n") + 1
+        # the sentence the match sits in
+        start = max(text.rfind(".", 0, m.start()),
+                    text.rfind("\n", 0, m.start())) + 1
+        stop = text.find(".", m.end())
+        sent = text[start:stop if stop != -1 else len(text)]
+        if not PROPOSING.search(sent):
+            warnings.append(
+                f"line {line}: '{m.group(0)}' names a pair that is not the "
+                f"proposed one. Nothing in the sentence proposes it, so it "
+                f"reads as a record or a position and is left alone - check "
+                f"once that it does, and that the proposed pair is not in "
+                f"doubt anywhere near it")
+            continue
         problems.append(
             f"line {line}: '{m.group(0)}' reads as a second proposed "
             f"combination. Exactly one is proposed, permethrin + piperonyl "
             f"butoxide (SKILL.md 5.1 rule 0.2). Another pair may appear only "
             f"in the method comparison, named as a position and not as a "
             f"candidate.")
+
+    # The image lines are given complete in outline.md, with the word CAPTION
+    # standing in for the caption. A line that still carries it was pasted and
+    # not written (attempt_log.md row 100).
+    for m in re.finditer(r"!\[[^\]]*\bCAPTION\b[^\]]*\]", text):
+        line = text[:m.start()].count("\n") + 1
+        problems.append(
+            f"line {line}: an image line still says CAPTION. Replace that "
+            f"word with the caption - what the figure shows, what to conclude "
+            f"and what it cannot show (outline.md, figure placement rules)")
 
     # No run of values in the prose, of any kind: concentrations, docking
     # scores, counts. Two earlier versions of this check missed the real

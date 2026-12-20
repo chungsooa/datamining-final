@@ -47,6 +47,22 @@ These are the caps `report/build_report.py` enforces, and that script is the
 authority: if this table and the script ever disagree, the script wins and this
 table is the stale one.
 
+**The target is repeated as the first line of every section below, as an
+instruction with the number in it.** Write to that number. The cap is the point
+at which the conversion starts reporting the section, and the total of the caps
+is refused outright, so a section written to its cap leaves nothing for the one
+that needs the room. Four runs in a row came out between 1,900 and 5,800 words
+because the targets were given only in this table and read as background
+(attempt_log.md row 100).
+
+**Every figure is inserted by an image line that this file writes out in full,
+in the section it belongs to.** Reproduce the line; write the caption. Which
+file holds which figure is not something to work out from a description, and a
+run that had to guess a file name left 9 of the 15 figures out of the report.
+Do not open the image files themselves - they are not in the reading list, and
+nothing in a caption depends on seeing the pixels: what each figure shows,
+concludes and cannot show is in `experiment/figure_notes_v1.md`.
+
 ---
 
 ## Title
@@ -62,11 +78,17 @@ the line most likely to be copied word for word (attempt_log.md rows 73 and 91).
 
 ## Abstract
 
+**Write this section in 150 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
 Four sentences. What was asked, what was integrated, what was found, what it does
 not show. No citations, no figure references. State the number of databases and
 the number of genes once each.
 
 ## 1. Summary
+
+**Write this section in 70 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
 
 Why pyrethroids and psychotropic substances are worth looking at together.
 Three points, each in your own sentence: where both act, which enzyme family
@@ -81,6 +103,19 @@ one sentence at the end of the section. Do not review the literature here.
 ## 2. Databases and what was extracted
 
 *Required content R1. Carries Table 1, Figure 1 and Figure 2. This annotation is not part of the heading.*
+
+**Write this section in 370 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image lines below exactly as written, each on a line of its own,
+at the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 1. CAPTION](experiment/fig_01_db_coverage.png)`
+`![Figure 2. CAPTION](experiment/fig_14_y_confound_v1.png)`
 
 **Table 1**: one row per database, columns: database, what was extracted, number
 of records, identifier used, access route. Build it from the **"Databases used"**
@@ -126,6 +161,19 @@ EBI-hosted services, so the rest of the collection ran elsewhere.
 
 *Required content R2. Carries Figure 3 and Figure 4. This annotation is not part of the heading.*
 
+**Write this section in 345 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image lines below exactly as written, each on a line of its own,
+at the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 3. CAPTION](experiment/fig_05_integration_map.png)`
+`![Figure 4. CAPTION](experiment/fig_06_literature_support.png)`
+
 This section is worth as much as the results. Be concrete.
 
 **Figure 3** is `fig_05_integration_map.png`: the join map, solid and dotted
@@ -146,6 +194,22 @@ two sets barely overlap.
 ## 4. Mechanism and measurements
 
 *Required content R3. Carries Figure 5 to Figure 9 and Table 3. This annotation is not part of the heading.*
+
+**Write this section in 685 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image lines below exactly as written, each on a line of its own,
+at the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 5. CAPTION](experiment/fig_15_pxr_cyp_measurements_v1.png)`
+`![Figure 6. CAPTION](experiment/fig_04_mechanism_chain.png)`
+`![Figure 7. CAPTION](experiment/fig_12_assay_roles_v1.png)`
+`![Figure 8. CAPTION](experiment/fig_10_docking_two_enzymes_v1.png)`
+`![Figure 9. CAPTION](experiment/fig_11_docking_score_vs_size_v1.png)`
 
 The measurements the combination is chosen from. The combination itself is
 section 5. These two were one section until the fourth draft, and it ran over
@@ -252,6 +316,20 @@ the re-docking RMSD per enzyme in the table caption, not in a second table.
 ## 5. The proposed combination and its limits
 
 *Required content R3. Carries Figure 10 to Figure 12 and Table 2. This annotation is not part of the heading.*
+
+**Write this section in 1125 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image lines below exactly as written, each on a line of its own,
+at the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 10. CAPTION](experiment/fig_16_gene_set_overlap_v1.png)`
+`![Figure 11. CAPTION](experiment/fig_08_method_comparison_v1.png)`
+`![Figure 12. CAPTION](experiment/fig_09_ctd_sensitivity_v1.png)`
 
 **The first paragraph of this section is the verdict, and it is written before
 anything is qualified.** A reader who stops after three sentences must still
@@ -396,6 +474,18 @@ antagonistic classification was made.
 
 *Extra credit. Carries Figure 13 and Table 4. This annotation is not part of the heading.*
 
+**Write this section in 150 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image line below exactly as written, each on a line of its own, at
+the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 13. CAPTION](experiment/fig_02_psychiatric_landscape.png)`
+
 **Figure 13** is `fig_02_psychiatric_landscape.png`. **Table 4** is the
 "Strongest psychiatric and neurological gene-disease associations" table of
 `report_facts.md`, copied row for row with its five columns and none of your
@@ -419,6 +509,19 @@ once.
 ## 7. Interindividual variation
 
 *Extra credit. Carries Figure 14, Figure 15 and Table 5. This annotation is not part of the heading.*
+
+**Write this section in 280 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Print the image lines below exactly as written, each on a line of its own,
+at the point in this section where the figure is discussed.** The path and the
+figure number are layout and are not yours to change or to guess; replace only
+the word CAPTION with the caption you write, following the caption rules at
+the end of this file. A figure whose image line is absent is a missing figure
+and stops the conversion.
+
+`![Figure 14. CAPTION](experiment/fig_03_variability.png)`
+`![Figure 15. CAPTION](experiment/fig_13_cpic_populations_v1.png)`
 
 The word in every sentence of this section is **allele**. CPIC gave allele
 frequencies; allele function was not joined, so what fraction of people are slow
@@ -450,6 +553,9 @@ four cells from it rather than repeating the figure.
 
 *Carries Table 6. This annotation is not part of the heading.*
 
+**Write this section in 175 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
 **Table 6**: from the "Corrections that changed an answer" section of
 `report_facts.md`. Columns: what was tried, what came out, what changed because
 of it. One row per correction listed there, and none of your own.
@@ -467,7 +573,11 @@ checked, so write it as a record and not as an apology.
 
 *Carries Table 7. This annotation is not part of the heading.*
 
-**Table 7 carries the caveats, and the prose is capped at 170 words.** Columns:
+**Write this section in 135 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
+
+**Table 7 carries the caveats, and the word limit above is all the prose this
+section gets.** Columns:
 `#`, `caveat`, `what it affects`. Take every caveat from the end of
 `report_facts.md`, cut it to one sentence, and do not soften it. **Write the
 number in the `#` column as `C1`, `C2` and so on, not bare.** A bare integer in
@@ -482,6 +592,9 @@ genotyped donors - and you write the sentence. Nothing else. Everything that
 wants more room goes in the table.
 
 ## 10. References
+
+**Write this section in 260 words of prose or fewer.** Words inside a table
+cell and words inside a figure caption are not counted against that number.
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
@@ -520,10 +633,15 @@ conversion.
 
 ## Figure placement rules
 
+- **The image line is given in full in each section above. Reproduce it and
+  write the caption into it.** Nothing in the line changes: not the path, not
+  the figure number, not the order the lines are given in. The word CAPTION is
+  the only part that is replaced, and a line still carrying it stops the
+  conversion.
 - **Caption numbers run in order of appearance, Figure 1 to Figure 15.** The
   number in the file name is the order the figures were built, not the order they
-  are read. Keep the file names; number the captions as above. Refer to a figure
-  in the text by its caption number.
+  are read, which is why the two disagree; the numbering above is already correct
+  and is not recalculated. Refer to a figure in the text by its caption number.
 - Every figure is referenced in the text before it appears, and no figure appears
   without being discussed. **In the text a figure is called "in Figure N", never
   "Figure N." at the start of a sentence**: the caption and the sentence under it
