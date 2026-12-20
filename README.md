@@ -232,12 +232,13 @@ that weaken the pair, stated the same database count, passed
 cap. The conclusions did not move.
 
 That report is kept exactly as it was generated, so it is checked against the
-rules of the day it was written, and two rules have changed since. Section 9's
-table has been cut from every caveat to the twelve whose discovery changed an
-answer, and the word targets have been cut to what the paper holds, so
-`build_report.py --check` now reports two findings against it - the length of
-that table, and its length in pages at the targets that hold now - and nothing
-else. `report/estimate_pages.py` converts it with section 9 brought to the
+rules of the day it was written, and three rules have changed since. Section
+9's table has been cut from every caveat to the twelve whose discovery changed
+an answer, the word targets have been cut to what the paper holds, and a
+caption is now two sentences of at most 50 words. So `build_report.py --check`
+reports findings against it on exactly those three counts - the length of that
+table, two captions over the new caption cap, and its length in pages at the
+targets that hold now - and nothing else. `report/estimate_pages.py` converts it with section 9 brought to the
 current rule, and the conversion in this project's container comes in under
 the cap of 20. The page count moves by a page or two with the machine that
 converts it: font substitution and paper size, not content. The estimate the

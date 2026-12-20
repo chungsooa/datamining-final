@@ -63,6 +63,8 @@ SECTIONS = [
 # rest are named in a sentence (attempt_log.md row 103).
 TABLES = [(18, 5, 151), (16, 5, 58), (10, 7, 115), (10, 3, 228),
           (6, 3, 68), (11, 4, 32), (9, 3, 241), (12, 3, 148)]
+# One sentence of reading under each figure, measured off the written report.
+UNDER_FIGURE_WORDS = 25
 N_REFERENCES = 18
 CROSSCHECK = os.path.join(ROOT, "experiment", "crosscheck",
                           "report_claude_v1.md")
@@ -130,16 +132,25 @@ def main():
             # --cap measures the worst case: every section at its cap. The
             # caps were raised on 2026-12-20 and a cap that does not fit the
             # page limit is not a cap (attempt_log.md row 82).
-            out.append(words(hi if "--cap" in sys.argv else lo))
+            # The sentence under each figure is prose inside the section's
+            # budget, so the filler is the budget minus what those sentences
+            # take. Writing both in full made the stand-in carry about 380
+            # words no report is allowed.
+            budget = hi if "--cap" in sys.argv else lo
+            out.append(words(max(40, budget - UNDER_FIGURE_WORDS * len(figs))))
             out.append("")
         for f in figs:
             fig_n += 1
-            out.append(f"![Figure {fig_n}. One sentence saying what this "
-                       f"figure shows, and a second saying what it cannot be "
-                       f"used to say.](experiment/{f})")
+            # The caption is written at its cap, not at a comfortable
+            # length: a stand-in measures the shape being asked for, and a
+            # caption is allowed br.CAPTION_WORDS words (attempt_log.md
+            # row 107).
+            filler = " ".join(words(br.CAPTION_WORDS).split()[:br.CAPTION_WORDS
+                                                              - 2])
+            out.append(f"![Figure {fig_n}. {filler}. It cannot be used to "
+                       f"say.](experiment/{f})")
             out.append("")
-            out.append("One sentence of interpretation under the figure, and "
-                       "a second naming the limit it carries.")
+            out.append(" ".join(FILLER.split()[:UNDER_FIGURE_WORDS]))
             out.append("")
         for _ in range(n_tables):
             out.append(table(TABLES[next_table[0]] if next_table[0]

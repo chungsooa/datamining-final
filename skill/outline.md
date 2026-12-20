@@ -97,6 +97,7 @@ the line most likely to be copied word for word (attempt_log.md rows 73 and 91).
 
 **Write this section in 100 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 Four sentences. What was asked, what was integrated, what was found, what it does
 not show. No citations, no figure references. State the number of databases and
@@ -106,6 +107,7 @@ the number of genes once each.
 
 **Write this section in 90 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 Why pyrethroids and psychotropic substances are worth looking at together.
 Three points, each in your own sentence: where both act, which enzyme family
@@ -123,6 +125,7 @@ one sentence at the end of the section. Do not review the literature here.
 
 **Write this section in 275 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -180,6 +183,7 @@ EBI-hosted services, so the rest of the collection ran elsewhere.
 
 **Write this section in 265 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -214,6 +218,7 @@ two sets barely overlap.
 
 **Write this section in 380 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -336,6 +341,7 @@ the re-docking RMSD per enzyme in the table caption, not in a second table.
 
 **Write this section in 545 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -493,6 +499,7 @@ antagonistic classification was made.
 
 **Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image line below exactly as written, each on a line of its own, at
 the point in this section where the figure is discussed.** The path and the
@@ -529,6 +536,7 @@ once.
 
 **Write this section in 175 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Print the image lines below exactly as written, each on a line of its own,
 at the point in this section where the figure is discussed.** The path and the
@@ -572,6 +580,7 @@ four cells from it rather than repeating the figure.
 
 **Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Table 6**: from the "Corrections that changed an answer" section of
 `report_facts.md`. Columns: what was tried, what came out, what changed because
@@ -592,6 +601,7 @@ checked, so write it as a record and not as an apology.
 
 **Write this section in 95 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 **Table 7 carries the caveats that changed an answer, and the word limit above
 is all the prose this section gets.** Columns: `#`, `caveat`, `what it
@@ -623,6 +633,7 @@ wants more room goes in the table.
 
 **Write this section in 395 words of prose or fewer.** Words inside a table
 cell and words inside a figure caption are not counted against that number.
+A caption has its own limit instead: two sentences and at most 50 words (figure placement rules at the end of this file).
 
 Numbered, in the order first cited. Databases cited with their name, version or
 access date from `experiment/search_log.md`, and URL. Articles cited with authors,
@@ -674,15 +685,25 @@ conversion.
   without being discussed. **In the text a figure is called "in Figure N", never
   "Figure N." at the start of a sentence**: the caption and the sentence under it
   then both look like captions, and a draft came out numbered 1, 1, 2, 2.
-- Caption format: **Figure N.** One sentence saying what the figure shows, one
-  saying what to conclude, and one saying what the figure **cannot** show.
-  The third comes from `experiment/figure_notes_v1.md`, not invented.
+- **Caption format: two sentences, 50 words at the most.** **Figure N.** then
+  one sentence saying what the figure shows, then one saying what the figure
+  **cannot** show. The second comes from `experiment/figure_notes_v1.md`, is
+  not invented, and is the one sentence a caption may not drop. What to
+  conclude goes in the single sentence under the figure, not in the caption.
+- **Do not repeat in a caption what the prose beside the figure already
+  says.** A caption that restates the paragraph costs paper twice and tells
+  the reader nothing new. One run wrote captions averaging 131 words,
+  1,973 words over the fifteen figures against 2,613 words of body prose,
+  almost all of it the neighbouring sentences again; cutting them to 974 words
+  removed no content and took two pages off the converted report.
 - **The limit goes in the caption, and nowhere else.** The caption is where a
-  reader meets the figure, and caption words are not counted against the
-  section's budget. Under the figure, write **one** sentence - the reading -
-  and do not restate the limit the caption already carries. Writing it twice
-  was costing about fifteen words a figure in a report that is trying to be
-  short.
+  reader meets the figure. Under the figure, write **one** sentence - the
+  reading - and do not restate the limit the caption already carries. Writing
+  it twice was costing about fifteen words a figure in a report that is trying
+  to be short.
+- `report/build_report.py --check` counts caption words, refuses a caption
+  over 50, and counts them towards the estimated page count: they are not in
+  the section budget, but they are on the paper.
 - The explanatory block inside the image is a headline now: the figure's
   conclusion and its sharpest limit, two or three lines. Everything that used
   to sit there is in `figure_notes_v1.md`. Do not repeat the headline.

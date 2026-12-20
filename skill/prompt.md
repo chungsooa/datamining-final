@@ -129,6 +129,16 @@ Write the complete report in Markdown, using the headings in `outline.md`
 exactly as they are spelled there and in that order, and a numbered reference
 list at the end.
 
+**A caption is two sentences and at most 50 words.** The first says what the
+figure shows; the second says what it cannot show and is taken from
+`experiment/figure_notes_v1.md`, which is the one sentence a caption may never
+drop. What to conclude goes in the single sentence under the figure. Do not
+repeat in a caption what the prose beside it already says: the checker counts
+caption words, refuses one over 50, and counts them towards the page estimate,
+because a caption is on the paper even though it is outside the section
+budget. A run that was not told this wrote fifteen captions averaging 131
+words, almost all of it the neighbouring sentences again.
+
 **The figures are inserted by the image lines `outline.md` prints inside each
 section.** Reproduce each line where its section discusses the figure, and
 replace the word CAPTION with the caption you write. Do not shorten a path, do
