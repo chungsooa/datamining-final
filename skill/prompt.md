@@ -157,7 +157,8 @@ figure with no image line counts as missing and the conversion stops.
 **problem** is something the course marks on: a number that disagrees with
 `report_facts.md`, a second proposed combination, a citation that does not
 match, Korean left in the text, a missing figure, a heading that is not one of
-the eleven, the total word cap, the page cap. Fix every one of those. A
+the eleven, a caption of a single sentence, the total word cap, the page cap.
+Fix every one of those. A
 **warning** is this project's own house style - a quantity written as a word, a
 section over its own target, four values in one sentence, a phrase that matches
 the instruction files. Warnings are printed in full and do not stop the

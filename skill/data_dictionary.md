@@ -127,7 +127,7 @@ Every table the report can draw on. Row counts are what is committed in this rep
 
 | file | what it shows |
 |---|---|
-| `experiment/fig_01_db_coverage.png` | 24 genes by 10 databases: which database holds a record for which gene, and how many. |
+| `experiment/fig_01_db_coverage.png` | 24 genes by the 10 databases that hold gene-level records (of the project's n_databases in total; the compound-level sources are the grey rows at the foot): which database holds a record for which gene, and how many. |
 | `experiment/fig_02_psychiatric_landscape.png` | Gene by neurological or psychiatric disease, shaded by Open Targets association score, with GWAS agreement marked. |
 | `experiment/fig_03_variability.png` | Variant load per clearance enzyme, and where those variants sit in the population. |
 | `experiment/fig_04_mechanism_chain.png` | The three measured steps of the proposed mechanism, each on its own axis. |
