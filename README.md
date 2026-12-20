@@ -70,6 +70,30 @@ copied into the submission folders and which were left out, with a checksum for
 each. It is a record of that selection, not a listing of the repository as it
 stands now.
 
+### One figure that is not in the report
+
+`experiment/structures_2d_v1.png` draws the five study compounds as 2D
+structures and picks out, in orange, the methylenedioxyphenyl group on
+piperonyl butoxide. That group is the classic cytochrome P450 inhibition
+motif, and it is the structural side of the split this project keeps meeting:
+on CYP3A4 inhibition endpoints piperonyl butoxide is Active 7 times out of 7
+and permethrin 0 times out of 4. The drawing shows a difference in structure
+and not a measurement; in particular it does not show that the pyrethroids
+are substrates, which nothing here measured.
+
+It is **reference material for this repository and is not in the report**:
+the report's figures are fixed by `skill/outline.md`, and nothing in `skill/`
+or `skill/report_facts.md` mentions this one. Regenerate it with
+
+```bash
+cd experiment && python3 build_structures_figure_v1.py --overwrite
+```
+
+It is deliberately **not** in the reproduction check. Its bytes come from
+RDKit's own drawing code, so a different RDKit or cairo build would report it
+as CHANGED, and that would be a failing row for a figure the report does not
+use. Everything the report stands on is in the check.
+
 ### Which version of a script is the final one
 
 Nothing in `experiment/` is deleted when a later version replaces it. Three of
