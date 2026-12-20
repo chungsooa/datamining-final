@@ -75,20 +75,24 @@ BUDGET = {
     # Table 1 already gives every database, what was taken from it and the
     # file. The prose here says how the extracts were chosen, not what is in
     # them, so it does not need to walk the table.
-    "databases": (400, 470),
-    "link": (375, 440),
+    # 2026-12-20: each target was cut by fifteen words per figure the section
+    # carries. The limit a figure cannot settle now lives in the figure's
+    # caption, which is not counted here, instead of being written twice
+    # (attempt_log.md row 94).
+    "databases": (370, 470),
+    "link": (345, 440),
     # Section 4 was one section carrying the mechanism, the assay roles, two
     # docking figures, the three-method comparison, the sensitivity test, the
     # combination and the counter-examples. It ran over budget in every draft
     # (2,091 / 1,424 / 1,990 words against 1,400), so it was split in two
     # rather than squeezed a fourth time.
-    "mechanism": (760, 890),
+    "mechanism": (685, 890),
     # Not cut. This section carries the required content (3) and every
     # counter-example to it.
-    "combination": (1170, 1370),
+    "combination": (1125, 1370),
     # The figure and the table carry the numbers in both of these.
-    "psychiatric": (165, 220),
-    "variation": (310, 370),
+    "psychiatric": (150, 220),
+    "variation": (280, 370),
     # Table 6 carries the attempts; the prose names the lesson of each.
     "attempt": (175, 240),
     # Limitations is 150 words of prose, not 600. The caveats go in a table,
@@ -975,9 +979,11 @@ def check(text, strict):
 
 # A figure at full body width eats most of a page, and the brief gives a
 # tie-break to the shorter report. Every image is therefore inserted at
-# FIG_WIDTH_IN inches, about three quarters of the 6.3 inch body width of a
-# default A4 page with 1 inch margins. Captions stay full width.
-FIG_WIDTH_IN = 4.5
+# FIG_WIDTH_IN inches, about two thirds of the 6.3 inch body width of a
+# default A4 page with 1 inch margins. Captions stay full width. Cut from 4.5
+# on 2026-12-20: at 4.0 the axis labels still read, and the fifteen figures
+# together take three quarters of a page less (attempt_log.md row 94).
+FIG_WIDTH_IN = 4.0
 PAGE_CAP = 20
 
 IMG = re.compile(r"(!\[[^\]]*\]\([^)]+\))(\{[^}]*\})?")

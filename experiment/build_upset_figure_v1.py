@@ -243,25 +243,14 @@ def main():
                  fontsize=11.5, fontweight="bold", color=TEXT_PRIMARY)
 
     note = (
-        f"Human CTD gene sets for the five study compounds, joined on Entrez "
-        f"GeneID. Top bars: how many genes belong to exactly that combination "
-        f"of compounds and to no other, largest {len(drawn)} of "
-        f"{len(order)} combinations present. Dot matrix: which compounds each "
-        f"combination is made of. Left bars: the size of each compound's own "
-        f"set. Columns are exclusive, so the proposed pair's own column "
-        f"holds the genes that only those two compounds have: that is why it "
-        f"reads {len(combos[prop])} here while Table 2 gives {prop_shared} "
-        f"shared genes for the same pair, the second of which permethrin and "
-        f"piperonyl butoxide also share with deltamethrin. "
-        f"The set sizes follow how much CTD holds on each compound, so an "
-        f"intersection size is not the strength of a relationship: a compound "
-        f"with few records cannot share many genes with anything, whatever is "
-        f"true of it. Two pairs share no human gene at all, which is a gap in "
-        f"the records and not evidence of independence. A gene is in a set "
-        f"because one curated record links it to the compound; the number of "
-        f"records behind each link is in Table 2 and is not shown here. "
-        f"Source: CTD chemical-gene interactions, human records only. "
-        f"Retrieved {RETRIEVED}.")
+        f"The sets overlap very little, and set size follows how much CTD holds "
+        f"on each compound, so an intersection size is not the strength of a "
+        f"relationship. Top bars: how many genes belong to exactly that "
+        f"combination of compounds and to no other, largest {len(drawn)} of "
+        f"{len(order)} present. Dot matrix: which compounds each combination is "
+        f"made of. Left bars: each compound own set. Full reading note in "
+        f"figure_notes_v1.md. Source: CTD chemical-gene interactions, human "
+        f"records only. Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.045, note, ha="left", va="top", fontsize=6.7,
              color=TEXT_SECONDARY, wrap=True)
 
@@ -282,6 +271,7 @@ def main():
         "- **Is not:** a count of records. One shared gene can rest on a "
         "single publication; `shared_genes_resting_on_one_pmid` in "
         "pair_shared_nodes_v1.csv carries that, and this figure does not.",
+        f"- **Reading it:** columns are exclusive, so the proposed pair own column holds the genes that only those two compounds have: that is why it reads {len(combos[prop])} here while Table 2 gives {prop_shared} shared genes for the same pair, the second of which permethrin and piperonyl butoxide also share with deltamethrin. A compound with few records cannot share many genes with anything, whatever is true of it. Two pairs share no human gene at all, which is a gap in the records and not evidence of independence. A gene is in a set because one curated record links it to the compound; the number of records behind each link is in Table 2 and is not shown here.",
     ])
     return 0
 

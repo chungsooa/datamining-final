@@ -177,14 +177,13 @@ def main():
                  loc="left", pad=12, fontsize=11, fontweight="bold",
                  color=TEXT_PRIMARY)
 
-    note = ("Position, not a rank. In all three methods the chemical reaches its nodes "
-            "through CTD alone - method 3 adds KEGG and Reactome only to name the "
-            "pathways a CTD gene belongs to - so no ordering here can be separated from "
-            "CTD's coverage. method_comparison_v1.csv leaves all three rank columns NA "
-            "and reports positions instead; the crossing lines are why. Human (Homo "
-            "sapiens) records only, genes joined on Entrez id. Sources: CTD chemical-gene "
-            "records, KEGG pathways, Reactome over-representation (FDR < 0.05). "
-            f"Retrieved {RETRIEVED}.")
+    note = ("Position, not a rank: in all three methods the chemical reaches its "
+            "nodes through CTD alone, so no ordering here can be separated from "
+            "CTD coverage, and the crossing lines are why "
+            "method_comparison_v1.csv leaves all three rank columns NA. Human "
+            "(Homo sapiens) records only, genes joined on Entrez id. Sources: "
+            "CTD chemical-gene records, KEGG pathways, Reactome "
+            f"over-representation (FDR < 0.05). Retrieved {RETRIEVED}.")
     fig.text(0.02, -0.02, note, ha="left", va="top", fontsize=6.8,
              color=TEXT_SECONDARY, wrap=True)
     fig.savefig(OUT, dpi=200, bbox_inches="tight", facecolor=SURFACE)
@@ -206,6 +205,7 @@ def main():
         f"size. The largest change in position across methods is "
         f"{max(movement)} places, which means the answer is method-dependent "
         "and must not be reported as a single ranking.",
+        f"- **Reading it:** method 3 adds KEGG and Reactome only to name the pathways a CTD gene belongs to, so it does not add a second route from the chemical to its nodes.",
     ])
     return 0
 

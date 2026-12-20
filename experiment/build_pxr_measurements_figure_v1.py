@@ -274,33 +274,17 @@ def main():
     n_pxr = sum(1 for r in recs if r[2].startswith("pxr"))
     n_cyp = len(recs) - n_pxr
     caption = (
-        f"All {len(recs)} concentration records held for these compounds in "
-        f"the two sources that measure them: {n_pxr} on the pregnane X "
-        f"receptor (NR1I2) and {n_cyp} on CYP3A4. Filled markers are ChEMBL, "
-        f"hollow markers are EPA ToxCast ({len(tox_recs)} records), and the "
-        "two are never pooled. The ToxCast CYP3A4 endpoints read how much "
-        "enzyme a liver cell line makes, so a hollow orange-red marker is "
-        "induction while a filled orange marker is inhibition of the enzyme's "
-        "activity: they point in opposite directions. ToxCast endpoints that "
-        "were run and did not fire have no concentration and so are absent "
-        "here; their counts are in the fact sheet and they are evidence "
-        "against activity, not missing data. The x axis is shared so that the ranges can be seen at once, "
-        "and that is all it licenses: a qHTS potency, a binding AC50, an "
-        "enzyme IC50 and a reporter AC50 are different experiments, so a "
-        "marker further left "
-        "in one colour is not a stronger effect than a marker further right "
-        "in another. Marker shape is the species whose receptor was used; rat "
-        "records are shown because they exist, not because they transfer to "
-        "people. Every one of the five compounds has at least one record "
-        "here, so no lane is blank; a compound with none would be drawn as a "
-        "lane marked NA, meaning no measurement was found rather than a "
-        "measurement of zero. A compound with no lane for one kind of "
-        "measurement was not measured that way in these two sources, which "
-        "is also not a zero. Repeated values are fanned apart so that four "
-        "records at 44.7 uM do not look like one. "
-        "Source: ChEMBL, data/chembl_pyrethroid_activities_v1.csv, retrieved "
-        f"{RETRIEVED}; EPA CompTox / ToxCast, data/toxcast_nr_cyp_v1.csv, "
-        f"retrieved {TOXCAST_RETRIEVED}.")
+        f"The ranges overlap and the two directions sit on one axis: a hollow "
+        f"orange-red marker is induction of CYP3A4 while a filled orange marker "
+        f"is inhibition of its activity. All {len(recs)} concentration records "
+        f"held for these compounds in the two sources that measure them, "
+        f"{n_pxr} on the pregnane X receptor (NR1I2) and {n_cyp} on CYP3A4; "
+        f"filled markers are ChEMBL, hollow are EPA ToxCast "
+        f"({len(tox_recs)} records), and the two are never pooled. Full reading "
+        f"note in figure_notes_v1.md. Source: ChEMBL, "
+        f"data/chembl_pyrethroid_activities_v1.csv, retrieved {RETRIEVED}; EPA "
+        f"CompTox / ToxCast, data/toxcast_nr_cyp_v1.csv, retrieved "
+        f"{TOXCAST_RETRIEVED}.")
     fig.text(0.013, -0.02, caption, fontsize=9, color=TEXT_SECONDARY,
              wrap=True, ha="left", va="top")
 
@@ -331,6 +315,7 @@ def main():
         "- **Is not:** a dose-response curve. Each marker is one summary value "
         "already fitted by the depositor, so the spread inside a compound is "
         "between experiments, not inside one.",
+        f"- **Reading it:** the x axis is shared so that the ranges can be seen at once, and that is all it licenses: a qHTS potency, a binding AC50, an enzyme IC50 and a reporter AC50 are different experiments, so a marker further left in one colour is not a stronger effect than a marker further right in another. Marker shape is the species whose receptor was used; rat records are shown because they exist, not because they transfer to people. ToxCast endpoints that were run and did not fire have no concentration and so are absent here; their counts are in the fact sheet and they are evidence against activity, not missing data. Every one of the five compounds has at least one record, so no lane is blank; a compound with none would be drawn as a lane marked NA. A compound with no lane for one kind of measurement was not measured that way in these two sources, which is also not a zero. Repeated values are fanned apart so that four records at one concentration do not look like one.",
     ])
     return 0
 

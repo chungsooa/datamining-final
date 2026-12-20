@@ -182,32 +182,15 @@ def main():
                  fontweight="bold", color=TEXT_PRIMARY)
 
     size_line = "; ".join(f"{e} r = {size_r[e]:.2f}" for e in enzymes)
-    note = (f"The score here tracks molecular size more than anything else "
-            f"(correlation between the score and the number of heavy atoms: "
-            f"{size_line}), and the compound with the strongest measured inhibition "
-            f"is not the best-scoring one in the CYP2C19 panel: ticlopidine, which "
-            f"inhibits CYP2C19 with a measured Ki of 3.7 uM, sits sixth of eight. "
-            f"Read this figure as a shape-and-contact calculation, not as a "
-            f"prediction of inhibition. "
-            "Large marker: the mean of three runs. Faint markers: the three runs "
-            "themselves, so the spread left by the stochastic search is visible. "
-            "The two panels may not be compared with each other. They come from "
-            "different crystal structures, different box volumes and different "
-            "resolutions, and the Vina score is not calibrated between targets, so a "
-            "number in one panel says nothing about a number in the other. Compare "
-            "compounds inside a panel only - and at CYP3A4, not even that: "
-            "re-docking failed there in 3 of 3 runs, so that panel is shown as "
-            "the result of a check that caught something, and its scores are "
-            "not used to order, filter or screen compounds anywhere in this "
-            "report. The row order is fixed and is not an "
-            "ordering by score. These values are predicted, not measured: the receptor "
-            "is rigid, the ligand conformer is built from the PubChem SMILES, and the "
-            "haem iron is treated as an ordinary atom, so the coordination that makes "
-            "an azole such as ketoconazole potent at CYP3A4 is not modelled. "
-            "Permethrin (CID 40326) carries no stereochemistry, so neither panel "
-            "distinguishes cis- from trans-permethrin. AutoDock Vina 1.2.5, "
-            "exhaustiveness 16, nine modes, seeds 1 to 3. Structures: RCSB PDB 3NXU "
-            f"and 4GQS. Retrieved {RETRIEVED}.")
+    note = (f"These values are predicted, not measured, and the score tracks "
+            f"molecular size more than anything else (score against heavy atoms: "
+            f"{size_line}). At CYP3A4 re-docking failed in 3 of 3 runs, so that "
+            f"panel is the result of a check that caught something and its scores "
+            f"order, filter and screen nothing anywhere in this report. The two "
+            f"panels may not be compared with each other. Full reading note in "
+            f"figure_notes_v1.md. AutoDock Vina 1.2.5, exhaustiveness 16, nine "
+            f"modes, seeds 1 to 3. Structures: RCSB PDB 3NXU and 4GQS. "
+            f"Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.22, note, ha="left", va="top", fontsize=6.6,
              color=TEXT_SECONDARY, wrap=True)
 
@@ -234,6 +217,7 @@ def main():
         "there in 3 of 3 runs, so that panel's scores are drawn to show what "
         "the check caught and are not used to order, filter or screen the "
         "compounds anywhere in the report.",
+        f"- **Reading it:** the compound with the strongest measured inhibition is not the best-scoring one: ticlopidine, which inhibits CYP2C19 with a measured Ki of 3.7 uM, sits sixth of eight. Read the figure as a shape-and-contact calculation, not as a prediction of inhibition. Large marker: the mean of three runs; faint markers: the runs themselves, so the spread left by the stochastic search is visible. The row order is fixed and is not an ordering by score. The two panels come from different crystal structures, box volumes and resolutions, and the Vina score is not calibrated between targets, so a number in one panel says nothing about a number in the other. The receptor is rigid, the ligand conformer is built from the PubChem SMILES, and the haem iron is treated as an ordinary atom, so the coordination that makes an azole such as ketoconazole potent at CYP3A4 is not modelled. Permethrin (CID 40326) carries no stereochemistry, so neither panel distinguishes cis- from trans-permethrin.",
     ])
     return 0
 

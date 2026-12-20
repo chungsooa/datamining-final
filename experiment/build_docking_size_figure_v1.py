@@ -234,24 +234,13 @@ def main():
                  x=0.012, y=1.03, ha="left", fontsize=11.5,
                  fontweight="bold", color=TEXT_PRIMARY)
 
-    note = ("Each point is one ligand, scored three times and averaged. The grey "
-            "line is a least-squares fit through the eight points of that panel: it "
-            "is a trend through this set, not a model and not a prediction, and no "
-            "value should be read off it. What the panels show is that most of the "
-            "variation in the score is accounted for by how many atoms the molecule "
-            "has, which means an ordering built on these scores is largely an "
-            "ordering by size. The diamonds are the compounds with a measured "
-            "inhibition value against the enzyme of their panel, read from the "
-            "PubChem assay table, and they do not sit at the bottom of the plots: "
-            "ticlopidine inhibits CYP2C19 with a Ki of 3.7 uM (PMID 9390115) and "
-            "scores sixth of eight there, and piperonyl butoxide, the strongest "
-            "measured CYP3A4 inhibitor of the study compounds by two orders of "
-            "magnitude, scores last of the five. Prallethrin and bifenthrin carry "
-            "Active CYP3A4 inhibition records too, at much higher concentrations, "
-            "and are marked here as measured rather than as untested: the per "
-            "compound counts and ranges are in the fact sheet. Where a prediction "
-            "and an assay disagree, the assay is the measurement. The two panels have their own structures and boxes and are "
-            "not comparable with each other. AutoDock Vina 1.2.5, exhaustiveness 16, "
+    note = ("Most of the variation in the score is accounted for by how many "
+            "atoms the molecule has, so an ordering built on these scores is "
+            "largely an ordering by size. The diamonds are the compounds with a "
+            "measured inhibition value against the enzyme of their panel, and "
+            "they do not sit at the bottom of the plots. Where a prediction and "
+            "an assay disagree, the assay is the measurement. Full reading note "
+            "in figure_notes_v1.md. AutoDock Vina 1.2.5, exhaustiveness 16, "
             f"seeds 1 to 3. Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.22, note, ha="left", va="top", fontsize=6.7,
              color=TEXT_SECONDARY, wrap=True)
@@ -271,6 +260,7 @@ def main():
         "- **Is not:** a model. The line is a least-squares trend through "
         "eight points, and nothing may be read off it or extrapolated from "
         "it.",
+        f"- **Reading it:** each point is one ligand, scored three times and averaged. The grey line is a least-squares fit through the eight points of that panel: a trend through this set, not a model and not a prediction, and no value should be read off it. Ticlopidine inhibits CYP2C19 with a Ki of 3.7 uM (PMID 9390115) and scores sixth of eight there; piperonyl butoxide, the strongest measured CYP3A4 inhibitor of the study compounds by two orders of magnitude, scores last of the five. Prallethrin and bifenthrin carry Active CYP3A4 inhibition records too, at much higher concentrations, and are marked as measured rather than untested; the per-compound counts and ranges are in the fact sheet. The two panels have their own structures and boxes and are not comparable with each other.",
     ])
     return 0
 

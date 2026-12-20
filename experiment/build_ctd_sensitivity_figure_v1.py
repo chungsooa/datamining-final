@@ -151,19 +151,14 @@ def main():
                  x=0.012, y=1.02, ha="left", fontsize=11.5,
                  fontweight="bold", color=TEXT_PRIMARY)
 
-    note = ("Each line is one of the ten pairs. On the left the chemical reaches its "
-            "genes through CTD; on the right through PubChem BioAssay, which screened "
-            "the five compounds against ten ADME genes. The highlighted line is the "
-            "combination this report proposes, which was chosen on a mechanism and not "
-            "on any of these orderings. The right-hand positions are shared: under "
-            "method 3 all ten pairs hold the same three pathways, and under method 1 "
-            "only two values occur, which track how many of the ten genes each compound "
-            "was screened against rather than anything about the pair. A position on "
-            "the right is therefore not a result about chemistry, and a line that rises "
-            "is not a promotion. The two node sets differ in size and in purpose, so "
-            "this is a test of whether the ordering depends on one database, not a "
-            "second measurement of the same thing. Human records only, genes joined on "
-            f"Entrez id. Sources: CTD chemical-gene records, PubChem BioAssay, KEGG, "
+    note = ("The ordering is a property of one database coverage, which is why "
+            "no method here carries a rank: rebuild the chemical-to-gene link "
+            "from PubChem BioAssay instead of CTD and the positions collapse "
+            "into ties. Each line is one of the ten pairs; the highlighted line "
+            "is the combination this report proposes, chosen on a mechanism and "
+            "not on any of these orderings. Full reading note in "
+            "figure_notes_v1.md. Human records only, genes joined on Entrez id. "
+            "Sources: CTD chemical-gene records, PubChem BioAssay, KEGG, "
             f"Reactome (FDR < 0.05). Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.02, note, ha="left", va="top", fontsize=6.8,
              color=TEXT_SECONDARY, wrap=True)
@@ -183,6 +178,7 @@ def main():
         "database and nothing else.",
         "- **Is not:** a re-ranking. Every position on the right is shared "
         "with other pairs, and a line that rises has not been promoted.",
+        f"- **Reading it:** on the left the chemical reaches its genes through CTD; on the right through PubChem BioAssay, which screened the five compounds against ten ADME genes. The right-hand positions are shared: under method 3 all ten pairs hold the same three pathways, and under method 1 only two values occur, which track how many of the ten genes each compound was screened against rather than anything about the pair. A position on the right is therefore not a result about chemistry, and a line that rises is not a promotion. The two node sets differ in size and in purpose, so this is a test of whether the ordering depends on one database, not a second measurement of the same thing.",
     ])
     return 0
 

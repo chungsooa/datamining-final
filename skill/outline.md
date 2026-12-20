@@ -1,7 +1,7 @@
 # Report outline and word budget
 
-Total target: **about 3,970 words of prose**, 15 figures, 7 tables. Measured
-with `report/estimate_pages.py`, that lands at **18 pages**. The cap is 20, and
+Total target: **about 3,745 words of prose**, 15 figures, 7 tables. Measured
+with `report/estimate_pages.py`, that lands at **17 pages**. The cap is 20, and
 being well under it is worth marks, so treat the targets as ceilings and not as
 quotas to fill. The target was cut from 3,950 on 2026-12-19: every section whose
 content a table or a figure already carries was shortened, and the combination
@@ -30,12 +30,12 @@ list of abbreviations, or acknowledgements.
 |---|---|---|
 | `## Abstract` | 150 | 190 |
 | `## 1. Summary` | 70 | 120 |
-| `## 2. Databases and what was extracted` | 400 | 470 |
-| `## 3. How the data were linked` | 375 | 440 |
-| `## 4. Mechanism and measurements` | 760 | 890 |
-| `## 5. The proposed combination and its limits` | 1170 | 1370 |
-| `## 6. Psychiatric association` | 165 | 220 |
-| `## 7. Interindividual variation` | 310 | 370 |
+| `## 2. Databases and what was extracted` | 370 | 470 |
+| `## 3. How the data were linked` | 345 | 440 |
+| `## 4. Mechanism and measurements` | 685 | 890 |
+| `## 5. The proposed combination and its limits` | 1125 | 1370 |
+| `## 6. Psychiatric association` | 150 | 220 |
+| `## 7. Interindividual variation` | 280 | 370 |
 | `## 8. Attempts and corrections` | 175 | 240 |
 | `## 9. Limitations` | 135 | 170 |
 | `## 10. References` | 260 | 600 |
@@ -505,11 +505,18 @@ conversion.
   without being discussed. **In the text a figure is called "in Figure N", never
   "Figure N." at the start of a sentence**: the caption and the sentence under it
   then both look like captions, and a draft came out numbered 1, 1, 2, 2.
-- Caption format: **Figure N.** One sentence saying what the figure shows, then
-  one sentence saying what to conclude. The longer explanatory caption burned
-  into the image stays as it is; do not repeat it.
-- The sentence under each figure that says what the figure **cannot** show is
-  taken from `experiment/figure_notes_v1.md`, not invented.
+- Caption format: **Figure N.** One sentence saying what the figure shows, one
+  saying what to conclude, and one saying what the figure **cannot** show.
+  The third comes from `experiment/figure_notes_v1.md`, not invented.
+- **The limit goes in the caption, and nowhere else.** The caption is where a
+  reader meets the figure, and caption words are not counted against the
+  section's budget. Under the figure, write **one** sentence - the reading -
+  and do not restate the limit the caption already carries. Writing it twice
+  was costing about fifteen words a figure in a report that is trying to be
+  short.
+- The explanatory block inside the image is a headline now: the figure's
+  conclusion and its sharpest limit, two or three lines. Everything that used
+  to sit there is in `figure_notes_v1.md`. Do not repeat the headline.
 - Source and retrieval date are already inside the image. Do not repeat them.
 
 ## Length check before you finish
@@ -524,9 +531,9 @@ heading, and refuses a report that does not reference
 refuses a run of four or more values written out in prose. Fix what it reports
 before delivering.
 
-The conversion step inserts every figure at 4.5 inches wide, about three
-quarters of the body width, so that one figure does not take a whole page, and
-it prints the measured page count of the pdf. The target is 18 pages. If that
+The conversion step inserts every figure at 4.0 inches wide, about two thirds
+of the body width, so that one figure does not take a whole page, and
+it prints the measured page count of the pdf. The target is 17 pages. If that
 count is over 20, do not shrink the figures or the type: move prose into the
 section's table first, and only then look for two figures that make the same
 comparison and say which one you would drop.
