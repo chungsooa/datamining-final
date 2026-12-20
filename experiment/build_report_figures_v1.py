@@ -589,7 +589,7 @@ def fig_mechanism_chain():
             color=[SERIES[2] if sh else "#b8b4b0" for sh in shares_])
     ax.legend(handles=[
         plt.Rectangle((0, 0), 1, 1, color=SERIES[2],
-                      label="shares an enzyme with this report's"),
+                      label="shares one of this report's enzymes"),
         plt.Rectangle((0, 0), 1, 1, color="#b8b4b0",
                       label="shares none of them"),
     ], loc="lower right", frameon=False, fontsize=7.2)
