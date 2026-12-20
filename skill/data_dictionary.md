@@ -55,6 +55,7 @@ Every table the report can draw on. Row counts are what is committed in this rep
 | `data/enrichr_targeted_hits_v1.csv` | 155 | _(undescribed; inspect before using)_ | library, keyword, term_short, rank_in_library, adj_p_value, combined_score, overlap_genes |
 | `data/europepmc_articles_v1.csv` | 940 | The most-cited articles per claim, with PMID, DOI, journal, year and citation count. Cite from here. | claim_id, claim_group, pmid, pmcid, doi, title, journal, year, cited_by_count, is_open_access ... |
 | `data/europepmc_claim_hits_v1.csv` | 122 | One row per claim the report makes, with the Europe PMC query and how many indexed articles it returns. Zero-hit claims are kept. | claim_id, claim_group, claim, query, hit_count, articles_kept, status |
+| `data/figure_counts_v1.csv` | 9 | _(undescribed; inspect before using)_ | figure, key, value, source_file, note |
 | `data/gene_annotation.csv` | 52237 | _(undescribed; inspect before using)_ | gene_id, gene_symbol, gene_name, gene_function_summary, annotation_source, annotation_date, annotation_match |
 | `data/gene_evidence_db_coverage_v3.csv` | 336 | Long form of the same thing: gene by database, with whether evidence exists. Drives the coverage figure. | symbol, database, has_evidence, value |
 | `data/gene_evidence_table_v3.csv` | 24 | One row per gene, one column group per database. The integration result at gene level. | symbol, entrez_geneid, gene_type, model_support, group_direction, sex_linked_flag, ctd_pyrethroid_chem_count, ctd_pyrethroid_chems, ctd_pyrethroid_pmid_count, ctd_incb_chem_count ... |

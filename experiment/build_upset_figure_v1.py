@@ -26,6 +26,11 @@ from itertools import combinations
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# -I (isolated mode) drops the script's own folder from sys.path, and
+# verify_reproduction.py runs every build step that way, so the sibling
+# import has to say where it is (attempt_log.md row 98).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from figure_counts_v1 import write_counts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -129,6 +134,16 @@ def main():
     print(f"  distinct combinations present    {len(order)}")
     print(f"  combinations drawn               {len(drawn)}")
     genes_total = len(members)
+    write_counts("fig_16_gene_set_overlap_v1.png", [
+        ("n_distinct_human_genes_over_the_five_compounds", genes_total,
+         "data/ctd_chemical_first_v4.csv",
+         "the union of the five compounds' human CTD gene sets, joined on "
+         "Entrez GeneID - what this figure's set sizes add up to"),
+        ("n_gene_set_combinations_present", len(order),
+         "data/ctd_chemical_first_v4.csv",
+         "distinct exclusive combinations of compounds that hold at least "
+         "one gene"),
+    ])
     print(f"  distinct human genes over all 5  {genes_total}")
     for k in drawn:
         print(f"    {len(combos[k]):>4}  {' + '.join(sorted(k))}")

@@ -1,0 +1,10 @@
+figure,key,value,source_file,note
+fig_12_assay_roles_v1.png,n_assay_records_in_the_three_drawn_panels,276,data/pubchem_assay_roles_v1.csv,the three endpoint classes this figure draws
+fig_12_assay_roles_v1.png,n_assay_records_outside_the_three_panels,16,data/pubchem_assay_roles_v1.csv,six smaller classes and one record that could not be classified
+fig_15_pxr_cyp_measurements_v1.png,n_concentration_records_on_cyp3a4,20,data/chembl_pyrethroid_activities_v1.csv,records on CYP3A4
+fig_15_pxr_cyp_measurements_v1.png,n_concentration_records_on_pxr,38,data/chembl_pyrethroid_activities_v1.csv,records on the pregnane X receptor (NR1I2)
+fig_15_pxr_cyp_measurements_v1.png,n_pxr_cyp3a4_concentration_records_chembl,18,data/chembl_pyrethroid_activities_v1.csv,filled markers; never pooled with the ToxCast records
+fig_15_pxr_cyp_measurements_v1.png,n_pxr_cyp3a4_concentration_records_total,58,data/chembl_pyrethroid_activities_v1.csv,every concentration record this figure draws as a marker
+fig_15_pxr_cyp_measurements_v1.png,n_pxr_cyp3a4_concentration_records_toxcast,40,data/toxcast_nr_cyp_v1.csv,hollow markers
+fig_16_gene_set_overlap_v1.png,n_distinct_human_genes_over_the_five_compounds,469,data/ctd_chemical_first_v4.csv,"the union of the five compounds' human CTD gene sets, joined on Entrez GeneID - what this figure's set sizes add up to"
+fig_16_gene_set_overlap_v1.png,n_gene_set_combinations_present,14,data/ctd_chemical_first_v4.csv,distinct exclusive combinations of compounds that hold at least one gene

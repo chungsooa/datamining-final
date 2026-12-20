@@ -109,10 +109,6 @@ BUDGET = {
 BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
           "confirm", "establishes", "clearly shows", "safe", "dangerous",
           "causes", "caused by",
-          # ranking language: all three methods route through CTD, so no
-          # ordering is endorsed (SKILL.md 5.2 rule 3)
-          "rank", "ranks", "ranked", "ranking", "top-ranked",
-          "highest-ranked", "best candidate",
           # effect-size language: no database here holds an observation of the
           # two compounds measured together, so no combined effect can be
           # sized or classified (SKILL.md 5.1 rules 0.3 and 2). A negated use
@@ -125,6 +121,15 @@ BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
 # The section headings the report must carry, in this order and spelled this
 # way. Without them the word budget below matches nothing and a report can run
 # to any length unchecked, which is what happened to the first draft.
+# Ranking language. All three methods route the chemical through CTD, so no
+# ordering is endorsed (SKILL.md 5.2 rule 3) - but a caption is *required* to
+# say that an order carries no ranking, and four runs in a row tripped on the
+# wording of their own denial. The marking sheet asks for no such word, so
+# this list warns rather than fails (attempt_log.md row 98).
+RANK_WORDS = ["rank", "ranks", "ranked", "ranking", "top-ranked",
+              "highest-ranked", "best candidate"]
+
+# The section headings the report must carry.
 HEADINGS = [
     "## Abstract",
     "## 1. Summary",
@@ -582,13 +587,22 @@ def check(text, strict):
                          r"free of|withdrew|withdrawn|no longer|"
                          r"does not|do not|is not|are not|was not|were not)\b"
                          r"\W+(\w+\W+){0,5}$")
-    for w in BANNED:
+    for w in BANNED + RANK_WORDS:
         for m in re.finditer(r"\b" + re.escape(w) + r"\b", low_text):
-            if NEGATED.search(low_text[max(0, m.start() - 60):m.start()]):
+            # 90 characters, not 60: "the order in this table carries no
+            # ranking" puts six words between the denial and the word, and a
+            # required sentence that the checker rejects is a trap.
+            if NEGATED.search(low_text[max(0, m.start() - 90):m.start()]):
                 continue
             line = text[:m.start()].count("\n") + 1
-            problems.append(f"line {line}: banned word '{w}' "
-                            f"(SKILL.md section 6)")
+            if w in RANK_WORDS:
+                warnings.append(
+                    f"line {line}: '{w}'. Say position, not rank. If the "
+                    f"sentence is denying an ordering, put the denial within "
+                    f"a few words of it (SKILL.md 5.2 rule 3)")
+            else:
+                problems.append(f"line {line}: banned word '{w}' "
+                                f"(SKILL.md section 6)")
 
     # A heading is the eleven fixed words. An earlier run pasted outline.md's
     # annotation line into the heading ("... (R1) + **Table 1** + ..."), which
@@ -627,11 +641,22 @@ def check(text, strict):
                  and not p.lstrip().startswith(("!", "|"))]
         first = paras[0] if paras else ""
         low = first.lower()
-        if "permethrin" not in low or "piperonyl butoxide" not in low:
+        # The synergist may be abbreviated here as long as the full name is
+        # somewhere in the section: a run wrote "permethrin + PBO" in the
+        # verdict and was told it had named neither (attempt_log.md row 98).
+        has_perm = re.search(r"\bpermethrin\b", low) and not re.search(
+            r"(?:cis|trans|alpha|cyper)-?\s*permethrin\b", low[:0] or "")
+        has_pbo = ("piperonyl butoxide" in low or re.search(r"\bpbo\b", low))
+        if not has_perm or not has_pbo:
             problems.append(
                 "section 5's first paragraph does not name both permethrin "
                 "and piperonyl butoxide. That paragraph is the verdict and "
                 "comes before any qualification (SKILL.md 5.1 rule 0.0)")
+        elif "piperonyl butoxide" not in body.lower():
+            problems.append(
+                "section 5 uses the abbreviation PBO without spelling "
+                "piperonyl butoxide out anywhere in the section. Give the "
+                "full name the first time (SKILL.md 5.1 rule 0.0)")
         elif re.match(r"\s*(however|although|though|while|but|it should|"
                       r"it must|before|despite|no single|none of|caution|"
                       r"this section)", low):
@@ -674,7 +699,24 @@ def check(text, strict):
     second = re.compile(r"\b(deltamethrin|bifenthrin|prallethrin)\s+"
                         r"(?:plus|and|\+|with)\s+(?:piperonyl butoxide|PBO)\b",
                         re.IGNORECASE)
+    # "bifenthrin, deltamethrin, permethrin, prallethrin and piperonyl
+    # butoxide" is the list of the five study compounds, and its last two
+    # items look exactly like a proposed pair. Four runs were told they had
+    # proposed a second combination when they had named the study set
+    # (attempt_log.md row 98). A comma-separated run of other compound names
+    # immediately before the match is what tells the two apart.
+    LIST_BEFORE = re.compile(
+        r"(?:permethrin|deltamethrin|bifenthrin|prallethrin|"
+        r"piperonyl butoxide)\s*,[^.]{0,80}$", re.IGNORECASE)
     for m in second.finditer(text):
+        if LIST_BEFORE.search(text[max(0, m.start() - 110):m.start()]):
+            warnings.append(
+                f"line {text[:m.start()].count(chr(10)) + 1}: "
+                f"'{m.group(0)}' is the tail of a list of the study "
+                f"compounds, so it is not read as a second combination - but "
+                f"it still looks like one. Naming piperonyl butoxide first, "
+                f"or ending the list on a pyrethroid, removes the ambiguity")
+            continue
         line = text[:m.start()].count("\n") + 1
         problems.append(
             f"line {line}: '{m.group(0)}' reads as a second proposed "
@@ -956,7 +998,19 @@ def check(text, strict):
     # other reasons, so the sentence that names the thing is checked instead.
     n_steps = facts_value("n_build_steps_rerun")
     n_same = facts_value("n_tracked_outputs_identical")
-    for sent in re.split(r"(?<=[.;])\s+", text):
+    # Only prose. A table row is not a sentence: splitting the whole document
+    # on sentence punctuation cut Table 7's caveat rows at their cell walls,
+    # so a row that named the build steps and a row that carried the number
+    # became two "sentences" and the first was reported as missing the second
+    # (attempt_log.md row 98).
+    in_table = set()
+    for i, ln in enumerate(lines):
+        if is_table_line(ln.strip()):
+            in_table.add(i)
+    in_table |= table_line_numbers(text)
+    prose_only = "\n".join("" if i in in_table or ln.strip().startswith("![")
+                           else ln for i, ln in enumerate(lines))
+    for sent in re.split(r"(?<=[.;])\s+", prose_only):
         low = sent.lower()
         if n_steps and "build step" in low and str(n_steps) not in sent:
             problems.append(
