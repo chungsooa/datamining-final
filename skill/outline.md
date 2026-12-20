@@ -22,7 +22,8 @@ about 9, so a sentence moved into a table takes more paper than it did as a
 sentence. `--check` prints an estimated page count without converting
 anything; when it is at or over the limit, shorten sentences and do not move
 them. Shrinking the figures is not a lever either: the same report converted
-to the same page count at 4.0 and at 3.4 inches.
+to the same page count at 3.4, 4.0 and 4.5 inches, and gained a page
+only at 4.8.
 
 **Write to the target, not to the cap.** Every section at its cap comes to a
 report the page limit cannot hold; the targets are what was measured against
@@ -721,7 +722,7 @@ heading, and refuses a report that does not reference
 refuses a run of four or more values written out in prose. Fix what it reports
 before delivering.
 
-The conversion step inserts every figure at 4.0 inches wide, about two thirds
+The conversion step inserts every figure at 4.5 inches wide, about three quarters
 of the body width, so that one figure does not take a whole page, and
 it prints the measured page count of the pdf. The cap is 20. If the count is
 over it, do not shrink the figures or the type and do not move prose into a

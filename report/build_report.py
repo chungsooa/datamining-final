@@ -1229,12 +1229,15 @@ def check(text, strict):
 
 
 # A figure at full body width eats most of a page, and the brief gives a
-# tie-break to the shorter report. Every image is therefore inserted at
-# FIG_WIDTH_IN inches, about two thirds of the 6.3 inch body width of a
-# default A4 page with 1 inch margins. Captions stay full width. Cut from 4.5
-# on 2026-12-20: at 4.0 the axis labels still read, and the fifteen figures
-# together take three quarters of a page less (attempt_log.md row 94).
-FIG_WIDTH_IN = 4.0
+# tie-break to the shorter report, so every image is inserted at
+# FIG_WIDTH_IN inches rather than at the body width of the A4 page.
+#
+# 4.5 inches, measured and not guessed. It was cut to 4.0 on 2026-12-20 to
+# save paper on a Letter page; with the template on A4 the same report
+# converts to the same page count at 4.0, 4.3 and 4.5 inches, and gains a
+# page at 4.8. Readability is a graded item, so the width goes back to the
+# widest one that costs nothing (attempt_log.md rows 94 and 109).
+FIG_WIDTH_IN = 4.5
 PAGE_CAP = 20
 
 # The page count without converting anything.
@@ -1260,9 +1263,10 @@ PAGE_CAP = 20
 # words of text, 21 at 3,689, 23 at 4,586 - which is the only check this
 # model has had against a point it was not fitted to.
 #
-# Figure width is not in the model because it was measured not to matter:
-# 4.0, 3.6, 3.4 and 3.2 inches all converted to the same page count
-# (attempt_log.md rows 102 and 106).
+# Figure width is not in the model because it was measured not to matter
+# over the range this report uses: 3.2, 3.4, 3.6, 4.0, 4.3 and 4.5 inches
+# all converted to the same page count, and 4.8 cost a page
+# (attempt_log.md rows 102, 106 and 109).
 #
 # The fit is deliberately the stricter of the two machines this template has
 # been converted on. The project owner's Windows machine put the written
