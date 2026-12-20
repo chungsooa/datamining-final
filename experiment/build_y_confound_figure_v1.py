@@ -163,23 +163,13 @@ def main():
                  "with them", x=0.012, y=1.0, ha="left", fontsize=11.5,
                  fontweight="bold", color=TEXT_PRIMARY)
 
-    note = (f"The {TOP} strongest pathways from the run on all 24 differentially "
-            f"expressed genes, each drawn again from the run on the 17 genes that are "
-            f"not Y-linked. Across the whole result the count falls from "
-            f"{len(sig24)} significant pathways to {len(sig17)}. The split is clean: "
-            f"the pathways that survive are carried by EGR3, FOSB, FOSL1 and ID1, the "
-            f"immediate-early genes, and they get stronger without the Y genes; the "
-            f"ones that collapse are translation and ribosome pathways carried by "
-            f"EIF1AY and RPS4Y1, which are on the Y chromosome and so separate men "
-            f"from women rather than cases from controls. The gene symbols beside "
-            f"each line are the ones Reactome matched in the 24-gene run. A pathway "
-            f"marked 'not returned' was not in the second run's output at all, which "
-            f"is not the same as a non-significant FDR and is drawn at the left edge "
-            f"rather than given a number. These are reported enrichment statistics, "
-            f"not measurements made here, and an over-representation p-value is a "
-            f"statement about a gene list, not about causation. Source: Reactome "
-            f"over-representation on GSE251778 differentially expressed genes. "
-            f"Retrieved {RETRIEVED}.")
+    note = (f"The Y-linked genes separate men from women rather than cases from "
+            f"controls, so they are set aside from here on: across the whole "
+            f"result the count falls from {len(sig24)} significant pathways to "
+            f"{len(sig17)} when the seven are removed. The {TOP} strongest "
+            f"pathways from the run on all 24 differentially expressed genes, "
+            f"each drawn again from the run on the 17 that are not Y-linked. "
+            f"Full reading note in figure_notes_v1.md.")
     fig.text(0.012, -0.21, note, ha="left", va="top", fontsize=6.7,
              color=TEXT_SECONDARY, wrap=True)
 
@@ -197,6 +187,7 @@ def main():
         "and GSE251778 measured no chemical exposure.",
         "- **Is not:** a comparison of effect sizes. The axis is an FDR, so a "
         "line that moves right became more surprising, not larger.",
+        f"- **Reading it:** the split is clean: the pathways that survive are carried by EGR3, FOSB, FOSL1 and ID1, the immediate-early genes, and they get stronger without the Y genes; the ones that collapse are translation and ribosome pathways carried by EIF1AY and RPS4Y1, which are on the Y chromosome. The gene symbols beside each line are the ones Reactome matched in the 24-gene run. A pathway marked 'not returned' was not in the second run output at all, which is not the same as a non-significant FDR, and is drawn at the left edge rather than given a number. These are reported enrichment statistics, not measurements made here, and an over-representation p-value is a statement about a gene list, not about causation.",
     ])
     return 0
 

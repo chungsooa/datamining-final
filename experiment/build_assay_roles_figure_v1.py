@@ -139,22 +139,12 @@ def main():
                  x=0.012, y=1.05, ha="left", fontsize=11.5,
                  fontweight="bold", color=TEXT_PRIMARY)
 
-    note = (f"All {len(rows)} PubChem BioAssay records for the five study compounds, "
-            f"sorted by what the assay measured. {drawn} fall in the three classes "
-            f"drawn here; the remaining {len(rows) - drawn} are spread over six "
-            f"smaller classes and one record that could not be classified, all listed "
-            f"in data/pubchem_assay_roles_v1.csv. Active means a different thing in "
-            f"each panel, which is why the counts may not be added across panels: a "
-            f"compound that inhibits an enzyme and a compound that raises how much of "
-            f"it a cell makes are doing opposite things. Inactive and Inconclusive are "
-            f"drawn rather than dropped, because an Inactive record on an inhibition "
-            f"screen is a result: the compound was tested and did not inhibit, which "
-            f"is what a substrate is expected to do. These are reported records, not "
-            f"measurements made here. Every target gene is pooled in each bar, so "
-            f"these counts are larger than the per-enzyme counts the argument uses: "
-            f"piperonyl butoxide has 29 inhibition records across all targets here and "
-            f"7 against CYP3A4 alone, and the per-enzyme table is in report_facts.md. "
-            f"Source: PubChem BioAssay, classified by "
+    note = (f"The same word Active means a different claim in each panel, so the "
+            f"counts may not be added across them: inhibiting an enzyme and "
+            f"raising how much of it a cell makes point in opposite directions. "
+            f"All {len(rows)} PubChem BioAssay records for the five compounds, "
+            f"sorted by what the assay measured. Full reading note in "
+            f"figure_notes_v1.md. Source: PubChem BioAssay, classified by "
             f"experiment/classify_assay_roles_v1.py. Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.24, note, ha="left", va="top", fontsize=6.7,
              color=TEXT_SECONDARY, wrap=True)
@@ -174,6 +164,7 @@ def main():
         "- **Is not:** addable across panels. Active means inhibited in the "
         "first panel and made more enzyme in the second, and the two point in "
         "opposite directions.",
+        f"- **Reading it:** the three panels drawn here hold {drawn} of the records; the rest are spread over six smaller classes and one record that could not be classified, all listed in data/pubchem_assay_roles_v1.csv. Inactive and Inconclusive are drawn rather than dropped, because an Inactive record on an inhibition screen is a result: the compound was tested and did not inhibit, which is what a substrate is expected to do. Every target gene is pooled in each bar, so these counts are larger than the per-enzyme counts the argument uses - piperonyl butoxide has 29 inhibition records across all targets and 7 against CYP3A4 alone, and the per-enzyme table is in report_facts.md. These are reported records, not measurements made here.",
     ])
     return 0
 

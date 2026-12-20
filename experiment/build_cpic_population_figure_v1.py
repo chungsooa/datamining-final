@@ -147,19 +147,12 @@ def main():
         return (f"{gene} runs from {vals[lo]:.2f} in the {lo} group to "
                 f"{vals[hi]:.2f} in the {hi} group")
 
-    note = ("Each bar is one minus the published frequency of the reference allele "
-            "*1 in that population, so it is the share of alleles that are something "
-            f"else. {spread('CYP3A5')}, and {spread('CYP2D6')}: the same prescription "
-            "meets a different enzyme population to population. "
-            "These bars are not a count of slow metabolisers. CPIC publishes "
-            "allele function per diplotype, and the allele-to-function mapping cannot "
-            "be recovered from this project's extract without guessing, so no allele "
-            "here is labelled no-function or decreased-function. A cell marked 'no "
-            "record' has no published *1 frequency for that group, which is not the "
-            "same as a frequency of zero. CYP3A4, the enzyme the rest of this report "
-            "is built around, has no CPIC entry at all, which is itself a limit on "
-            "how far the variability argument reaches. Reported frequencies, not "
-            f"measurements made here. Source: CPIC. Retrieved {RETRIEVED}.")
+    note = ("The same prescription meets a different enzyme population to "
+            f"population: {spread('CYP3A5')}, and {spread('CYP2D6')}. Each bar "
+            "is one minus the published frequency of the reference allele *1 in "
+            "that group, so it is the share of alleles that are something else - "
+            "not a count of slow metabolisers. Full reading note in "
+            f"figure_notes_v1.md. Source: CPIC. Retrieved {RETRIEVED}.")
     fig.text(0.012, -0.12, note, ha="left", va="top", fontsize=6.7,
              color=TEXT_SECONDARY, wrap=True)
 
@@ -179,6 +172,7 @@ def main():
         "- **Is not:** complete. CYP3A4 has no CPIC entry, and some "
         "population groups have no published frequency for some genes; those "
         "cells are marked rather than drawn as zero.",
+        f"- **Reading it:** CPIC publishes allele function per diplotype, and the allele-to-function mapping cannot be recovered from this project extract without guessing, so no allele here is labelled no-function or decreased-function. A cell marked 'no record' has no published *1 frequency for that group, which is not the same as a frequency of zero. CYP3A4, the enzyme the rest of this report is built around, has no CPIC entry at all, which is itself a limit on how far the variability argument reaches. Reported frequencies, not measurements made here.",
     ])
     return 0
 

@@ -177,6 +177,15 @@ NOTES = {
         "size or of exposure. A grey cell means no record, which is not "
         "evidence of no relationship, and an empty row means the database "
         "contributes at the compound level rather than the gene level.",
+        "- **Reading it:** the figure asks one question of every database - "
+        "what does it hold about this gene - so a database that contributes "
+        "at another level has an empty row and is not thereby unused. The "
+        "four rows in grey type were asked at compound level: PubChem "
+        "BioAssay, ClinicalTrials.gov and ClinPGx hold records about the five "
+        "compounds, and CPIC covers the clearance enzymes rather than these 24 "
+        "genes. AOP-Wiki names eight of this project's compounds as stressors "
+        "but carries no gene field. Their evidence is in the mechanism and "
+        "variability figures.",
     ],
     "fig_02_psychiatric_landscape.png": [
         "- **Shows:** for each gene, the Open Targets association score with "
@@ -210,6 +219,11 @@ NOTES = {
         "here and are now plotted record by record in "
         "fig_15_pxr_cyp_measurements_v1.png; they were taken out so that the "
         "same measurements are not shown twice.",
+        "- **Reading it:** nicotine and ethosuximide share none of this "
+        "report's enzymes, and methadone's record names only \"Cytochrome "
+        "P450s\", which is ChEMBL's label for an unidentified isoform and not "
+        "an enzyme, so its bar counts a label. Those three are drawn in grey. "
+        "The bar counts records, never concentrations or doses.",
     ],
     "fig_05_integration_map.png": [
         "- **Shows:** how the databases were joined - which identifier carried "
@@ -381,18 +395,11 @@ def fig_db_coverage():
     ax.set_title("Which database holds evidence for which differentially expressed gene",
                  loc="left", pad=10)
     caption(fig, y=-0.16, text=
-            "Cell shows the count of records that database holds for that gene; shading is "
-            "scaled within each row, grey means no record. Gene names in orange are "
-            "Y-linked and are reported separately because they track sex, not exposure. "
-            "This figure asks one question of every database \u2014 what does it hold about "
-            "this gene \u2014 so a database that contributes at another level has an empty "
-            "row here and is not thereby unused. The four rows in grey type were asked at "
-            "compound level and are empty here on purpose: PubChem BioAssay and "
-            "ClinicalTrials.gov and ClinPGx hold records about the five compounds, and "
-            "CPIC covers the clearance enzymes rather than these 24 genes. AOP-Wiki names "
-            "eight of this project's compounds as stressors but carries no gene field, so "
-            "its contribution is also to the compound side. Their evidence is in the "
-            "mechanism and variability figures.")
+            "Coverage is uneven and an empty row is a finding, not a gap: a "
+            "database asked at compound level holds nothing at gene level. "
+            "Cell = records held; shading scaled within a row; grey = no "
+            "record; orange gene names are Y-linked. Full reading note in "
+            "figure_notes_v1.md.")
     save(fig, "fig_01_db_coverage.png")
 
 
@@ -450,10 +457,10 @@ def fig_psychiatric_landscape():
     cb.ax.tick_params(labelsize=6.5, width=0.5)
     ax.set_title("Neurological and psychiatric disease associations of the "
                  "differentially expressed genes", loc="left", pad=10)
-    caption(fig, y=-0.12, text="Scores above 0.25 are printed; grey means Open Targets records no "
-                 "association for that pair. An asterisk marks a gene that also carries a "
-                 "genome-wide significant GWAS Catalog association (p <= 1e-8) to a "
-                 "neurological or psychiatric trait.")
+    caption(fig, y=-0.12, text="The associations sit on a few genes rather than across the set. "
+                 "Scores above 0.25 are printed; grey = no Open Targets record; an "
+                 "asterisk marks a genome-wide significant GWAS Catalog association "
+                 "(p <= 1e-8) to a neurological or psychiatric trait.")
     save(fig, "fig_02_psychiatric_landscape.png")
 
 
@@ -530,12 +537,11 @@ def fig_variability():
                 va="center", fontsize=6.2, color=TEXT_SECONDARY)
     ax.set_title("Where those variants sit in the population", loc="left", pad=8)
 
-    caption(fig, y=-0.13, text="Left: every natural variant UniProt annotates for the protein, with the "
-                 "subset carrying a clinical significance. Right: the reported allele "
-                 "frequencies of those variants, pooled across 1000 Genomes, ExAC, TOPMed "
-                 "and gnomAD as UniProt cites them; n is the number of variants with a "
-                 "frequency on record. Frequencies from different reference panels are "
-                 "pooled, so the spread, not any single value, is the point.")
+    caption(fig, y=-0.13, text="The clearance proteins carry hundreds of annotated variants each, so "
+                 "the route is not the same in everybody. Left: variants annotated, "
+                 "and the subset with a clinical significance. Right: their reported "
+                 "frequencies, pooled across reference panels, so the spread rather "
+                 "than any single value is the point.")
     save(fig, "fig_03_variability.png")
 
 
@@ -610,23 +616,11 @@ def fig_mechanism_chain():
 
     n_cyp3a4 = sum(1 for d, v in items if any("3A4" in e for e in v))
     caption(fig, y=-0.10, text=
-            "The last step of the proposed chain: the ATC class N drugs for "
-            "which ChEMBL holds a curated metabolism record, and the enzymes "
-            f"each record names. {n_share} of the {len(items)} share an "
-            f"enzyme with the ones this report runs through and {n_cyp3a4} "
-            "have CYP3A4 among them; the rest are drawn because they are in "
-            "the same extract, not because they share a route. Nicotine and "
-            "ethosuximide share none of them. Methadone's record names only "
-            "\"Cytochrome P450s\", which is ChEMBL's label for an "
-            "unidentified isoform and not an enzyme, so its bar counts a "
-            "label. The bar counts curated "
-            "metabolism records, not concentrations and not doses, so a longer bar "
-            "means the drug has been studied against more enzymes rather than that "
-            "it is more affected. The earlier steps of the chain - the compounds on "
-            "PXR and the synergist on CYP3A4 - are measured in concentrations and "
-            "are plotted record by record in fig_15_pxr_cyp_measurements_v1.png; "
-            "they were removed from this figure so that the same measurements are "
-            "not shown twice.")
+            f"{n_share} of the {len(items)} nervous-system drugs share an enzyme "
+            f"with the ones this report runs through, and {n_cyp3a4} have CYP3A4 "
+            "among them; the grey bars share none. The bar counts curated "
+            "metabolism records, so a longer bar means more study, not a larger "
+            "effect. Full reading note in figure_notes_v1.md.")
     save(fig, "fig_04_mechanism_chain.png")
 
 
@@ -720,11 +714,10 @@ def fig_integration_map():
     ax.set_title("How the databases are joined, and on which identifier",
                  loc="left", pad=6, fontsize=9.5, fontweight="semibold")
     caption(fig, y=0.02, text=
-            "Each arrow is a join actually performed in this project, labelled with the "
-            "identifier it was made on. Counts are the rows retrieved here, not the size of "
-            "the source database. The blood transcriptome is the hub: every outcome layer "
-            "hangs off it rather than off the chemicals, which is why the identifier used "
-            "at each step matters.")
+            "The blood transcriptome is the hub: every outcome layer hangs off it "
+            "rather than off the chemicals, which is why the identifier at each "
+            "step matters. Each arrow is a join actually performed here, labelled "
+            "with that identifier; counts are rows retrieved, not database size.")
     save(fig, "fig_05_integration_map.png")
 
 
@@ -797,18 +790,12 @@ def fig_literature_support():
     # made it and had 3,282 papers behind it (attempt_log.md row 87).
     ax.set_title("How much published work exists on each statement this project checked",
                  loc="left", pad=8)
-    caption(fig, "The six largest statements of each group, with a grey row "
-                 "saying how many the group holds beyond them; all "
-                 f"{len(hits)} are in data/europepmc_claim_hits_v1.csv. "
-                 "Each row is a literature query this project ran, not a "
-                 "finding of this project and not a claim the report makes: "
-                 "the mixture-toxicity row counts papers on greater than "
-                 "additive toxicity, and this report makes no such claim, "
-                 "because no database here holds the compounds measured "
-                 "together. A bar at zero means "
-                 "Europe PMC indexes no article for that query, which is reported rather "
-                 "than hidden. Hit counts measure how much has been written, not whether "
-                 "the statement is true.")
+    caption(fig, "Each row is a literature query this project ran, never a finding "
+                 "of this project or a claim of this report - the mixture-toxicity "
+                 "row counts papers on greater than additive toxicity, which this "
+                 "report does not claim. Six largest per group; all "
+                 f"{len(hits)} are in data/europepmc_claim_hits_v1.csv. Full "
+                 "reading note in figure_notes_v1.md.")
     save(fig, "fig_06_literature_support.png")
 
 
