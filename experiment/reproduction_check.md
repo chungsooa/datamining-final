@@ -29,6 +29,8 @@ No network calls. Collection scripts were not run; the committed tables in `data
 
 ## Byte-level comparison of rebuilt outputs
 
+Running under matplotlib 3.11.2 (pinned 3.11.2); numpy 2.5.3 (pinned 2.5.3).
+
 | output | status |
 |---|---|
 | `gene_evidence_table_v3.csv` | identical |

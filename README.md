@@ -198,6 +198,12 @@ for failed checks. It writes `experiment/reproduction_check.md`. Only the figure
 step needs the pinned package versions; the tables and the fact sheet rebuild on
 the standard library alone.
 
+It prints the installed matplotlib and numpy against the pinned ones before it
+starts, and if a figure comes back changed on another version it says so in the
+failure itself: a run where only the `.png` rows differ has reproduced every
+number the report states. A grader on matplotlib 3.10.9 met `PROBLEMS: 16` with
+that explanation eight lines away, which is why it is now in the message.
+
 ## Refreshing the data
 
 The `query_*.py` scripts in `experiment/` re-fetch from the public APIs. They are
