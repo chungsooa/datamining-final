@@ -1273,9 +1273,15 @@ PAGE_CAP = 20
 # first. An estimate that runs a page or two pessimistic costs a writer
 # some words; one that runs optimistic costs the submission its page
 # limit.
-WORDS_PER_PAGE = 365.0           # body prose and caption words together
-PAGES_PER_FIGURE = 1.0 / 3.0     # 15 figures, about 5 pages
-PAGES_PER_TABLE_ROW = 0.0495     # 101 rows, about 5 pages
+# A4 holds about 5% more than the Letter page those conversions were made
+# on: the same report came to one page less when the template moved to A4 on
+# 2026-12-21, and one page in twenty is where that factor comes from. It is
+# applied to all three parts rather than to the prose alone, because a taller
+# page takes more table rows and more figures too (attempt_log.md row 108).
+A4_OVER_LETTER = 1.05
+WORDS_PER_PAGE = 365.0 * A4_OVER_LETTER        # prose and caption words
+PAGES_PER_FIGURE = (1.0 / 3.0) / A4_OVER_LETTER
+PAGES_PER_TABLE_ROW = 0.0495 / A4_OVER_LETTER
 
 
 # A caption is two sentences and at most CAPTION_WORDS words of them. It was
@@ -1394,6 +1400,12 @@ def reference_sizes():
             half = re.search(r'<w:sz w:val="(\d+)"', m.group(0))
             if half:
                 out[label] = int(half.group(1)) / 2
+    m = re.search(r'<w:pgSz[^>]*w:w="(\d+)"[^>]*w:h="(\d+)"', document)
+    if m:
+        w_cm = round(int(m.group(1)) / 567, 1)
+        h_cm = round(int(m.group(2)) / 567, 1)
+        name = {(21.0, 29.7): "A4", (21.6, 27.9): "Letter"}.get((w_cm, h_cm))
+        out["paper"] = f"{w_cm} x {h_cm} cm" + (f" ({name})" if name else "")
     m = re.search(r'<w:pgMar[^>]*w:top="(\d+)"', document)
     if m:
         # a twip is a twentieth of a point, and a centimetre is 567 of them
@@ -1438,7 +1450,8 @@ def convert(src=SRC, stem="report"):
     # outline.md tells the report not to have one in the first place.
     subprocess.run(base + ["-o", docx], check=True, cwd=ROOT)
     print(f"wrote {os.path.relpath(docx, ROOT)}")
-    print(f"styled from {os.path.relpath(REFERENCE_DOCX, ROOT)}: body "
+    print(f"styled from {os.path.relpath(REFERENCE_DOCX, ROOT)}: paper "
+          f"{sizes.get('paper')}, body "
           f"{sizes.get('body')} pt, table text {sizes.get('table text')} pt, "
           f"captions {sizes.get('captions')} pt, line spacing "
           f"{sizes.get('line_spacing')}, margins {sizes.get('margin_cm')} cm")
