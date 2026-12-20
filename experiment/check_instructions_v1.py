@@ -129,8 +129,15 @@ def main():
         "n_tracked_outputs_identical":
             r"(\d{1,3})\s*(?:개의?\s*)?(?:추적 산출물|tracked outputs)",
     }
-    for rel in ["skill/evidence-report/SKILL.md", "skill/outline.md",
-                "skill/prompt.md", "skill/style.md"]:
+    # figure_notes_v1.md is in the reading list and the report is told to take
+    # the wording of each figure's limit from it, so a stale count there
+    # reaches the report as if it were a fact. One did: its first entry said
+    # "the ten databases" long after the count was 18, and a generated report
+    # wrote "10 databases" (attempt_log.md row 96).
+    SCANNED = ["skill/evidence-report/SKILL.md", "skill/outline.md",
+               "skill/prompt.md", "skill/style.md",
+               "experiment/figure_notes_v1.md"]
+    for rel in SCANNED:
         text = io.open(os.path.join(ROOT, rel), encoding="utf-8").read()
         # A table row is a cap table or a style table, where a bare number is
         # a column value and not a statement about the project; a quoted
@@ -152,8 +159,12 @@ def main():
                 if tok in WORDNUM:
                     # A style-rule example deliberately spells a number out to
                     # show what not to do. Those sit beside the word "not".
-                    around = prose[max(0, m.start() - 90):m.end() + 40].lower()
-                    if "not " in around or "아니라" in around:
+                    # The window has to be tight. At 90 characters it was
+                    # swallowing a real stale count whose sentence happened to
+                    # contain the word "not" further along - which is exactly
+                    # the case this check exists for (attempt_log.md row 96).
+                    around = prose[max(0, m.start() - 34):m.end() + 12].lower()
+                    if re.search(r"\bnot\b|아니라", around):
                         continue
                 said = WORDNUM.get(tok, int(tok) if tok.isdigit() else None)
                 if said is None:
@@ -165,7 +176,7 @@ def main():
                         f"report_facts.md's {key} is {facts[key]}")
 
     print(f"checked {len(checks)} cap tables and "
-          f"{len(watched)} derived facts across 4 instruction files")
+          f"{len(watched)} derived facts across {len(SCANNED)} files the report reads")
     if problems:
         for p in problems:
             print(f"  FAIL  {p}")
