@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Check the instruction files against the values they are supposed to quote.
+
+Three times now a number has been changed in one file and left stale in
+another: the word caps in SKILL.md section 6 against outline.md against
+build_report.py (attempt_log.md rows 74 and 84), and section 9's cap in three
+places (row 91). Every one of those was found by a person reading, which is
+not a check.
+
+This script fails if:
+  * the cap table in SKILL.md section 6 disagrees with build_report.py's BUDGET
+  * the cap table in outline.md disagrees with it
+  * a totals row disagrees with the sum of its own column
+  * an instruction file states a number for n_databases, n_build_steps_rerun
+    or n_tracked_outputs_identical that disagrees with report_facts.md
+
+It does not try to read every number in prose. It checks the ones that have
+actually gone stale, and the tables are the place numbers are supposed to live.
+
+Usage: python3 experiment/check_instructions_v1.py
+"""
+import importlib.util
+import io
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def load_budget():
+    spec = importlib.util.spec_from_file_location(
+        "build_report", os.path.join(ROOT, "report", "build_report.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.BUDGET
+
+
+# Heading text in each table -> BUDGET key. Both tables name the same eleven
+# sections, in the same order, in two languages.
+KEYS = ["abstract", "summary", "databases", "link", "mechanism",
+        "combination", "psychiatric", "variation", "attempt", "limitation",
+        "reference"]
+
+
+def table_rows(text, start_pattern):
+    """The (target, cap) pairs of the first cap table after start_pattern."""
+    m = re.search(start_pattern, text)
+    if not m:
+        return None
+    rows = []
+    for line in text[m.end():].splitlines():
+        st = line.strip()
+        if not st.startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [c.strip().strip("*_` ") for c in st.strip("|").split("|")]
+        nums = [c.replace(",", "") for c in cells if
+                re.fullmatch(r"\*{0,2}[\d,]+\*{0,2}", c.strip())]
+        if len(nums) >= 2:
+            rows.append((int(nums[0]), int(nums[1])))
+    return rows
+
+
+def main():
+    budget = load_budget()
+    want = [budget[k] for k in KEYS]
+    total = (sum(lo for lo, _ in want), sum(hi for _, hi in want))
+    problems = []
+
+    checks = [
+        ("skill/evidence-report/SKILL.md", r"\| 절 \| 목표 단어 \| 상한 단어"),
+        # Anchor on the header row, not on the first row: an anchor that
+        # matches a data row silently drops it, and the count then looks like
+        # a missing section.
+        ("skill/outline.md", r"\| heading \| target \| cap \|"),
+    ]
+    for rel, pat in checks:
+        path = os.path.join(ROOT, rel)
+        text = io.open(path, encoding="utf-8").read()
+        rows = table_rows(text, pat)
+        if rows is None:
+            problems.append(f"{rel}: the word-cap table was not found. If it "
+                            f"moved, this check has to move with it")
+            continue
+        body = [r for r in rows if r != total][:len(KEYS)]
+        if len(body) < len(KEYS):
+            problems.append(f"{rel}: the cap table has {len(body)} section "
+                            f"rows, build_report.py has {len(KEYS)}")
+            continue
+        for key, got, exp in zip(KEYS, body, want):
+            if got != exp:
+                problems.append(
+                    f"{rel}: section '{key}' reads target {got[0]}, cap "
+                    f"{got[1]}; build_report.py's BUDGET says {exp[0]} and "
+                    f"{exp[1]}. build_report.py is the one that enforces it")
+        if total in rows:
+            pass
+        else:
+            sums = [r for r in rows if r not in body]
+            if sums:
+                problems.append(
+                    f"{rel}: the totals row reads {sums[0]}; the columns of "
+                    f"this very table sum to {total}")
+
+    # Facts that instruction files are allowed to name, and must get right.
+    facts_path = os.path.join(ROOT, "skill", "report_facts.md")
+    facts_text = io.open(facts_path, encoding="utf-8").read()
+    facts = {}
+    for m in re.finditer(r"\|\s*`([a-z0-9_:]+)`\s*\|\s*([\d,]+)\s*\|",
+                         facts_text):
+        facts[m.group(1)] = int(m.group(2).replace(",", ""))
+    watched = ["n_databases", "n_build_steps_rerun",
+               "n_tracked_outputs_identical"]
+    # A quantity written as a word goes stale just as silently as a digit,
+    # and the title example in outline.md carried "eleven public databases"
+    # long after the count reached 18 (attempt_log.md row 91). The style rule
+    # forbids word-numbers in the report, which is exactly why the
+    # instruction files are where one survives.
+    WORDNUM = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+               "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+               "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+    PHRASE = {
+        "n_databases": r"(\d{1,3}|" + "|".join(WORDNUM) +
+                       r")\s*(?:개의?\s*)?(?:public\s+)?(?:데이터베이스|databases)",
+        "n_build_steps_rerun": r"(\d{1,3})\s*(?:개의?\s*)?(?:빌드 단계|build steps)",
+        "n_tracked_outputs_identical":
+            r"(\d{1,3})\s*(?:개의?\s*)?(?:추적 산출물|tracked outputs)",
+    }
+    for rel in ["skill/evidence-report/SKILL.md", "skill/outline.md",
+                "skill/prompt.md", "skill/style.md"]:
+        text = io.open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        # A table row is a cap table or a style table, where a bare number is
+        # a column value and not a statement about the project; a quoted
+        # phrase is a past draft's mistake being shown as one. Both produced
+        # false alarms, and a check that cries wolf gets switched off.
+        prose = "\n".join("" if ln.lstrip().startswith("|") else ln
+                          for ln in text.splitlines())
+        for key in watched:
+            if key not in facts:
+                continue
+            for m in re.finditer(PHRASE[key], prose, re.IGNORECASE):
+                before = prose[max(0, m.start() - 2):m.start()]
+                after = prose[m.end():m.end() + 2]
+                if ('"' in before or "\u201c" in before) and \
+                        ('"' in after or "\u201d" in after or
+                         '"' in prose[m.end():m.end() + 30]):
+                    continue
+                tok = m.group(1).lower()
+                if tok in WORDNUM:
+                    # A style-rule example deliberately spells a number out to
+                    # show what not to do. Those sit beside the word "not".
+                    around = prose[max(0, m.start() - 90):m.end() + 40].lower()
+                    if "not " in around or "아니라" in around:
+                        continue
+                said = WORDNUM.get(tok, int(tok) if tok.isdigit() else None)
+                if said is None:
+                    continue
+                if said != facts[key]:
+                    line = prose[:m.start()].count("\n") + 1
+                    problems.append(
+                        f"{rel} line {line}: '{m.group(0).strip()}' but "
+                        f"report_facts.md's {key} is {facts[key]}")
+
+    print(f"checked {len(checks)} cap tables and "
+          f"{len(watched)} derived facts across 4 instruction files")
+    if problems:
+        for p in problems:
+            print(f"  FAIL  {p}")
+        print(f"\n{len(problems)} problem(s). The instruction files and the "
+              f"script that enforces them have to say the same thing.")
+        return 1
+    print("\nall clear - the instruction files agree with build_report.py "
+          "and report_facts.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

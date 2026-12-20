@@ -196,6 +196,26 @@ def main():
         if fails:
             problems.append(f"{name} reports {fails} failed self-check(s)")
 
+    # The instruction files are part of what is being reproduced: a grader
+    # hands the repository to a model and the model follows them. A stale cap
+    # or a stale count in there breaks the run just as surely as a bad CSV,
+    # and three of those were found by a person reading rather than by a
+    # check (attempt_log.md row 91). This is a check, not a build step, so it
+    # does not change the build-step count.
+    lines.append("\n## Instruction files against the scripts that enforce them\n")
+    rc = subprocess.run([sys.executable,
+                         os.path.join(HERE, "check_instructions_v1.py")],
+                        capture_output=True, text=True)
+    out = (rc.stdout or "").strip()
+    lines.append("```")
+    lines.append(out if out else "(no output)")
+    lines.append("```")
+    print(("ok   " if rc.returncode == 0 else "FAIL ")
+          + "check_instructions_v1.py")
+    if rc.returncode != 0:
+        problems.append("the instruction files disagree with "
+                        "build_report.py or report_facts.md; see above")
+
     lines.append("\n## Verdict\n")
     if problems:
         lines.append(f"**{len(problems)} problem(s) found.**\n")

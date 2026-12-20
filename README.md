@@ -25,13 +25,24 @@ rule in `skill/` and generating again.
 **Does that hold on another model?** It was tested rather than asserted. A
 Claude agent that knew nothing about the project was given `skill/prompt.md` and
 nothing else; it proposed the same combination for the same reasons, listed the
-same counter-examples, stated the same database count, passed the checker and
-measured 15 pages. Its output is kept at
+same counter-examples, stated the same database count, passed the checker and came in
+under the page cap. Its output is kept at
 `experiment/crosscheck/report_claude_v1.md`, as a record of the test and not as
 a report; `report/` holds the final report alone. Details are under "Does the
 skill reproduce on another model?" below.
 
 **What it is built on:** 18 public databases, listed under "Databases used".
+
+**Where each scoring item is answered.** One row per item, with the thing to
+open rather than a claim about it.
+
+| scoring item | where it is answered |
+|---|---|
+| Diversity of databases | 18 of them, listed under "Databases used" below and in Table 1 of the report. Every row has an extract file in `data/`; a database with no extract is not counted. `skill/report_facts.md` derives the count, so the title, the abstract and section 2 cannot disagree |
+| Linkage between databases | `experiment/fig_05_integration_map.png` draws every join actually performed and the identifier each was made on. Section 3 of the report walks it. The joins are on Entrez GeneID, CAS number, UniProt accession and PMID, and the places a join failed are written down rather than dropped |
+| Visualisation with matplotlib | 15 figures in the report, built by the scripts in `experiment/`; `experiment/figure_notes_v1.md` gives, for each, what it shows and what it cannot be used to say. Every figure carries its source and retrieval date, and missing data is drawn as missing |
+| Reproducibility through the skill | `skill/evidence-report/SKILL.md` is the instruction sheet; `python3 experiment/verify_reproduction.py` reruns the build and compares every output byte for byte; `python3 experiment/check_instructions_v1.py` checks the instruction files against the script that enforces them. Tested on a second model - see above |
+| Extra credit | Section 6 (psychiatric association, Figure 13 and Table 4) and section 7 (interindividual variation, Figures 14-15 and Table 5). The report is held under the page cap by `report/estimate_pages.py` |
 
 **The three files worth opening first:** `skill/evidence-report/SKILL.md` for
 the rules the report obeys, `skill/report_facts.md` for every number it is
