@@ -19,3 +19,8 @@ openpyxl==3.1.5
 #   apt-get install autodock-vina        # provides `vina` (1.2.5 here)
 rdkit==2026.9.3
 openbabel-wheel==3.1.1.23
+
+# report/reference.docx is committed, so converting the report needs pandoc
+# alone. Rebuilding that template with report/build_reference_docx.py needs
+# python-docx as well.
+python-docx==1.2.0

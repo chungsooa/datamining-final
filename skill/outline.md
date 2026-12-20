@@ -1,9 +1,11 @@
 # Report outline and word budget
 
-Total target: **about 3,745 words of prose**, 15 figures, 7 tables. Measured
-with `report/estimate_pages.py`, that lands at **17 pages**. The cap is 20, and
-being well under it is worth marks, so treat the targets as ceilings and not as
-quotas to fill. The target was cut from 3,950 on 2026-12-19: every section whose
+Total target: **about 3,745 words of prose**, 15 figures, 7 tables. The cap is
+20 pages, and being well under it is worth marks, so treat the targets as
+ceilings and not as quotas to fill. `report/estimate_pages.py` prints the
+measured page count and is the only place to read it from; a page count
+written into this file goes stale the next time a figure, a table or the
+template changes, and one did (attempt_log.md row 102). The target was cut from 3,950 on 2026-12-19: every section whose
 content a table or a figure already carries was shortened, and the combination
 section and the limitations were not. **A counter-example, an absence or a
 limit is never cut for length.**
@@ -11,6 +13,12 @@ limit is never cut for length.**
 Words in a table cell and words in a figure do not count against the budget, and
 `report/build_report.py --check` does not count them. When a section runs long,
 the fix is to move prose into a table, never to delete a table and keep prose.
+
+**That is the fix for a word count and not for a page count, and the two pull
+in opposite directions.** Measured by part, the tables are about 8 of this
+report's pages and the prose about 7, so a sentence moved into a table takes
+more paper than it did as a sentence. If the conversion reports the report
+over 20 pages, cut prose; do not move it.
 
 **This file says what each section has to contain, not how to word it.** Every
 sentence of the report is written by the model. `report/build_report.py` reads
@@ -674,7 +682,7 @@ before delivering.
 
 The conversion step inserts every figure at 4.0 inches wide, about two thirds
 of the body width, so that one figure does not take a whole page, and
-it prints the measured page count of the pdf. The target is 17 pages. If that
-count is over 20, do not shrink the figures or the type: move prose into the
-section's table first, and only then look for two figures that make the same
-comparison and say which one you would drop.
+it prints the measured page count of the pdf. The cap is 20. If the count is
+over it, do not shrink the figures or the type and do not move prose into a
+table: cut prose, starting with the sections the same output shows furthest
+over their target, and keep every counter-example, absence and limit.

@@ -220,6 +220,25 @@ def main():
                 f"notes and numbers from the fact sheet, so a number here "
                 f"that is not there cannot legally be written down")
 
+    # A page count written into an instruction file is a measurement of a
+    # layout that keeps changing - a figure, a table or the Word template
+    # moves it - and five files were still saying 17 pages after the template
+    # fixed the body size at 11 pt and the real count became 20
+    # (attempt_log.md row 102). Only the cap may be written down; the current
+    # count is read from estimate_pages.py. Single digits are left alone:
+    # those are statements about part of a page, not about the report.
+    cap = _build_report().PAGE_CAP
+    for rel in SCANNED:
+        text = io.open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for m in re.finditer(r"(?<![\w.,])(\d{2})\s*(?:쪽|pages)", text):
+            if int(m.group(1)) == cap:
+                continue
+            line = text[:m.start()].count("\n") + 1
+            problems.append(
+                f"{rel} line {line}: '{m.group(0).strip()}' - only the cap "
+                f"({cap}) may be written into an instruction file. The "
+                f"current count comes from report/estimate_pages.py")
+
     # outline.md now carries each section's target as an instruction with the
     # number in it, and each figure's image line in full. Both are copies of
     # something else - the target of BUDGET, the file name of a file on disk -

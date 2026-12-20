@@ -1150,10 +1150,61 @@ def page_count(pdf):
     return int(m.group(1)) if m else None
 
 
+# The Word template the conversion styles from. Without it pandoc uses its
+# own, which sets the body to 12 pt and leaves the margins to whatever the
+# reader's Word defaults to; readability is a graded item, so the sizes are
+# fixed in a committed file (report/build_reference_docx.py writes it).
+REFERENCE_DOCX = os.path.join(HERE, "reference.docx")
+
+
+def reference_sizes():
+    """The point sizes reference.docx sets, read straight out of its XML.
+
+    Reading them needs no third-party package, so the conversion can report
+    what the report is about to be typeset at even on a machine that cannot
+    rebuild the template.
+    """
+    import zipfile
+    try:
+        with zipfile.ZipFile(REFERENCE_DOCX) as z:
+            styles = z.read("word/styles.xml").decode("utf-8")
+            document = z.read("word/document.xml").decode("utf-8")
+    except (OSError, KeyError, zipfile.BadZipFile):
+        return None
+    out = {}
+    for sid, label in (("Normal", "body"), ("Compact", "table text"),
+                       ("Caption", "captions")):
+        m = re.search(r'<w:style [^>]*w:styleId="%s"[ >].*?</w:style>' % sid,
+                      styles, re.S)
+        if m:
+            half = re.search(r'<w:sz w:val="(\d+)"', m.group(0))
+            if half:
+                out[label] = int(half.group(1)) / 2
+    m = re.search(r'<w:pgMar[^>]*w:top="(\d+)"', document)
+    if m:
+        # a twip is a twentieth of a point, and a centimetre is 567 of them
+        out["margin_cm"] = round(int(m.group(1)) / 567, 1)
+    m = re.search(r'<w:style [^>]*w:styleId="Normal"[ >].*?</w:style>',
+                  styles, re.S)
+    if m:
+        line = re.search(r'w:line="(\d+)"', m.group(0))
+        if line:
+            out["line_spacing"] = round(int(line.group(1)) / 240, 2)
+    return out
+
+
 def convert(src=SRC, stem="report"):
     if not shutil.which("pandoc"):
         print("pandoc not found; cannot convert. Install pandoc or convert "
               "report.md by hand.")
+        return 1
+    sizes = reference_sizes()
+    if sizes is None:
+        print(f"FAIL: {os.path.relpath(REFERENCE_DOCX, ROOT)} is missing. "
+              f"Without it pandoc styles the report from its own template, "
+              f"the body comes out at 12 pt and the margins are left to the "
+              f"reader's Word. Rebuild it with "
+              f"report/build_reference_docx.py --overwrite.")
         return 1
     with open(src, encoding="utf-8") as f:
         sized, n_sized = size_images(f.read())
@@ -1166,9 +1217,17 @@ def convert(src=SRC, stem="report"):
     pdf = os.path.join(HERE, f"{stem}.pdf")
     base = ["pandoc", tmp, "--resource-path",
             os.pathsep.join([HERE, os.path.join(ROOT, "experiment")]),
-            "--toc", "--toc-depth=2"]
+            f"--reference-doc={REFERENCE_DOCX}"]
+    # No table of contents. pandoc writes a field that Word fills in when the
+    # reader updates it and LibreOffice leaves empty, so the pdf that gets
+    # read carried a bare "Table of Contents" line with nothing under it - and
+    # outline.md tells the report not to have one in the first place.
     subprocess.run(base + ["-o", docx], check=True, cwd=ROOT)
     print(f"wrote {os.path.relpath(docx, ROOT)}")
+    print(f"styled from {os.path.relpath(REFERENCE_DOCX, ROOT)}: body "
+          f"{sizes.get('body')} pt, table text {sizes.get('table text')} pt, "
+          f"captions {sizes.get('captions')} pt, line spacing "
+          f"{sizes.get('line_spacing')}, margins {sizes.get('margin_cm')} cm")
     os.remove(tmp)
     # LibreOffice gives a pdf that matches the docx, which is what gets read
     if shutil.which("soffice"):
@@ -1186,12 +1245,20 @@ def convert(src=SRC, stem="report"):
                     # The brief gives a hard page limit, so this is a FAIL and
                     # not a note: the file exists, but it is not submittable
                     # at this length (attempt_log.md row 96).
+                    # "Move prose into a table" was the advice here until
+                    # the pages were measured by part: the tables are about
+                    # 8 of this report's pages and the prose about 7, so
+                    # moving a sentence into a table makes the report longer
+                    # on paper while making it shorter by the word count
+                    # (attempt_log.md row 102).
                     print(f"FAIL: the report is {pages - PAGE_CAP} page(s) "
-                          "over the cap of "
-                          f"{PAGE_CAP}. Do not shrink the figures or the "
-                          "type. Move prose into the section's table first, "
-                          "and only then look for two figures that make the "
-                          "same comparison (SKILL.md section 3.1).")
+                          f"over the cap of {PAGE_CAP}. Do not shrink the "
+                          "figures or the type, and do not move prose into a "
+                          "table - a table row costs more paper than the "
+                          "sentence it replaces. Cut prose, starting with "
+                          "the sections furthest over their target above, "
+                          "and keep every counter-example, absence and "
+                          "limit (SKILL.md section 6).")
                     return 1
     return 0
 

@@ -42,7 +42,7 @@ open rather than a claim about it.
 | Linkage between databases | `experiment/fig_05_integration_map.png` draws every join actually performed and the identifier each was made on. Section 3 of the report walks it. The joins are on Entrez GeneID, CAS number, UniProt accession and PMID, and the places a join failed are written down rather than dropped |
 | Visualisation with matplotlib | 15 figures in the report, built by the scripts in `experiment/`; `experiment/figure_notes_v1.md` gives, for each, what it shows and what it cannot be used to say. Every figure carries its source and retrieval date, and missing data is drawn as missing |
 | Reproducibility through the skill | `skill/evidence-report/SKILL.md` is the instruction sheet; `python3 experiment/verify_reproduction.py` reruns the build and compares every output byte for byte; `python3 experiment/check_instructions_v1.py` checks the instruction files against the script that enforces them. Tested on a second model - see above |
-| Extra credit | Section 6 (psychiatric association, Figure 13 and Table 4) and section 7 (interindividual variation, Figures 14-15 and Table 5). The report is held under the page cap by `report/estimate_pages.py` |
+| Extra credit | Section 6 (psychiatric association, Figure 13 and Table 4) and section 7 (interindividual variation, Figures 14-15 and Table 5). The report is held under the page cap by `report/estimate_pages.py`, and the body size, table and caption sizes, line spacing and margins are fixed in `report/reference.docx` rather than left to a converter default |
 
 **The three files worth opening first:** `skill/evidence-report/SKILL.md` for
 the rules the report obeys, `skill/report_facts.md` for every number it is
@@ -185,8 +185,8 @@ deliverable.
 It proposed the same combination, permethrin + piperonyl butoxide, for the same
 reasons in the same order, listed the same counter-examples including the ones
 that weaken the pair, stated the same database count, passed
-`build_report.py --check` with no problems, and measured 15 pages. The
-conclusions did not move.
+`build_report.py --check` with no problems, and converted to 20 pages against
+a cap of 20. The conclusions did not move.
 
 It also found four faults in the instructions, which are fixed and recorded in
 `experiment/attempt_log.md` rows 73 to 76: stale numbers left in example
