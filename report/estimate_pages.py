@@ -160,6 +160,12 @@ def main():
     print(f"stand-in written: {os.path.relpath(src, ROOT)}")
     print(f"  prose words   {n_words}")
     print(f"  figures       {fig_n}")
+    est, parts = br.estimated_pages("\n".join(out))
+    print(f"  estimated     {est} pages before converting "
+          f"(prose {parts['prose']:.1f} + figures {parts['figures']:.1f} + "
+          f"tables {parts['tables']:.1f}); the conversion below is the "
+          f"measurement, and this line is what `build_report.py --check` "
+          f"prints when nobody converts anything")
     rc = br.convert(src=src, stem="report_layout_sample")
     os.remove(src)
     # the stand-in is a measuring stick, not a deliverable: nothing of it is
@@ -169,6 +175,12 @@ def main():
         if os.path.exists(q):
             os.remove(q)
 
+    # The estimate is fitted to the project owner's own conversion of the
+    # written report, which runs a page or two longer than this container's,
+    # so the estimate printed above a conversion done here will read high.
+    # That is the intended direction: the machine a grader converts on has
+    # the real fonts (attempt_log.md row 106).
+    #
     # A stand-in is filler at the right word count; a written report also
     # carries three-sentence captions, a sentence under every figure and
     # reference lines of real length. The cross-model report is the only
@@ -188,6 +200,11 @@ def main():
         with open(src2, "w", encoding="utf-8") as fh:
             fh.write(current_caveat_rule(
                 open(CROSSCHECK, encoding="utf-8").read()))
+        est2, parts2 = br.estimated_pages(
+            current_caveat_rule(open(CROSSCHECK, encoding="utf-8").read()))
+        print(f"  estimated     {est2} pages before converting "
+              f"(prose {parts2['prose']:.1f} + figures "
+              f"{parts2['figures']:.1f} + tables {parts2['tables']:.1f})")
         rc2 = br.convert(src=src2, stem="report_crosscheck_sample")
         os.remove(src2)
         for ext in (".docx", ".pdf"):

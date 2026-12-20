@@ -203,12 +203,18 @@ that weaken the pair, stated the same database count, passed
 cap. The conclusions did not move.
 
 That report is kept exactly as it was generated, so it is checked against the
-rules of the day it was written. Section 9's table has since been cut from
-every caveat to the twelve whose discovery changed an answer, so
-`build_report.py --check` now reports one finding against it - the length of
-that table - and nothing else. `report/estimate_pages.py` measures it with
-section 9 brought to the current rule and reports 19 pages against the cap of
-20; as generated it is 21.
+rules of the day it was written, and two rules have changed since. Section 9's
+table has been cut from every caveat to the twelve whose discovery changed an
+answer, and the word targets have been cut to what the paper holds, so
+`build_report.py --check` now reports two findings against it - the length of
+that table, and its length in pages at the targets that hold now - and nothing
+else. `report/estimate_pages.py` converts it with section 9 brought to the
+current rule, and the conversion in this project's container comes in under
+the cap of 20. The page count moves by a page or two with the machine that
+converts it: font substitution and paper size, not content. The estimate the
+checker prints without converting is fitted to the longest of the machines
+this template has been converted on, so a report that passes the estimate
+passes the conversion.
 
 It also found four faults in the instructions, which are fixed and recorded in
 `experiment/attempt_log.md` rows 73 to 76: stale numbers left in example

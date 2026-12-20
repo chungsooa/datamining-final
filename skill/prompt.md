@@ -35,11 +35,18 @@ the environment and nothing else:
 export UPSTAGE_API_KEY=...        # do not commit this
 cd skill
 python3 run_solar.py              # writes ../report/report_draft.md
+python3 run_solar.py --rounds 6   # the same, with more repair rounds
 python3 run_solar.py --check      # word counts per section against outline.md
 ```
 
 The script sends exactly the prompt below with the same five files attached, so
 the two routes are interchangeable.
+
+It also runs the loop for you: it writes the draft, runs
+`report/build_report.py --check` on it, sends the problems back to the model,
+and repeats until the checker reports none or the round limit is reached
+(4 by default). Route A is the same loop done by hand, and it is not optional
+in either route - the one run that passed took four rounds.
 
 ---
 
@@ -139,12 +146,45 @@ section over its own target, four values in one sentence, a phrase that matches
 the instruction files. Warnings are printed in full and do not stop the
 conversion: read them, fix what is quick, and do not spend the run on them.
 
+**Run the checker, fix, and run it again, until it reports no problems.** One
+pass is not the job. After writing the report, run
+
+```bash
+python3 report/build_report.py --check report/report.md
+```
+
+read the problem list, fix every problem, and run the same command again on
+the file you just fixed. That command also prints an **estimated page count**,
+worked out from the words, the figures and the table rows without converting
+anything, so the page limit is visible in the same run as everything else; an
+estimate over the limit is a problem like any other. Repeat until the line "no problems found by the
+mechanical checks" is printed. A fix can introduce a problem of its own - a
+sentence rewritten to drop a number can take the section over its length, and
+a figure moved can put the caption numbers out of order - so the only
+evidence that the report is finished is a clean run, not a round of edits. Four
+rounds is a normal number. If a problem survives three rounds because the
+instruction and the checker contradict each other, stop and report that
+problem with both quotes rather than editing the report further: the
+contradiction is in this folder and cannot be written around.
+
+**The cap is not the goal - the target is.** Each section of `outline.md`
+opens with its target, and the checker prints the target beside the cap. A
+section written up to its cap is not a section that passed; the caps cannot
+all be spent at once, because the report at the sum of the caps runs over the
+page limit. Writing to the targets is what leaves the report inside it.
+
 **If a section will not fit its cap, stop and say so.** Do not shave single
 words to get under a cap: deleting an article or a connective makes the writing
-worse and uses the whole run. Move what the sentences carry into a table or a
-figure first - table cells are not counted, and a table's caption line is not
-counted either. If the section is still over, report which section is over by
-how many words and what it is carrying, and stop there. Never delete a
+worse and uses the whole run. If the problem is the **word** count, move what
+the sentences carry into a table or a figure first - table cells are not
+counted, and a table's caption line is not counted either. If the problem is
+the **page** count, do the opposite: shorten the sentences and leave the
+tables where they are. Converted and measured by part, this report's table
+rows take about as much paper as all fifteen figures do, so a sentence moved
+into a table comes off the word count and goes onto the page count. Shrinking
+the figures does nothing at all - the same report converted to the same page
+count at two widths. If the section is still over, report which section is
+over by how many words and what it is carrying, and stop there. Never delete a
 counter-example, an absence or a limit to fit. The caps are measured from what
 a report actually wrote, so a cap that cannot be met is more likely to be the
 thing that is wrong than the report is.

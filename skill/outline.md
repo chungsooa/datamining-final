@@ -11,14 +11,23 @@ section and the limitations were not. **A counter-example, an absence or a
 limit is never cut for length.**
 
 Words in a table cell and words in a figure do not count against the budget, and
-`report/build_report.py --check` does not count them. When a section runs long,
-the fix is to move prose into a table, never to delete a table and keep prose.
+`report/build_report.py --check` does not count them. When a section runs long
+in **words**, the fix is to move prose into a table, never to delete a table and
+keep prose.
 
 **That is the fix for a word count and not for a page count, and the two pull
-in opposite directions.** Measured by part, the tables are about 8 of this
-report's pages and the prose about 7, so a sentence moved into a table takes
-more paper than it did as a sentence. If the conversion reports the report
-over 20 pages, cut prose; do not move it.
+in opposite directions.** Converted and measured by part, the tables are about
+7 of this report's pages, the figures about 7, and the prose with its captions
+about 9, so a sentence moved into a table takes more paper than it did as a
+sentence. `--check` prints an estimated page count without converting
+anything; when it is at or over the limit, shorten sentences and do not move
+them. Shrinking the figures is not a lever either: the same report converted
+to the same page count at 4.0 and at 3.4 inches.
+
+**Write to the target, not to the cap.** Every section at its cap comes to a
+report the page limit cannot hold; the targets are what was measured against
+the paper. A section under its target is not a section that failed to fill a
+quota.
 
 **This file says what each section has to contain, not how to word it.** Every
 sentence of the report is written by the model. `report/build_report.py` reads
