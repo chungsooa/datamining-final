@@ -63,6 +63,16 @@ def pick_source(given=None):
 # The targets are the same measurement, not a wish: they sit at about what
 # that run wrote, so report/estimate_pages.py measures the layout of a report
 # that exists rather than one nobody has written.
+#
+# Cut again on 2026-12-21, this time against measured pages rather than
+# against another word count. Converting the written cross-model report for
+# the first time put it at 20 pages against a cap of 20, on 2,914 words of
+# prose - 800 words under the target then in force, so a report written to
+# that target would have been over the limit. The targets now total 2,500,
+# distributed in the proportions that report actually used, and the caps sit
+# 20 per cent above each target, which keeps every section that report wrote
+# inside its cap and puts the total cap at about the 20-page mark
+# (attempt_log.md row 103).
 BUDGET = {
     # Cut on 2026-12-19 from a 4,250-word target to 2,980. The course marks a
     # shorter report higher at equal content, and the stand-in measured 19
@@ -70,8 +80,8 @@ BUDGET = {
     # be added. Nothing was dropped to make room: the sections whose content
     # a table or a figure already carries were cut, and the counter-examples,
     # the absences and the limits were not touched.
-    "abstract": (150, 190),
-    "summary": (70, 120),
+    "abstract": (100, 120),
+    "summary": (90, 110),
     # Table 1 already gives every database, what was taken from it and the
     # file. The prose here says how the extracts were chosen, not what is in
     # them, so it does not need to walk the table.
@@ -79,31 +89,31 @@ BUDGET = {
     # carries. The limit a figure cannot settle now lives in the figure's
     # caption, which is not counted here, instead of being written twice
     # (attempt_log.md row 94).
-    "databases": (370, 470),
-    "link": (345, 440),
+    "databases": (275, 330),
+    "link": (265, 320),
     # Section 4 was one section carrying the mechanism, the assay roles, two
     # docking figures, the three-method comparison, the sensitivity test, the
     # combination and the counter-examples. It ran over budget in every draft
     # (2,091 / 1,424 / 1,990 words against 1,400), so it was split in two
     # rather than squeezed a fourth time.
-    "mechanism": (685, 890),
+    "mechanism": (380, 455),
     # Not cut. This section carries the required content (3) and every
     # counter-example to it.
-    "combination": (1125, 1370),
+    "combination": (545, 655),
     # The figure and the table carry the numbers in both of these.
-    "psychiatric": (150, 220),
-    "variation": (280, 370),
+    "psychiatric": (95, 115),
+    "variation": (175, 210),
     # Table 6 carries the attempts; the prose names the lesson of each.
-    "attempt": (175, 240),
+    "attempt": (95, 115),
     # Limitations is 150 words of prose, not 600. The caveats go in a table,
     # which this script does not count, because 18 caveats written out as
     # sentences overran the old cap in every draft (SKILL.md section 6).
-    "limitation": (135, 170),
+    "limitation": (95, 115),
     # The reference list is not prose, but it is text on the page and it has
     # to be checked like everything else: a section with no budget entry is a
     # section the checker never looks at (attempt_log.md row 33). 18 to 20
     # full citations run to about 400 words.
-    "reference": (260, 600),
+    "reference": (395, 475),
 }
 
 BANNED = ["proves", "proven", "demonstrates", "demonstrate", "confirms",
@@ -908,14 +918,34 @@ def check(text, strict):
             f"order of appearance. Keep the file names and renumber the "
             f"captions (SKILL.md section 3.1)")
 
-    # The caveats belong in a table, which is why the prose cap is 150 words.
+    # The caveats belong in a table, which is why the prose cap is short. The
+    # table used to take every caveat the fact sheet states - 36 rows of
+    # sentences, about a page and a half of a 20-page limit, for content the
+    # brief does not ask for. It now takes the ones whose discovery changed an
+    # answer, and the count comes from the fact sheet rather than from a
+    # number written here (attempt_log.md row 103).
+    allowed = facts_value("n_caveats_in_table_7")
     for head, body in secs:
         if "limitation" in head.lower():
-            if not any(l.strip().startswith("|") for l in body.splitlines()):
+            rows = [l for l in body.splitlines() if is_table_line(l.strip())]
+            if not rows:
                 problems.append(
                     "section 9 has no table. The caveats go in a table with "
                     "columns # / caveat / what it affects, and only the "
                     "reading of it is prose (SKILL.md section 6)")
+            elif allowed is not None:
+                # head row and the head/body rule are not caveats
+                data = [l for l in rows
+                        if not re.match(r"^\s*\|[\s:|-]+\|\s*$", l)]
+                if len(data) - 1 > allowed:
+                    problems.append(
+                        f"Table 7 has {len(data) - 1} data rows and the fact "
+                        f"sheet allows {allowed}: the table carries the "
+                        f"caveats whose discovery changed an answer, which "
+                        f"the sentence under the caveat list in "
+                        f"report_facts.md names one by one. The rest are "
+                        f"named in a sentence, not tabulated (outline.md "
+                        f"section 9)")
 
     # every number in the report should trace to report_facts.md
     known = facts_numbers()

@@ -739,5 +739,7 @@
  "n_build_steps_rerun": 18,
  "n_build_steps_ok": 18,
  "n_tracked_outputs_identical": 29,
- "n_tracked_outputs_changed": 0
+ "n_tracked_outputs_changed": 0,
+ "n_caveats_total": 36,
+ "n_caveats_in_table_7": 12
 }
