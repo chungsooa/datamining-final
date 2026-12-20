@@ -30,7 +30,7 @@ SECTIONS = [
     ("Abstract", "abstract", [], 0),
     ("1. Summary", "summary", [], 0),
     ("2. Databases and what was extracted", "databases",
-     ["fig_01_db_coverage.png", "fig_14_y_confound_v1.png"], 1),
+     ["fig_01_db_coverage.png", "fig_14_y_confound_v1.png"], 2),
     ("3. How the data were linked", "link",
      ["fig_05_integration_map.png", "fig_06_literature_support.png"], 0),
     ("4. Mechanism and measurements", "mechanism",
@@ -49,8 +49,19 @@ SECTIONS = [
     ("10. References", None, [], 0),
 ]
 
-TABLE_ROWS = {1: 10, 2: 12}        # rows a table of that index tends to have
+# The shape of each table as (rows, columns, characters per row), measured
+# off the one report that has been written and has passed the checks,
+# experiment/crosscheck/report_claude_v1.md, in the order the tables appear.
+# The stand-in used to put ten four-column rows of "a value" in every table,
+# which is about a third of the text a real row carries, and it was reporting
+# 17 pages for a report that converts to 26 (attempt_log.md row 102). A table
+# whose cells wrap over three lines costs three times a table whose cells do
+# not, and the tables are 8 of this report's pages.
+TABLES = [(18, 5, 151), (16, 5, 58), (10, 7, 115), (10, 3, 228),
+          (6, 3, 68), (11, 4, 32), (9, 3, 241), (36, 3, 148)]
 N_REFERENCES = 18
+CROSSCHECK = os.path.join(ROOT, "experiment", "crosscheck",
+                          "report_claude_v1.md")
 
 FILLER = ("The measured records support this step and the counter-evidence "
           "beside it is reported in the same paragraph rather than deferred "
@@ -65,10 +76,14 @@ def words(n):
     return " ".join(out)
 
 
-def table(n_rows, n_cols=4, lead="column"):
+def table(shape, lead="column"):
+    """A table of that measured shape, cells padded to the measured width."""
+    n_rows, n_cols, chars = shape
+    per = max(7, chars // n_cols)
+    cell = (FILLER * 4)[:per].strip()
     head = "| " + " | ".join(f"{lead} {i+1}" for i in range(n_cols)) + " |"
     rule = "|" + "---|" * n_cols
-    body = ["| " + " | ".join("a value" for _ in range(n_cols)) + " |"
+    body = ["| " + " | ".join(cell for _ in range(n_cols)) + " |"
             for _ in range(n_rows)]
     return "\n".join([head, rule] + body)
 
@@ -77,6 +92,7 @@ def main():
     out = ["% Evidence integration across public databases",
            "% Generated stand-in for layout measurement", ""]
     fig_n = 0
+    next_table = [0]
     for head, key, figs, n_tables in SECTIONS:
         out.append(f"## {head}" if head != "Abstract" else "## Abstract")
         out.append("")
@@ -96,10 +112,12 @@ def main():
             out.append("One sentence of interpretation under the figure, and "
                        "a second naming the limit it carries.")
             out.append("")
-        for i in range(n_tables):
-            out.append(table(TABLE_ROWS.get(i + 1, 10)))
+        for _ in range(n_tables):
+            out.append(table(TABLES[next_table[0]] if next_table[0]
+                             < len(TABLES) else TABLES[-1]))
+            next_table[0] += 1
             out.append("")
-        if head.startswith("9."):
+        if head.startswith("10."):
             for i in range(N_REFERENCES):
                 out.append(f"{i+1}. Author A, Author B. A title of about "
                            f"twelve words that runs to a second line. "
@@ -121,6 +139,23 @@ def main():
         q = os.path.join(HERE, "report_layout_sample" + ext)
         if os.path.exists(q):
             os.remove(q)
+
+    # A stand-in is filler at the right word count; a written report also
+    # carries three-sentence captions, a sentence under every figure and
+    # reference lines of real length. The cross-model report is the only
+    # report that exists and has passed the checks, so it is measured too,
+    # and it is the number to trust: the stand-in read 17 pages while that
+    # report converted to 26 (attempt_log.md row 102).
+    if os.path.exists(CROSSCHECK):
+        print()
+        print(f"the written cross-model report, measured the same way "
+              f"({os.path.relpath(CROSSCHECK, ROOT)}):")
+        rc2 = br.convert(src=CROSSCHECK, stem="report_crosscheck_sample")
+        for ext in (".docx", ".pdf"):
+            q = os.path.join(HERE, "report_crosscheck_sample" + ext)
+            if os.path.exists(q):
+                os.remove(q)
+        rc = rc or rc2
     return rc
 
 
