@@ -70,6 +70,35 @@ copied into the submission folders and which were left out, with a checksum for
 each. It is a record of that selection, not a listing of the repository as it
 stands now.
 
+### Which version of a script is the final one
+
+Nothing in `experiment/` is deleted when a later version replaces it. Three of
+this project's findings are corrections of an earlier script, and
+`experiment/attempt_log.md` cites those scripts by name, so the superseded
+versions are the record of what was tried rather than clutter. Eight filenames
+therefore come in two, three or four versions. This table says which one the
+report stands on; `experiment/script_versions_v1.py` writes it, checks it
+against the folder and against the steps the reproduction runs, and fills the
+`note` column of `MANIFEST.csv` with the same answer.
+
+<!-- begin script versions (experiment/script_versions_v1.py) -->
+
+| family | the one to read | what it does |
+|---|---|---|
+| `add_entrez_ids_mygene*` (4 files) | `add_entrez_ids_mygene_v3.py` | resolves gene symbols to Entrez IDs through MyGene.info and writes `data/gene_ids_v3.csv`. The gene list the report is built on is `data/union_gene_ids_v1.csv`, from `map_union_genes_v1.py` |
+| `query_ctd_gene_first*` (3 files) | `query_ctd_gene_first_v3.py` | queries CTD gene-first and writes `ctd_gene_chemical_v3.csv` and `ctd_pyrethroid_hits_v3.csv` |
+| `ctd_overlap_stats*` (2 files) | `ctd_overlap_stats_v2.py` | counts how far the CTD exports overlap the 24-gene panel |
+| `build_gene_evidence_table*` (2 files) | `build_gene_evidence_table_v3.py` | builds the per-gene evidence table the report's first figure draws from; the reproduction runs it as its first build step |
+| `build_network*` (3 files) | `build_network_v3.py` | draws the early STRING/CTD network panels (`fig_network_A_geo_genes_v3.png` and the two beside it) |
+| `build_repo*` (2 files) | `build_repo_v6.py` | assembled the submission folders when they lived under `repo/` |
+| `_an.py`, `_an2.py`, `_an3.py`, `_raw.py`, `inspect_ctd.py`, `inspect_ctd2.py`, `test_mygene_lookup.py` | none of them | nothing that survives |
+
+<!-- end script versions -->
+
+Every figure and table in the report is built by a script the reproduction
+runs, and `experiment/reproduction_check.md` lists those by name: a script
+that is not in that list did not make anything the report shows.
+
 ## Databases used
 
 **18 databases.** They are the rows of Table 1, which is built from
