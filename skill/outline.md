@@ -733,6 +733,20 @@ conversion.
 
 ---
 
+## Table rules
+
+- **Keep a table to six columns or fewer.** A4 holds about six columns of
+  readable text. A nine-column table was submitted once and the converter
+  broke the compound names across lines, so the page read "bifenthri n" and
+  "permet hrin". Split a wide table into two, or move a column into the
+  caption.
+- **Say a qualifier once, in the column heading or in the caption, never in
+  every cell.** A cell holds the value. Ten rows each ending "(symbol join,
+  species pooled)" widen that column by the width of those words and take
+  the width from the columns that carry the names.
+- **The caption carries what the column heading cannot fit**, under the same
+  two-sentence rule as a figure caption.
+
 ## Figure placement rules
 
 - **An image line stands on a line of its own, with a blank line before it
