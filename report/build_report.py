@@ -879,9 +879,30 @@ def check(text, strict):
     DB_COUNT = re.compile(r"(?<![\w-])([a-z]+|\d{1,2})[ \t]+"
                           r"(?:public[ \t]+)?databases(?![\w-])",
                           re.IGNORECASE)
+    # Where the count may be read from. The report states it in the title,
+    # the abstract and section 2, and those are the three places that have to
+    # agree with the fact sheet. A figure caption states the scope of its own
+    # figure - Figure 1 covers the 10 databases that reach gene level, which
+    # data_dictionary.md defines that way - and reading the caption as the
+    # report's database count made a true sentence into a problem that
+    # survived four repair rounds, because the only way to clear it was to
+    # delete something true (attempt_log.md row 113).
+    scan = []
+    for i, (head, body) in enumerate(sections(text)):
+        low = head.lower()
+        # index 0 is the title and whatever precedes the first heading
+        if i == 0 or low.startswith(("abstract", "2.", "2 ")):
+            scan.append(head)
+            scan.extend(body.splitlines())
+    if not scan:
+        scan = text.splitlines()
+
     said = set()
-    for raw in text.splitlines():
+    for raw in scan:
         line = raw
+        if IMG.search(line) or is_table_line(line.strip()):
+            # a caption is the figure's own scope, not the report's count
+            continue
         if line.lstrip().startswith("#"):
             # Drop the hash marks and the heading's own number: "## 2.
             # Databases and what was extracted" states no count.
@@ -1156,11 +1177,20 @@ def check(text, strict):
         for label, body, n in caps:
             k = sentences(body)
             if n and k < 2:
-                warnings.append(
-                    f"the caption of {label} is one sentence. The second "
-                    f"sentence is what the figure cannot show, from "
-                    f"figure_notes_v1.md, and it is the one sentence a "
-                    f"caption may not drop")
+                # A problem, not a warning. One run wrote all fifteen
+                # captions as a single sentence and dropped every "cannot
+                # show" sentence with them; the repair loop skipped it
+                # because warnings are house style, and the sentence this
+                # report is judged on was the one that went missing. A cap
+                # that is exceeded is visible; a sentence that is absent is
+                # not (attempt_log.md row 113).
+                problems.append(
+                    f"the caption of {label} is one sentence. A caption is "
+                    f"two: what the figure shows, then what it cannot show. "
+                    f"The second comes from the Cannot show entry for this "
+                    f"figure in experiment/figure_notes_v1.md and is the one "
+                    f"sentence a caption may never drop "
+                    f"(outline.md, figure placement rules)")
             elif k > 2:
                 warnings.append(
                     f"the caption of {label} runs to {k} sentences against "

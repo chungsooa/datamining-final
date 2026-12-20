@@ -133,7 +133,12 @@ DESCRIPTIONS = {
 }
 
 FIGURES = {
-    "fig_01_db_coverage.png": "24 genes by 10 databases: which database holds a record for which gene, and how many.",
+    # "10 databases" is this figure's own scope - the ones that hold records
+    # at gene level - and not the project's database count, which is
+    # n_databases in report_facts.md. Said plainly here because a caption
+    # written from this line was read as the report's count
+    # (attempt_log.md row 113).
+    "fig_01_db_coverage.png": "24 genes by the 10 databases that hold gene-level records (of the project's n_databases in total; the compound-level sources are the grey rows at the foot): which database holds a record for which gene, and how many.",
     "fig_02_psychiatric_landscape.png": "Gene by neurological or psychiatric disease, shaded by Open Targets association score, with GWAS agreement marked.",
     "fig_03_variability.png": "Variant load per clearance enzyme, and where those variants sit in the population.",
     "fig_04_mechanism_chain.png": "The three measured steps of the proposed mechanism, each on its own axis.",
