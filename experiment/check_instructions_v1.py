@@ -175,6 +175,32 @@ def main():
                         f"{rel} line {line}: '{m.group(0).strip()}' but "
                         f"report_facts.md's {key} is {facts[key]}")
 
+    # Every number the figure notes state has to be in the fact sheet, because
+    # the report is told to take its wording from the notes and its numbers
+    # from the fact sheet - a number in one and not the other puts the model
+    # where both rules cannot be kept (attempt_log.md row 98).
+    notes_path = os.path.join(ROOT, "experiment", "figure_notes_v1.md")
+    if os.path.exists(notes_path):
+        notes_text = io.open(notes_path, encoding="utf-8").read()
+        known = set(re.findall(r"\d[\d,.]*", facts_text))
+        known |= {s.replace(",", "") for s in known}
+        for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])",
+                             notes_text):
+            tok = m.group(0)
+            if tok in known or tok.replace(",", "") in known:
+                continue
+            before = notes_text[max(0, m.start() - 40):m.start()]
+            if re.search(r"(pmid|pmcid|cid|sid|aid|cas|doi|gse|nct|dtxsid|"
+                         r"chembl|pdb|r-hsa-)[\s:.\-/]*$", before,
+                         re.IGNORECASE):
+                continue
+            line = notes_text[:m.start()].count("\n") + 1
+            problems.append(
+                f"experiment/figure_notes_v1.md line {line}: '{tok}' is not "
+                f"in report_facts.md. The report takes wording from the "
+                f"notes and numbers from the fact sheet, so a number here "
+                f"that is not there cannot legally be written down")
+
     print(f"checked {len(checks)} cap tables and "
           f"{len(watched)} derived facts across {len(SCANNED)} files the report reads")
     if problems:

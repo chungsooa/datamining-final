@@ -482,6 +482,8 @@ Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nod
 
 **These are predicted values, not measured ones.** Everywhere else in this file a number is something somebody recorded from an experiment. These come out of a scoring function run against a rigid receptor, and the verb for them is *predicted*. A score from one enzyme may not be compared with a score from the other: different structures, different boxes, and AutoDock Vina's score is not calibrated across targets.
 
+**Copy these digits.** Every docking value below is printed to two decimal places, which is the form the report uses. Do not re-round them, do not drop a trailing zero and do not take a value from `data/docking_summary_v1.csv` instead: the csv carries more decimals, and a number rounded a second time is a number that is not in this file, which is what the number check reports (attempt_log.md row 98).
+
 ### Re-docking check, by enzyme
 
 | enzyme | PDB | seed | top pose RMSD (A) | closest pose RMSD (A) | rank of closest | top pose under 2 A |
@@ -495,9 +497,13 @@ Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nod
 
 | fact | value | source file | note |
 |---|---|---|---|
+| `redock_top_pose_rmsd_max_a_2dp::CYP3A4` | 5.81 | `data/docking_redock_validation_v1.csv` | the worst run, to two decimals - the form the report uses |
+| `redock_top_pose_rmsd_min_a_2dp::CYP3A4` | 5.79 | `data/docking_redock_validation_v1.csv` | the best run, to two decimals - the form the report uses |
 | `redock_top_pose_rmsd_min_a::CYP3A4` | 5.79 | `data/docking_redock_validation_v1.csv` | best of the three runs |
 | `redock_top_pose_rmsd_max_a::CYP3A4` | 5.81 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
 | `redock_runs_under_2a::CYP3A4` | 0 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0 the scores at that enzyme are not interpreted at all, neither as a ranking nor as a screen |
+| `redock_top_pose_rmsd_max_a_2dp::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | the worst run, to two decimals - the form the report uses |
+| `redock_top_pose_rmsd_min_a_2dp::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | the best run, to two decimals - the form the report uses |
 | `redock_top_pose_rmsd_min_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | best of the three runs |
 | `redock_top_pose_rmsd_max_a::CYP2C19` | 0.69 | `data/docking_redock_validation_v1.csv` | worst of the three runs |
 | `redock_runs_under_2a::CYP2C19` | 3 of 3 | `data/docking_redock_validation_v1.csv` | runs whose top-scored pose lands within 2 A of the crystal pose. Where this is 0 the scores at that enzyme are not interpreted at all, neither as a ranking nor as a screen |
@@ -506,22 +512,22 @@ Source: `data/method_comparison_v1.csv`, written by `experiment/build_shared_nod
 
 | enzyme | ligand | role | mean score (kcal/mol) | SD over 3 runs | spread |
 |---|---|---|---|---|---|
-| CYP3A4 | permethrin | study compound | -9.08 | 0.387 | 0.94 |
-| CYP3A4 | deltamethrin | study compound | -9.03 | 0.031 | 0.08 |
-| CYP3A4 | bifenthrin | study compound | -10.12 | 0.078 | 0.17 |
-| CYP3A4 | piperonyl butoxide | study compound | -7.03 | 0.074 | 0.18 |
-| CYP3A4 | prallethrin | study compound | -8.19 | 0.009 | 0.02 |
-| CYP3A4 | ketoconazole | positive control | -10.45 | 0.054 | 0.13 |
-| CYP3A4 | ticlopidine | positive control | -7.93 | 0.009 | 0.02 |
-| CYP3A4 | D-glucose | negative control | -5.28 | 0.004 | 0.01 |
-| CYP2C19 | permethrin | study compound | -10.12 | 0.012 | 0.03 |
-| CYP2C19 | deltamethrin | study compound | -9.84 | 0.031 | 0.07 |
-| CYP2C19 | bifenthrin | study compound | -10.32 | 0.009 | 0.02 |
-| CYP2C19 | piperonyl butoxide | study compound | -6.93 | 0.044 | 0.11 |
-| CYP2C19 | prallethrin | study compound | -8.67 | 0.013 | 0.03 |
-| CYP2C19 | ketoconazole | positive control | -10.16 | 0.012 | 0.03 |
-| CYP2C19 | ticlopidine | positive control | -7.85 | 0.014 | 0.03 |
-| CYP2C19 | D-glucose | negative control | -5.31 | 0.146 | 0.33 |
+| CYP3A4 | permethrin | study compound | -9.08 | 0.39 | 0.94 |
+| CYP3A4 | deltamethrin | study compound | -9.03 | 0.03 | 0.08 |
+| CYP3A4 | bifenthrin | study compound | -10.12 | 0.08 | 0.17 |
+| CYP3A4 | piperonyl butoxide | study compound | -7.03 | 0.07 | 0.18 |
+| CYP3A4 | prallethrin | study compound | -8.19 | 0.01 | 0.02 |
+| CYP3A4 | ketoconazole | positive control | -10.45 | 0.05 | 0.13 |
+| CYP3A4 | ticlopidine | positive control | -7.93 | 0.01 | 0.02 |
+| CYP3A4 | D-glucose | negative control | -5.28 | 0.00 | 0.01 |
+| CYP2C19 | permethrin | study compound | -10.12 | 0.01 | 0.03 |
+| CYP2C19 | deltamethrin | study compound | -9.84 | 0.03 | 0.07 |
+| CYP2C19 | bifenthrin | study compound | -10.32 | 0.01 | 0.02 |
+| CYP2C19 | piperonyl butoxide | study compound | -6.93 | 0.04 | 0.11 |
+| CYP2C19 | prallethrin | study compound | -8.67 | 0.01 | 0.03 |
+| CYP2C19 | ketoconazole | positive control | -10.16 | 0.01 | 0.03 |
+| CYP2C19 | ticlopidine | positive control | -7.85 | 0.01 | 0.03 |
+| CYP2C19 | D-glucose | negative control | -5.31 | 0.15 | 0.33 |
 
 | fact | value | source file | note |
 |---|---|---|---|
@@ -586,9 +592,157 @@ Claims with no indexed paper at all: 10 (prallethrin is metabolised by CYP2C9; T
 
 Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how much has been published, not whether the claim is correct.
 
+### Hits per query, for the queries the figure draws
+
+These counts are printed because Figure 4 draws them and a number read off a figure cannot be traced. Each row is a search string, not a finding of this project. **The mixture-toxicity row counts papers on an effect this report does not claim**, because no database used here holds the two compounds measured together: it may be cited only in a sentence that says so.
+
+| claim group | query | hits |
+|---|---|---|
+| gene psychiatric | FOSB is implicated in depression | 1,444 |
+| gene psychiatric | NR4A2 is implicated in depression | 798 |
+| gene psychiatric | ID1 is implicated in depression | 688 |
+| gene psychiatric | EGR3 is implicated in depression | 384 |
+| gene psychiatric | SLC12A5 is implicated in depression | 250 |
+| gene psychiatric | FOSL1 is implicated in depression | 247 |
+| gene psychiatric | DDN is implicated in depression | 203 |
+| gene psychiatric | UTY is implicated in depression | 177 |
+| gene psychiatric | SCN3B is implicated in depression | 156 |
+| gene psychiatric | KDM5D is implicated in depression | 148 |
+| gene psychiatric | DDX3Y is implicated in depression | 140 |
+| gene psychiatric | ZFY is implicated in depression | 128 |
+| gene psychiatric | KCNJ1 is implicated in depression | 101 |
+| gene psychiatric | G0S2 is implicated in depression | 98 |
+| gene psychiatric | USP9Y is implicated in depression | 82 |
+| gene psychiatric | RPS4Y1 is implicated in depression | 82 |
+| gene psychiatric | EIF1AY is implicated in depression | 60 |
+| gene psychiatric | SEMA6B is implicated in depression | 52 |
+| gene psychiatric | UTS2 is implicated in depression | 38 |
+| gene psychiatric | SCGB3A1 is implicated in depression | 36 |
+| gene psychiatric | ENTPD3 is implicated in depression | 35 |
+| gene psychiatric | RPL3L is implicated in depression | 27 |
+| gene psychiatric | TMEM132A is implicated in depression | 21 |
+| gene psychiatric | KLRF2 is implicated in depression | 2 |
+| gene pyrethroid | NR4A2 expression responds to pyrethroid exposure | 25 |
+| gene pyrethroid | ID1 expression responds to pyrethroid exposure | 11 |
+| gene pyrethroid | DDN expression responds to pyrethroid exposure | 8 |
+| gene pyrethroid | FOSB expression responds to pyrethroid exposure | 5 |
+| gene pyrethroid | SCN3B expression responds to pyrethroid exposure | 5 |
+| gene pyrethroid | EGR3 expression responds to pyrethroid exposure | 5 |
+| gene pyrethroid | SLC12A5 expression responds to pyrethroid exposure | 3 |
+| gene pyrethroid | FOSL1 expression responds to pyrethroid exposure | 3 |
+| gene pyrethroid | KDM5D expression responds to pyrethroid exposure | 3 |
+| gene pyrethroid | DDX3Y expression responds to pyrethroid exposure | 3 |
+| gene pyrethroid | G0S2 expression responds to pyrethroid exposure | 2 |
+| gene pyrethroid | KCNJ1 expression responds to pyrethroid exposure | 2 |
+| gene pyrethroid | SEMA6B expression responds to pyrethroid exposure | 2 |
+| gene pyrethroid | UTY expression responds to pyrethroid exposure | 2 |
+| gene pyrethroid | USP9Y expression responds to pyrethroid exposure | 1 |
+| gene pyrethroid | TMEM132A expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | UTS2 expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | SCGB3A1 expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | ENTPD3 expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | KLRF2 expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | RPL3L expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | ZFY expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | RPS4Y1 expression responds to pyrethroid exposure | 0 |
+| gene pyrethroid | EIF1AY expression responds to pyrethroid exposure | 0 |
+| mixture toxicity | pyrethroid mixtures show greater than additive toxicity | 3,282 |
+| mixture toxicity | pyrethroid exposure interacts with drug metabolism | 230 |
+| molecular initiating event | pyrethroids act on voltage-gated sodium channels | 1,163 |
+| molecular initiating event | SCN3B is a sodium channel beta subunit relevant to excitability | 594 |
+| pharmacogenomic variability | CYP3A4 genotype changes drug response or adverse effects | 10,023 |
+| pharmacogenomic variability | CYP2C19 genotype changes drug response or adverse effects | 8,919 |
+| pharmacogenomic variability | CYP2D6 genotype changes drug response or adverse effects | 8,796 |
+| pharmacogenomic variability | CYP2C9 genotype changes drug response or adverse effects | 7,104 |
+| pharmacogenomic variability | CYP1A2 genotype changes drug response or adverse effects | 4,823 |
+| pharmacogenomic variability | CYP2B6 genotype changes drug response or adverse effects | 3,505 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP3A4 | 115 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP3A4 | 82 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP1A2 | 51 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP2D6 | 46 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP1A2 | 46 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP2C9 | 45 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP2C19 | 39 |
+| pyrethroid CYP metabolism | permethrin is metabolised by CYP2B6 | 35 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP2D6 | 34 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP2C19 | 33 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP2C9 | 31 |
+| pyrethroid CYP metabolism | deltamethrin is metabolised by CYP2B6 | 22 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP3A4 | 17 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP2C19 | 10 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP1A2 | 9 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP2C9 | 8 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP2D6 | 8 |
+| pyrethroid CYP metabolism | bifenthrin is metabolised by CYP2B6 | 6 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP2B6 | 3 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP3A4 | 1 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP2C19 | 1 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP2D6 | 1 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP1A2 | 1 |
+| pyrethroid CYP metabolism | prallethrin is metabolised by CYP2C9 | 0 |
+| pyrethroid outcome | pyrethroid exposure is associated with neurotoxicity | 1,394 |
+| pyrethroid outcome | pyrethroid exposure is associated with depression | 835 |
+| pyrethroid outcome | deltamethrin exposure is associated with neurotoxicity | 736 |
+| pyrethroid outcome | permethrin exposure is associated with neurotoxicity | 733 |
+| pyrethroid outcome | permethrin exposure is associated with depression | 673 |
+| pyrethroid outcome | pyrethroid exposure is associated with anxiety | 531 |
+| pyrethroid outcome | permethrin exposure is associated with anxiety | 523 |
+| pyrethroid outcome | deltamethrin exposure is associated with depression | 360 |
+| pyrethroid outcome | bifenthrin exposure is associated with neurotoxicity | 279 |
+| pyrethroid outcome | deltamethrin exposure is associated with anxiety | 243 |
+| pyrethroid outcome | pyrethroid exposure is associated with cognitive impairment | 209 |
+| pyrethroid outcome | permethrin exposure is associated with cognitive impairment | 176 |
+| pyrethroid outcome | pyrethroid exposure is associated with schizophrenia | 147 |
+| pyrethroid outcome | permethrin exposure is associated with schizophrenia | 127 |
+| pyrethroid outcome | deltamethrin exposure is associated with cognitive impairment | 101 |
+| pyrethroid outcome | bifenthrin exposure is associated with depression | 101 |
+| pyrethroid outcome | pyrethroid exposure is associated with Parkinson disease | 96 |
+| pyrethroid outcome | bifenthrin exposure is associated with anxiety | 74 |
+| pyrethroid outcome | permethrin exposure is associated with Parkinson disease | 68 |
+| pyrethroid outcome | deltamethrin exposure is associated with schizophrenia | 68 |
+| pyrethroid outcome | deltamethrin exposure is associated with Parkinson disease | 38 |
+| pyrethroid outcome | permethrin exposure is associated with major depressive disorder | 31 |
+| pyrethroid outcome | pyrethroid exposure is associated with major depressive disorder | 30 |
+| pyrethroid outcome | bifenthrin exposure is associated with cognitive impairment | 29 |
+| pyrethroid outcome | prallethrin exposure is associated with neurotoxicity | 27 |
+| pyrethroid outcome | deltamethrin exposure is associated with major depressive disorder | 24 |
+| pyrethroid outcome | bifenthrin exposure is associated with schizophrenia | 15 |
+| pyrethroid outcome | prallethrin exposure is associated with depression | 12 |
+| pyrethroid outcome | prallethrin exposure is associated with anxiety | 10 |
+| pyrethroid outcome | bifenthrin exposure is associated with Parkinson disease | 9 |
+| pyrethroid outcome | prallethrin exposure is associated with schizophrenia | 6 |
+| pyrethroid outcome | bifenthrin exposure is associated with major depressive disorder | 4 |
+| pyrethroid outcome | prallethrin exposure is associated with Parkinson disease | 3 |
+| pyrethroid outcome | prallethrin exposure is associated with major depressive disorder | 2 |
+| pyrethroid outcome | prallethrin exposure is associated with cognitive impairment | 2 |
+| pyrethroid synergist | piperonyl butoxide increases permethrin toxicity or exposure | 1,078 |
+| pyrethroid synergist | piperonyl butoxide inhibits cytochrome P450 | 1,065 |
+| pyrethroid synergist | piperonyl butoxide increases deltamethrin toxicity or exposure | 1,022 |
+| pyrethroid synergist | piperonyl butoxide increases bifenthrin toxicity or exposure | 193 |
+| pyrethroid synergist | piperonyl butoxide increases prallethrin toxicity or exposure | 51 |
+
+## Counts the figures print
+
+Every number that appears inside a figure, or in `experiment/figure_notes_v1.md`, is here too. **A figure is not a source**: take the value from this table. Each row was written by the script that drew the figure, so the two cannot drift apart.
+
+| fact | value | source file | note |
+|---|---|---|---|
+| `n_assay_records_in_the_three_drawn_panels` | 276 | `data/pubchem_assay_roles_v1.csv` | the three endpoint classes this figure draws (fig_12_assay_roles_v1.png) |
+| `n_assay_records_outside_the_three_panels` | 16 | `data/pubchem_assay_roles_v1.csv` | six smaller classes and one record that could not be classified (fig_12_assay_roles_v1.png) |
+| `n_concentration_records_on_cyp3a4` | 20 | `data/chembl_pyrethroid_activities_v1.csv` | records on CYP3A4 (fig_15_pxr_cyp_measurements_v1.png) |
+| `n_concentration_records_on_pxr` | 38 | `data/chembl_pyrethroid_activities_v1.csv` | records on the pregnane X receptor (NR1I2) (fig_15_pxr_cyp_measurements_v1.png) |
+| `n_pxr_cyp3a4_concentration_records_chembl` | 18 | `data/chembl_pyrethroid_activities_v1.csv` | filled markers; never pooled with the ToxCast records (fig_15_pxr_cyp_measurements_v1.png) |
+| `n_pxr_cyp3a4_concentration_records_total` | 58 | `data/chembl_pyrethroid_activities_v1.csv` | every concentration record this figure draws as a marker (fig_15_pxr_cyp_measurements_v1.png) |
+| `n_pxr_cyp3a4_concentration_records_toxcast` | 40 | `data/toxcast_nr_cyp_v1.csv` | hollow markers (fig_15_pxr_cyp_measurements_v1.png) |
+| `n_distinct_human_genes_over_the_five_compounds` | 469 | `data/ctd_chemical_first_v4.csv` | the union of the five compounds' human CTD gene sets, joined on Entrez GeneID - what this figure's set sizes add up to (fig_16_gene_set_overlap_v1.png) |
+| `n_gene_set_combinations_present` | 14 | `data/ctd_chemical_first_v4.csv` | distinct exclusive combinations of compounds that hold at least one gene (fig_16_gene_set_overlap_v1.png) |
+
+
 ## Full citations - copy a reference from here, never a bare PMID
 
 Every article the report cites, as Europe PMC holds it. A reference with only a PMID does not meet the brief's source requirement, so each entry here carries authors, year, journal and DOI. Fetched by `experiment/query_citations_v1.py`.
+
+**These rows are pasted, character for character.** This is the one place in the whole report where copying is correct, because a reference is an address and not prose: `report/build_report.py` compares every reference that carries a PMID against its row here and stops the conversion on any difference. Do not normalise a journal name, do not put it in title case or capitals, do not expand or abbreviate it, do not re-order authors, do not change the punctuation and do not change the year - *Pharmacology & toxicology* stays exactly as written here. Seven references came back mismatched in one run for no other reason (attempt_log.md row 98).
 
 | PMID | reference |
 |---|---|

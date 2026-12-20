@@ -17,6 +17,7 @@ It makes no network calls. Collection scripts (`query_*.py`) are not run.
 
 import argparse
 import hashlib
+import io
 import os
 import re
 import subprocess
@@ -119,9 +120,26 @@ LOGS = [
 ]
 
 
+# report_facts.md quotes this very check's two results, and report_facts.md is
+# itself one of the outputs this check compares. That is a loop: one failed run
+# writes "28 identical, 1 changed" into the fact sheet, the next run writes 29
+# and 0, and the file differs from the run before for ever, alternating between
+# the two. The two lines that come out of this file are blanked before the
+# fact sheet is hashed, so the check measures the build and not its own last
+# verdict (attempt_log.md row 98).
+SELF_REFERENTIAL = re.compile(
+    r"^\| `n_tracked_outputs_(?:identical|changed)` \|.*$",
+    re.MULTILINE)
+
+
 def sha(path):
     if not os.path.exists(path):
         return None
+    if os.path.basename(path) == "report_facts.md":
+        with io.open(path, encoding="utf-8") as f:
+            body = SELF_REFERENTIAL.sub("| (this check's own result) |",
+                                        f.read())
+        return hashlib.sha256(body.encode("utf-8")).hexdigest()
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):

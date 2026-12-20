@@ -36,6 +36,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+# -I (isolated mode) drops the script's own folder from sys.path, and
+# verify_reproduction.py runs every build step that way, so the sibling
+# import has to say where it is (attempt_log.md row 98).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from figure_counts_v1 import write_counts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -273,6 +278,22 @@ def main():
 
     n_pxr = sum(1 for r in recs if r[2].startswith("pxr"))
     n_cyp = len(recs) - n_pxr
+    write_counts("fig_15_pxr_cyp_measurements_v1.png", [
+        ("n_pxr_cyp3a4_concentration_records_total", len(recs),
+         "data/chembl_pyrethroid_activities_v1.csv",
+         "every concentration record this figure draws as a marker"),
+        ("n_pxr_cyp3a4_concentration_records_chembl", len(chembl_recs),
+         "data/chembl_pyrethroid_activities_v1.csv",
+         "filled markers; never pooled with the ToxCast records"),
+        ("n_pxr_cyp3a4_concentration_records_toxcast", len(tox_recs),
+         "data/toxcast_nr_cyp_v1.csv", "hollow markers"),
+        ("n_concentration_records_on_pxr", n_pxr,
+         "data/chembl_pyrethroid_activities_v1.csv",
+         "records on the pregnane X receptor (NR1I2)"),
+        ("n_concentration_records_on_cyp3a4", n_cyp,
+         "data/chembl_pyrethroid_activities_v1.csv",
+         "records on CYP3A4"),
+    ])
     caption = (
         f"The ranges overlap and the two directions sit on one axis: a hollow "
         f"orange-red marker is induction of CYP3A4 while a filled orange marker "

@@ -111,6 +111,22 @@ def fnum(x, d=0.0):
 NA_TEXT = "NA"
 
 
+def dp2(x, d=NA_TEXT):
+    """A docking value, to exactly two decimals.
+
+    Docking is the one place this project computes a number itself, and the
+    csv keeps more decimals than the report should state. Three significant
+    figures do not settle it either: -9.08 and 0.387 would be written with a
+    different number of decimals each. One fixed form removes the choice, and
+    a model that has no choice cannot round its way out of the fact sheet
+    (attempt_log.md row 98).
+    """
+    try:
+        return f"{float(x):.2f}"
+    except (TypeError, ValueError):
+        return d
+
+
 def sig3(x, d=NA_TEXT):
     """Concentrations to three significant figures.
 
@@ -1114,6 +1130,15 @@ def main():
                      "different structures, different boxes, and AutoDock "
                      "Vina's score is not calibrated across targets.")
         lines.append("")
+        lines.append("**Copy these digits.** Every docking value below is "
+                     "printed to two decimal places, which is the form the "
+                     "report uses. Do not re-round them, do not drop a "
+                     "trailing zero and do not take a value from "
+                     "`data/docking_summary_v1.csv` instead: the csv carries "
+                     "more decimals, and a number rounded a second time is a "
+                     "number that is not in this file, which is what the "
+                     "number check reports (attempt_log.md row 98).")
+        lines.append("")
         lines.append("### Re-docking check, by enzyme")
         lines.append("")
         lines.append("| enzyme | PDB | seed | top pose RMSD (A) | closest "
@@ -1121,8 +1146,8 @@ def main():
         lines.append("|---|---|---|---|---|---|---|")
         for r in dock_val:
             lines.append(f"| {r['enzyme']} | {r['pdb']} | {r['seed']} | "
-                         f"{r['top_pose_rmsd_a']} | "
-                         f"{r['closest_pose_rmsd_a']} | "
+                         f"{dp2(r['top_pose_rmsd_a'])} | "
+                         f"{dp2(r['closest_pose_rmsd_a'])} | "
                          f"{r['rank_of_closest_pose']} | "
                          f"{r['top_pose_under_2a']} |")
         lines.append("")
@@ -1135,6 +1160,12 @@ def main():
             rs = [r for r in dock_val if r["enzyme"] == e]
             passed = sum(1 for r in rs if r["top_pose_under_2a"] == "yes")
             tops = [fnum(r["top_pose_rmsd_a"]) for r in rs]
+            fact(f"redock_top_pose_rmsd_max_a_2dp::{e}", dp2(max(tops)),
+                 "data/docking_redock_validation_v1.csv",
+                 "the worst run, to two decimals - the form the report uses")
+            fact(f"redock_top_pose_rmsd_min_a_2dp::{e}", dp2(min(tops)),
+                 "data/docking_redock_validation_v1.csv",
+                 "the best run, to two decimals - the form the report uses")
             fact(f"redock_top_pose_rmsd_min_a::{e}", sig3(min(tops)),
                  "data/docking_redock_validation_v1.csv",
                  "best of the three runs")
@@ -1154,13 +1185,15 @@ def main():
         lines.append("|---|---|---|---|---|---|")
         for r in dock_sum:
             lines.append(f"| {r['enzyme']} | {r['ligand']} | {r['role']} | "
-                         f"{r['mean_best_affinity_kcal_per_mol']} | "
-                         f"{r['sd_across_seeds']} | "
-                         f"{r['spread_kcal_per_mol']} |")
+                         f"{dp2(r['mean_best_affinity_kcal_per_mol'])} | "
+                         f"{dp2(r['sd_across_seeds'])} | "
+                         f"{dp2(r['spread_kcal_per_mol'])} |")
             facts[f"docking_mean_kcal::{r['enzyme']}::{r['ligand']}"] = \
-                r["mean_best_affinity_kcal_per_mol"]
+                dp2(r["mean_best_affinity_kcal_per_mol"])
             facts[f"docking_spread_kcal::{r['enzyme']}::{r['ligand']}"] = \
-                r["spread_kcal_per_mol"]
+                dp2(r["spread_kcal_per_mol"])
+            facts[f"docking_sd_kcal::{r['enzyme']}::{r['ligand']}"] = \
+                dp2(r["sd_across_seeds"])
         lines.append("")
         table_head()
         # How much of the score is molecular size? If most of it is, the
@@ -1288,8 +1321,47 @@ def main():
         lines.append("")
         lines.append("Source: `data/europepmc_claim_hits_v1.csv`. A hit count measures how "
                      "much has been published, not whether the claim is correct.")
+        lines.append("")
+        lines.append("### Hits per query, for the queries the figure draws")
+        lines.append("")
+        lines.append("These counts are printed because Figure 4 draws them and "
+                     "a number read off a figure cannot be traced. Each row is a "
+                     "search string, not a finding of this project. **The "
+                     "mixture-toxicity row counts papers on an effect this "
+                     "report does not claim**, because no database used here "
+                     "holds the two compounds measured together: it may be "
+                     "cited only in a sentence that says so.")
+        lines.append("")
+        lines.append("| claim group | query | hits |")
+        lines.append("|---|---|---|")
+        for r in sorted(epmc_hits, key=lambda r: (r["claim_group"],
+                                                  -inum(r["hit_count"], -1))):
+            lines.append(f"| {r['claim_group'].replace('_', ' ')} | "
+                         f"{r['claim']} | {inum(r['hit_count'], -1):,} |")
         for r in epmc_hits:
             facts[f"epmc::{r['claim_id']}"] = inum(r["hit_count"], -1)
+
+    # --------------------------------------------- numbers inside the figures
+    # A number drawn inside a figure, or named in figure_notes_v1.md, is a
+    # number the report will copy - and four of them were in neither this file
+    # nor anywhere else the report may read, so the number check reported them
+    # as invented when they were real (attempt_log.md row 98). The script that
+    # draws a number writes it to data/figure_counts_v1.csv; recomputing the
+    # same filter here would be the one-value-in-two-places failure again.
+    fig_counts = read(DATA, "figure_counts_v1.csv")
+    if fig_counts:
+        section("Counts the figures print")
+        lines.append("Every number that appears inside a figure, or in "
+                     "`experiment/figure_notes_v1.md`, is here too. **A "
+                     "figure is not a source**: take the value from this "
+                     "table. Each row was written by the script that drew "
+                     "the figure, so the two cannot drift apart.")
+        lines.append("")
+        table_head()
+        for r in fig_counts:
+            fact(r["key"], r["value"], r["source_file"],
+                 f"{r['note']} ({r['figure']})")
+        lines.append("")
 
     # --------------------------------------------------- caveats
     # ------------------------------------------------- the reference list
@@ -1301,6 +1373,20 @@ def main():
                      "source requirement, so each entry here carries authors, "
                      "year, journal and DOI. Fetched by "
                      "`experiment/query_citations_v1.py`.")
+        lines.append("")
+        lines.append("**These rows are pasted, character for character.** "
+                     "This is the one place in the whole report where copying "
+                     "is correct, because a reference is an address and not "
+                     "prose: `report/build_report.py` compares every "
+                     "reference that carries a PMID against its row here and "
+                     "stops the conversion on any difference. Do not "
+                     "normalise a journal name, do not put it in title case "
+                     "or capitals, do not expand or abbreviate it, do not "
+                     "re-order authors, do not change the punctuation and do "
+                     "not change the year - *Pharmacology & toxicology* stays "
+                     "exactly as written here. Seven references came back "
+                     "mismatched in one run for no other reason "
+                     "(attempt_log.md row 98).")
         lines.append("")
         lines.append("| PMID | reference |")
         lines.append("|---|---|")

@@ -23,6 +23,11 @@ from collections import Counter, defaultdict
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# -I (isolated mode) drops the script's own folder from sys.path, and
+# verify_reproduction.py runs every build step that way, so the sibling
+# import has to say where it is (attempt_log.md row 98).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from figure_counts_v1 import write_counts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -87,6 +92,14 @@ def main():
     print(f"  endpoints in the file        {len(by_endpoint)}")
     print(f"  records in the three panels  {drawn}")
     print(f"  records in smaller classes   {len(rows) - drawn}")
+    write_counts("fig_12_assay_roles_v1.png", [
+        ("n_assay_records_in_the_three_drawn_panels", drawn,
+         "data/pubchem_assay_roles_v1.csv",
+         "the three endpoint classes this figure draws"),
+        ("n_assay_records_outside_the_three_panels", len(rows) - drawn,
+         "data/pubchem_assay_roles_v1.csv",
+         "six smaller classes and one record that could not be classified"),
+    ])
 
     counts = defaultdict(Counter)
     for r in rows:

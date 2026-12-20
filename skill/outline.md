@@ -71,7 +71,11 @@ the number of genes once each.
 Why pyrethroids and psychotropic substances are worth looking at together.
 Three points, each in your own sentence: where both act, which enzyme family
 clears both, and the fact that people differ in that family. Name the five
-study compounds here. State the question in
+study compounds here, and **put piperonyl butoxide first in that list**. A
+list that ends "... prallethrin and piperonyl butoxide" has a pyrethroid and
+the synergist joined by *and* in its last two places, which is the shape of a
+proposed pair; naming the synergist first removes the ambiguity without
+changing a fact. State the question in
 one sentence at the end of the section. Do not review the literature here.
 
 ## 2. Databases and what was extracted
